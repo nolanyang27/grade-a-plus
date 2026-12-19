@@ -63,14 +63,19 @@
         "site_url": "https://grade-a-plus.vercel.app",
         // Exact addresses only. A wildcard for preview links could send a sign-in to someone else's site.
         "additional_redirect_urls": ["https://grade-a-plus.vercel.app/auth/callback"],
-        "email": { "enabled": false, "max_frequency": "1m0s" },
-        "external": {
-          "azure": {
+        "rate_limit": { "email_sent": 200 },
+        // Codes come from a Gmail account made for the site. `scripts/save-email-sender.sh` puts its details in the Keychain.
+        "email": {
+          "enabled": true,
+          "max_frequency": "1m0s",
+          "smtp": {
             "enabled": true,
-            "client_id": "env(MICROSOFT_CLIENT_ID)",
-            "secret": "env(MICROSOFT_CLIENT_SECRET)",
-            // Bellarmine's own directory, so no other school or personal account can even start a sign-in.
-            "url": "https://login.microsoftonline.com/b0e91a46-079b-4108-bd1a-e246d5d2f971"
+            "host": "smtp.gmail.com",
+            "port": 587,
+            "user": "env(EMAIL_SENDER)",
+            "pass": "env(EMAIL_SENDER_PASSWORD)",
+            "admin_email": "env(EMAIL_SENDER)",
+            "sender_name": "Grade A+"
           }
         }
       }

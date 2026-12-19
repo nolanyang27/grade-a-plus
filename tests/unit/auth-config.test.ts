@@ -2,16 +2,20 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-type Email = { enabled: boolean };
 type Config = {
-  auth: { jwt_expiry: number; enable_refresh_token_rotation: boolean; sessions?: unknown };
+  auth: {
+    email: { template: Record<string, { content_path: string }> };
+    jwt_expiry: number;
+    enable_refresh_token_rotation: boolean;
+    sessions?: unknown;
+  };
   remotes: {
     production: {
       auth: {
         site_url: string;
         additional_redirect_urls: string[];
-        email: Email;
-        external: { azure: { enabled: boolean; url: string; client_id: string; secret: string } };
+        email: { enabled: boolean; smtp: Record<string, unknown> };
+        external?: unknown;
       };
     };
   };
@@ -21,19 +25,21 @@ const config = ts.parseConfigFileTextToJson(file, readFileSync(file, "utf8")).co
 const live = config.remotes.production.auth;
 
 describe("sign-in settings for the live site", () => {
-  it("keeps email codes off", () => {
-    expect(live.email.enabled).toBe(false);
+  it("holds no sending account, and leaves codes off until the site is told otherwise", () => {
+    for (const name of ["user", "pass", "admin_email"]) expect(live.email.smtp[name], name).toMatch(/^env\(/);
     expect(readFileSync(".env.example", "utf8")).toMatch(/^EMAIL_CODE_ENABLED=$/m);
   });
-  it("sends Microsoft sign-in to Bellarmine's own tenant", () => {
-    expect(live.external.azure.enabled).toBe(true);
-    expect(live.external.azure.url).toBe(
-      "https://login.microsoftonline.com/b0e91a46-079b-4108-bd1a-e246d5d2f971",
-    );
+  it("has one way in: a code sent to a school email", () => {
+    expect(live.email.enabled).toBe(true);
+    expect(live.external).toBeUndefined();
   });
-  it("holds no Microsoft keys", () => {
-    expect(live.external.azure.client_id).toMatch(/^env\(/);
-    expect(live.external.azure.secret).toMatch(/^env\(/);
+  it("sends a code, never a link, to new and returning students", () => {
+    for (const { content_path } of Object.values(config.auth.email.template)) {
+      const body = readFileSync(content_path, "utf8");
+      expect(body).toContain("{{ .Token }}");
+      expect(body).not.toMatch(/ConfirmationURL|href|https?:/);
+    }
+    expect(Object.keys(config.auth.email.template).sort()).toEqual(["confirmation", "magic_link"]);
   });
   it("only returns people to the live address", () => {
     expect(live.additional_redirect_urls).toEqual([`${live.site_url}/auth/callback`]);
