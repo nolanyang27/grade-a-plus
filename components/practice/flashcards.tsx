@@ -18,6 +18,8 @@ const GRADES = ["Again", "Hard", "Good", "Easy"];
 type Props = {
   title: string;
   cards: StudyCard[];
+  /** What to say when there are no cards. */
+  empty: string;
   /** Set for one unit's deck. Without it, the deck is whatever is due across courses. */
   topics?: { id: string; label: string }[];
   sitting: number;
@@ -26,7 +28,7 @@ type Props = {
   countTime: boolean;
 };
 
-export function Flashcards({ title, cards, topics, sitting, secondsPerCard, back, countTime }: Props) {
+export function Flashcards({ title, cards, empty, topics, sitting, secondsPerCard, back, countTime }: Props) {
   const [topic, setTopic] = useState("");
   const [mustKnow, setMustKnow] = useState(false);
   const [definitionFirst, setDefinitionFirst] = useState(false);
@@ -41,6 +43,23 @@ export function Flashcards({ title, cards, topics, sitting, secondsPerCard, back
         back={back}
         countTime={countTime}
       />
+    );
+
+  // Checked after the session, so rating the last due card doesn't replace its summary with this.
+  if (!cards.length)
+    return (
+      <>
+        <h1 className="sr-only">{title}</h1>
+        <Empty
+          action={
+            <Link href={back.href} className="btn">
+              {back.label}
+            </Link>
+          }
+        >
+          {empty}
+        </Empty>
+      </>
     );
 
   const matching = cards.filter((c) => (!topic || c.topicId === topic) && (!mustKnow || c.mustKnow));
@@ -273,16 +292,4 @@ const Face = ({ value, hidden }: { value: Rich; hidden: boolean }) => (
       <RichText value={value} />
     </span>
   </span>
-);
-
-export const NothingDue = ({ children, back }: { children: React.ReactNode; back: Props["back"] }) => (
-  <Empty
-    action={
-      <Link href={back.href} className="btn">
-        {back.label}
-      </Link>
-    }
-  >
-    {children}
-  </Empty>
 );

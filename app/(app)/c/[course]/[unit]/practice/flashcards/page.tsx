@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Flashcards, NothingDue } from "@/components/practice/flashcards";
+import { Flashcards } from "@/components/practice/flashcards";
 import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
@@ -26,28 +26,22 @@ export default async function FlashcardsPage({ params }: Props) {
   const used = new Set(cards.map((c) => c.topicId));
   return (
     <div className="page">
-      {cards.length ? (
-        <Flashcards
-          title="Flashcards"
-          cards={cards}
-          topics={unit.topics
-            .filter((t) => used.has(t.id))
-            .map((t) => ({ id: t.id, label: `${t.number} ${t.title}` }))}
-          sitting={SITTING}
-          secondsPerCard={SECONDS_PER_CARD}
-          back={back}
-          countTime={false}
-        />
-      ) : (
-        <>
-          <h1 className="sr-only">Flashcards</h1>
-          <NothingDue back={back}>
-            {nextDue
-              ? `Nothing is due right now. The next card is due in ${nextDue}.`
-              : "No flashcards for this unit yet."}
-          </NothingDue>
-        </>
-      )}
+      <Flashcards
+        title="Flashcards"
+        cards={cards}
+        empty={
+          nextDue
+            ? `Nothing is due right now. The next card is due in ${nextDue}.`
+            : "No flashcards for this unit yet."
+        }
+        topics={unit.topics
+          .filter((t) => used.has(t.id))
+          .map((t) => ({ id: t.id, label: `${t.number} ${t.title}` }))}
+        sitting={SITTING}
+        secondsPerCard={SECONDS_PER_CARD}
+        back={back}
+        countTime={false}
+      />
     </div>
   );
 }

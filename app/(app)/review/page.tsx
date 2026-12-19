@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RichText } from "@/components/learn/prose";
-import { Flashcards, NothingDue } from "@/components/practice/flashcards";
+import { Flashcards } from "@/components/practice/flashcards";
 import { QuizPage } from "@/components/practice/quiz-page";
 import { ReviewFilter } from "@/components/practice/review-filter";
 import { StartCard } from "@/components/practice/start-card";
@@ -39,21 +39,15 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
     );
     return (
       <div className="page">
-        {cards.length ? (
-          <Flashcards
-            title="Flashcards due"
-            cards={cards}
-            sitting={SITTING}
-            secondsPerCard={SECONDS_PER_CARD}
-            back={back}
-            countTime
-          />
-        ) : (
-          <>
-            <h1 className="sr-only">Flashcards due</h1>
-            <NothingDue back={back}>No flashcards are due right now.</NothingDue>
-          </>
-        )}
+        <Flashcards
+          title="Flashcards due"
+          cards={cards}
+          empty="No flashcards are due right now."
+          sitting={SITTING}
+          secondsPerCard={SECONDS_PER_CARD}
+          back={back}
+          countTime
+        />
       </div>
     );
   }

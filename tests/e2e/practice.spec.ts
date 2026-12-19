@@ -535,6 +535,9 @@ test("a card rated in one browser is scheduled in another", async ({ page, brows
   await there.keyboard.press("Space");
   await there.keyboard.press("4");
   await expect(there.getByRole("heading", { name: "1 card scheduled for later" })).toBeVisible();
+  // Saving the last card refreshes the page, and nothing is due anymore. The summary has to stay.
+  await there.waitForLoadState("networkidle");
+  await expect(there.getByRole("heading", { name: "1 card scheduled for later" })).toBeVisible();
   await expect
     .poll(async () => {
       const { data } = await admin.from("daily_activity").select("card_reviews").eq("user_id", student.id);
