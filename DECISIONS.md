@@ -29,3 +29,7 @@ One line each: date, decision, why.
 - 2026-12-19: Parallel work happens in git worktrees. `pnpm worktree:setup` gives each one its own port, env file, and dependencies. They share one local database, so only one branch at a time may change migrations.
 - 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`.
 - 2026-12-19: Default nicknames handle "Last, First" directory names, so a student's last name is never shown in full.
+- 2026-12-19: `--control` (a mid gray) is an extra token. `--border` is too faint to be the only edge of a field or button (WCAG 1.4.11 needs 3:1).
+- 2026-12-19: Only the live address may receive a sign-in. Preview links can't sign in, because a wildcard could match someone else's Vercel site.
+- 2026-12-19: Merging to `main` doesn't deploy until launch (`vercel.json`). Remove that setting when the launch checklist passes.
+- 2026-12-19: All unit tabs share one loading layout.

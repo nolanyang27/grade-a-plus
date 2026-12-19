@@ -29,7 +29,6 @@ export function TopicActions({
       )}
       <button
         type="button"
-        aria-pressed={shown}
         className="btn"
         onClick={() =>
           start(async () => {
