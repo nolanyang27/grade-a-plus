@@ -219,9 +219,9 @@
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
   }
-  /* Fills the screen on signed-in pages, so the footer starts below it and doesn't jump when a page finishes loading. */
-  main:has(+ .no-print) {
-    min-height: calc(100dvh - 57px);
+  /* The footer waits for the page, so it doesn't jump when the real content is shorter than the placeholder. */
+  main:has([role="status"][aria-label="Loading"]) + .no-print {
+    visibility: hidden;
   }
   .page {
     margin-inline: auto;
