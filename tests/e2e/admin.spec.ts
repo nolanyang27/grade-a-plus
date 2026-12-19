@@ -6,6 +6,7 @@ const UNIT = "sample-course.u1";
 const TOPIC = "sample-course.u1.1-1-salt-towns";
 const PAGES = [
   "/admin",
+  "/admin/requests",
   "/admin/feedback",
   "/admin/students",
   "/admin/announcements",
@@ -78,9 +79,11 @@ const test = base.extend<{ scene: Case }>({
     must(
       await admin
         .from("feedback")
-        .insert({ user_id: author.id, message: `Add Latin, says ${nickname}` })
+        .insert({ user_id: author.id, message: `Add Latin, says ${nickname}`, page: "/courses" })
         .select(),
     );
+    const asked = { p_user: author.id, p_name: `Latin ${nickname}`, p_key: nickname, p_note: "Unit 3 first" };
+    must(await admin.rpc("request_class", asked));
     await signInAs(page, boss);
     await run({ boss, author, nickname, mistake: created.id, reported });
     await admin.from("comments").delete().in("id", [created.id, reported]);
@@ -184,6 +187,7 @@ test("a student who replays every admin action is refused, and each real one is 
         admin.from("comment_reports").select("status").eq("comment_id", reported),
         admin.from("xp_events").select("id").eq("user_id", author.id),
         admin.from("feedback").select("status").eq("user_id", author.id),
+        admin.from("class_requests").select("status").eq("name_key", nickname),
         admin.from("announcements").select("title, active").in("created_by", [boss.id, author.id]),
         admin.from("moderation_log").select("id").in("admin_id", [boss.id, author.id]).order("id"),
       ]).then((all) => all.map((r) => must<unknown>(r))),
@@ -273,6 +277,15 @@ test("a student who replays every admin action is refused, and each real one is 
         await page.goto("/admin/feedback");
         const row = page.getByRole("listitem").filter({ hasText: `Add Latin, says ${nickname}` });
         return () => row.getByRole("button", { name: "Mark as read" }).click();
+      },
+    ],
+    [
+      "setClassRequest",
+      "class_planned",
+      async () => {
+        await page.goto("/admin/requests");
+        const button = item(page, `Latin ${nickname}`).getByRole("button", { name: "Planned" });
+        return () => button.click();
       },
     ],
     [

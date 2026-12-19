@@ -4,7 +4,8 @@ import { z } from "zod";
 import { actor, BAD_INPUT, NOT_SAVED, type Failure } from "@/lib/action";
 import { normalize } from "@/lib/community/text";
 import { findQuestion, findTopic, findUnit } from "@/lib/content";
-import { adminClient } from "@/lib/supabase/admin";
+import { whyNotSent } from "@/lib/requests";
+import { rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 
 export async function markReviewed(topicId: string, on: boolean): Promise<Failure | { ok: true }> {
@@ -38,8 +39,11 @@ export async function reportMistake(input: z.input<typeof Report>): Promise<Fail
     (await findQuestion(target, user.isAdmin)) ??
     (target.split(".").length === 2 && (await findUnit(target, user.isAdmin)));
   if (!known) return { error: BAD_INPUT };
-  const { error } = await adminClient()
-    .from("reports")
-    .insert({ user_id: user.id, target_id: target, kind, message: normalize(message) || null });
-  return error ? { error: NOT_SAVED } : { ok: true };
+  const { error } = await rpc<{ error?: string }>("send_report", {
+    p_user: user.id,
+    p_target: target,
+    p_kind: kind,
+    p_message: normalize(message),
+  });
+  return error ? { error: whyNotSent(error, "You already reported that. We'll check it.") } : { ok: true };
 }

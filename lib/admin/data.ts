@@ -1,6 +1,7 @@
 import "server-only";
 import { findQuestion, findTopic, findUnit } from "@/lib/content";
-import { adminClient } from "@/lib/supabase/admin";
+import type { ClassStatus } from "@/lib/requests";
+import { adminClient, rpc } from "@/lib/supabase/admin";
 import { parseTarget } from "./log";
 import { buildQueue, type CommentReportRow, type MistakeRow, type QueueComment } from "./queue";
 
@@ -91,6 +92,7 @@ export function loadReportsOn(target: string) {
 export type FeedbackRow = {
   id: number;
   message: string;
+  page: string | null;
   created_at: string;
   author: { nickname: string } | null;
 };
@@ -98,12 +100,25 @@ export function loadFeedback(status: "new" | "read") {
   return rows<FeedbackRow>(
     adminClient()
       .from("feedback")
-      .select("id, message, created_at, author:profiles!feedback_user_id_fkey(nickname)")
+      .select("id, message, page, created_at, author:profiles!feedback_user_id_fkey(nickname)")
       .eq("status", status)
       .order("created_at", { ascending: status === "new" })
       .limit(LIMIT),
   );
 }
+
+export type ClassRequestRow = {
+  id: number;
+  status: ClassStatus;
+  votes: number;
+  since: string;
+  name: string;
+  firstBy: string;
+  notes: { text: string; by: string }[];
+};
+/** The most wanted first. */
+export const loadClassRequests = (adminId: string) =>
+  rpc<ClassRequestRow[]>("admin_class_requests", { p_admin: adminId });
 
 export async function loadAnnouncement() {
   const [current] = await rows<{ title: string; body: string; created_at: string }>(
@@ -169,13 +184,21 @@ export async function loadLog(before: number | null) {
   const found = await rows<LogRow>(query);
   const page = found.slice(0, PAGE);
   const targets = page.map((r) => parseTarget(r.target));
-  const ids = <T extends "user" | "comment" | "report">(type: T) =>
+  const ids = <T extends "user" | "comment" | "report" | "class">(type: T) =>
     targets.flatMap((t) => (t.type === type && "id" in t ? [t.id] : []));
-  const [users, comments, reports] = await Promise.all([
+  const [users, comments, reports, classes] = await Promise.all([
     rows<{ id: string; nickname: string }>(db.from("profiles").select("id, nickname").in("id", ids("user"))),
     rows<{ id: number; unit_id: string }>(db.from("comments").select("id, unit_id").in("id", ids("comment"))),
     rows<{ id: number; target_id: string }>(
       db.from("reports").select("id, target_id").in("id", ids("report")),
+    ),
+    rows<{ request_id: number; name: string }>(
+      db
+        .from("class_request_votes")
+        .select("request_id, name")
+        .in("request_id", ids("class"))
+        .order("created_at")
+        .limit(1000),
     ),
   ]);
   const entries = await Promise.all(
@@ -196,6 +219,13 @@ export async function loadLog(before: number | null) {
         place = report ? await placeOf(report.target_id) : { label: `Report ${t.id} (deleted)`, href: null };
       }
       if (t.type === "feedback") place = { label: `Feedback ${t.id}`, href: "/admin/feedback" };
+      if (t.type === "class") {
+        const asked = classes.find((c) => c.request_id === t.id);
+        place = {
+          label: asked?.name ?? `Class request ${t.id} (deleted)`,
+          href: asked ? "/admin/requests" : null,
+        };
+      }
       if (target === "announcement") place = { label: "Announcement", href: "/admin/announcements" };
       return { ...row, place };
     }),

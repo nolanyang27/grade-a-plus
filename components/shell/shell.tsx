@@ -5,6 +5,7 @@ import { draftOwner, type User } from "@/lib/auth";
 import { AvatarMenu } from "./avatar-menu";
 import { Drafts } from "./drafts";
 import { BottomTabs, TopLinks } from "./nav";
+import { ReportProblemLink } from "./report-problem";
 
 export const Wordmark = () => (
   <span className="text-17 font-semibold tracking-tight">
@@ -12,7 +13,7 @@ export const Wordmark = () => (
   </span>
 );
 
-export function Footer() {
+export function Footer({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <footer className="text-13 text-muted mx-auto w-full max-w-[1040px] px-5 py-8">
       <nav aria-label="About this site" className="flex flex-wrap gap-x-5">
@@ -26,6 +27,7 @@ export function Footer() {
             {label}
           </Link>
         ))}
+        {signedIn && <ReportProblemLink />}
       </nav>
       <p className="max-w-3xl">
         Not affiliated with Bellarmine College Preparatory or the College Board. AP® is a trademark registered
@@ -60,7 +62,7 @@ export function Shell({ user, children }: { user: User; children: ReactNode }) {
         {children}
       </main>
       <div className="no-print border-t">
-        <Footer />
+        <Footer signedIn />
       </div>
       <div className="h-16 md:hidden" aria-hidden />
       <BottomTabs />

@@ -7,6 +7,7 @@ import { HANDLED, staleReason, type CommentAction, type Seen } from "@/lib/admin
 import { requireAdmin, type User } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourses } from "@/lib/content";
+import type { ClassStatus } from "@/lib/requests";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 
 type Result = Failure | { ok: true };
@@ -172,6 +173,14 @@ export async function readFeedback(id: number): Promise<Result> {
   const input = Id.safeParse(id);
   if (!input.success) return { error: BAD_INPUT };
   return save("admin_read_feedback", { p_admin: me.id, p_id: input.data });
+}
+
+export async function setClassRequest(id: number, status: ClassStatus): Promise<Result> {
+  const me = await adminActor();
+  if ("error" in me) return me;
+  const input = z.tuple([Id, z.enum(["open", "planned", "added", "declined"])]).safeParse([id, status]);
+  if (!input.success) return { error: BAD_INPUT };
+  return save("admin_class_request", { p_admin: me.id, p_request: input.data[0], p_status: input.data[1] });
 }
 
 export type StudentRow = {

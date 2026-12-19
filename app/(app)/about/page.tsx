@@ -47,7 +47,11 @@ export default function About() {
         has the details.
       </p>
       <p>
-        Have an idea, or want your course added? Tell us in the{" "}
+        Want your class added? Ask for it at the bottom of the{" "}
+        <Link href="/courses#request" className="link">
+          Courses page
+        </Link>
+        . For anything else, use the{" "}
         <Link href="/settings#feedback" className="link">
           feedback box in Settings
         </Link>

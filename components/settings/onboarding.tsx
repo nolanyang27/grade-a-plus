@@ -141,6 +141,9 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
                 <span className="text-13 text-muted ml-auto">{c.level}</span>
               </label>
             ))}
+            <p className="text-muted pt-2">
+              Don&apos;t see one? Ask for it on the Courses page once you&apos;re set up.
+            </p>
           </fieldset>
         ) : (
           <p className="text-muted mt-6">

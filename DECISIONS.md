@@ -49,3 +49,14 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Only admins see class requests. They're free text from students, so showing them to other students would mean
+  moderating them like comments. The form gives the same answer whether or not someone already asked, and each student sees
+  only their own requests, in their own words, with what we decided.
+- 2026-12-19: Two spellings of a class count as one when they differ only in case, accents, spacing, or punctuation. "APUSH"
+  and "AP US History" stay separate, because joining them would be a guess.
+- 2026-12-19: "Report a problem" saves to the feedback table with the page it came from, instead of a new table. It's in the
+  account menu and at the bottom of every signed-in page. A wrong question or fact still goes through "Report a mistake".
+- 2026-12-19: Limits on writing to the team live in the database functions: 3 class requests, 5 feedback or problem messages, and
+  20 mistake reports a day, 20 seconds between sends, and never the same message twice. A refused class request or message doesn't use up the day.
+- 2026-12-19: Discussion comes before "Who's studying", the reverse of the spec, because Nolan wants an open thread. A post needs
+  no type (it defaults to General, which isn't shown), and the sorts are New and Top. Top counts Helpful votes. No downvotes.

@@ -71,7 +71,15 @@ test("the download holds what the privacy page says, and nobody else's data", as
   expect(data.reports).toHaveLength(1);
   expect(text).not.toContain("resolved_by");
   expect(data.sign_in_records.signed_in_devices.length).toBeGreaterThan(0);
-  for (const key of ["attempts", "comments", "comment_reports", "groups", "feedback", "study_time"])
+  for (const key of [
+    "attempts",
+    "comments",
+    "comment_reports",
+    "groups",
+    "feedback",
+    "class_requests",
+    "study_time",
+  ])
     expect(data[key], key).toEqual([]);
   expect(text.match(/[\w.+-]+@bcp\.org/g)!.every((email) => email === student.email)).toBe(true);
 });

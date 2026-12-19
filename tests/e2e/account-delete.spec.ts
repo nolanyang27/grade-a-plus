@@ -16,7 +16,7 @@ test("deleting asks first, and only DELETE works", async ({ page, student }) => 
   await expect(dialog(page)).toBeVisible();
   await expect(dialog(page)).toContainText(
     "This erases your sign-in account, nickname, courses, progress, XP, study time, group memberships, votes, " +
-      "reports, and feedback. It can't be undone.",
+      "reports, feedback, and class requests. It can't be undone.",
   );
   await expect(dialog(page).getByRole("link", { name: "A few other things stay" })).toHaveAttribute(
     "href",
@@ -101,6 +101,13 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   await add("study_time", { unit_id, course_id, day: at.slice(0, 10), seconds: 60 });
   await add("daily_activity", { day: at.slice(0, 10), xp: 10, activities: 1 });
   await add("feedback", { message: "account test" });
+  const asked = await admin.rpc("request_class", {
+    p_user: id,
+    p_name: "Account Test",
+    p_key: `account test ${id}`,
+    p_note: "",
+  });
+  expect(asked.data).toEqual({});
   await add("reports", { target_id: "q", kind: "typo", message: "account test" });
   const group = await admin
     .from("groups")
@@ -119,7 +126,16 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
       "mistakes",
       "card_state",
     ],
-    ...["xp_events", "study_time", "daily_activity", "feedback", "reports", "group_members", "comments"],
+    ...[
+      "xp_events",
+      "study_time",
+      "daily_activity",
+      "feedback",
+      "class_request_votes",
+      "reports",
+      "group_members",
+      "comments",
+    ],
   ];
   const rows = async () =>
     Object.fromEntries(
@@ -167,6 +183,8 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
     expect(await rows()).toEqual(Object.fromEntries(tables.map((t) => [t, 0])));
     expect((await admin.from("profiles").select("id").eq("id", id)).data).toEqual([]);
     expect((await admin.from("groups").select("id").eq("id", group.data.id)).data).toEqual([]);
+    const classes = await admin.from("class_requests").select("id").eq("name_key", `account test ${id}`);
+    expect(classes.data).toEqual([]);
     expect(await findUser(visitor.email)).toBeUndefined();
     // Comments stay, with nobody's name on them.
     const left = await admin.from("comments").select("user_id, body").eq("id", comment.id).single();

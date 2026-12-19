@@ -109,9 +109,11 @@ test("a new student, from setup to every page", async ({ page, signUp }) => {
   await expect(h1(page, "Courses")).toBeVisible();
   await expect(page.getByText("No courses yet. They're on the way.")).toBeVisible();
   await check(page, "courses");
-  await page.getByRole("link", { name: "Ask for a course" }).click();
-  await expect(page.getByLabel("Suggest a feature or a course")).toBeInViewport();
-  await check(page, "settings");
+  await page.getByLabel("Class name").fill("AP Nothing Here");
+  await page.getByRole("button", { name: "Ask for this class" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "AP Nothing Here" })).toContainText("Sent");
+  await check(page, "courses-asked");
+  await open(page, "/settings", "settings");
 
   await open(page, "/review", "review");
   await open(page, "/review?start=cards", "review-cards");
@@ -144,7 +146,7 @@ test("a new student, from setup to every page", async ({ page, signUp }) => {
 
 test("an admin", async ({ page, signUp }) => {
   await signUp({ role: "admin" });
-  for (const path of ["", "/feedback", "/students", "/announcements", "/content", "/log"])
+  for (const path of ["", "/requests", "/feedback", "/students", "/announcements", "/content", "/log"])
     await open(page, `/admin${path}`, `admin${path.replace("/", "-")}`);
   await page.goto("/admin/content");
   await expect(page.getByText("No courses in this build yet.")).toBeVisible();

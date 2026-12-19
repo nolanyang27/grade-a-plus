@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { readFeedback } from "@/app/actions/admin";
 import { Act } from "@/components/admin/lazy";
 import { Frame } from "@/components/admin/frame";
@@ -12,6 +13,14 @@ export const generateMetadata = () => adminTitle("Feedback");
 const Message = ({ item }: { item: FeedbackRow }) => (
   <>
     <p className="break-words whitespace-pre-wrap">{item.message}</p>
+    {item.page && (
+      <p className="mt-1">
+        Problem on{" "}
+        <Link href={item.page} prefetch={false} className="link break-all">
+          {item.page}
+        </Link>
+      </p>
+    )}
     <p className="text-13 text-muted mt-1">
       {item.author?.nickname ?? "Deleted user"} · {ago(item.created_at)}
     </p>

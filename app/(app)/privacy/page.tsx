@@ -50,8 +50,8 @@ export default function Privacy() {
           can pick up there.
         </li>
         <li>
-          <strong>What you write or join</strong>: comments, helpful votes, reports, feedback, and study
-          groups.
+          <strong>What you write or join</strong>: comments, helpful votes, reports, feedback, classes you ask
+          us to add, and study groups. &quot;Report a problem&quot; also saves which page you were on.
         </li>
         <li>
           <strong>Sign-in records</strong>: when you signed in, plus technical details such as an IP address
@@ -96,7 +96,8 @@ export default function Privacy() {
       </p>
       <p>
         <strong>Admins</strong> run the site. Their tools show your nickname, courses, XP, time studied, and
-        whether you&apos;re muted, plus the reports and feedback you send. Anyone who manages our database can
+        whether you&apos;re muted, plus the reports, feedback, and class requests you send. Other students
+        can&apos;t see any of those three, or that you asked for a class. Anyone who manages our database can
         see everything in it, including emails and answers.
       </p>
       <p>
@@ -124,7 +125,7 @@ export default function Privacy() {
       <h2 id="deleting">Deleting your account</h2>
       <p>
         This erases your sign-in account, nickname, courses, progress, XP, study time, group memberships,
-        votes, reports, and feedback. It can&apos;t be undone. A few things stay:
+        votes, reports, feedback, and class requests. It can&apos;t be undone. A few things stay:
       </p>
       <ul>
         <li>
@@ -151,7 +152,7 @@ export default function Privacy() {
         <li>
           <strong>See it.</strong> &quot;Download my data&quot; in Settings gives you a file with everything
           we store about you: your account and settings, courses, answers, progress, time studied, comments,
-          votes, groups, reports, feedback, and sign-in records.
+          votes, groups, reports, feedback, class requests, and sign-in records.
         </li>
         <li>
           <strong>Fix it.</strong> Change your nickname, courses, and test dates in Settings. Ask us about

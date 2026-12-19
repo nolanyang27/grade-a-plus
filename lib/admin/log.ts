@@ -15,16 +15,25 @@ const ACTIONS: Record<string, string> = {
   announcement_set: "Posted an announcement",
   announcement_clear: "Took down the announcement",
   feedback_read: "Marked feedback as read",
+  class_open: "Moved a class request back",
+  class_planned: "Marked a class as planned",
+  class_added: "Marked a class as added",
+  class_declined: "Turned down a class",
 };
 export const actionLabel = (action: string) => ACTIONS[action] ?? action;
 
 export type LogTarget =
-  { type: "comment" | "report" | "feedback"; id: number } | { type: "user"; id: string } | { type: "other" };
+  | { type: "comment" | "report" | "feedback" | "class"; id: number }
+  | { type: "user"; id: string }
+  | { type: "other" };
 
 export function parseTarget(target: string): LogTarget {
-  const [, type, id] = /^(comment|report|feedback|user):([\w-]+)$/.exec(target) ?? [];
+  const [, type, id] = /^(comment|report|feedback|class|user):([\w-]+)$/.exec(target) ?? [];
   if (type === "user") return { type, id: id! };
-  if ((type === "comment" || type === "report" || type === "feedback") && /^\d+$/.test(id!))
+  if (
+    (type === "comment" || type === "report" || type === "feedback" || type === "class") &&
+    /^\d+$/.test(id!)
+  )
     return { type, id: Number(id) };
   return { type: "other" };
 }

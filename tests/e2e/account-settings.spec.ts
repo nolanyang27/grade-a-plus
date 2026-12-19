@@ -299,7 +299,7 @@ test("a change that didn't save says so beside it until it's tried again", async
   const themes = page.getByRole("radiogroup", { name: "Theme" });
   const motion = page.getByLabel("Motion");
   const remove = page.getByRole("button", { name: `Remove ${sample.title}` });
-  const message = page.getByLabel("Suggest a feature or a course");
+  const message = page.getByLabel("Suggest something, or ask us a question");
   const again = (about: string) =>
     page.getByRole("region", { name: about }).getByRole("button", { name: "Try again" });
 
