@@ -31,7 +31,9 @@ One line each: date, decision, why.
 - 2026-12-19: Default nicknames handle "Last, First" directory names, so a student's last name is never shown in full.
 - 2026-12-19: `--control` (a mid gray) is an extra token. `--border` is too faint to be the only edge of a field or button (WCAG 1.4.11 needs 3:1).
 - 2026-12-19: Only the live address may receive a sign-in. Preview links can't sign in, because a wildcard could match someone else's Vercel site.
-- 2026-12-19: Merging to `main` doesn't deploy until launch (`vercel.json`). Remove that setting when the launch checklist passes.
+- 2026-12-19: Merging to `main` updates the live site. The setting that held deploys back until launch is gone from `vercel.json`.
+- 2026-12-19: `/privacy` says there's no contact address yet, instead of the spec's `privacy@[domain]`, because an address that doesn't
+  work would mislead parents.
 - 2026-12-19: All unit tabs share one loading layout.
 - 2026-12-19: Vercel's free plan allows one rate-limit rule, so it covers sign-in (`/auth/`, 20 requests a minute per IP, which is 10 sign-ins). Every other limit is enforced per student in the database.
 - 2026-12-19: The database cleans up after itself every night (`pg_cron`): sign-in log entries older than 7 days, ended mutes, old rate-limit counts, and accounts unused for 2 years. Those two functions can't be called with any key. Signing in, an active session, or studying all count as use.
@@ -47,3 +49,4 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.

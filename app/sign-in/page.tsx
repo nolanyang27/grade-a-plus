@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Sign in" };
 
 const ERRORS: Record<string, string> = {
   domain: "Grade A+ is only for @bcp.org accounts. Try again with your school account.",
+  closed: "Sign-in isn't open yet. Check back soon.",
   slow: "Slow down a little and try again in a minute.",
   approval: "The school has to approve Grade A+ first. Until it does, you can't sign in with Microsoft.",
   declined:
