@@ -304,9 +304,83 @@ try {
   await removeUser(muted);
   const again = await admin.auth.admin.createUser({ email: muted.email, email_confirm: true });
   const back = await admin.from("profiles").select("muted_until").eq("id", again.data.user!.id).single();
+  check(
+    "a carried mute keeps no note",
+    sql("select count(*) from public.carried_mutes where note is not null") === "0",
+  );
   check("deleting an account doesn't clear a mute", back.data?.muted_until === "infinity", back.data);
   await admin.auth.admin.deleteUser(again.data.user!.id);
   await admin.from("carried_mutes").delete().neq("email_hash", "");
+
+  // Two years unused means deleted. Anything more recent means kept.
+  const old = "now() - interval '2 years 2 days'";
+  const age = (id: string) =>
+    sql(`update auth.users set created_at=${old}, last_sign_in_at=${old} where id='${id}';
+      update auth.sessions set created_at=${old}, updated_at=${old}, refreshed_at=null where user_id='${id}'`);
+  const names = ["unused", "session", "studied", "signedin", "newacct"] as const;
+  const aged = Object.fromEntries(
+    await Promise.all(names.map(async (n) => [n, await makeUser(n)])),
+  ) as Record<(typeof names)[number], Awaited<ReturnType<typeof makeUser>>>;
+  for (const n of names) age(aged[n].id);
+  sql(`update auth.sessions set refreshed_at=now() at time zone 'utc' where user_id='${aged.session.id}'`);
+  sql(`insert into public.daily_activity (user_id, day) values ('${aged.studied.id}', current_date - 700)`);
+  sql(`update auth.users set last_sign_in_at=now() - interval '700 days' where id='${aged.signedin.id}'`);
+  sql(`update auth.users set created_at=now() - interval '700 days' where id='${aged.newacct.id}'`);
+  const before = Number(sql("select count(*) from auth.users"));
+  const removed = Number(sql("select public.delete_inactive_accounts()"));
+  const left = (id: string) => sql(`select count(*) from auth.users where id='${id}'`) === "1";
+  check("an account unused for two years is deleted", !left(aged.unused.id) && removed === 1, removed);
+  check(
+    "a live session, studying, a sign-in, or a newer account keeps it",
+    names.slice(1).every((n) => left(aged[n].id)),
+    names.filter((n) => left(aged[n].id)),
+  );
+  check("the clean-up deletes nothing else", Number(sql("select count(*) from auth.users")) >= before - 1);
+  for (const n of names.slice(1)) await removeUser(aged[n]);
+
+  // The nightly clean-up
+  sql(`insert into auth.audit_log_entries (instance_id, id, payload, created_at, ip_address) values
+    ('${UUID}', gen_random_uuid(), '{"action":"rls-old"}', now() - interval '8 days', ''),
+    ('${UUID}', gen_random_uuid(), '{"action":"rls-new"}', now() - interval '6 days', '')`);
+  sql(
+    "insert into public.carried_mutes values ('rls-ended', now() - interval '1 minute', null), ('rls-going', now() + interval '1 day', null)",
+  );
+  sql("select public.clean_up()");
+  const entries = (action: string) =>
+    sql(`select count(*) from auth.audit_log_entries where payload->>'action'='${action}'`);
+  check("sign-in log entries last 7 days", entries("rls-old") === "0" && entries("rls-new") === "1");
+  check(
+    "ended mutes are cleared and current ones stay",
+    sql("select string_agg(email_hash, ',') from public.carried_mutes where email_hash like 'rls-%'") ===
+      "rls-going",
+  );
+  sql(
+    "delete from auth.audit_log_entries where payload->>'action'='rls-new'; delete from public.carried_mutes where email_hash like 'rls-%'",
+  );
+  for (const job of ["clean_up", "delete_inactive_accounts"])
+    check(`the secret key can't run ${job}`, !!(await admin.rpc(job)).error);
+  check(
+    "both jobs are scheduled",
+    sql(
+      "select count(*) from cron.job where active and jobname in ('clean-up','delete-inactive-accounts')",
+    ) === "2",
+  );
+  check(
+    "no API role can touch the schedule",
+    sql(
+      "select bool_or(has_schema_privilege(r,'cron','usage')) from unnest(array['anon','authenticated','service_role']) r",
+    ) === "f",
+  );
+  const records = await admin.rpc("export_sign_in_records", { p_user: a.id });
+  check(
+    "sign-in records hold only this student's",
+    !records.error &&
+      records.data.signed_in_devices.length > 0 &&
+      !JSON.stringify(records.data).includes(b.id) &&
+      !JSON.stringify(records.data).includes(b.email),
+    records,
+  );
+
   const own = await a.client.rpc("get_home_state");
   check("A can load own home state", !own.error && own.data.weekXp === 0, own.error);
 

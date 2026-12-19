@@ -106,8 +106,8 @@ export default function Privacy() {
 
       <h2>How long we keep it</h2>
       <p>
-        We keep your data until you delete your account. We plan to delete accounts that haven&apos;t been
-        used for two years, but that isn&apos;t set up yet, so right now no account is deleted on its own.
+        We keep your data until you delete your account. If you don&apos;t use your account for two years, we
+        delete it for you.
       </p>
       <p>
         When you delete a comment, its text is erased. If it has replies, the thread stays and shows
@@ -133,25 +133,22 @@ export default function Privacy() {
           can include your old nickname.
         </li>
         <li>
-          <strong>A mute, if you have one.</strong> We keep a scrambled code made from your email (a hash),
-          the end date, and the admin&apos;s note, so a new account doesn&apos;t cancel the mute. We clear it
-          after the mute ends, the next time someone new joins. A permanent mute has no end, so that code
-          stays.
+          <strong>A mute, if you have one.</strong> We keep a scrambled code made from your email (a hash) and
+          the end date, so a new account doesn&apos;t cancel the mute. We clear it within a day of the mute
+          ending. A permanent mute has no end, so that code stays.
         </li>
         <li>
           <strong>Supabase&apos;s sign-in log.</strong> It lists your email next to events such as creating
-          your account, signing in, and deleting your account. Nothing clears those lines automatically yet.
+          your account, signing in, and deleting your account. Each line is cleared after about a week.
         </li>
       </ul>
 
       <h2>Your choices</h2>
       <ul>
         <li>
-          <strong>See it.</strong> &quot;Download my data&quot; in Settings gives you a file with your email,
-          nickname, courses, answers, progress, time studied, comments, votes, groups, reports, and feedback.
-          It leaves out a few things: your appearance settings, the last page you opened, quiz and game
-          sessions, reports you made about comments, mute details, and sign-in records. Ask us if you want
-          those.
+          <strong>See it.</strong> &quot;Download my data&quot; in Settings gives you a file with everything
+          we store about you: your account and settings, courses, answers, progress, time studied, comments,
+          votes, groups, reports, feedback, and sign-in records.
         </li>
         <li>
           <strong>Fix it.</strong> Change your nickname, courses, and test dates in Settings. Ask us about

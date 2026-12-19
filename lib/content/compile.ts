@@ -74,6 +74,15 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
       courseIds.add(c.id);
       const units: Unit[] = [];
 
+      // A file nobody lists would be skipped without a word, so say so.
+      const unlisted = (path: string, listed: string[], ending: string, where: string) => {
+        for (const entry of existsSync(path) ? readdirSync(path) : []) {
+          const id = entry.endsWith(ending) ? entry.slice(0, entry.length - ending.length) : entry;
+          if (!entry.startsWith(".") && !listed.includes(id)) errors.push(`${label(join(path, entry))}: not listed in ${where}, so students would never see it`);
+        }
+      };
+      unlisted(at("units"), c.units, "", "course.yaml");
+
       for (const unitSlug of c.units) {
         const unitDir = at("units", unitSlug);
         const name = label(unitDir);
@@ -115,6 +124,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
         const termIds = new Set(terms.map((t) => t.id));
 
         const topics: Topic[] = [];
+        unlisted(join(unitDir, "topics"), u.topics, ".mdx", "unit.yaml");
         for (const topicSlug of u.topics) {
           const path = join(unitDir, "topics", `${topicSlug}.mdx`);
           const where = `${name}/topics/${basename(path)}`;
@@ -135,6 +145,8 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           if (!t) continue;
           if (t.id !== topicSlug) errors.push(`${where}: topic id must be ${topicSlug}`);
           const mdx = parseMdx(parts[2]!, figureSize);
+          // Attributes like q="..." accept \( \). The notes themselves would print it as plain text.
+          if (/(?<!\\)\\[()[\]]/.test(parts[2]!.replace(/="[^"]*"/g, ""))) errors.push(`${where}: write math between dollar signs, $x$ or $$x$$, not \\( \\) or \\[ \\]`);
           errors.push(...mdx.errors.map((e) => `${where}: ${e}`));
           for (const id of mdx.refs.terms) if (!termIds.has(id)) errors.push(`${where}: <Term id="${id}"> isn't in terms.yaml`);
           for (const n of mdx.refs.cites) if (n > t.sources.length) errors.push(`${where}: <Cite n="${n}"> but there are ${t.sources.length} sources`);
