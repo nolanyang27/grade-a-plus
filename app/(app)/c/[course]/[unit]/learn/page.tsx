@@ -152,7 +152,7 @@ export default async function StudyGuide({ params }: Props) {
         </div>
         {unit.topics[0] && (
           <Link href={`${base}/${unit.topics[0].slug}`} className="btn btn-primary no-print mt-12">
-            Start with {unit.topics[0].title}
+            Start {unit.topics[0].number}
           </Link>
         )}
       </div>

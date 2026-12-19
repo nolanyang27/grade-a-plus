@@ -24,9 +24,11 @@ function List({
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const place = () => {
-      const row = list.current!.children[active] as HTMLElement | undefined;
-      const mark = list.current!.parentElement!.firstElementChild as HTMLElement;
-      const box = list.current!.parentElement!.parentElement!;
+      // Leaving the page takes the list away before the last of these runs.
+      if (!list.current) return;
+      const row = list.current.children[active] as HTMLElement | undefined;
+      const mark = list.current.parentElement!.firstElementChild as HTMLElement;
+      const box = list.current.parentElement!.parentElement!;
       if (!row?.offsetHeight) return;
       mark.style.transform = `translateY(${row.offsetTop}px)`;
       mark.style.height = `${row.offsetHeight}px`;
@@ -97,6 +99,7 @@ export function OnThisPage({
     let jump: { to: number; y?: number } | null = null;
     const update = () => {
       frame = 0;
+      if (!root.current || !panel.current) return;
       const y = scrollY;
       const box = text.getBoundingClientRect();
       const bottom = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0;
@@ -108,9 +111,9 @@ export function OnThisPage({
         bar.style.animation = end <= start ? "none" : "";
       }
       // Near the end of the page the footer comes up. The panel gets shorter instead of sliding off the top.
-      const top = parseFloat(getComputedStyle(panel.current!).top);
-      const room = root.current!.getBoundingClientRect().bottom - top;
-      panel.current!.style.maxHeight = room < innerHeight - top - 32 ? `${room}px` : "";
+      const top = parseFloat(getComputedStyle(panel.current).top);
+      const room = root.current.getBoundingClientRect().bottom - top;
+      panel.current.style.maxHeight = room < innerHeight - top - 32 ? `${room}px` : "";
       if (jump && Math.abs(y - (jump.y ??= y)) > 2) jump = null;
       const margin = parseFloat(getComputedStyle(headings[0]!).scrollMarginTop);
       const starts = headings.map((h) => h.getBoundingClientRect().top + y - margin);
