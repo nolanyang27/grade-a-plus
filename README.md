@@ -74,8 +74,9 @@ The first time you run browser tests, run `pnpm exec playwright install chromium
 passes, delete its `"git"` setting, and every merge after that goes live.
 
 Change the database only with a new file in `supabase/migrations/`. Merging one doesn't change the live database. Make a
-backup (below), then run `pnpm exec supabase db push --remote --dry-run` to see what would happen, and the same command
-without `--dry-run` to do it.
+backup (below), which also sets `$live` to the live project's id. Then run
+`pnpm exec supabase db push --remote=$live --dry-run` to see what would happen, and the same command without `--dry-run` to
+do it.
 
 Write down choices other people will wonder about in `DECISIONS.md`.
 
@@ -152,90 +153,120 @@ with `'student'`.
 ## Back up the database
 
 The free Supabase plan doesn't make backups, so do this yourself. Once a week is a good habit, and always do it before a
-migration. Docker has to be running.
+migration. Docker has to be running, and your copy of `main` has to be up to date.
 
-The first time on a computer, sign in, connect this folder to the live project, and make a private folder for the backups.
-`PROJECT_REF` is the 20-letter id in the project's dashboard address.
+The first time on a computer:
 
 ```sh
 pnpm exec supabase login
-pnpm exec supabase link --project-ref PROJECT_REF
 mkdir -p ~/grade-a-plus-backups && chmod 700 ~/grade-a-plus-backups
 ```
 
 Then, for each backup:
 
 ```sh
-backup=~/grade-a-plus-backups/$(date +%F)
-# Copies every account and everything students have done into one file
-pnpm exec supabase db dump --remote --data-only --use-copy --schema auth,public -f $backup.sql
-# Writes down which migrations the live database had. A restore needs this.
-pnpm exec supabase migration list --remote > $backup-migrations.txt
+# The live project's id, from supabase/config.jsonc
+live=$(./scripts/restore-backup.sh --live) && echo $live
+# The file is named for the time and the project it came from. Don't rename it.
+backup=~/grade-a-plus-backups/$(date +%F-%H%M)-$live.sql
+# Copies every account, everything students have done, and the list of migrations into that file
+pnpm exec supabase db dump --remote=$live --data-only --use-copy --schema auth,public,supabase_migrations -f $backup
 # Counts what's in the file
-./scripts/restore-backup.sh --check $backup.sql
+./scripts/restore-backup.sh --check $backup
 ```
 
 A warning about "circular foreign-key constraints" is normal. The last command should say the backup is complete. Compare
-its number of accounts with Authentication → Users in the dashboard. If you leave out `--remote`, you back up your local
-test database instead, and the numbers won't match.
+its number of accounts with Authentication → Users in the dashboard.
 
-The file holds students' emails, answers, and sign-in sessions. Keep it on an encrypted disk, outside this repo, and never
-in a shared folder. Delete old copies, because they still include students who have since deleted their accounts.
+**A backup is as private as the database.** It holds every student's email, answers, and comments, and live sign-in sessions
+that someone could use to act as that student.
+
+- Keep it only in `~/grade-a-plus-backups`, on a computer with FileVault turned on. Never put it in this repo, Google Drive,
+  iCloud, email, or a chat.
+- Delete a backup once it's a month old, then empty the Trash. Older copies still hold students who have deleted their
+  accounts. Always keep the newest one that passed the check.
+- If a backup ever gets out, treat it as a leak of student data. Sign everyone out by running `delete from auth.sessions;`
+  in the Supabase SQL Editor (it can take an hour to reach everyone), then tell the other founder and an adult at school.
 
 ## Restore a backup
 
-A backup goes into a new, empty project. Leave the old one alone until the new one works. In rehearsal,
-steps 3 and 4 took seconds. Nobody has timed the dashboard steps yet, and they'll take most of the time.
+A backup goes into a new, empty project. Leave the old one alone until the new one works. In rehearsal, steps 3 and 4 took
+seconds. Nobody has timed the dashboard steps yet, and they'll take most of the time.
 
 **What doesn't come back**
 
 - Anything that happened after the backup was made: new accounts, answers, XP, comments, reports, and mutes.
-- Deletions made after the backup. Those accounts and comments return, so step 7 matters.
+- Deletions made after the backup. Those accounts and comments return, so step 8 matters.
 - Sign-in settings and the site's Supabase keys. Steps 5 and 6 set them again.
 - Everyone's sign-in. Students have to sign in again, and their progress is there when they do.
 - The history of past nightly clean-ups. The jobs themselves do come back.
 
 **Steps**
 
-1. Start Docker, and run `./scripts/restore-backup.sh --check BACKUP_FILE` on the backup you want, using its full path.
+1. Start Docker, run `git pull` on `main`, and check the backup you want:
+   ```sh
+   backup=~/grade-a-plus-backups/NAME_OF_THE_BACKUP.sql
+   ./scripts/restore-backup.sh --check $backup
+   ```
 2. Create a new Supabase project in the same region and save its database password. The free plan allows two active
    projects, so you may have to pause the broken one first.
-3. Create the empty tables, security rules, and nightly jobs from this repo. First open the backup's `-migrations.txt` file.
-   If `supabase/migrations/` has files that aren't in its Remote column, delete those files for now. You put them back in
-   step 4. Otherwise old data can miss a fix that a newer migration makes.
+3. Create the empty tables, security rules, and nightly jobs. `NEW_PROJECT_REF` is the 20-letter id in the new project's
+   dashboard address.
    ```sh
-   pnpm exec supabase link --project-ref NEW_PROJECT_REF
-   pnpm exec supabase db push --remote --dry-run    # only lists what it would do
-   pnpm exec supabase db push --remote
+   new=NEW_PROJECT_REF
+   # Makes a temporary folder with only the migrations this backup had. Nothing in the repo changes.
+   folder=$(./scripts/restore-backup.sh --migrations $backup) && echo $folder
+   pnpm exec supabase db push --remote=$new --workdir $folder --dry-run    # only lists what it would do
+   pnpm exec supabase db push --remote=$new --workdir $folder
    ```
 4. Load the data. The script asks for an address and the database password. For the address, click Connect in the new
    project's dashboard and copy the "Session pooler" one.
    ```sh
-   ./scripts/restore-backup.sh BACKUP_FILE
+   ./scripts/restore-backup.sh $backup
    ```
-   It refuses the live project, any database that already has accounts, and any address that isn't Supabase's. If loading
-   fails, nothing is saved, so you can fix the problem and run it again. At the end it should say "Every check passed."
-   If a check says WRONG, stop and don't use that project.
+   Go by its last line:
+   - **Every check passed.** Go to step 5.
+   - **Good so far, but not finished.** The backup is older than some migrations. Apply them and check again:
+     ```sh
+     pnpm exec supabase db push --remote=$new
+     ./scripts/restore-backup.sh --recheck $backup
+     ```
+     Go on only when it says every check passed.
+   - **Anything else.** Don't use this project yet. The message says what happened and what to do. If loading failed, it
+     names the table and leaves out the student's data.
 
-   If you deleted migration files in step 3, put them back and apply them now:
-   ```sh
-   git restore supabase/migrations
-   pnpm exec supabase db push --remote
-   ```
-5. Set up sign-in. Put the new project's id in `project_id` under `remotes` → `production` in `supabase/config.jsonc`. Then
-   run `./scripts/push-auth-config.sh --diff` to see the changes and `./scripts/push-auth-config.sh` to apply them. It needs
-   the Mac that has the Microsoft keys in its Keychain. Add the new project's callback address to the same Microsoft app
-   (`FOUNDER_TODO.md` shows the format). Don't make a new Microsoft app, because returning students might not match their
-   old accounts.
+   The script refuses the live project, the project the backup came from, and any database that already has accounts.
+5. Set up sign-in. Until now, nothing has changed which project is live. These steps do:
+   1. In `supabase/config.jsonc`, put the new project's id in `project_id` under `remotes` → `production`. From here on, new
+      backups copy the new project.
+   2. Connect this folder to the new project, because the next script changes whichever project is connected:
+      ```sh
+      pnpm exec supabase link --project-ref $new
+      cat supabase/.temp/project-ref    # shows which project is connected. It should be the new one.
+      ```
+   3. Run `./scripts/push-auth-config.sh --diff` to see the changes, then `./scripts/push-auth-config.sh` to make them. Use
+      the Mac that has the Microsoft keys. **If either one prints "No Microsoft keys in the Keychain yet," Microsoft sign-in
+      is off and students can't sign in.** Run `./scripts/save-microsoft-oauth.sh`, then run both again.
+   4. Add the new project's callback address to the same Microsoft app (`FOUNDER_TODO.md` shows the format). Don't make a new
+      Microsoft app, because returning students might not match their old accounts.
+   5. In the new project's dashboard, open Authentication and check that the Azure (Microsoft) provider is on.
+
+   If you give up on the new project, undo both: run `git restore supabase/config.jsonc`, then `supabase link` with the old
+   id, and check with the same `cat` command. Other computers and worktrees each have their own connection, so run `link`
+   there too before using `push-auth-config.sh`.
 6. In Vercel, change `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`, then redeploy.
-7. Delete the accounts of anyone who deleted theirs after the backup was made. If the old project still opens, run this in
+7. Check the site itself. Sign out, then sign in with your school Microsoft account. If that fails, go back to step 5. Then
+   look for your old progress, answer one question, and open a discussion. Merge the `config.jsonc` change, and make a fresh
+   backup before you delete the old project.
+8. Delete the accounts of anyone who deleted theirs after the backup was made. If the old project still opens, run this in
    its SQL Editor and copy the result:
    ```sql
    select string_agg(quote_literal(id), ', ') from auth.users;
    ```
-   In the new project's SQL Editor, paste it in place of `OLD_IDS`. This only lists emails:
+   In the new project's SQL Editor, paste it in place of `OLD_IDS`. This only lists emails, and it also lists anyone who
+   signed up since the site came back, so leave those accounts alone:
    ```sql
-   select email from auth.users where id not in (OLD_IDS);
+   select email, created_at from auth.users where id not in (OLD_IDS);
    ```
    Then run this for each one, with their email in both places:
    ```sql
@@ -243,27 +274,27 @@ steps 3 and 4 took seconds. Nobody has timed the dashboard steps yet, and they'l
    delete from auth.users where email = 'someone@bcp.org';
    ```
    If the old project won't open, there's no record of who left. Ask students to delete their account again if they had.
-8. Check the site itself. Sign in, look for your old progress, answer one question, and open a discussion. Make a fresh
-   backup of the new project before you delete the old one.
 
 **What has been tested**
 
-On December 19, 2026, these steps were rehearsed on one Mac with Docker, never on the live project. A local test database
-and a copy with made-up students were backed up, then restored into a separate, empty Supabase Postgres 17 database.
+On December 19, 2026, steps 1, 3, and 4 and the SQL in step 8 were rehearsed on one Mac with Docker, never on the live
+project. A local test database and made-up students were backed up, then restored into a separate, empty Supabase Postgres 17
+database.
 
-- All 48 tables matched row for row, including `auth.users`. So did the security rules, functions and who can call them,
+- Every row matched in all 48 tables, including `auth.users`. So did the security rules, functions and who can call them,
   triggers, nightly jobs, and id counters.
 - A signed-in student could read only their own rows, and a signed-out visitor could read nothing.
-- A backup made three migrations ago restored and then took the newer migrations.
-- The script refused the live project, the shared local database, and a database with accounts in it. A damaged file saved
-  nothing.
-- With about 100 accounts and a 13 MB file, the backup took 4 seconds, step 3 took 5, and step 4 took 4. Expect
-  longer over the internet.
+- Backups from three and four migrations ago restored, took the newer migrations, and passed the second check.
+- The script refused the live project before and after step 5, other people's local databases, and databases with accounts in
+  them. A damaged file and a dropped connection saved nothing, and no student data showed on screen.
+- With a 13 MB file, the backup took about 4 seconds, step 3 took under 5, and step 4 took 14. Expect longer over the
+  internet.
 
-Not tested: `login`, `link`, and `--remote` with a real Supabase project, the session pooler, and steps 2, 5, 6, and 8. The
+Not tested: `login`, `link`, and `--remote` with a real Supabase project, the session pooler, and steps 2, 5, 6, and 7. The
 empty database got its sign-in tables copied from the local one, where a real project comes with its own.
 
-Don't practice with `supabase db reset`. It erases the local database that every worktree shares.
+Don't practice with `supabase db reset`. It erases the local database that every worktree shares. The script can restore into
+a separate Postgres on port 55399, which is how it was rehearsed.
 
 ## Roll back a bad deploy
 
