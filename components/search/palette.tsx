@@ -213,7 +213,10 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
       <div role="status" className="text-muted">
         {total > 0 && asked && <span className="sr-only">{plural(total, "result")}</span>}
         {total === 0 && status !== "loading" && (
-          <p className="px-4 py-6">Nothing matches &ldquo;{query.trim()}&rdquo;. Try a shorter word.</p>
+          <p className="px-4 py-6">
+            Nothing matches &ldquo;{query.trim()}&rdquo;.{" "}
+            {courses.length ? "Try a shorter word." : "There are no courses to search yet."}
+          </p>
         )}
         {status === "loading" && courses.length > 0 && <p className="text-13 px-4 py-3">Loading courses…</p>}
       </div>

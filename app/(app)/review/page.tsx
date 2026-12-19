@@ -7,7 +7,7 @@ import { ReviewFilter } from "@/components/practice/review-filter";
 import { StartCard } from "@/components/practice/start-card";
 import { Empty } from "@/components/ui/empty";
 import { requireUser } from "@/lib/auth";
-import { findUnit } from "@/lib/content";
+import { findUnit, getCourses } from "@/lib/content";
 import { plural } from "@/lib/format";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
 import { FIX } from "@/lib/practice/choose";
@@ -52,7 +52,11 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
     );
   }
 
-  const [all, home] = await Promise.all([mistakesIn(user, {}), homeState()]);
+  const [all, home, courses] = await Promise.all([
+    mistakesIn(user, {}),
+    homeState(),
+    getCourses(user.isAdmin),
+  ]);
   const unit = param(search, "unit");
   const course = param(search, "course");
   const mistakes = all.filter((m) => (unit ? m.unit.id === unit : course ? m.course.id === course : true));
@@ -139,7 +143,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
                   </Link>
                 ) : (
                   <Link href="/courses" className="btn">
-                    Pick a course to practice
+                    {courses.length ? "Pick a course to practice" : "See courses"}
                   </Link>
                 )
               }
