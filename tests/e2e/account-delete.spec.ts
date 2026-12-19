@@ -1,5 +1,6 @@
+import { randomUUID } from "node:crypto";
 import type { Page } from "@playwright/test";
-import { findUser, readSession, signInWithCode, tabTo, test } from "../support/account";
+import { expectRefused, findUser, readSession, signInWithCode, tabTo, test } from "../support/account";
 import { admin, expect, expectAccessible } from "../support/e2e";
 
 const opener = (page: Page) =>
@@ -13,7 +14,14 @@ test("deleting asks first, and only DELETE works", async ({ page, student }) => 
   await tabTo(page, "Delete my account");
   await page.keyboard.press("Enter");
   await expect(dialog(page)).toBeVisible();
-  await expect(dialog(page)).toContainText("It can't be undone.");
+  await expect(dialog(page)).toContainText(
+    "This erases your sign-in account, nickname, courses, progress, XP, study time, group memberships, votes, " +
+      "reports, and feedback. It can't be undone.",
+  );
+  await expect(dialog(page).getByRole("link", { name: "A few other things stay" })).toHaveAttribute(
+    "href",
+    "/privacy#deleting",
+  );
   await expectAccessible(page);
 
   // The keyboard stays inside, and Escape closes it.
@@ -34,7 +42,7 @@ test("deleting asks first, and only DELETE works", async ({ page, student }) => 
   for (const wrong of ["delete", "DELETE me"]) {
     await typed(page).fill(wrong);
     await confirm(page).click();
-    await expect(dialog(page).getByRole("alert")).toHaveText("Type DELETE to confirm.");
+    await expectRefused(typed(page), "Type DELETE to confirm.");
   }
   await expect(confirm(page)).toHaveCSS("opacity", "1"); // It fades while it's working.
   await expectAccessible(page);
@@ -52,6 +60,9 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   baseURL,
 }) => {
   test.setTimeout(90_000);
+  // What the heartbeat route looks for when an account disappears in the middle of a save.
+  const gone = { p_user: randomUUID(), p_course: "c", p_unit: "c.u1", p_place: "learn", p_active: true };
+  expect((await admin.rpc("heartbeat", gone)).error?.code).toBe("23503");
   await signInWithCode(page, visitor.email);
   await expect(page).toHaveURL(/\/onboarding$/);
   await page.getByLabel("Nickname").fill("Going Away");
@@ -142,8 +153,8 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
     // No error may show, even for a moment, while it's working.
     await dialog(page).evaluate((el) => {
       const note = () =>
-        el.querySelector("[role=alert]") && (document.documentElement.dataset.sawError = "yes");
-      new MutationObserver(note).observe(el, { childList: true, subtree: true });
+        el.querySelector("[role=alert]")?.textContent && (document.documentElement.dataset.sawError = "yes");
+      new MutationObserver(note).observe(el, { childList: true, subtree: true, characterData: true });
     });
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/:\d+\/$/);

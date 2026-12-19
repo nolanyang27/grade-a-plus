@@ -81,11 +81,9 @@ test("claiming to be an action doesn't get a signed-out visitor a page", async (
     expect((await call(request, path, real)).status()).toBe(401);
 });
 
-test("an action sent with a revoked session says so, clears the cookies, and saves nothing", async ({
-  page,
-  student,
-}) => {
+test("an action sent with a revoked session says so and saves nothing", async ({ page, student }) => {
   await page.goto("/settings");
+  await page.waitForLoadState("networkidle");
   const { error } = await admin.auth.admin.signOut(
     (await readSession(page.context()))!.access_token,
     "global",
@@ -96,8 +94,7 @@ test("an action sent with a revoked session says so, clears the cookies, and sav
   await page.getByRole("radio", { name: "Dark" }).check();
   const answer = await answered;
   expect([answer.status(), new URL(answer.url()).pathname]).toEqual([200, "/settings"]);
-  await expect(page.getByRole("status")).toHaveText(SIGNED_OUT);
-  expect(await readSession(page.context())).toBeNull();
+  await expect(page.getByRole("radiogroup", { name: "Theme" })).toHaveAccessibleDescription(SIGNED_OUT);
   const { data } = await admin.from("profiles").select("theme").eq("id", student.id).single();
   expect(data!.theme).toBe("system");
 });

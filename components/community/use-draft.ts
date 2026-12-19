@@ -1,8 +1,8 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
 import { needsSupport } from "@/lib/community/harm";
+import { COMMENT } from "@/lib/drafts";
 
-const PREFIX = "draft:";
 const never = () => () => {};
 // Storage can be full or turned off. A draft is a convenience, so typing goes on without it.
 const attempt = <T>(action: () => T) => {
@@ -15,7 +15,7 @@ const attempt = <T>(action: () => T) => {
 
 /** Text that survives a refresh or signing in again, in this tab only. "" removes it. */
 export function useDraft(name: string): [string, (text: string) => void] {
-  const key = PREFIX + name;
+  const key = COMMENT + name;
   const saved = useSyncExternalStore(
     never,
     () => attempt(() => sessionStorage.getItem(key)) ?? "",

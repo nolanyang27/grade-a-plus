@@ -1,15 +1,15 @@
 import { useSyncExternalStore } from "react";
+import { ANSWER } from "@/lib/drafts";
 import type { QuizView } from "@/lib/practice/types";
 
 // What a student has typed but not handed in yet, so a refresh or a closed tab doesn't lose it. Only their own words
 // are kept here, and only until the answer is handed in or the quiz ends.
-const PREFIX = "answer:";
 /** A quiz closes a day after it starts, so anything older can't be used. */
 const KEEP = 24 * 3600 * 1000;
 const typed = new Map<string, string>();
 const listeners = new Set<() => void>();
 
-const keyOf = (session: string, question: string) => `${PREFIX}${session}:${question}`;
+const keyOf = (session: string, question: string) => `${ANSWER}${session}:${question}`;
 function read(key: string): { text: string; at: number } | null {
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? "null");
@@ -50,7 +50,7 @@ export function useDraft(session: string, question: string): [string, (text: str
 export function forgetDrafts(view: QuizView, over: boolean) {
   try {
     for (const key of Object.keys(localStorage)) {
-      if (!key.startsWith(PREFIX)) continue;
+      if (!key.startsWith(ANSWER)) continue;
       const mine = key.startsWith(keyOf(view.id, ""));
       const question = key.slice(keyOf(view.id, "").length);
       const done = mine && (over || !!view.answers[question] || !!view.guides[question]);

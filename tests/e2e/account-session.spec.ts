@@ -109,8 +109,13 @@ test("following a link with a revoked session remembers that page", async ({ pag
   await expect(page).toHaveURL(/\/sign-in\?next=%2Freview$/);
 });
 
-test("saving with a revoked session says so and saves nothing", async ({ page, student }) => {
+test("saving with a revoked session says so, keeps what they typed, and saves nothing", async ({
+  page,
+  student,
+}) => {
   await page.goto("/settings");
+  // Once the page is done loading, the save itself is the first request to find out.
+  await page.waitForLoadState("networkidle");
   await revoke(page);
   await expireAccess(page.context());
   await page.getByRole("textbox", { name: "Nickname" }).fill("Too Late");
@@ -118,6 +123,13 @@ test("saving with a revoked session says so and saves nothing", async ({ page, s
   await expect(page.getByText("You're signed out. Refresh the page and sign in again.")).toBeVisible();
   const { data } = await admin.from("profiles").select("nickname").eq("id", student.id).single();
   expect(data!.nickname).not.toBe("Too Late");
+  await page.waitForTimeout(1000);
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page.getByRole("textbox", { name: "Nickname" })).toHaveValue("Too Late");
+  await expect(page.getByText("You're signed out. Refresh the page and sign in again.")).toBeVisible();
+  await page.reload();
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fsettings$/);
+  expect(await readSession(page.context())).toBeNull();
 });
 
 test("a made-up session is refused everywhere", async ({ page, student }) => {

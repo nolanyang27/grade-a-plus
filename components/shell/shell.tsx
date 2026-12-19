@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SearchButton } from "@/components/search/search";
-import type { User } from "@/lib/auth";
+import { draftOwner, type User } from "@/lib/auth";
 import { AvatarMenu } from "./avatar-menu";
+import { Drafts } from "./drafts";
 import { BottomTabs, TopLinks } from "./nav";
 
 export const Wordmark = () => (
@@ -37,6 +38,7 @@ export function Footer() {
 export function Shell({ user, children }: { user: User; children: ReactNode }) {
   return (
     <>
+      <Drafts owner={draftOwner(user)} />
       <a
         href="#main"
         className="rounded-btn bg-bg sr-only z-50 px-4 py-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"

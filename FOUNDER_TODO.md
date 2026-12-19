@@ -29,8 +29,8 @@ Nothing here blocks the build.
 ## Optional
 - [ ] **Email-code sign-in** in case the school blocks Microsoft sign-in. Create a free Resend
       account, verify a domain, add its SMTP settings in Supabase (Authentication → Emails → SMTP), put
-      `{{ .Token }}` in the Magic link template, enable the Email provider, then set
-      `EMAIL_CODE_ENABLED=true` in Vercel and redeploy.
+      `{{ .Token }}` in both the Magic link and the Confirm signup templates (a student's first code uses Confirm
+      signup), enable the Email provider, then set `EMAIL_CODE_ENABLED=true` in Vercel and redeploy.
 - [ ] A custom domain. Update `SITE_URL` in Vercel and the site URL in Supabase when you add it.
 
 ## Good to know

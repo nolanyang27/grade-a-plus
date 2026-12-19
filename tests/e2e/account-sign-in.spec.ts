@@ -7,6 +7,7 @@ import {
   codeFrom,
   enterCode,
   findUser,
+  forget,
   mailTo,
   readSession,
   roomInWindow,
@@ -131,6 +132,29 @@ test("only a plain @bcp.org address gets a code", async ({ page, visitor }) => {
     expect(await findUser(email), email).toBeUndefined();
     await page.reload();
     await page.getByRole("button", { name: "Use an email code instead" }).click();
+  }
+});
+
+test("a mistyped address can be fixed from the code step", async ({ page, visitor }) => {
+  const typo = visitor.email.replace("visitor", "vistor");
+  try {
+    await askForCode(page, typo);
+    await expect(codeField(page)).toBeFocused();
+    await codeField(page).fill("123");
+    await tabTo(page, "Change email");
+    await page.keyboard.press("Enter");
+    const field = page.getByLabel("School email");
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue(typo);
+    await expect(alert(page)).toHaveCount(0);
+    await expectAccessible(page);
+    await field.fill(visitor.email);
+    await page.getByRole("button", { name: "Send code" }).click();
+    await expect(page.getByText(`We sent it to ${visitor.email}.`)).toBeVisible();
+    await enterCode(page, await codeFrom(visitor.email));
+    await expect(page).toHaveURL(/\/onboarding$/);
+  } finally {
+    await forget({ ...visitor, email: typo });
   }
 });
 
@@ -261,6 +285,23 @@ test("the callback explains what went wrong", async ({ page }) => {
     await page.goto(`/auth/callback${query}`);
     await expect(page).toHaveURL(/\/sign-in\?error=microsoft$/);
     await expect(alert(page)).toHaveText("Microsoft sign-in didn't finish. Try again.");
+  }
+  for (const [description, message] of [
+    [
+      "AADSTS90094: Administrator consent is required.",
+      "The school has to approve Grade A+ first. Until it does, you can't sign in with Microsoft.",
+    ],
+    [
+      "AADSTS65004: User declined to consent to access the app.",
+      'Microsoft sign-in didn\'t finish. If it said "Need admin approval," the school has to approve Grade A+ first.',
+    ],
+  ] as const) {
+    await page.goto(
+      `/auth/callback?error=access_denied&error_description=${encodeURIComponent(description)}`,
+    );
+    await expect(alert(page)).toHaveText(message);
+    await expect(page.getByText("That isn't a school account")).toHaveCount(0);
+    await expectAccessible(page);
   }
   // Text in the address is never shown.
   await page.goto("/sign-in?error=Call+555-0100");

@@ -1,13 +1,25 @@
 import type { Page } from "@playwright/test";
-import { expireAccess, mailTo, readSession, signInWithCode, tabTo, test } from "../support/account";
+import {
+  expectRefused,
+  expireAccess,
+  mailTo,
+  readSession,
+  signInWithCode,
+  tabTo,
+  test,
+} from "../support/account";
 import { admin, expect, expectAccessible, signInAs } from "../support/e2e";
 import { makeUser, removeUser } from "../support/local";
+import sample from "../support/sample";
 
 const COURSE = "sample-course";
+const NOT_SAVED = "That didn't save. Check your connection and try again.";
+const PAST_DATE = "Pick a date that hasn't passed.";
 const DARK = "rgb(10, 10, 10)";
 const WHITE = "rgb(255, 255, 255)";
 const nickname = (page: Page) => page.getByRole("textbox", { name: "Nickname" });
 const toast = (page: Page) => page.getByRole("status");
+const nextTest = (page: Page) => page.getByLabel(`Next test for ${sample.title}`, { exact: true });
 const save = (page: Page) => page.getByRole("button", { name: "Save profile" });
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const profile = async (id: string) => (await admin.from("profiles").select("*").eq("id", id).single()).data!;
@@ -39,7 +51,7 @@ test("a nickname saves with the keyboard, shows everywhere, and follows the rule
   ] as const) {
     await nickname(page).fill(bad);
     await save(page).click();
-    await expect(toast(page), bad).toHaveText(why);
+    await expectRefused(nickname(page), why);
     // What they typed stays, so they can fix it.
     await expect(nickname(page), bad).toHaveValue(bad);
     expect((await profile(student.id)).nickname).toBe("Night Owl");
@@ -55,8 +67,11 @@ test("a nickname saves with the keyboard, shows everywhere, and follows the rule
   for (const bad of ["A", "a".repeat(25)]) {
     await nickname(page).fill(bad);
     await save(page).click();
-    await expect(toast(page)).toHaveText("Nicknames are 2 to 24 characters.");
+    await expectRefused(nickname(page), "Nicknames are 2 to 24 characters.");
   }
+  await expectAccessible(page);
+  await nickname(page).press("Backspace");
+  await expect(nickname(page)).toHaveAttribute("aria-invalid", "false");
   expect((await profile(student.id)).nickname).toBe("Night Owl");
 });
 
@@ -185,7 +200,7 @@ test("a saved theme follows the student to a new device, and doesn't stay for th
   await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
 
   // Someone else signs in on the same computer, with no theme of their own.
-  await page.getByRole("button", { name: "Sign out", exact: true }).last().click();
+  await page.getByRole("button", { name: "Sign out (this device)" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   await admin.from("profiles").update({ theme: "system", reduce_motion: null }).eq("id", id);
   await page.waitForTimeout(1100);
@@ -207,7 +222,7 @@ test("courses can be added and removed, and keep their test date", async ({ page
     .click();
   await expect(toast(page)).toHaveText("Added to your courses.");
   await page.goto("/settings");
-  const date = page.getByLabel("Next test");
+  const date = nextTest(page);
   await date.fill(pacific(21));
   await expect(toast(page)).toHaveText("Test date saved.");
   expect(await testDate(student.id)).toBe(pacific(21));
@@ -239,7 +254,7 @@ test("a test date typed one key at a time saves once, without errors along the w
     });
   });
   const [year, month, day] = pacific(40).split("-");
-  await page.getByLabel("Next test").focus();
+  await nextTest(page).focus();
   await page.keyboard.type(month! + day!);
   for (const digit of year!) {
     await page.keyboard.press(digit);
@@ -252,15 +267,81 @@ test("a test date typed one key at a time saves once, without errors along the w
 test("a test date that has passed is refused", async ({ page, student }) => {
   await enroll(student.id);
   await page.goto("/settings");
-  const date = page.getByLabel("Next test");
+  const date = nextTest(page);
   await date.fill(pacific(-2));
-  await date.blur();
-  await expect(toast(page)).toHaveText("Pick a date that hasn't passed.");
+  await tabTo(page, `Remove ${sample.title}`);
+  await expect(date).toHaveAccessibleDescription(PAST_DATE);
+  await expect(date).toHaveAttribute("aria-invalid", "true");
+  // Leaving the field still works. The keyboard is never pulled back into it.
+  await expect(date).not.toBeFocused();
+  await expectAccessible(page);
   expect(await testDate(student.id)).toBeNull();
   await date.evaluate((el) => el.removeAttribute("min"));
   await date.fill(pacific(-3));
-  await expect(toast(page)).toHaveText("Pick a date that hasn't passed.");
+  await expect(date).toHaveAccessibleDescription(PAST_DATE);
   expect(await testDate(student.id)).toBeNull();
+  await date.fill(pacific(9));
+  await expect(toast(page)).toHaveText("Test date saved.");
+  await expect(date).toHaveAttribute("aria-invalid", "false");
+});
+
+test("a change that didn't save says so beside it until it's tried again", async ({ page, student }) => {
+  test.setTimeout(60_000);
+  await enroll(student.id);
+  await page.goto("/settings");
+  let down = true;
+  await page.route("**/settings", (route) =>
+    down && route.request().headers()["next-action"] ? route.abort() : route.continue(),
+  );
+  const themes = page.getByRole("radiogroup", { name: "Theme" });
+  const motion = page.getByLabel("Motion");
+  const remove = page.getByRole("button", { name: `Remove ${sample.title}` });
+  const message = page.getByLabel("Suggest a feature or a course");
+  const again = (about: string) =>
+    page.getByRole("region", { name: about }).getByRole("button", { name: "Try again" });
+
+  await page.getByRole("radio", { name: "Dark" }).check();
+  await expect(themes).toHaveAccessibleDescription(NOT_SAVED);
+  await nextTest(page).fill(pacific(12));
+  await expect(nextTest(page)).toHaveAccessibleDescription(NOT_SAVED);
+  await nickname(page).fill("Offline Owl");
+  await save(page).click();
+  await expectRefused(nickname(page), NOT_SAVED);
+  await message.fill("account test");
+  await page.getByRole("button", { name: "Send feedback" }).click();
+  await expectRefused(message, NOT_SAVED);
+  await expect(message).toHaveValue("account test");
+
+  // A toast would be gone by now.
+  await page.waitForTimeout(6000);
+  for (const field of [themes, nextTest(page), nickname(page), message])
+    await expect(field).toHaveAccessibleDescription(NOT_SAVED);
+  await expectAccessible(page);
+
+  down = false;
+  await again("Appearance").click();
+  await expect(page.getByRole("radio", { name: "Dark" })).toBeFocused();
+  await expect(themes).toHaveAttribute("aria-invalid", "false");
+  await expect.poll(async () => (await profile(student.id)).theme).toBe("dark");
+  await again("My courses").click();
+  await expect(nextTest(page)).toBeFocused();
+  await expect.poll(() => testDate(student.id)).toBe(pacific(12));
+  await save(page).click();
+  await expect.poll(async () => (await profile(student.id)).nickname).toBe("Offline Owl");
+  await page.getByRole("button", { name: "Send feedback" }).click();
+  await expect(message).toHaveValue("");
+  await expect(page.getByText(NOT_SAVED)).toHaveCount(0);
+
+  down = true;
+  await motion.selectOption("reduce");
+  await expect(motion).toHaveAccessibleDescription(NOT_SAVED);
+  await remove.click();
+  await expect(remove).toHaveAccessibleDescription(NOT_SAVED);
+  down = false;
+  await remove.click();
+  await expect(page.getByText("You haven't added any courses.")).toBeVisible();
+  await again("Appearance").click();
+  await expect.poll(async () => (await profile(student.id)).reduce_motion).toBe(true);
 });
 
 test("signing out ends this device's session only", async ({ page, student, browser, baseURL }) => {
@@ -297,7 +378,7 @@ test("signing out ends this device's session only", async ({ page, student, brow
 });
 
 for (const [name, place] of [
-  ["Sign out", "main"],
+  ["Sign out (this device)", "main"],
   ["Sign out everywhere", "main"],
   ["Sign out", "banner"],
 ] as const)
@@ -334,6 +415,9 @@ test("signing out everywhere ends the other devices' sessions too", async ({
     await expect(nickname(tab)).toBeVisible();
 
     await page.goto("/settings");
+    await expect(page.getByRole("region", { name: "Sign out" })).toContainText(
+      "Signing out everywhere can take up to an hour to reach your other devices.",
+    );
     await tabTo(page, "Sign out everywhere");
     await page.keyboard.press("Enter");
     await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();

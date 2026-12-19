@@ -94,6 +94,24 @@ export async function expireAccess(context: BrowserContext): Promise<Session> {
 
 export type Visitor = { email: string; ip: string };
 
+/** Removes the account, the emails, and the limit counters a made-up visitor left behind. */
+export async function forget(visitor: Visitor) {
+  const user = await findUser(visitor.email);
+  if (user) await removeUser({ id: user.id } as Parameters<typeof removeUser>[0]);
+  const IDs = (await mailTo(visitor.email)).map((m) => m.ID);
+  if (IDs.length)
+    await fetch(`${MAIL}/messages`, {
+      method: "DELETE",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ IDs }),
+    });
+  const keys = [
+    ...["signInIp", "codeIp", "verifyIp"].map((l) => limitKey(l, visitor.ip)),
+    ...["codeEmail", "codeEmailDay", "verifyEmail"].map((l) => limitKey(l, visitor.email)),
+  ];
+  await admin.from("rate_limits").delete().in("key", keys);
+}
+
 /** `visitor` is a made-up student with no account yet, on their own network address. Everything is removed after. */
 export const test = base.extend<{ visitor: Visitor }>({
   visitor: async ({ page }, run) => {
@@ -104,20 +122,7 @@ export const test = base.extend<{ visitor: Visitor }>({
     };
     await page.setExtraHTTPHeaders({ "x-real-ip": visitor.ip });
     await run(visitor);
-    const user = await findUser(visitor.email);
-    if (user) await removeUser({ id: user.id } as Parameters<typeof removeUser>[0]);
-    const IDs = (await mailTo(visitor.email)).map((m) => m.ID);
-    if (IDs.length)
-      await fetch(`${MAIL}/messages`, {
-        method: "DELETE",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ IDs }),
-      });
-    const keys = [
-      ...["signInIp", "codeIp", "verifyIp"].map((l) => limitKey(l, visitor.ip)),
-      ...["codeEmail", "codeEmailDay", "verifyEmail"].map((l) => limitKey(l, visitor.email)),
-    ];
-    await admin.from("rate_limits").delete().in("key", keys);
+    await forget(visitor);
   },
 });
 
@@ -139,6 +144,13 @@ export async function signInWithCode(page: Page, email: string, next = "/", nth 
   await askForCode(page, email, next);
   await expect(page.getByLabel("6-digit code")).toBeVisible();
   await enterCode(page, await codeFrom(email, nth));
+}
+
+/** The error shows beside this field, a screen reader hears it there, and the field has focus. */
+export async function expectRefused(field: Locator, why: string) {
+  await expect(field).toHaveAccessibleDescription(why);
+  await expect(field).toHaveAttribute("aria-invalid", "true");
+  await expect(field).toBeFocused();
 }
 
 /** Presses Tab until this control has focus. Fails if the keyboard can't reach it. */

@@ -24,6 +24,7 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
   const ip = await clientIp();
   const supabase = await userClient();
 
+  if (form.get("change")) return { step: "email", email: previous.email };
   if (previous.step === "email" || form.get("again")) {
     const email = String(form.get("email") ?? previous.email)
       .trim()
@@ -77,6 +78,17 @@ const Onboarding = z.object({
   visible: z.boolean(),
   courses: z.array(z.object({ id: z.string().max(60), testDate: z.iso.date().nullable() })).max(20),
 });
+
+/** Lets setup stop at the nickname instead of sending a student back to it at the end. */
+export async function checkNickname(nickname: string): Promise<Failure | void> {
+  const user = await getUser();
+  if (!user) return { error: SIGNED_OUT };
+  if (!(await allow("any", user.id))) return { error: SLOW_DOWN };
+  const parsed = z.string().max(100).safeParse(nickname);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const problem = nicknameProblem(parsed.data);
+  if (problem) return { error: problem };
+}
 
 export async function finishOnboarding(input: z.input<typeof Onboarding>): Promise<Failure | void> {
   const user = await getUser();
@@ -204,7 +216,11 @@ export async function deleteAccount(confirmation: string): Promise<Failure | voi
   if (confirmation !== "DELETE") return { error: "Type DELETE to confirm." };
   await rpc("prepare_account_deletion", { p_user: user.id });
   const { error } = await adminClient().auth.admin.deleteUser(user.id);
-  if (error) return { error: "That didn't work, and your account is still here. Try again in a minute." };
+  if (error)
+    return {
+      error:
+        "Your groups, feedback, and reports are deleted, but your account is still here. Try again in a minute to finish.",
+    };
   await (await userClient()).auth.signOut({ scope: "local" });
   redirect("/");
 }

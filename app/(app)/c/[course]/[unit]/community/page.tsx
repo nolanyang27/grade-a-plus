@@ -7,7 +7,7 @@ import { FindComment } from "@/components/community/find-comment";
 import { Studiers } from "@/components/community/studiers";
 import { ThreadItem } from "@/components/community/thread";
 import { Empty } from "@/components/ui/empty";
-import { requireUser } from "@/lib/auth";
+import { draftOwner, requireUser } from "@/lib/auth";
 import { getFeed, getStudiers, MAX_PAGES, type FeedSort, type StudierSort } from "@/lib/community/feed";
 import type { Kind } from "@/lib/community/limits";
 import { mutedMessage } from "@/lib/community/rules";
@@ -130,7 +130,7 @@ export default async function Community({ params, searchParams }: Props) {
           {user.mutedUntil ? (
             <p className="mt-5 border-l-2 pl-3">{mutedMessage(user.mutedUntil)}</p>
           ) : (
-            <Composer unit={unit.id} topics={topics} draft={`${user.nickname}:${unit.id}`} />
+            <Composer unit={unit.id} topics={topics} draft={`${draftOwner(user)}:${unit.id}`} />
           )}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6">
             <FilterLinks
@@ -183,7 +183,7 @@ export default async function Community({ params, searchParams }: Props) {
                   unit={unit.id}
                   learn={`${base}/learn`}
                   canPost={!user.mutedUntil}
-                  draft={`${user.nickname}:${thread.id}`}
+                  draft={`${draftOwner(user)}:${thread.id}`}
                 />
               ))}
             </ul>

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
-import { useState, useTransition, type ReactNode } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import {
   deleteAccount,
   saveAppearance,
@@ -14,7 +14,8 @@ import {
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { applyAppearance } from "@/lib/appearance";
-import { NOT_SAVED, PAST_DATE } from "@/lib/messages";
+import { clearDrafts } from "@/lib/drafts";
+import { NOT_SAVED, PAST_DATE, SLOW_DOWN } from "@/lib/messages";
 
 type Theme = "system" | "light" | "dark";
 type Props = {
@@ -25,6 +26,10 @@ type Props = {
   courses: { id: string; title: string; testDate: string | null }[];
   today: string;
 };
+/** What went wrong with one field. `retry` is for changes that save on their own, with no button to press again. */
+type Trouble = { error: string; retry?: () => void };
+
+const focusOn = (field: string) => document.getElementById(field)?.focus();
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -37,6 +42,28 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+function Problem({ field, trouble }: { field: string; trouble?: Trouble }) {
+  return (
+    <>
+      <p id={`${field}-error`} role="alert" className="text-danger mt-1.5 w-full empty:hidden">
+        {trouble?.error}
+      </p>
+      {trouble?.retry && (
+        <button
+          type="button"
+          className="link min-h-11"
+          onClick={() => {
+            focusOn(field); // This button is about to go away.
+            trouble.retry!();
+          }}
+        >
+          Try again
+        </button>
+      )}
+    </>
+  );
+}
+
 export function SettingsForms(props: Props) {
   const toast = useToast();
   const [pending, start] = useTransition();
@@ -44,21 +71,52 @@ export function SettingsForms(props: Props) {
   const [reduce, setReduce] = useState(props.reduceMotion);
   const [feedback, setFeedback] = useState("");
   const [deleting, setDeleting] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
+  const [troubles, setTroubles] = useState<Record<string, Trouble | undefined>>({});
+  const [refused, setRefused] = useState<{ field: string } | null>(null);
+  useEffect(() => {
+    if (refused) focusOn(refused.field);
+  }, [refused]);
 
-  const run = (work: () => Promise<{ error: string } | { ok: true }>, done: string, after?: () => void) =>
+  /** A field is named by its id. */
+  const tell = (field: string, trouble?: Trouble) => setTroubles((all) => ({ ...all, [field]: trouble }));
+  const describe = (field: string) => ({
+    "aria-invalid": !!troubles[field],
+    "aria-describedby": `${field}-error`,
+  });
+
+  type Work = () => Promise<{ error: string } | { ok: true }>;
+  /** For a form's button: a refusal moves focus to the field. */
+  const submit = (field: string, work: Work, done: string, after?: () => void) => {
+    tell(field);
     start(async () => {
       const result = await work().catch(() => ({ error: NOT_SAVED }));
-      if ("error" in result) return toast(result.error);
+      if ("error" in result) {
+        tell(field, result);
+        return setRefused({ field });
+      }
       toast(done);
       after?.();
     });
+  };
+  /** For a change that saves on its own. They may be somewhere else by the time it fails, so focus stays put. */
+  const autosave = (field: string, work: Work, done: string) => {
+    tell(field);
+    start(async () => {
+      const result = await work().catch(() => ({ error: NOT_SAVED }));
+      if (!("error" in result)) return toast(done);
+      const again = [NOT_SAVED, SLOW_DOWN].includes(result.error);
+      tell(field, { error: result.error, retry: again ? () => autosave(field, work, done) : undefined });
+    });
+  };
 
-  const appearance = (nextTheme: Theme, nextReduce: boolean | null) => {
+  const appearance = (field: "theme" | "motion", nextTheme: Theme, nextReduce: boolean | null) => {
     setTheme(nextTheme);
     setReduce(nextReduce);
     applyAppearance(nextTheme, nextReduce);
-    run(() => saveAppearance({ theme: nextTheme, reduceMotion: nextReduce }), "Saved.");
+    // Both are saved together, so this covers an earlier one that failed.
+    tell("theme");
+    tell("motion");
+    autosave(field, () => saveAppearance({ theme: nextTheme, reduceMotion: nextReduce }), "Saved.");
   };
 
   return (
@@ -71,7 +129,8 @@ export function SettingsForms(props: Props) {
           onSubmit={(e) => {
             e.preventDefault();
             const form = new FormData(e.currentTarget);
-            run(
+            submit(
+              "nickname",
               () =>
                 saveProfile({
                   nickname: String(form.get("nickname")),
@@ -84,8 +143,11 @@ export function SettingsForms(props: Props) {
           <label className="block max-w-sm">
             <span className="mb-1.5 block font-semibold">Nickname</span>
             <input
+              {...describe("nickname")}
+              id="nickname"
               name="nickname"
               defaultValue={props.nickname}
+              onChange={() => tell("nickname")}
               minLength={2}
               maxLength={24}
               required
@@ -93,6 +155,7 @@ export function SettingsForms(props: Props) {
               className="field"
             />
           </label>
+          <Problem field="nickname" trouble={troubles.nickname} />
           <label className="mt-5 flex items-start gap-3">
             <input
               name="visible"
@@ -128,8 +191,12 @@ export function SettingsForms(props: Props) {
               <li key={c.id} className="flex flex-wrap items-center gap-4 py-4">
                 <span className="min-w-40 flex-1 font-semibold">{c.title}</span>
                 <label className="text-muted flex items-center gap-2">
-                  Next test
+                  <span>
+                    Next test<span className="sr-only"> for {c.title}</span>
+                  </span>
                   <input
+                    {...describe(`date-${c.id}`)}
+                    id={`date-${c.id}`}
                     type="date"
                     min={props.today}
                     defaultValue={c.testDate ?? ""}
@@ -138,21 +205,35 @@ export function SettingsForms(props: Props) {
                     onChange={({ target }) => {
                       if (target.validity.rangeUnderflow) return;
                       const testDate = target.value || null;
-                      run(() => setCourse({ course: c.id, on: true, testDate }), "Test date saved.");
+                      autosave(
+                        `date-${c.id}`,
+                        () => setCourse({ course: c.id, on: true, testDate }),
+                        "Test date saved.",
+                      );
                     }}
-                    onBlur={({ target }) => target.validity.rangeUnderflow && toast(PAST_DATE)}
+                    onBlur={({ target }) =>
+                      target.validity.rangeUnderflow && tell(`date-${c.id}`, { error: PAST_DATE })
+                    }
                   />
                 </label>
                 <button
+                  id={`remove-${c.id}`}
                   type="button"
                   className="btn btn-quiet"
                   aria-label={`Remove ${c.title}`}
+                  aria-describedby={`remove-${c.id}-error`}
                   onClick={() =>
-                    run(() => setCourse({ course: c.id, on: false }), "Removed. Your progress is kept.")
+                    submit(
+                      `remove-${c.id}`,
+                      () => setCourse({ course: c.id, on: false }),
+                      "Removed. Your progress is kept.",
+                    )
                   }
                 >
                   Remove
                 </button>
+                <Problem field={`date-${c.id}`} trouble={troubles[`date-${c.id}`]} />
+                <Problem field={`remove-${c.id}`} trouble={troubles[`remove-${c.id}`]} />
               </li>
             ))}
           </ul>
@@ -160,8 +241,10 @@ export function SettingsForms(props: Props) {
       </Section>
 
       <Section id="appearance" title="Appearance">
-        <fieldset>
-          <legend className="mb-2 font-semibold">Theme</legend>
+        <fieldset role="radiogroup" aria-labelledby="theme-title" {...describe("theme")}>
+          <legend id="theme-title" className="mb-2 font-semibold">
+            Theme
+          </legend>
           <div className="flex flex-wrap gap-2">
             {(["system", "light", "dark"] as const).map((t) => (
               <label
@@ -169,10 +252,11 @@ export function SettingsForms(props: Props) {
                 className="rounded-btn has-checked:border-accent has-focus-visible:outline-accent flex min-h-11 items-center gap-2 border px-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
               >
                 <input
+                  id={theme === t ? "theme" : undefined}
                   type="radio"
                   name="theme"
                   checked={theme === t}
-                  onChange={() => appearance(t, reduce)}
+                  onChange={() => appearance("theme", t, reduce)}
                   className="accent-(--accent)"
                 />
                 {t === "system" ? "System" : t === "light" ? "Light" : "Dark"}
@@ -180,13 +264,16 @@ export function SettingsForms(props: Props) {
             ))}
           </div>
         </fieldset>
+        <Problem field="theme" trouble={troubles.theme} />
         <label className="mt-5 block max-w-sm">
           <span className="mb-1.5 block font-semibold">Motion</span>
           <select
+            {...describe("motion")}
+            id="motion"
             className="field"
             value={reduce === null ? "system" : reduce ? "reduce" : "full"}
             onChange={(e) =>
-              appearance(theme, e.target.value === "system" ? null : e.target.value === "reduce")
+              appearance("motion", theme, e.target.value === "system" ? null : e.target.value === "reduce")
             }
           >
             <option value="system">Same as my device</option>
@@ -194,13 +281,15 @@ export function SettingsForms(props: Props) {
             <option value="full">Allow motion</option>
           </select>
         </label>
+        <Problem field="motion" trouble={troubles.motion} />
       </Section>
 
       <Section id="feedback" title="Feedback">
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            run(
+            submit(
+              "message",
               () => sendFeedback(feedback),
               "Thanks. We read all of these.",
               () => setFeedback(""),
@@ -210,14 +299,20 @@ export function SettingsForms(props: Props) {
           <label className="block">
             <span className="mb-1.5 block font-semibold">Suggest a feature or a course</span>
             <textarea
+              {...describe("message")}
+              id="message"
               value={feedback}
-              onChange={(e) => setFeedback(e.target.value)}
+              onChange={(e) => {
+                setFeedback(e.target.value);
+                tell("message");
+              }}
               required
               maxLength={1000}
               rows={4}
               className="field"
             />
           </label>
+          <Problem field="message" trouble={troubles.message} />
           <div className="mt-3 flex items-center justify-between">
             <button className="btn" disabled={pending || !feedback.trim()}>
               Send feedback
@@ -242,7 +337,7 @@ export function SettingsForms(props: Props) {
             type="button"
             className="btn btn-danger"
             onClick={() => {
-              setDeleteError("");
+              tell("confirm");
               setDeleting(true);
             }}
           >
@@ -254,26 +349,43 @@ export function SettingsForms(props: Props) {
             action={(form) =>
               start(async () => {
                 const result = await deleteAccount(String(form.get("confirm"))).catch((problem) => {
-                  unstable_rethrow(problem); // Deleting ends in a redirect, which arrives here as an error.
+                  try {
+                    unstable_rethrow(problem);
+                  } catch (redirect) {
+                    clearDrafts(); // Deleting ends in a redirect, which arrives here as an error.
+                    throw redirect;
+                  }
                   return { error: NOT_SAVED };
                 });
-                if (result?.error) setDeleteError(result.error);
+                if (!result?.error) return;
+                tell("confirm", result);
+                setRefused({ field: "confirm" });
               })
             }
           >
             <p>
-              This erases your progress, XP, flashcards, and study time. It can&apos;t be undone. Comments you
-              posted stay, shown as &quot;Deleted user.&quot;
+              This erases your sign-in account, nickname, courses, progress, XP, study time, group
+              memberships, votes, reports, and feedback. It can&apos;t be undone.
+            </p>
+            <p className="mt-3">
+              Comments you posted stay, shown as &quot;Deleted user.&quot;{" "}
+              <Link href="/privacy#deleting" className="link">
+                A few other things stay
+              </Link>{" "}
+              too.
             </p>
             <label className="mt-4 block">
               <span className="mb-1.5 block font-semibold">Type DELETE to confirm</span>
-              <input name="confirm" autoComplete="off" required className="field" />
+              <input
+                {...describe("confirm")}
+                id="confirm"
+                name="confirm"
+                autoComplete="off"
+                required
+                className="field"
+              />
             </label>
-            {deleteError && (
-              <p role="alert" className="text-danger mt-3">
-                {deleteError}
-              </p>
-            )}
+            <Problem field="confirm" trouble={troubles.confirm} />
             <button className="btn btn-danger mt-5 w-full" disabled={pending}>
               {pending ? "Deleting" : "Delete my account"}
             </button>
@@ -282,12 +394,15 @@ export function SettingsForms(props: Props) {
       </Section>
 
       <Section id="sign-out" title="Sign out">
-        <p className="text-muted">You stay signed in on this device until you sign out.</p>
+        <p className="text-muted">
+          You stay signed in on this device until you sign out. Signing out everywhere can take up to an hour
+          to reach your other devices.
+        </p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <form action={signOut}>
-            <button className="btn">Sign out</button>
+          <form action={signOut} onSubmit={clearDrafts}>
+            <button className="btn">Sign out (this device)</button>
           </form>
-          <form action={signOutEverywhere}>
+          <form action={signOutEverywhere} onSubmit={clearDrafts}>
             <button className="btn">Sign out everywhere</button>
           </form>
         </div>

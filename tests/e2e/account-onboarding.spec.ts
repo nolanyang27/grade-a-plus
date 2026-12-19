@@ -127,15 +127,30 @@ newcomerTest("nicknames follow the rules, and a refused one can be fixed", async
   ] as const) {
     await name.fill(bad);
     await button(page, "Next").click();
-    await button(page, "Skip for now").click();
     await expect(page.getByRole("main").getByRole("alert"), bad).toHaveText(why);
     await expect(heading(page, "Pick a nickname")).toBeVisible();
     await expect(name).toHaveValue(bad);
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(name).toHaveAccessibleDescription(new RegExp(why));
     await expect(name).toBeFocused();
     expect((await profile(newcomer.id)).onboarded_at).toBeNull();
   }
   await expectAccessible(page);
   await name.fill("Sam_2.0-ok");
+  await button(page, "Next").click();
+  await expect(heading(page, "Your courses")).toBeFocused();
+
+  // The server checks again at the end, whatever the page sends.
+  await page.route("**/onboarding", (route) => {
+    const sent = route.request().postData()?.replace("Sam_2.0-ok", "Grade A Team");
+    return route.continue(sent ? { postData: sent } : {});
+  });
+  await button(page, "Skip for now").click();
+  await expect(heading(page, "Pick a nickname")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText("That name is reserved.");
+  await expect(name).toBeFocused();
+  expect((await profile(newcomer.id)).onboarded_at).toBeNull();
+  await page.unroute("**/onboarding");
   await button(page, "Next").click();
   await button(page, "Skip for now").click();
   await expect(page).toHaveURL(/:\d+\/$/);
@@ -160,7 +175,7 @@ newcomerTest("a test date that has passed is refused", async ({ page, newcomer }
   expect(await courses(newcomer.id)).toEqual([]);
 });
 
-newcomerTest("typing another address doesn't skip setup", async ({ page, newcomer }) => {
+newcomerTest("typing another address doesn't skip setup", async ({ page, newcomer, baseURL }) => {
   test.setTimeout(60_000);
   for (const path of [
     "/",
@@ -180,7 +195,9 @@ newcomerTest("typing another address doesn't skip setup", async ({ page, newcome
     "/sign-in?next=/courses",
   ]) {
     await page.goto(path);
-    await expect(page, path).toHaveURL(/\/onboarding$/);
+    const asked = path.replace("/sign-in?next=", "");
+    const next = asked === "/" ? "" : `?next=${encodeURIComponent(asked)}`;
+    await expect(page, path).toHaveURL(`${baseURL}/onboarding${next}`);
     await expect(heading(page, "Pick a nickname"), path).toBeVisible();
   }
   await page.goto("/admin");
@@ -196,6 +213,23 @@ test("saving needs setup to be finished, even from a page that's already open", 
   await expect(page.getByText("You're signed out. Refresh the page and sign in again.")).toBeVisible();
   expect((await profile(student.id)).nickname).not.toBe("Skipped It");
 });
+
+newcomerTest("setup ends on the page they first asked for", async ({ page, newcomer, baseURL }) => {
+  expect(newcomer.id).toBeTruthy();
+  await page.goto("/c/sample-course?from=link");
+  await button(page, "Next").click();
+  await button(page, "Skip for now").click();
+  await expect(page).toHaveURL(`${baseURL}/c/sample-course?from=link`);
+});
+
+for (const next of ["//evil.example", "https://evil.example", "/\\evil.example", "/onboarding"])
+  newcomerTest(`setup never sends a student to ${next}`, async ({ page, newcomer, baseURL }) => {
+    expect(newcomer.id).toBeTruthy();
+    await page.goto(`/onboarding?next=${encodeURIComponent(next)}`);
+    await button(page, "Next").click();
+    await button(page, "Skip for now").click();
+    await expect(page).toHaveURL(`${baseURL}/`);
+  });
 
 newcomerTest("losing the session or the connection during setup is explained", async ({ page, newcomer }) => {
   await page.goto("/onboarding");

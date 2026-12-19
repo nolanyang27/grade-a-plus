@@ -64,7 +64,8 @@ export default function Privacy() {
       <p>
         We use cookies to sign you in, keep you signed in, and remember your theme and motion settings. None
         of them are for ads or tracking. Answers you&apos;re still typing are saved in your browser, on that
-        device only, until you hand them in or the quiz closes.
+        device only, until you hand them in, the quiz closes, or you sign out. Comments you&apos;re still
+        writing are kept the same way, until you post them, close the tab, or sign out.
       </p>
       <p>
         Vercel Web Analytics counts page visits. It records the page, the time, the site you came from, your

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { signOut } from "@/app/actions/account";
+import { clearDrafts } from "@/lib/drafts";
 
 const ITEM = "flex min-h-11 w-full items-center px-4 text-left hover:bg-surface";
 
@@ -55,7 +56,7 @@ export function AvatarMenu({ nickname, isAdmin }: { nickname: string; isAdmin: b
             Admin
           </Link>
         )}
-        <form action={signOut} className="border-t">
+        <form action={signOut} onSubmit={clearDrafts} className="border-t">
           <button className={ITEM}>Sign out</button>
         </form>
       </div>
