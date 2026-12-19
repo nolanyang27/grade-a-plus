@@ -6,10 +6,10 @@ export const UNIT_TEST = 15;
 export const COURSE_CHALLENGE = 30;
 export const FIX = 5;
 
-type Item = Pick<Question, "id" | "kind" | "topicId">;
+export type Item = Pick<Question, "id" | "kind" | "topicId">;
 /** The student's latest attempt at each question they've seen. */
 export type Seen = Record<string, { correct: boolean; at: string } | undefined>;
-type Random = () => number;
+export type Random = () => number;
 
 export function shuffle<T>(list: readonly T[], random: Random = Math.random): T[] {
   const out = [...list];

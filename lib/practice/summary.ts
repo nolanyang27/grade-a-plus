@@ -1,4 +1,5 @@
 import { LEVEL_LABEL, rank, type Level } from "@/lib/learning/mastery";
+import { changesLevels } from "./outcome";
 import type { QuizView, Results } from "./types";
 
 /** "You missed one on The River Compact, so it's in your review list." */
@@ -6,7 +7,7 @@ export function summary(view: QuizView, results: Results): string {
   const { correct, total } = results;
   const answers = view.items.flatMap((q) => view.answers[q.id] ?? []);
   if (view.closed)
-    return `This quiz closed after a day. You answered ${answers.length} of ${view.items.length}.${view.kind === "mistakes" ? "" : " Your level changes only when you finish every question."}`;
+    return `This quiz closed after a day. You answered ${answers.length} of ${view.items.length}.${changesLevels(view.kind) ? " Your level changes only when you finish every question." : ""}`;
   if (!total) return "You scored this one yourself, so there's no grade.";
   if (view.kind === "mistakes")
     return correct === total

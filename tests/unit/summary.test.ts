@@ -53,10 +53,11 @@ describe("what the results say", () => {
     ).toBe(
       "This quiz closed after a day. You answered 4 of 6. Your level changes only when you finish every question.",
     );
-    // Fixing mistakes never changes levels, so it doesn't bring them up.
-    expect(say([graded(true), null], { closed: true, kind: "mistakes" })).toBe(
-      "This quiz closed after a day. You answered 1 of 2.",
-    );
+    // Fixing mistakes and mixed review never change levels, so they don't bring them up.
+    for (const kind of ["mistakes", "mixed"] as const)
+      expect(say([graded(true), null], { closed: true, kind })).toBe(
+        "This quiz closed after a day. You answered 1 of 2.",
+      );
   });
 });
 

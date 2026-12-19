@@ -21,7 +21,7 @@ type Props = {
   back: { href: string; label: string };
   again: string;
   timer: boolean;
-  /** Unit pages count study time themselves. The challenge and Review need it here. */
+  /** Unit pages count study time themselves. The challenge, mixed review, and Review need it here. */
   countTime: boolean;
 };
 

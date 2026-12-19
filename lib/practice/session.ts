@@ -7,7 +7,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 import type { Seen } from "./choose";
 import { feedback, guide, publicQuestion, type Attempt, type Response } from "./grade";
-import { scoreOf, type Outcome } from "./outcome";
+import { kindOf, scoreOf, type Outcome } from "./outcome";
 import type { LevelChange, QuizKind, QuizView, Results, TopicLink } from "./types";
 
 /** A quiz closes a day after it starts. */
@@ -42,7 +42,7 @@ export async function findSession(user: Pick<User, "id">, id: string): Promise<R
     .neq("kind", "game")
     .maybeSingle();
   if (error) fail("session", error);
-  return data;
+  return data && { ...data, kind: kindOf(data.kind, data.ref) };
 }
 
 async function attemptsIn(session: string): Promise<Saved[]> {
@@ -128,7 +128,8 @@ async function titleOf(row: Row, admin: boolean): Promise<string> {
   if (row.kind === "topic_quiz") return (await findTopic(row.ref, admin))?.topic.title ?? "Topic quiz";
   if (row.kind === "unit_test")
     return `${(await findUnit(row.ref, admin))?.unit.title ?? ""} unit test`.trim();
-  return `${(await getCourse(row.ref, admin))?.shortTitle ?? ""} course challenge`.trim();
+  const name = row.kind === "mixed" ? "mixed review" : "course challenge";
+  return `${(await getCourse(row.ref, admin))?.shortTitle ?? ""} ${name}`.trim();
 }
 
 /** A quiz as this student should see it right now. Answers come along only for questions they've answered. */

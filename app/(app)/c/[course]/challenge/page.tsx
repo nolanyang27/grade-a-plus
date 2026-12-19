@@ -25,7 +25,7 @@ export default async function Challenge({ params, searchParams }: Props) {
   return (
     <div className="page">
       {session ? (
-        <QuizPage user={user} session={session} place="challenge" />
+        <QuizPage user={user} session={session} place="course" />
       ) : size ? (
         <StartCard
           title={`${course.shortTitle} course challenge`}

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { levelsAfter, minutesFor, scoreOf, type Outcome } from "@/lib/practice/outcome";
+import {
+  kindOf,
+  levelsAfter,
+  minutesFor,
+  scoreOf,
+  storedKind,
+  XP,
+  type Outcome,
+} from "@/lib/practice/outcome";
 
 const answers = (topicId: string, right: number, wrong: number): Outcome[] => [
   ...Array.from({ length: right }, () => ({ topicId, correct: true })),
@@ -49,6 +57,19 @@ describe("levels after a quiz", () => {
   });
   it("fixing mistakes changes no levels", () =>
     expect(levelsAfter("mistakes", answers("t", 5, 0), {})).toEqual([]));
+  it("mixed review changes no levels, up or down", () =>
+    expect(levelsAfter("mixed", [...answers("a", 2, 0), ...answers("b", 0, 2)], { b: "mastered" })).toEqual(
+      [],
+    ));
+});
+
+it("mixed review is stored and paid as a topic quiz, and told apart by what it covers", () => {
+  expect(storedKind("mixed")).toBe("topic_quiz");
+  expect(XP.mixed).toBe(XP.topic_quiz);
+  expect(kindOf("topic_quiz", "sample-course")).toBe("mixed");
+  expect(kindOf("topic_quiz", "sample-course.u1.1-1-salt-towns")).toBe("topic_quiz");
+  expect(kindOf("course_challenge", "sample-course")).toBe("course_challenge");
+  expect(kindOf("mistakes", "all")).toBe("mistakes");
 });
 
 it("the score leaves out written answers", () =>

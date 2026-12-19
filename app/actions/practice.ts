@@ -6,6 +6,7 @@ import type { User } from "@/lib/auth";
 import { normalize } from "@/lib/community/text";
 import { findQuestion, findTopic, findUnit, getCourse } from "@/lib/content";
 import type { Question } from "@/lib/content/types";
+import { pickMixed } from "@/lib/learning/mixed";
 import {
   choiceOrders,
   FIX,
@@ -15,7 +16,7 @@ import {
   shuffle,
 } from "@/lib/practice/choose";
 import { feedback, grade, guide, selfScorePassed, type Response } from "@/lib/practice/grade";
-import { levelsAfter, scoreOf, XP } from "@/lib/practice/outcome";
+import { levelsAfter, scoreOf, storedKind, XP } from "@/lib/practice/outcome";
 import {
   findSession,
   mistakesIn,
@@ -50,6 +51,7 @@ const Start = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("topic_quiz"), topic: id }),
   z.object({ kind: z.literal("unit_test"), unit: id, timer: z.boolean().optional() }),
   z.object({ kind: z.literal("course_challenge"), course: id }),
+  z.object({ kind: z.literal("mixed"), course: id }),
   z.object({
     kind: z.literal("mistakes"),
     from: z.enum(["unit", "review"]),
@@ -97,6 +99,17 @@ async function plan(user: User, input: z.infer<typeof Start>): Promise<Plan | nu
     const items = pickChallenge(course.units, state.mastery, seen);
     return { ref: course.id, course: course.id, unit: null, items, href: `/c/${course.id}/challenge` };
   }
+  if (input.kind === "mixed") {
+    const course = await getCourse(input.course, user.isAdmin);
+    if (!course) return null;
+    const [state, seen] = await Promise.all([courseState(course.id), seenIn("question_id", course.id)]);
+    const items = pickMixed(
+      course.units.flatMap((u) => u.questions),
+      state.mastery,
+      seen,
+    );
+    return { ref: course.id, course: course.id, unit: null, items, href: `/c/${course.id}/mixed` };
+  }
   const { from, course, unit } = input;
   const found = unit ? await findUnit(unit, user.isAdmin) : null;
   if ((from === "unit" || unit) && !found) return null;
@@ -123,13 +136,14 @@ export async function startQuiz(input: z.input<typeof Start>): Promise<Failure |
   if (!quiz) return { error: BAD_INPUT };
   if (!quiz.items.length) {
     if (parsed.data.kind === "mistakes") return { error: "No mistakes left here. Nice work." };
+    if (parsed.data.kind === "mixed") return { error: "Take a quiz on two topics first." };
     return { error: "There are no questions here yet." };
   }
   const { data, error } = await adminClient()
     .from("activity_sessions")
     .insert({
       user_id: user.id,
-      kind: parsed.data.kind,
+      kind: storedKind(parsed.data.kind),
       ref: quiz.ref,
       course_id: quiz.course,
       unit_id: quiz.unit,

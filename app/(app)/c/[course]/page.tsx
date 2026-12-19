@@ -9,6 +9,8 @@ import { requireUser } from "@/lib/auth";
 import { getCourse } from "@/lib/content";
 import { duration, shortDate } from "@/lib/format";
 import { progressOf } from "@/lib/learning/mastery";
+import { pickMixed } from "@/lib/learning/mixed";
+import { minutesFor } from "@/lib/practice/outcome";
 import { courseState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]">;
@@ -26,6 +28,11 @@ export default async function CoursePage({ params }: Props) {
     course.units.flatMap((u) => u.topics.map((t) => t.id)),
     state.mastery,
   );
+  const mixed = pickMixed(
+    course.units.flatMap((u) => u.questions),
+    state.mastery,
+    {},
+  ).length;
   return (
     <div className="page">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -85,16 +92,45 @@ export default async function CoursePage({ params }: Props) {
         })}
       </ul>
       {course.units.length > 0 && (
-        <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
-          <div>
-            <h2 className="text-17">Course challenge</h2>
-            <p className="text-muted mt-1">30 questions across every unit. About 35 minutes.</p>
-          </div>
-          <Link href={`/c/${course.id}/challenge`} className="btn">
-            See the challenge
-          </Link>
-        </section>
+        <div className="rounded-card mt-10 divide-y border">
+          {mixed > 0 && (
+            <Row
+              title="Mixed review"
+              text={`${mixed} questions from topics you've practiced. About ${minutesFor("mixed", mixed)} minutes.`}
+              href={`/c/${course.id}/mixed`}
+              action="Review topics"
+            />
+          )}
+          <Row
+            title="Course challenge"
+            text="30 questions across every unit. About 35 minutes."
+            href={`/c/${course.id}/challenge`}
+            action="See the challenge"
+          />
+        </div>
       )}
     </div>
   );
 }
+
+const Row = ({
+  title,
+  text,
+  href,
+  action,
+}: {
+  title: string;
+  text: string;
+  href: string;
+  action: string;
+}) => (
+  <section className="flex flex-wrap items-center justify-between gap-4 p-6">
+    <div>
+      <h2 className="text-17">{title}</h2>
+      <p className="text-muted mt-1">{text}</p>
+    </div>
+    <Link href={href} className="btn">
+      {action}
+    </Link>
+  </section>
+);

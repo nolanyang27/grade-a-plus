@@ -2,7 +2,7 @@
 import type { Rich } from "@/lib/content/types";
 import type { Level } from "@/lib/learning/mastery";
 
-export type QuizKind = "topic_quiz" | "unit_test" | "course_challenge" | "mistakes";
+export type QuizKind = "topic_quiz" | "unit_test" | "course_challenge" | "mistakes" | "mixed";
 
 /** A question as the student first sees it: no answer, tolerance, rubric, explanation, skill, topic, or source list. */
 export type PublicQuestion = {
@@ -61,4 +61,5 @@ export type StartInput =
   | { kind: "topic_quiz"; topic: string }
   | { kind: "unit_test"; unit: string; timer?: boolean }
   | { kind: "course_challenge"; course: string }
+  | { kind: "mixed"; course: string }
   | { kind: "mistakes"; from: "unit" | "review"; course?: string; unit?: string };

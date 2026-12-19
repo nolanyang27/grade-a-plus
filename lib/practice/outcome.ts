@@ -7,14 +7,26 @@ export const XP: Record<QuizKind, number> = {
   unit_test: 15,
   course_challenge: 20,
   mistakes: 0,
+  mixed: 10,
 };
+
+/**
+ * The database has no kind for mixed review. It's stored as a topic quiz on a whole course, so it earns the same XP
+ * under the same limits. Topic ids have dots and course ids can't.
+ */
+export const storedKind = (kind: QuizKind) => (kind === "mixed" ? "topic_quiz" : kind);
+export const kindOf = (stored: QuizKind, ref: string): QuizKind =>
+  stored === "topic_quiz" && !ref.includes(".") ? "mixed" : stored;
+
+/** Only the activities in the spec's mastery table move levels. Mixed review may ask just one question on a topic. */
+export const changesLevels = (kind: QuizKind) => kind !== "mistakes" && kind !== "mixed";
 
 /** `points` is set only for written answers the student scored. */
 export type Outcome = { topicId: string; correct: boolean; points?: boolean[] };
 
 /** The level of every topic practiced, including ones that stayed put, so "last practiced" stays right. */
 export function levelsAfter(kind: QuizKind, outcomes: Outcome[], mastery: MasteryMap): LevelChange[] {
-  if (kind === "mistakes") return [];
+  if (!changesLevels(kind)) return [];
   return [...new Set(outcomes.map((o) => o.topicId))].flatMap((topic) => {
     const mine = outcomes.filter((o) => o.topicId === topic);
     const auto = mine.filter((o) => !o.points);
@@ -44,6 +56,7 @@ const PER_QUESTION: Record<QuizKind, number> = {
   unit_test: 4 / 3,
   course_challenge: 35 / 30,
   mistakes: 1.5,
+  mixed: 4 / 3,
 };
 export const minutesFor = (kind: QuizKind, questions: number) =>
   Math.max(1, Math.round(questions * PER_QUESTION[kind]));

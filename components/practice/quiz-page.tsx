@@ -9,8 +9,11 @@ import { Quiz } from "./quiz";
 /** Ids look like "apush.u5.5-3", so the address of a topic, unit, or course is in the id. */
 function links(kind: QuizKind, ref: string, onReview: boolean) {
   const [course, unit, topic] = ref.split(".");
-  if (kind === "course_challenge")
-    return { again: `/c/${course}/challenge`, back: { href: `/c/${course}`, label: "Back to course" } };
+  if (kind === "course_challenge" || kind === "mixed")
+    return {
+      again: `/c/${course}/${kind === "mixed" ? "mixed" : "challenge"}`,
+      back: { href: `/c/${course}`, label: "Back to course" },
+    };
   if (onReview) {
     const filter = ref === "all" ? "" : `&${unit ? "unit" : "course"}=${ref}`;
     return { again: `/review?start=mistakes${filter}`, back: { href: "/review", label: "Back to review" } };
@@ -30,10 +33,10 @@ export async function QuizPage({
   user: User;
   session: string;
   timer?: boolean;
-  place: "unit" | "challenge" | "review";
+  place: "unit" | "course" | "review";
 }) {
   const quiz = z.uuid().safeParse(session).success ? await loadQuiz(user, session) : null;
-  const home = { unit: "?", challenge: "?", review: "/review" }[place];
+  const home = { unit: "?", course: "?", review: "/review" }[place];
   if (!quiz)
     return (
       <Message href={home} action="Start a new quiz">
