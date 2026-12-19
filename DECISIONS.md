@@ -142,3 +142,16 @@ One line each: date, decision, why.
 - 2026-12-19: A shared link shows the logo and one sentence. The picture and icons are public; every other page still needs sign-in.
 - 2026-12-19: The GitHub check runs the browser tests on six machines at once and no longer repeats after a merge. `check` is still the
   one branch protection needs, and it passes only if every part did.
+- 2026-12-19: Only admins see class requests. They're free text from students, so showing them to other students would mean
+  moderating them like comments. The form gives the same answer whether or not someone already asked, and each student sees
+  only their own requests, in their own words, with what we decided.
+- 2026-12-19: Two spellings of a class count as one when they differ only in case, accents, spacing, or punctuation. "APUSH"
+  and "AP US History" stay separate, because joining them would be a guess.
+- 2026-12-19: "Report a problem" saves to the feedback table with the page it came from, instead of a new table. It's in the
+  account menu and at the bottom of every signed-in page. A wrong question or fact still goes through "Report a mistake".
+- 2026-12-19: Limits on writing to the team live in the database functions: 3 class requests, 5 feedback or problem messages, and
+  20 mistake reports a day, 20 seconds between sends, and never the same message twice. A refused class request or message doesn't use up the day.
+- 2026-12-19: Discussion comes before "Who's studying", the reverse of the spec, because Nolan wants an open thread. A post needs
+  no type (it defaults to General, which isn't shown), and the sorts are New and Top. Top counts Helpful votes. No downvotes.
+- 2026-12-19: Nolan wants on-page instructions as short as possible, so helper text stays only where a student needs it to finish, or
+  where it says who can see what they send.

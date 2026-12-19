@@ -47,7 +47,13 @@ export function TopicFilter({
     >
       <label className="flex min-w-0 flex-1 items-center gap-3 sm:max-w-96">
         <span className="text-muted">Topic</span>
-        <select key={value} name="topic" defaultValue={value} className="field min-w-0">
+        <select
+          key={value}
+          name="topic"
+          aria-label="Filter by topic"
+          defaultValue={value}
+          className="field min-w-0"
+        >
           {options.map((o) => (
             <option key={o.slug} value={o.slug}>
               {o.label}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 const TABS = [
   ["/admin", "Queue"],
+  ["/admin/requests", "Requests"],
   ["/admin/feedback", "Feedback"],
   ["/admin/students", "Students"],
   ["/admin/announcements", "Announcements"],

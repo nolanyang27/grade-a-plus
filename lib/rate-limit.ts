@@ -22,7 +22,6 @@ const LIMITS = {
   game: [20, MINUTE],
   vote: [60, MINUTE],
   report: [20, DAY],
-  feedback: [5, DAY],
   groupCreate: [5, DAY],
   groupJoin: [20, DAY],
   any: [300, MINUTE],

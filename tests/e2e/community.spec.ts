@@ -41,7 +41,7 @@ async function seed(user: TestUser, body: string, extra: Record<string, unknown>
 const bodies = async (user: TestUser) =>
   (await admin.from("comments").select("body").eq("user_id", user.id)).data!.map((r) => r.body);
 const comment = (page: Page, text: string) => page.getByRole("article").filter({ hasText: text });
-const composer = (page: Page) => page.getByLabel("Write a comment");
+const composer = (page: Page) => page.getByLabel("Write a post");
 async function post(page: Page, text: string) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Post", exact: true }).click();
@@ -154,14 +154,14 @@ test("20 seconds between posts, and the same text is refused for 10 minutes", as
   await expect(comment(page, text)).toHaveCount(2);
 });
 
-test("10 comments and 20 replies a day", async ({ page, student, make }) => {
+test("10 posts and 20 replies a day", async ({ page, student, make }) => {
   const other = await make("other");
   const theirs = `A thread ${tag()}`;
   const parent = await seed(other, theirs);
   for (let i = 0; i < 10; i++) await seed(student, `Comment ${i}`);
   await page.goto(URL);
   await post(page, "Number eleven");
-  await alert(page, "10 comments today");
+  await alert(page, "10 posts today");
   const reply = (body: string) =>
     admin.rpc("create_comment", {
       p_user: student.id,
@@ -389,7 +389,7 @@ test("replies, helpful votes, filters, and sorting", async ({ page, student, mak
     .poll(async () => (await admin.from("comment_votes").select("user_id").eq("comment_id", tip)).data)
     .toEqual([{ user_id: student.id }]);
 
-  await page.getByRole("link", { name: "Most helpful" }).click();
+  await page.getByRole("link", { name: "Top", exact: true }).click();
   await expect(page).toHaveURL(/sort=helpful/);
   const order = async () => {
     const all = await page.getByRole("article").allInnerTexts();
@@ -403,7 +403,7 @@ test("replies, helpful votes, filters, and sorting", async ({ page, student, mak
   await expect(comment(page, `${word} question`)).toBeVisible();
   await page.getByRole("link", { name: "All", exact: true }).click();
   await expect(comment(page, `${word} tip`)).toBeVisible();
-  const filter = page.getByRole("combobox", { name: "Topic", exact: true });
+  const filter = page.getByRole("combobox", { name: "Filter by topic" });
   await filter.focus();
   await page.keyboard.type("1.2");
   await expect(filter).toHaveValue("1-2-river-compact");
@@ -457,7 +457,7 @@ test("past 500 comments, the page says older ones aren't shown", async ({ page, 
     .insert(Array.from({ length: 501 }, (_, i) => ({ ...row, body: `Old ${i}` })));
   expect(error).toBeNull();
   await page.goto(`${URL}?pages=25`);
-  await expect(page.getByText("Older comments aren't shown.")).toBeVisible();
+  await expect(page.getByText("Older posts aren't shown.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Load more" })).toHaveCount(0);
 });
 
@@ -774,4 +774,25 @@ test("keyboard: open the menu, close it with Escape, and cancel a reply", async 
   await expect(comment(page, text).getByRole("textbox")).toBeFocused();
   await comment(page, text).getByRole("button", { name: "Cancel" }).click();
   await expect(reply).toBeFocused();
+});
+
+test("a post needs no type or topic, and shows up even when the list is sorted or filtered", async ({
+  page,
+  student,
+  make,
+}) => {
+  const other = await make("other");
+  await seed(other, `A question ${tag()}`, { kind: "question" });
+  const text = `Just saying ${tag()}`;
+  await page.goto(`${URL}?sort=helpful&show=question`);
+  // The box comes first: nothing but the page's own links sits between the heading and it.
+  await expect(composer(page)).toBeInViewport();
+  await post(page, text);
+  await expect(comment(page, text)).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${URL}$`));
+  await expect(composer(page)).toBeFocused();
+  await expect(comment(page, text)).toHaveAccessibleName(/^Post from/);
+  await expect(comment(page, text).getByText("General", { exact: true })).toHaveCount(0);
+  const saved = await admin.from("comments").select("kind, topic_id").eq("user_id", student.id);
+  expect(saved.data).toEqual([{ kind: "general", topic_id: null }]);
 });

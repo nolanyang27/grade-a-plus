@@ -1,10 +1,10 @@
 // Shared with the browser. Keep the word lists out of this file.
 export const MAX_LENGTH = 500;
 export const KINDS = {
+  general: "General",
   question: "Question",
   mistake: "Possible mistake",
   tip: "Tip",
-  general: "General",
 } as const;
 export type Kind = keyof typeof KINDS;
 export const REASONS = {

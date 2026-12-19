@@ -58,6 +58,13 @@ export async function GET() {
     await add("comment_reports", db, "comment_reports", "comment_id, reason, note, status, created_at", [
       "comment_id",
     ]);
+    await add(
+      "class_requests",
+      supabase,
+      "class_request_votes",
+      "name, note, created_at, class_requests(status)",
+      ["request_id"],
+    );
     await add("groups", db, "group_members", "joined_at, groups(name)", ["group_id"]);
     await add(
       "quiz_and_game_sessions",

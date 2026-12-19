@@ -28,7 +28,7 @@ describe("explain", () => {
     for (const [i, text] of all.entries()) expect(text, codes[i]).not.toMatch(/_|error/);
   });
   it("names the right daily limit", () => {
-    expect(explain("daily_limit")).toContain("10 comments");
+    expect(explain("daily_limit")).toContain("10 posts");
     expect(explain("daily_limit", { isReply: true })).toContain("20 replies");
   });
   it("doesn't give a reason for a late edit that might be wrong", () =>
