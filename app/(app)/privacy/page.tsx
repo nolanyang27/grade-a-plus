@@ -110,8 +110,9 @@ export default function Privacy() {
         delete it for you.
       </p>
       <p>
-        When you delete a comment, its text is erased. If it has replies, the thread stays and shows
-        &quot;Deleted by author.&quot;
+        When you delete a comment, its text is erased. If someone reported it, only admins can see the text,
+        and it&apos;s erased once they&apos;ve handled the report. If it has replies, the thread stays and
+        shows &quot;Deleted by author.&quot;
       </p>
       <p>
         We may make backup copies of the database by hand. Something you delete can stay in an older copy
