@@ -36,8 +36,8 @@ export default function Guidelines() {
 
       <h2>Posting limits</h2>
       <p>
-        You can post 10 comments and 20 replies a day, up to 500 characters each, with 20 seconds between
-        posts. You can edit a comment for 15 minutes and delete it whenever you want.
+        You can write 10 posts and 20 replies a day, up to 500 characters each, with 20 seconds between posts.
+        You can edit a comment for 15 minutes and delete it whenever you want.
       </p>
 
       <h2>Reporting a comment</h2>

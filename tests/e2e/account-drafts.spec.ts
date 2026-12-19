@@ -5,7 +5,7 @@ import { makeUser, removeUser } from "../support/local";
 
 // Many students share a computer at home or in the library. Nothing one of them typed may wait there for the next.
 const COMMUNITY = "/c/sample-course/u1/community";
-const composer = (page: Page) => page.getByLabel("Write a comment");
+const composer = (page: Page) => page.getByLabel("Write a post");
 /** Everything this browser holds, in this tab and for every tab. */
 const stored = (page: Page) =>
   page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));

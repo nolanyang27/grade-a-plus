@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const ORDER: Record<StudierSort, string> = { time: "Most time", week: "This week", mastery: "Most mastery" };
-const SORT: Record<FeedSort, string> = { new: "Newest", helpful: "Most helpful" };
+const SORT: Record<FeedSort, string> = { new: "New", helpful: "Top" };
 const SHOW = { all: "All", question: "Questions", mistake: "Possible mistakes", tip: "Tips" };
 const pick = <T extends string>(value: unknown, options: Record<T, string>, fallback: T): T =>
   typeof value === "string" && Object.hasOwn(options, value) ? (value as T) : fallback;
@@ -71,16 +71,110 @@ export default async function Community({ params, searchParams }: Props) {
     <div className="page">
       <h1 className="sr-only">Community</h1>
       <div className="max-w-3xl">
-        <section aria-labelledby="studying">
-          <h2 id="studying" className="text-20">
+        <section aria-labelledby="discussion">
+          <h2 id="discussion" tabIndex={-1} className="text-20">
+            Discussion
+          </h2>
+          <p className="text-muted mt-1">
+            Everyone here can read what you post. See the{" "}
+            <Link href="/community-guidelines" className="link">
+              Community guidelines
+            </Link>
+            .
+          </p>
+          <a href="#studying" className="link inline-flex min-h-11 items-center">
+            See who&apos;s studying
+          </a>
+          {user.mutedUntil ? (
+            <p className="mt-5 border-l-2 pl-3">{mutedMessage(user.mutedUntil)}</p>
+          ) : (
+            <Composer
+              unit={unit.id}
+              topics={topics}
+              draft={`${draftOwner(user)}:${unit.id}`}
+              newest={filtered || sort !== "new" ? link({ sort: "new", show: "all", topic: "" }) : null}
+            />
+          )}
+          {(threads.length > 0 || filtered) && (
+            <div className="mt-8">
+              <div className="flex flex-wrap items-center justify-between gap-x-6">
+                <FilterLinks
+                  label="Sort posts"
+                  options={Object.entries(SORT).map(([key, text]) => ({
+                    text,
+                    href: link({ sort: key }),
+                    current: key === sort,
+                  }))}
+                />
+                <FilterLinks
+                  label="Show"
+                  options={Object.entries(SHOW).map(([key, text]) => ({
+                    text,
+                    href: link({ show: key }),
+                    current: key === show,
+                  }))}
+                />
+              </div>
+              <TopicFilter
+                value={topic?.slug ?? ""}
+                options={[{ slug: "", label: "All topics" }, ...topics].map((t) => ({
+                  slug: t.slug,
+                  label: t.label,
+                  href: link({ topic: t.slug }),
+                }))}
+              />
+            </div>
+          )}
+          {threads.length === 0 ? (
+            <div className="mt-5">
+              {filtered ? (
+                <Empty
+                  action={
+                    <Link href={link({ show: "all", topic: "" })} scroll={false} className="btn">
+                      Show all posts
+                    </Link>
+                  }
+                >
+                  No posts match these filters.
+                </Empty>
+              ) : (
+                <Empty>No posts yet. Ask a question, share a tip, or just say hi.</Empty>
+              )}
+            </div>
+          ) : (
+            <ul className="mt-5 divide-y border-y">
+              {threads.map((thread) => (
+                <ThreadItem
+                  key={thread.id}
+                  thread={thread}
+                  unit={unit.id}
+                  learn={`${base}/learn`}
+                  canPost={!user.mutedUntil}
+                  draft={`${draftOwner(user)}:${thread.id}`}
+                />
+              ))}
+            </ul>
+          )}
+          {more && pages < MAX_PAGES && (
+            <Link href={link({ pages: String(pages + 1) })} scroll={false} replace className="btn mt-6">
+              Load more
+            </Link>
+          )}
+          {more && pages >= MAX_PAGES && (
+            <p className="text-muted mt-6">
+              Older posts aren&apos;t shown. Pick a type or topic above to narrow the list.
+            </p>
+          )}
+          <FindComment all={more && pages < MAX_PAGES ? link({ pages: String(MAX_PAGES) }) : null} />
+        </section>
+
+        <section aria-labelledby="studying" className="mt-14">
+          <h2 id="studying" tabIndex={-1} className="text-20">
             Who&apos;s studying this unit
           </h2>
           <p className="text-muted mt-1">
             Time counts while you&apos;re actively studying this unit: reading, practicing, flashcards, games.
           </p>
-          <a href="#discussion" className="link inline-flex min-h-11 items-center">
-            Skip to the discussion
-          </a>
           {!user.visible && (
             <p className="mt-3">
               You&apos;re hidden, so other students don&apos;t see you here.{" "}
@@ -114,91 +208,6 @@ export default async function Community({ params, searchParams }: Props) {
               <Studiers rows={studiers} topics={unit.topics.length} />
             </>
           )}
-        </section>
-
-        <section aria-labelledby="discussion" className="mt-14">
-          <h2 id="discussion" tabIndex={-1} className="text-20">
-            Discussion
-          </h2>
-          <p className="text-muted mt-1">
-            Everyone here can read what you post. See the{" "}
-            <Link href="/community-guidelines" className="link">
-              Community guidelines
-            </Link>
-            .
-          </p>
-          {user.mutedUntil ? (
-            <p className="mt-5 border-l-2 pl-3">{mutedMessage(user.mutedUntil)}</p>
-          ) : (
-            <Composer unit={unit.id} topics={topics} draft={`${draftOwner(user)}:${unit.id}`} />
-          )}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6">
-            <FilterLinks
-              label="Show"
-              options={Object.entries(SHOW).map(([key, text]) => ({
-                text,
-                href: link({ show: key }),
-                current: key === show,
-              }))}
-            />
-            <FilterLinks
-              label="Sort comments"
-              options={Object.entries(SORT).map(([key, text]) => ({
-                text,
-                href: link({ sort: key }),
-                current: key === sort,
-              }))}
-            />
-          </div>
-          <TopicFilter
-            value={topic?.slug ?? ""}
-            options={[{ slug: "", label: "All topics" }, ...topics].map((t) => ({
-              slug: t.slug,
-              label: t.label,
-              href: link({ topic: t.slug }),
-            }))}
-          />
-          {threads.length === 0 ? (
-            <div className="mt-5">
-              {filtered ? (
-                <Empty
-                  action={
-                    <Link href={link({ show: "all", topic: "" })} scroll={false} className="btn">
-                      Show all comments
-                    </Link>
-                  }
-                >
-                  No comments match these filters.
-                </Empty>
-              ) : (
-                <Empty>No comments yet. Spot something off, or have a tip? Post it here.</Empty>
-              )}
-            </div>
-          ) : (
-            <ul className="mt-5 divide-y border-y">
-              {threads.map((thread) => (
-                <ThreadItem
-                  key={thread.id}
-                  thread={thread}
-                  unit={unit.id}
-                  learn={`${base}/learn`}
-                  canPost={!user.mutedUntil}
-                  draft={`${draftOwner(user)}:${thread.id}`}
-                />
-              ))}
-            </ul>
-          )}
-          {more && pages < MAX_PAGES && (
-            <Link href={link({ pages: String(pages + 1) })} scroll={false} replace className="btn mt-6">
-              Load more
-            </Link>
-          )}
-          {more && pages >= MAX_PAGES && (
-            <p className="text-muted mt-6">
-              Older comments aren&apos;t shown. Pick a type or topic above to narrow the list.
-            </p>
-          )}
-          <FindComment all={more && pages < MAX_PAGES ? link({ pages: String(MAX_PAGES) }) : null} />
         </section>
       </div>
     </div>

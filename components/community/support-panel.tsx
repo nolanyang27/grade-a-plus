@@ -23,3 +23,18 @@ export function SupportPanel({ report = false }: { report?: boolean }) {
     </div>
   );
 }
+
+/** Replaces a form whose message went to an admin, when what the student wrote about themselves needs an answer too. */
+export function SentWithSupport({ onDone }: { onDone: () => void }) {
+  return (
+    <>
+      <div role="alert">
+        <p className="mb-3">Your report was sent. An admin will take a look.</p>
+        <SupportPanel report />
+      </div>
+      <button type="button" autoFocus className="btn mt-5 w-full" onClick={onDone}>
+        Done
+      </button>
+    </>
+  );
+}

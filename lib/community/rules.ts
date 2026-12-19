@@ -45,7 +45,7 @@ export function explain(code: string, { isReply = false, mutedUntil = null as st
     case "daily_limit":
       return isReply
         ? "You've posted 20 replies today, which is the limit. Come back tomorrow."
-        : "You've posted 10 comments today, which is the limit. Come back tomorrow.";
+        : "You've posted 10 posts today, which is the limit. Come back tomorrow.";
     case "duplicate":
       return "You just posted that. Say something new, or wait 10 minutes.";
     case "too_late":
