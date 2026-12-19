@@ -308,6 +308,14 @@
   animation: flash 1.6s ease-out;
   scroll-margin-top: 96px;
 }
+/* A key term opened from search. Without motion it appears and disappears at once. */
+[data-found] {
+  outline: none;
+  transition: background-color 600ms;
+}
+[data-found="on"] {
+  background: var(--accent-soft);
+}
 
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) *,

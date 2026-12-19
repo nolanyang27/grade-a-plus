@@ -1,4 +1,6 @@
-/** Placeholder until search is built (M8). Renders nothing so the top bar never shows a dead button. */
-export function SearchButton() {
-  return null;
+import { getCourses } from "@/lib/content";
+import { SearchLauncher } from "./launcher";
+
+export async function SearchButton() {
+  return <SearchLauncher courses={(await getCourses()).map((c) => c.id)} />;
 }
