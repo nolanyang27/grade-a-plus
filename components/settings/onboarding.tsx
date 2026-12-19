@@ -65,12 +65,15 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
       method="post"
       onSubmit={(e) => {
         e.preventDefault();
+        if (pending) return;
         if (step === 1) leaveNickname();
         else if (last) finish();
         else go(step + 1);
       }}
     >
-      <p className="text-13 text-muted">Step {step} of 3</p>
+      <p className="text-13 text-muted">
+        Step {step} of {courses.length ? 3 : 2}
+      </p>
       <h1 ref={heading} tabIndex={-1} className="text-28 mt-1 outline-none">
         {step === 1 ? "Pick a nickname" : step === 2 ? "Your courses" : "Next test dates"}
       </h1>
@@ -94,7 +97,7 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
               aria-describedby="nickname-help setup-error"
             />
             <span id="nickname-help" className="text-muted mt-2 block">
-              This is the only name other students see.
+              This is the only name other people see.
             </span>
           </label>
           <label className="mt-6 flex min-h-11 items-start gap-3">
@@ -140,7 +143,9 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
             ))}
           </fieldset>
         ) : (
-          <p className="text-muted mt-6">No courses yet. They&apos;re on the way.</p>
+          <p className="text-muted mt-6">
+            No courses yet. They&apos;re on the way. Add yours on the Courses page once they&apos;re ready.
+          </p>
         ))}
       {step === 3 && (
         <div className="mt-6 space-y-5">
@@ -170,7 +175,7 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
             Back
           </button>
         )}
-        <button className="btn btn-primary flex-1" disabled={pending}>
+        <button className="btn btn-primary flex-1" aria-disabled={pending}>
           {pending
             ? step === 1
               ? "One moment"

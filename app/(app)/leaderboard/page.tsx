@@ -54,7 +54,7 @@ export default async function Leaderboard({ searchParams }: PageProps<"/leaderbo
           <Empty
             action={
               <Link href={board.course ? `/c/${board.course}` : "/courses"} className="btn">
-                Start practicing
+                {courses.length ? "Start practicing" : "See courses"}
               </Link>
             }
           >

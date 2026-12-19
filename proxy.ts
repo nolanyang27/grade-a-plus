@@ -3,16 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isAllowedEmail } from "@/lib/safe-next";
 import { cookieOptions } from "@/lib/supabase/cookies";
 
-const PUBLIC = new Set([
-  "/",
-  "/sign-in",
-  "/auth/microsoft",
-  "/auth/callback",
-  "/privacy",
-  "/terms",
-  "/about",
-  "/community-guidelines",
-]);
+const PUBLIC = new Set(["/", "/sign-in", "/privacy", "/terms", "/about", "/community-guidelines"]);
 
 function contentSecurityPolicy(nonce: string) {
   const dev = process.env.NODE_ENV === "development";

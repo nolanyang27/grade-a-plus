@@ -13,6 +13,7 @@ import {
 } from "@/app/actions/account";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
+import { ChangePassword } from "./change-password";
 import { applyAppearance } from "@/lib/appearance";
 import { clearDrafts } from "@/lib/drafts";
 import { NOT_SAVED, PAST_DATE, SLOW_DOWN } from "@/lib/messages";
@@ -175,6 +176,10 @@ export function SettingsForms(props: Props) {
             Save profile
           </button>
         </form>
+      </Section>
+
+      <Section id="password-section" title="Password">
+        <ChangePassword />
       </Section>
 
       <Section id="courses" title="My courses">

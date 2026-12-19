@@ -89,7 +89,11 @@ export function replyIn({ status, headers, text }: Sent): Reply {
 }
 
 /** Calls a Server Action. A form among `args` goes as form data, the way a submitted form does. */
-export async function act(path: string, name: string, args: unknown[], from: From = {}): Promise<Reply> {
+export const act = async (path: string, name: string, args: unknown[], from: From = {}): Promise<Reply> =>
+  replyIn(await sendAct(path, name, args, from));
+
+/** The same, with the whole response, for when the cookies matter. */
+export async function sendAct(path: string, name: string, args: unknown[], from: From = {}): Promise<Sent> {
   const form = args.find((a) => a instanceof FormData);
   let body: BodyInit = JSON.stringify(args);
   if (form instanceof FormData) {
@@ -97,5 +101,5 @@ export async function act(path: string, name: string, args: unknown[], from: Fro
     for (const [key, value] of form) body.append(`_1_${key}`, value);
     body.append("0", JSON.stringify(args.map((a) => (a === form ? "$K1" : a))));
   }
-  return replyIn(await post(path, name, body, from));
+  return post(path, name, body, from);
 }

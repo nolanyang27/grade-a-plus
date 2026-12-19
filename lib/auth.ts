@@ -16,23 +16,29 @@ export type User = {
   theme: "system" | "light" | "dark";
   reduceMotion: boolean | null;
   onboarded: boolean;
+  mustChangePassword: boolean;
   mutedUntil: string | null;
   lastPlace: { course: string; unit: string; tab: string } | null;
 };
 
-/** Checks the token's signature, then loads the profile. A deleted account has no profile and counts as signed out. */
-export const getUser = cache(async (): Promise<User | null> => {
+/**
+ * Checks the token's signature, then loads the profile. A deleted account has no profile and counts as signed out, and
+ * so does a session from before a password change. Use getUser() unless the page is for changing a password.
+ */
+export const getSession = cache(async (): Promise<User | null> => {
   const supabase = await userClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   if (!claims || !isAllowedEmail(claims.email, env().ALLOWED_EMAIL_DOMAIN)) return null;
   const { data: p, error } = await supabase
     .from("profiles")
-    .select("nickname, role, visible, theme, reduce_motion, onboarded_at, muted_until, last_place")
+    .select(
+      "nickname, role, visible, theme, reduce_motion, onboarded_at, muted_until, last_place, must_change_password, sessions_from",
+    )
     .eq("id", claims.sub)
     .maybeSingle();
   if (error) throw new Error(`profile: ${error.code}`);
-  if (!p) return null;
+  if (!p || (p.sessions_from && claims.iat * 1000 < Date.parse(p.sessions_from))) return null;
   return {
     id: claims.sub,
     email: claims.email as string,
@@ -42,6 +48,7 @@ export const getUser = cache(async (): Promise<User | null> => {
     theme: p.theme,
     reduceMotion: p.reduce_motion,
     onboarded: !!p.onboarded_at,
+    mustChangePassword: p.must_change_password,
     mutedUntil:
       p.muted_until && (p.muted_until === "infinity" || new Date(p.muted_until) > new Date())
         ? p.muted_until
@@ -50,11 +57,18 @@ export const getUser = cache(async (): Promise<User | null> => {
   };
 });
 
+/** A temporary password opens nothing until the student picks their own, so until then they count as signed out. */
+export async function getUser(): Promise<User | null> {
+  const user = await getSession();
+  return user?.mustChangePassword ? null : user;
+}
+
 export async function requireUser(): Promise<User> {
-  const user = await getUser();
+  const user = await getSession();
   if (!user) redirect("/sign-in");
-  if (!user.onboarded)
-    redirect(`/onboarding?next=${encodeURIComponent((await headers()).get("x-address") ?? "/")}`);
+  const next = encodeURIComponent((await headers()).get("x-address") ?? "/");
+  if (user.mustChangePassword) redirect(`/new-password?next=${next}`);
+  if (!user.onboarded) redirect(`/onboarding?next=${next}`);
   return user;
 }
 

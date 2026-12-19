@@ -2,9 +2,9 @@ import type { Page } from "@playwright/test";
 import {
   expectRefused,
   expireAccess,
-  mailTo,
+  makeAccount,
   readSession,
-  signInWithCode,
+  signIn,
   tabTo,
   test,
 } from "../support/account";
@@ -189,12 +189,9 @@ test("a saved theme follows the student to a new device, and doesn't stay for th
   page,
   visitor,
 }) => {
-  const made = await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
-  const id = made.data.user!.id;
-  const set = { onboarded_at: new Date().toISOString(), theme: "dark", reduce_motion: true };
-  await admin.from("profiles").update(set).eq("id", id);
+  const id = await makeAccount(visitor.email, { theme: "dark", reduce_motion: true });
   await page.emulateMedia({ colorScheme: "light" });
-  await signInWithCode(page, visitor.email, "/settings");
+  await signIn(page, visitor.email, "/settings");
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
@@ -204,9 +201,7 @@ test("a saved theme follows the student to a new device, and doesn't stay for th
   await page.getByRole("button", { name: "Sign out (this device)" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   await admin.from("profiles").update({ theme: "system", reduce_motion: null }).eq("id", id);
-  await page.waitForTimeout(1100);
-  expect(await mailTo(visitor.email)).toHaveLength(1);
-  await signInWithCode(page, visitor.email, "/settings", 2);
+  await signIn(page, visitor.email, "/settings");
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByRole("radio", { name: "System" })).toBeChecked();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme");
@@ -363,7 +358,7 @@ test("signing out ends this device's session only", async ({ page, student, brow
     await page.keyboard.press("Enter");
     await tabTo(page, "Sign out", "button", page.getByRole("banner"));
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
     expect((await anon().auth.refreshSession({ refresh_token })).error).not.toBeNull();
 
@@ -396,7 +391,7 @@ for (const [name, place] of [
     await expireAccess(page.context());
     if (place === "banner") await page.getByLabel(/^Account menu/).click();
     await page.getByRole(place).getByRole("button", { name, exact: true }).click();
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
   });
 
@@ -423,7 +418,7 @@ test("signing out everywhere ends the other devices' sessions too", async ({
     );
     await tabTo(page, "Sign out everywhere");
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
 
     // The other device can't renew its session, so it ends when its access token does (an hour at most).

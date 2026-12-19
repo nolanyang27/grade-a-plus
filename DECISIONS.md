@@ -27,7 +27,7 @@ One line each: date, decision, why.
 - 2026-12-19: A mute survives deleting the account. We keep a hash of the email and the end date until the mute ends, and nothing else.
 - 2026-12-19: Group totals leave out students who hid themselves. In a two-person group the total would reveal the other person's XP.
 - 2026-12-19: Parallel work happens in git worktrees. `pnpm worktree:setup` gives each one its own port, env file, and dependencies. They share one local database, so only one branch at a time may change migrations.
-- 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`.
+- 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`. Replaced the same day by passwords (below).
 - 2026-12-19: Default nicknames handle "Last, First" directory names, so a student's last name is never shown in full.
 - 2026-12-19: `--control` (a mid gray) is an extra token. `--border` is too faint to be the only edge of a field or button (WCAG 1.4.11 needs 3:1).
 - 2026-12-19: Only the live address may receive a sign-in. Preview links can't sign in, because a wildcard could match someone else's Vercel site.
@@ -53,6 +53,43 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Nolan decided that students create an account with their @bcp.org email and a password. No Microsoft sign-in, no email
+  codes, and the site sends no email. **The known risk:** nothing proves that someone owns the address they type, so a person could sign up
+  as another student. An admin can hand an account to its real owner after checking in person.
+- 2026-12-19: Nolan decided that sign-up is open, with no join code (`SIGN_UP=open`), after hearing the risk. **The risk:** anyone on the
+  internet who types an @bcp.org address gets in, can read Community and post there, and can do it again with another made-up address. So
+  a mute or a suspension holds one address, not one person, and three accounts run by one person can hide a comment. What's left to hold
+  it back is the limit on accounts per network, the posting limits per account, the word filter, reports, and the admins. Nothing on the
+  site may say or imply that everyone here is a confirmed Bellarmine student. `SIGN_UP=code` turns the join code on without a code change.
+- 2026-12-19: Only `createAccount` makes accounts, with the secret key. Public sign-ups are off in Supabase, and the database also
+  refuses them (`hook_before_user_created`), so a wrong setting alone can't open a way around the join code and the limits.
+- 2026-12-19: `SIGN_UP` has to be exactly `code` or `open`. Anything else means nobody can sign up, and so does a join code under 8
+  characters. A network gets 14,400 tries a day at it, enough to run through every 4-digit code.
+- 2026-12-19: Passwords are 10 to 72 bytes. bcrypt ignores everything past 72, so a longer one would be weaker than it looks, and we say no
+  instead of cutting it. We refuse common passwords even with numbers or symbols added, and any that contain the student's name.
+- 2026-12-19: Sign-in limits. One email gets 10 tries per 10 minutes from new devices, which is 1,440 a day at most. A device that has
+  signed in to that account before has its own 10, so a classmate who keeps guessing can't lock a student out of their own laptop. On a new
+  device the student waits up to 10 minutes after the guessing stops. One network gets 300 tries per 10 minutes, because the whole school may
+  share an address. A try refused for its email doesn't count against the network, and a network that's out of tries doesn't use up any email's.
+- 2026-12-19: Sign-up limits. One network gets 300 new accounts an hour, so several classes can join on the same day from one school
+  address, and 100 join-code tries per 10 minutes when a code is on. While sign-up is open, one person at school could use up the 300 and
+  make everyone else there wait up to an hour. A lower number would make that easier, and a higher one would let a stranger make more accounts.
+- 2026-12-19: A failed sign-in takes at least 0.6 seconds. Supabase answers in 5 ms when there's no such account and about 100 ms when there
+  is, which would tell them apart. Creating an account does say when an email is taken, because without
+  email there's no other honest way to tell a student to sign in.
+  While sign-up is open, that lets anyone check whether an address has an account. Each check uses up one of the network's 300 an hour, and
+  a wrong guess makes an account.
+- 2026-12-19: Changing a password ends every other session right away. Supabase alone would let an old one work for up to an hour, so each
+  profile keeps the time its sessions start counting from (`sessions_from`).
+- 2026-12-19: A temporary password opens only the page for picking a new one. Admins can't set one for another admin, so one stolen admin
+  account can't take the rest.
+- 2026-12-19: The change-password form doesn't name the account for password managers, because we never send an email to the browser. Some
+  managers will ask which login to update.
+- 2026-12-19: Nolan decided that creating an account is one form: email, username, and password. No two-step sign-in. The username is the
+  public nickname, with the same rules, so there's no separate setup. New students start out visible on leaderboards and in Community, as
+  they did before, and can turn that off in Settings. `/onboarding` stays for an account whose username didn't get saved.
+- 2026-12-19: A student with no name on file starts setup with an empty nickname, not "Student," so a leaderboard isn't full of Students.
+- 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.
 - 2026-12-19: A student's first unit test has 30 questions and every one after they finish one has 25. The spec says 15. The first takes
   the hardest questions in the unit: every difficulty 3, then 2, and 1 only to fill up or to cover a topic that has nothing else.
   Later ones start with questions they missed and questions they haven't seen, taking turns so neither crowds out the other, then hard

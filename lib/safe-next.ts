@@ -4,7 +4,7 @@ export function safeNext(next: unknown): string {
   if (typeof next !== "string" || !/^\/(?![/\\])[^\\\u0000-\u001f\u007f]*$/.test(next) || next.length > 500)
     return "/";
   const url = new URL(next, "https://local.invalid");
-  if (url.origin !== "https://local.invalid" || /^\/(auth|sign-in)(\/|$)/.test(url.pathname)) return "/";
+  if (url.origin !== "https://local.invalid" || /^\/sign-in(\/|$)/.test(url.pathname)) return "/";
   const path = url.pathname + url.search + url.hash;
   // "/..//evil.com" normalizes to "//evil.com", so the result is checked too, not only the input.
   return path.startsWith("//") ? "/" : path;

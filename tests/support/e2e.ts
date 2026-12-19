@@ -48,6 +48,8 @@ export async function expectAccessible(page: Page) {
   );
   // Where the last click scrolled to can leave a control half under a fixed bar, which axe measures as too small.
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  // The title drops out for a moment while a form's answer updates the page.
+  await expect(page).toHaveTitle(/\S/);
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();

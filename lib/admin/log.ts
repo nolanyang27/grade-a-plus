@@ -12,6 +12,7 @@ const ACTIONS: Record<string, string> = {
   report_not_a_mistake: "Marked as not a mistake",
   rename: "Changed a nickname",
   reset_xp: "Reset XP",
+  reset_password: "Set a temporary password",
   announcement_set: "Posted an announcement",
   announcement_clear: "Took down the announcement",
   feedback_read: "Marked feedback as read",

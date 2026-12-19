@@ -1,7 +1,7 @@
 // Floods a production build with requests, many at once and one after another, and checks that every limit holds.
 // Local only: it starts the build itself, and refuses any site or database that isn't on this computer.
 import { readFileSync } from "node:fs";
-import { DAY_LIMIT, SLOW_DOWN } from "../lib/messages";
+import { DAY_LIMIT, SLOW_DOWN, TOO_MANY_ACCOUNTS, TOO_MANY_TRIES } from "../lib/messages";
 import type { Question } from "../lib/content/types";
 import type { Round } from "../lib/play/round";
 import {
@@ -10,6 +10,7 @@ import {
   post,
   replyIn,
   send,
+  sendAct,
   SITE,
   type Reply,
   type Sent,
@@ -71,79 +72,84 @@ const perStudent =
     const s = await student();
     return async (i) => (await call(s, i)).error !== message;
   };
-const askForCode = async (email: string, ip: string) =>
-  (await act("/sign-in", "emailCode", [{ step: "email", email: "" }, form({ email })], { ip })).error !==
-  SLOW_DOWN;
-const guessCode = async (email: string, ip: string, code = "000000") =>
-  act("/sign-in", "emailCode", [{ step: "code", email }, form({ code })], { ip });
-const guessed = (reply: Reply) => !reply.error?.startsWith("Too many tries");
+const PASSWORD = "river-otter-piano-41";
+const signIn = (email: string, ip: string, password = "not-their-password-9", cookie = "") =>
+  act("/sign-in", "signIn", [{ email: "" }, form({ email, password })], { ip, cookie });
+/** Sign-up is open on the site these flood, so `code` only counts where the join code is on. */
+const signUp = (email: string, ip: string, code = "") =>
+  act(
+    "/sign-in",
+    "createAccount",
+    [{ email: "" }, form({ email, nickname: "Spam test", password: PASSWORD, code })],
+    { ip },
+  );
+const tried = (reply: Reply) => ![TOO_MANY_TRIES, TOO_MANY_ACCOUNTS].includes(reply.error ?? "");
+/** The cookie a browser keeps once it has signed in to this account. */
+async function knownDevice(s: Student): Promise<string> {
+  const changed = await admin.auth.admin.updateUserById(s.id, { password: PASSWORD });
+  if (changed.error) throw changed.error;
+  const typed = form({ email: s.email, password: PASSWORD });
+  const { headers } = await sendAct("/sign-in", "signIn", [{ email: "" }, typed], { ip: newIp() });
+  return /known=[^;]+/.exec(headers.get("set-cookie") ?? "")![0];
+}
 
 const LIMITS: Record<string, Limit> = {
+  signInEmail: {
+    max: 10,
+    window: 10 * MINUTE,
+    what: "Passwords tried for one email from new devices, 10 per 10 minutes",
+    fresh: async () => {
+      const email = newEmail();
+      return async () => tried(await signIn(email, newIp()));
+    },
+  },
+  signInKnown: {
+    max: 10,
+    window: 10 * MINUTE,
+    what: "Passwords tried on a student's own devices, 10 per 10 minutes",
+    fresh: async () => {
+      const s = await student();
+      const cookie = await knownDevice(s);
+      await rows(
+        admin.from("rate_limits").delete().eq("key", limitKey("signInKnown", s.email)).select("key"),
+      );
+      return async () => tried(await signIn(s.email, newIp(), undefined, cookie));
+    },
+  },
   signInIp: {
-    max: 10,
-    window: MINUTE,
-    what: "Start sign-in, 10 a minute per address",
+    max: 300,
+    window: 10 * MINUTE,
+    what: "Passwords tried from one network, 300 per 10 minutes",
     fresh: async () => {
       const ip = newIp();
-      return async () => {
-        const { headers } = await send("/auth/microsoft", { headers: { "x-real-ip": ip } });
-        return headers.get("location")!.includes("/auth/v1/authorize");
-      };
+      return async () => tried(await signIn(newEmail(), ip));
     },
   },
-  codeEmail: {
-    max: 3,
-    window: 15 * MINUTE,
-    what: "Email codes, 3 per 15 minutes per email",
+  joinIp: {
+    max: 100,
+    window: 10 * MINUTE,
+    what: "Join codes tried from one network, 100 per 10 minutes",
     fresh: async () => {
-      const email = newEmail();
-      return () => askForCode(email, newIp());
+      const ip = newIp();
+      return async () => tried(await signUp(newEmail(), ip, randomCode()));
     },
   },
-  codeEmailDay: {
-    max: 10,
-    window: DAY,
-    what: "Email codes, 10 a day per email",
-    fresh: async () => {
-      const email = newEmail();
-      // Room to spare under the 15-minute limit, so the daily one is what stops it.
-      const now = Math.floor(Date.now() / 900_000) * 900_000;
-      const key = limitKey("codeEmail", email);
-      const spare = [now, now + 900_000].map((at) => ({
-        key,
-        window_start: new Date(at).toISOString(),
-        count: -1000,
-      }));
-      await rows(admin.from("rate_limits").insert(spare).select("key"));
-      return () => askForCode(email, newIp());
-    },
-  },
-  codeIp: {
-    max: 10,
+  createIp: {
+    max: 300,
     window: HOUR,
-    what: "Email codes, 10 an hour per address",
+    what: "Accounts made from one network, 300 an hour",
     fresh: async () => {
       const ip = newIp();
-      return () => askForCode(newEmail(), ip);
+      return async () => tried(await signUp(newEmail(), ip));
     },
   },
-  verifyEmail: {
+  changePassword: {
     max: 5,
     window: 10 * MINUTE,
-    what: "Guess a sign-in code, 5 per 10 minutes per email",
-    fresh: async () => {
-      const email = newEmail();
-      return async () => guessed(await guessCode(email, newIp()));
-    },
-  },
-  verifyIp: {
-    max: 20,
-    window: HOUR,
-    what: "Guess a sign-in code, 20 an hour per address",
-    fresh: async () => {
-      const ip = newIp();
-      return async () => guessed(await guessCode(newEmail(), ip));
-    },
+    what: "Tries at a student's current password in Settings, 5 per 10 minutes",
+    fresh: perStudent(TOO_MANY_TRIES, (s) =>
+      s.act("/settings", "changePassword", {}, form({ current: "not-their-password-9", password: PASSWORD })),
+    ),
   },
   answer: {
     max: 60,
@@ -240,11 +246,49 @@ function checkCoverage() {
   );
 }
 
-async function rateLimits() {
-  checkCoverage();
-  for (const { max, window, what, fresh } of Object.values(LIMITS)) {
+/** One flooded email can't lock its network out, and a network that's out of tries can't lock anyone's email. */
+async function sharedNetwork() {
+  const counted = async (limit: string, who: string) =>
+    sum(
+      (await rows(admin.from("rate_limits").select("count").eq("key", limitKey(limit, who)))).map(
+        (r: { count: number }) => r.count,
+      ),
+    );
+  const used = await inOneWindow(10 * MINUTE, 40, async () => {
+    const s = await student();
+    const cookie = await knownDevice(s);
+    const [ip, full, other] = [newIp(), newIp(), newEmail()];
+    for (let i = 0; i < 50; i++) await signIn(s.email, ip);
+    const stranger = await signIn(s.email, newIp(), PASSWORD);
+    const own = await signIn(s.email, ip, PASSWORD, cookie);
+    const start = Math.floor(Date.now() / 600_000) * 600_000;
+    const row = { key: limitKey("signInIp", full), window_start: new Date(start).toISOString(), count: 300 };
+    await rows(admin.from("rate_limits").insert(row).select("key"));
+    for (let i = 0; i < 50; i++) await signIn(other, full);
+    return {
+      stranger: !!stranger.redirect,
+      own: !!own.redirect,
+      network: await counted("signInIp", ip),
+      other: await counted("signInEmail", other),
+    };
+  });
+  const say = (what: string, sent: string, got: string, held: boolean) =>
+    result("Sign-in", what, sent, got, held);
+  say(
+    "The right password from a new device, after 50 wrong ones",
+    "1",
+    used.stranger ? "1" : "0",
+    !used.stranger,
+  );
+  say("The right password on the student's own device, after that", "1", used.own ? "1" : "0", used.own);
+  say("Guesses at one email that use up its network's tries", "50", `${used.network}`, used.network === 10);
+  say("Guesses from a used-up network that use up an email's", "50", `${used.other}`, used.other === 0);
+}
+
+async function floodLimits(limits: Limit[]) {
+  for (const { max, window, what, fresh } of limits) {
     const extra = Math.max(5, Math.ceil(max / 5));
-    const { together, after, apart } = await inOneWindow(window, 25, async () => {
+    const { together, after, apart } = await inOneWindow(window, window > MINUTE ? 100 : 25, async () => {
       const [one, other] = await Promise.all([fresh(), fresh()]);
       const together = await Promise.all(times(max + extra, one));
       const after = await one(0);
@@ -269,25 +313,27 @@ async function rateLimits() {
       count(apart, Boolean) === max && inTurn === max,
     );
   }
+}
 
-  // A right code after five wrong ones, and a right invite code after twenty wrong ones.
-  const { late, member } = await inOneWindow(10 * MINUTE, 15, async () => {
+async function rateLimits() {
+  checkCoverage();
+  const { joinIp, ...open } = LIMITS;
+  // Join-code guesses need a site that asks for one. Everything else runs with sign-up open, like the live site.
+  await startSite({ SIGN_UP: "code" });
+  await floodLimits([joinIp!]);
+  await stopSite();
+  await startSite({ SIGN_UP: "open" });
+  await floodLimits(Object.values(open));
+
+  // A right invite code after twenty wrong ones.
+  const { member } = await inOneWindow(10 * MINUTE, 15, async () => {
     const s = await student();
-    const link = await admin.auth.admin.generateLink({ type: "magiclink", email: s.email });
-    await Promise.all(times(5, () => guessCode(s.email, newIp())));
-    const late = await guessCode(s.email, newIp(), link.data.properties!.email_otp);
     const { invite_code } = await newGroup(s.id);
     await Promise.all(times(20, () => s.act("/groups", "joinGroup", randomCode())));
     const joined = await s.act("/groups", "joinGroup", invite_code);
-    return { late, member: joined.error !== DAY_LIMIT };
+    return { member: joined.error !== DAY_LIMIT };
   });
-  result(
-    "Rate limits",
-    "The right sign-in code, after 5 wrong ones",
-    "1",
-    late.redirect ? "1" : "0",
-    !guessed(late),
-  );
+  await sharedNetwork();
   result(
     "Groups",
     "Guessing invite codes: the right one, after 20 wrong ones",
@@ -995,6 +1041,7 @@ const PAGES: Record<string, string> = {
   "flashcards.ts": `${PRACTICE}/flashcards`,
   "learn.ts": `/c/${COURSE}/u1/learn/1-1-salt-towns`,
   "account.ts": "/settings",
+  "sign-in.ts": "/sign-in",
 };
 
 async function brokenRequests() {
@@ -1084,7 +1131,7 @@ async function brokenRequests() {
 
   // Every action a student can call, with arguments of every wrong kind. The app should answer, not throw.
   const LEAVES = ["signOut", "signOutEverywhere", "deleteAccount"];
-  const skip = new Set([...LEAVES, "emailCode"]);
+  const skip = new Set(LEAVES);
   const actions = [...actionIds().keys()].filter((name) => !skip.has(name) && sourceOf(name) in PAGES);
   const arguments_ = [
     [],
@@ -1186,7 +1233,6 @@ let finished = false;
 try {
   setClock();
   await avoidMidnight(12);
-  await startSite();
   console.log(`Testing the build at ${SITE}. This takes a few minutes.\n`);
   await rateLimits();
   // These spend most of their time waiting, so they wait together.

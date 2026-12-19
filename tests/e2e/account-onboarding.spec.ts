@@ -26,7 +26,7 @@ newcomerTest("every step with only the keyboard, including going back", async ({
   await page.goto("/");
   await expect(page).toHaveURL(/\/onboarding$/);
   await expect(heading(page, "Pick a nickname")).toBeVisible();
-  await expect(page.getByText("This is the only name other students see.")).toBeVisible();
+  await expect(page.getByText("This is the only name other people see.")).toBeVisible();
   await expect(page.getByLabel("Nickname")).toHaveValue("Newcomer T.");
   await expect(page.getByRole("checkbox")).toBeChecked();
   await expectAccessible(page);
@@ -258,6 +258,7 @@ newcomerTest("losing the session or the connection during setup is explained", a
   await expect(page.getByRole("main").getByRole("alert")).toHaveText(
     "That didn't save. Check your connection and try again.",
   );
+  await expect(button(page, "Skip for now")).toBeFocused();
   await page.context().setOffline(false);
   await page.context().clearCookies();
   await button(page, "Skip for now").click();
