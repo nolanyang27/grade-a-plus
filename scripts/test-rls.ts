@@ -337,8 +337,8 @@ try {
   const atOnce = async (send: (i: number) => Promise<string>) =>
     (await Promise.all(Array.from({ length: 8 }, (_, i) => send(i)))).filter((r) => r === "ok").length;
   /** Stands in for waiting out the 20 seconds. */
-  const wait = (table: string) =>
-    sql(`update public.${table} set created_at = now() - interval '21 seconds' where user_id = '${a.id}'`);
+  const wait = (table: string, user = a) =>
+    sql(`update public.${table} set created_at = now() - interval '21 seconds' where user_id = '${user.id}'`);
 
   check("B can ask for a class", (await ask(b, `Latin ${word}`, "Bob's note")) === "ok");
   check("8 requests at once: one gets in", (await atOnce((i) => ask(a, `Greek ${i} ${word}`))) === 1);
@@ -351,9 +351,10 @@ try {
   wait("class_request_votes");
   check("8 more at once: 3 a day is the limit", (await atOnce((i) => ask(a, `More ${i} ${word}`))) === 0);
   check("and it says so", (await ask(a, `Fourth ${word}`)) === "daily_limit");
+  wait("class_request_votes", b);
   check(
     "the database refuses an overlong name",
-    !!(await admin.rpc("request_class", { p_user: b.id, p_name: "x".repeat(81), p_key: "x", p_note: "" }))
+    !!(await admin.rpc("request_class", { p_user: b.id, p_name: "x".repeat(81), p_key: word, p_note: "" }))
       .error,
   );
 

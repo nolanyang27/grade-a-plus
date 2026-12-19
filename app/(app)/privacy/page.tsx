@@ -97,8 +97,8 @@ export default function Privacy() {
       <p>
         <strong>Admins</strong> run the site. Their tools show your nickname, courses, XP, time studied, and
         whether you&apos;re muted, plus the reports, feedback, and class requests you send. Other students
-        can&apos;t see any of those three, or that you asked for a class. Anyone who manages our database can
-        see everything in it, including emails and answers.
+        can&apos;t see any of those three. Anyone who manages our database can see everything in it, including
+        emails and answers.
       </p>
       <p>
         <strong>Supabase</strong> stores our data and handles sign-in. <strong>Vercel</strong> runs the

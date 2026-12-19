@@ -199,3 +199,25 @@ test("admins see the most wanted class and where a problem is, and the student s
     await removeUser(other);
   }
 });
+
+test("deleting an account takes its class requests and problem reports with it", async ({
+  page,
+  student,
+}) => {
+  const word = tag();
+  await page.goto("/courses");
+  await request(page, `Only mine ${word}`);
+  await expect(mine(page, `Only mine ${word}`)).toBeVisible();
+  await admin.rpc("send_feedback", { p_user: student.id, p_message: `Broken ${word}`, p_page: "/courses" });
+  await page.goto("/settings");
+  await page.getByRole("main").getByRole("button", { name: "Delete my account" }).first().click();
+  await page.getByLabel("Type DELETE to confirm").fill("DELETE");
+  await page.getByRole("dialog").getByRole("button", { name: "Delete my account" }).click();
+  await expect(page).toHaveURL(/:\d+\/$/);
+  const left = await Promise.all([
+    admin.from("class_requests").select("id").eq("name_key", `only mine ${word}`),
+    admin.from("class_request_votes").select("name").eq("name", `Only mine ${word}`),
+    admin.from("feedback").select("id").eq("message", `Broken ${word}`),
+  ]);
+  expect(left.map((r) => r.data)).toEqual([[], [], []]);
+});
