@@ -44,8 +44,8 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function Problem({ field, trouble }: { field: string; trouble?: Trouble }) {
   return (
-    <>
-      <p id={`${field}-error`} role="alert" className="text-danger mt-1.5 w-full empty:hidden">
+    <div className="w-full has-[[role=alert]:empty]:hidden">
+      <p id={`${field}-error`} role="alert" className="text-danger mt-1.5">
         {trouble?.error}
       </p>
       {trouble?.retry && (
@@ -60,7 +60,7 @@ function Problem({ field, trouble }: { field: string; trouble?: Trouble }) {
           Try again
         </button>
       )}
-    </>
+    </div>
   );
 }
 

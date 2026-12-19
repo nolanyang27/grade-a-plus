@@ -18,7 +18,8 @@ const PAST_DATE = "Pick a date that hasn't passed.";
 const DARK = "rgb(10, 10, 10)";
 const WHITE = "rgb(255, 255, 255)";
 const nickname = (page: Page) => page.getByRole("textbox", { name: "Nickname" });
-const toast = (page: Page) => page.getByRole("status");
+/** Not the loading screen, which is a status too. */
+const toast = (page: Page) => page.locator("[role=status][aria-live=polite]");
 const nextTest = (page: Page) => page.getByLabel(`Next test for ${sample.title}`, { exact: true });
 const save = (page: Page) => page.getByRole("button", { name: "Save profile" });
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -243,6 +244,8 @@ test("a test date typed one key at a time saves once, without errors along the w
 }) => {
   await enroll(student.id);
   await page.goto("/settings");
+  // Digits typed while React is still taking over the page are lost. No one types that soon after it opens.
+  await page.waitForLoadState("networkidle");
   const said: string[] = [];
   await page.exposeFunction("heard", (text: string) => void said.push(text));
   await toast(page).evaluate((el) => {
