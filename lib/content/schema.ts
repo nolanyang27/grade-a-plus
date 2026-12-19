@@ -23,6 +23,11 @@ export const CourseFile = z.strictObject({
   description: short(200),
   /** The exam's name in exam-dates.yaml. Leave it out and the course shows no exam date. */
   exam: short(80).optional(),
+  /** A square picture under public/content/, such as "apush/icon.webp". Without one, the tile shows the short title. */
+  image: short(200).optional(),
+  /** Where it goes in the list. Lower comes first. */
+  order: z.number().int().default(100),
+  /** Empty means "Coming soon." */
   units: z.array(slug),
   status: Status,
 });

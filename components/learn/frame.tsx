@@ -55,14 +55,14 @@ export function LearnFrame({
     </ul>
   );
   return (
-    <div className="learn mx-auto w-full max-w-[1040px] px-5 pb-16 lg:grid lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-10 lg:pt-10 print:block">
+    <div className="learn wrap pb-24 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14 lg:pt-10 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-20 print:block">
       {/* Only the id and name, because the browser gets whatever is passed here. */}
       <OnThisPage
         sections={sections.map(({ id, label }) => ({ id, label }))}
         minutes={minutes}
         topics={topics}
       />
-      <article className="min-w-0 pt-6 lg:pt-0">{children}</article>
+      <article className="enter min-w-0 pt-6 lg:pt-0">{children}</article>
     </div>
   );
 }

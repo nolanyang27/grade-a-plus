@@ -1,6 +1,7 @@
 import { Check, ChevronRight, Circle } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CourseArt } from "@/components/ui/course-art";
 import { Empty } from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
 import type { User } from "@/lib/auth";
@@ -59,7 +60,7 @@ function Today({
                   <span className={item.done ? "text-muted" : "font-semibold"}>{item.label}</span>
                   {item.detail && !item.done && <span className="text-muted block">{item.detail}</span>}
                 </span>
-                {!item.done && <span className="text-13 text-muted shrink-0">about {item.minutes} min</span>}
+                {!item.done && <span className="text-13 text-muted shrink-0">{item.minutes} min</span>}
               </Link>
             </li>
           ))}
@@ -68,14 +69,13 @@ function Today({
       {minutes === 0 && (
         <p className="text-muted border-t px-5 py-4">
           {!anyCourses ? (
-            "Your plan shows up here once there are courses to study."
+            "Nothing to study yet."
           ) : !hasCourses ? (
             <>
-              Your plan shows up here once you{" "}
               <Link href="/courses" className="link">
-                add a course
-              </Link>
-              .
+                Add a course
+              </Link>{" "}
+              to get started.
             </>
           ) : (
             <>
@@ -110,20 +110,10 @@ function Continue({ place, courses }: { place: User["lastPlace"]; courses: Cours
   );
 }
 
-function MyCourses({
-  courses,
-  state,
-  anyCourses,
-  lastUnit,
-}: {
-  courses: Course[];
-  state: HomeState;
-  anyCourses: boolean;
-  lastUnit?: string;
-}) {
+function MyCourses({ courses, state, lastUnit }: { courses: Course[]; state: HomeState; lastUnit?: string }) {
   const today = pacificToday();
   return (
-    <section id="courses" aria-labelledby="my-courses" className="mt-10 scroll-mt-20">
+    <section id="courses" aria-labelledby="my-courses" className="mt-10 scroll-mt-(--below-header)">
       <h2 id="my-courses" className="text-17">
         My courses
       </h2>
@@ -136,9 +126,7 @@ function MyCourses({
               </Link>
             }
           >
-            {anyCourses
-              ? "No courses yet. Add the ones you're taking."
-              : "No courses yet. They're on the way."}
+            No courses yet.
           </Empty>
         </div>
       ) : (
@@ -152,8 +140,9 @@ function MyCourses({
             const test = state.enrollments.find((e) => e.course === c.id)?.testDate;
             const exam = upcoming(c.exam?.date, today);
             return (
-              <li key={c.id} className="flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
-                <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
+              <li key={c.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4">
+                <CourseArt course={c} className="w-16 shrink-0" />
+                <div className="min-w-0 flex-1 basis-[calc(100%-84px)] sm:basis-0">
                   <Link
                     href={`/c/${c.id}`}
                     className="hover:text-accent flex min-h-11 items-center font-semibold"
@@ -170,10 +159,14 @@ function MyCourses({
                     </Link>
                   )}
                 </div>
-                <div className="flex w-40 items-center gap-3">
-                  <Progress value={percent} label={`${c.title} progress`} />
-                  <span className="num text-13 text-muted">{percent}%</span>
-                </div>
+                {c.units.length ? (
+                  <div className="flex w-40 items-center gap-3">
+                    <Progress value={percent} label={`${c.title} progress`} />
+                    <span className="num text-13 text-muted">{percent}%</span>
+                  </div>
+                ) : (
+                  <p className="text-muted w-40">Coming soon</p>
+                )}
                 <div className="text-13 text-muted ml-auto w-36 text-right">
                   {!test ? (
                     !exam && "No test date"
@@ -212,18 +205,13 @@ export async function Home({ user }: { user: User }) {
   const plan = planToday(state, courses.map(outlineOf), pacificToday(), user.lastPlace?.unit);
   return (
     <div className="page">
-      <h1 id="greeting" tabIndex={-1} className="text-20 outline-none">
+      <h1 id="greeting" tabIndex={-1} className="text-28 outline-none">
         {greeting()}, {user.nickname.split(" ")[0]!.replace(/\.$/, "")}.
       </h1>
       {state.announcement && <Announcement key={state.announcement.id} {...state.announcement} />}
       <Today plan={plan} hasCourses={mine.length > 0} anyCourses={courses.length > 0} />
       <Continue place={user.lastPlace} courses={courses} />
-      <MyCourses
-        courses={mine}
-        state={state}
-        anyCourses={courses.length > 0}
-        lastUnit={user.lastPlace?.unit}
-      />
+      <MyCourses courses={mine} state={state} lastUnit={user.lastPlace?.unit} />
       <section aria-labelledby="week" className="mt-10">
         <h2 id="week" className="text-17">
           This week

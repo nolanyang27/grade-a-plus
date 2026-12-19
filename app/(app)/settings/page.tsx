@@ -15,7 +15,7 @@ export default async function Settings() {
     return c ? [{ id: c.id, title: c.title, testDate: e.testDate }] : [];
   });
   return (
-    <div className="page max-w-2xl">
+    <div className="page max-w-4xl">
       <h1 className="text-28">Settings</h1>
       <SettingsForms
         nickname={user.nickname}

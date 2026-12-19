@@ -33,7 +33,6 @@ export default async function TopicPage({ params }: Props) {
   const base = `/c/${course}/${unitSlug}`;
   const previous = unit.topics[index - 1];
   const next = unit.topics[index + 1];
-  const checked = topic.checks.pass3?.at;
   const notes = topicSections(topic.body);
   const sections = [
     ...notes,
@@ -59,7 +58,6 @@ export default async function TopicPage({ params }: Props) {
         {topic.number} {topic.title}
       </h1>
       {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
-      {topic.status !== "verified" && <p className="mt-4 border-l-2 pl-3 font-semibold">Not yet verified.</p>}
       <p className="text-20 mt-5 max-w-[32em] font-serif">{topic.focus}</p>
       <div data-sections>
         {notes.map((s) => (
@@ -139,17 +137,6 @@ export default async function TopicPage({ params }: Props) {
               </li>
             ))}
           </ol>
-          {checked && (
-            <p className="mt-3">
-              Checked three times. Last checked{" "}
-              {new Date(checked).toLocaleDateString("en-US", {
-                month: "short",
-                year: "numeric",
-                timeZone: "UTC",
-              })}
-              .
-            </p>
-          )}
         </section>
       </div>
       <div className="mt-10 border-t pt-6">

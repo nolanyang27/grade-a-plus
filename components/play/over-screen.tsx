@@ -31,7 +31,7 @@ export function OverScreen({
   const online = useOnline();
   const [title, text] = WHY[why];
   return (
-    <div data-game className="max-w-xl scroll-mt-20">
+    <div data-game className="max-w-xl scroll-mt-(--below-header)">
       <h1 ref={heading} tabIndex={-1} className="text-28 outline-none">
         {why === "offline" && online ? "You're back online" : title}
       </h1>

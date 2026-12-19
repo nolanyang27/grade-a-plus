@@ -108,8 +108,9 @@ export function OnThisPage({
         bar.style.animation = end <= start ? "none" : "";
       }
       // Near the end of the page the footer comes up. The panel gets shorter instead of sliding off the top.
-      const room = root.current!.getBoundingClientRect().bottom - 80;
-      panel.current!.style.maxHeight = room < innerHeight - 112 ? `${room}px` : "";
+      const top = parseFloat(getComputedStyle(panel.current!).top);
+      const room = root.current!.getBoundingClientRect().bottom - top;
+      panel.current!.style.maxHeight = room < innerHeight - top - 32 ? `${room}px` : "";
       if (jump && Math.abs(y - (jump.y ??= y)) > 2) jump = null;
       const margin = parseFloat(getComputedStyle(headings[0]!).scrollMarginTop);
       const starts = headings.map((h) => h.getBoundingClientRect().top + y - margin);
@@ -173,9 +174,9 @@ export function OnThisPage({
     </>
   );
   return (
-    <div ref={root} className="no-print bg-bg sticky top-14 z-10 -mx-5 lg:static lg:mx-0">
+    <div ref={root} className="no-print bg-bg sticky top-(--header) z-10 -mx-(--gutter) lg:static lg:mx-0">
       <details ref={menu} onToggle={fit} className="relative lg:hidden">
-        <summary className="flex h-12 list-none items-center gap-3 px-5 -outline-offset-2 [&::-webkit-details-marker]:hidden">
+        <summary className="flex h-12 list-none items-center gap-3 px-(--gutter) -outline-offset-2 [&::-webkit-details-marker]:hidden">
           <span className="sr-only">On this page:</span>
           <span className="min-w-0 flex-1 truncate font-semibold">{sections[active]?.label}</span>
           <ChevronDown size={18} strokeWidth={1.5} aria-hidden className="[[open]>summary>&]:rotate-180" />
@@ -192,7 +193,7 @@ export function OnThisPage({
       <nav
         ref={panel}
         aria-label="On this page"
-        className="rounded-card bg-surface sticky top-20 hidden max-h-[calc(100dvh-7rem)] flex-col overflow-y-auto border lg:flex"
+        className="rounded-card bg-surface sticky top-(--below-header) hidden max-h-[calc(100dvh-var(--header)-3rem)] flex-col overflow-y-auto border lg:flex"
       >
         <div className="px-5 pt-5 pb-3">
           <p className="text-17 font-semibold">On this page</p>

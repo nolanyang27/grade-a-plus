@@ -79,7 +79,7 @@ test("nothing jumps between pages of the site", async ({ page, student }) => {
     ["course to unit", () => page.getByRole("link", { name: /^Unit 1/ }).click()],
     ["Learn to Practice", () => page.getByRole("link", { name: "Practice", exact: true }).click()],
     ["Practice to a start card", () => page.getByRole("link", { name: "Take the test" }).click()],
-    ["unit to Review", () => page.getByRole("link", { name: "Review", exact: true }).click()],
+    ["unit to Leaderboard", () => page.getByRole("link", { name: "Leaderboard", exact: true }).click()],
   ];
   for (const [name, go] of steps) {
     const from = page.url();

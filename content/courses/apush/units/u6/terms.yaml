@@ -1,0 +1,3456 @@
+- id: pacific-railway-act
+  term: Pacific Railway Act
+  definition: The 1862 law that gave the Union Pacific and Central Pacific government bonds and land for each section
+    of track they finished.
+  whyItMatters: Shows the federal government paying to open the West during an age when it put few limits on business.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Pacific Railway Act (1862)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/pacific-railway-act
+    accessed: '2026-12-19'
+- id: transcontinental-railroad
+  term: Transcontinental railroad
+  definition: The line finished at Promontory, Utah, in 1869 that linked the eastern rail network to California.
+  whyItMatters: Cut a trip of months to about a week and tied western farms, ranches and mines to national markets.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: event
+  sources:
+  - label: National Archives, Pacific Railway Act (1862)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/pacific-railway-act
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: 'Western Economic Expansion: Railroads and Cattle'
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+- id: homestead-act
+  term: Homestead Act
+  definition: The 1862 law that let settlers claim up to 160 acres of public land for a small fee if they lived
+    on it and improved it for five years.
+  whyItMatters: Drew settlers west with the promise of their own farm, though most public land still went to speculators
+    and companies.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Homestead Act (1862)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/homestead-act
+    accessed: '2026-12-19'
+- id: dry-farming
+  term: Dry farming
+  definition: Growing crops in areas with little rain by plowing deep, resting fields and planting drought-resistant
+    grains.
+  whyItMatters: Let settlers farm the western Plains, but left them exposed when long droughts came.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: concept
+  aliases:
+  - dryland farming
+  sources:
+  - label: Encyclopedia of the Great Plains, Dryland Farming
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.ag.027.html
+    accessed: '2026-12-19'
+- id: bonanza-farm
+  term: Bonanza farm
+  definition: A wheat operation of thousands of acres, common in the Red River Valley, run by hired managers with
+    machines and seasonal crews.
+  whyItMatters: Brought factory methods to farming and added to the wheat supply that pushed prices down.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: term
+  sources:
+  - label: Encyclopedia of the Great Plains, Bonanza Farming
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.ag.013.html
+    accessed: '2026-12-19'
+- id: mechanized-farming
+  term: Mechanized farming
+  definition: Using reapers and other machines to harvest more land with fewer workers.
+  whyItMatters: Raised output and lowered food prices, which helped city families and squeezed farmers in debt.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.III.A
+- id: bison-slaughter
+  term: Bison slaughter
+  definition: The mass killing of Plains herds by hide hunters, which peaked in the early 1870s and left only a
+    few hundred animals.
+  whyItMatters: Took away the main food source of Plains nations, forced them to depend on reservation rations,
+    and opened grassland to cattle.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: event
+  aliases:
+  - buffalo slaughter
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: Post–Civil War Westward Migration
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: William T. Hornaday, The Extermination of the American Bison, 1889
+    kind: primary
+    url: https://www.americanyawp.com/reader/17-conquering-the-west/william-t-hornady-on-the-extermination-of-the-american-bison-1889/
+    accessed: '2026-12-19'
+- id: cattle-drives
+  term: Cattle drives
+  definition: Long trips from the 1860s to the 1880s in which cowboys walked Texas herds north to railroad towns
+    in Kansas and nearby states.
+  whyItMatters: Connected Texas ranches to eastern cities until rail lines and fences made the trips unnecessary.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: 'Western Economic Expansion: Railroads and Cattle'
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+- id: barbed-wire
+  term: Barbed wire
+  definition: Cheap fencing, in the version Joseph Glidden patented in 1874, that let people enclose land where
+    there was little wood.
+  whyItMatters: Protected crops and ended open-range grazing, and it set off fights over who could use the land.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: term
+  sources:
+  - label: National Archives, Glidden's Patent Application for Barbed Wire
+    kind: web
+    url: https://www.archives.gov/education/lessons/barbed-wire
+    accessed: '2026-12-19'
+- id: comstock-lode
+  term: Comstock Lode
+  definition: The first major silver strike in the United States, found near Virginia City, Nevada, in 1859.
+  whyItMatters: Showed western mining turning into an industry that ran on outside investors and wage workers.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: event
+  sources:
+  - label: National Park Service, Virginia City Historic District
+    kind: web
+    url: https://www.nps.gov/places/virginia-city-historic-district.htm
+    accessed: '2026-12-19'
+- id: boomtown
+  term: Boomtown
+  definition: A settlement that grew to thousands of people within a few years, usually after a mineral strike,
+    and often emptied just as fast.
+  whyItMatters: Created new markets and mixed communities in the West that depended on a single resource.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: term
+  sources:
+  - label: National Park Service, Virginia City Historic District
+    kind: web
+    url: https://www.nps.gov/places/virginia-city-historic-district.htm
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.II.B
+- id: the-grange
+  term: The Grange
+  definition: A national farmers' organization founded in 1867 that began as a social group and went on to run cooperative
+    stores, elevators and insurance.
+  whyItMatters: Farmers' first large answer to railroads and middlemen. Its members helped win state laws on rates.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: term
+  aliases:
+  - Patrons of Husbandry
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1524–1527
+  - label: Encyclopedia.com, Granger Movement
+    kind: reference
+    url: https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/granger-movement
+    accessed: '2026-12-19'
+- id: granger-laws
+  term: Granger laws
+  definition: State rules of the 1870s, mostly in the Midwest, that limited what railroads and grain elevators could
+    charge.
+  whyItMatters: An early test of whether government could regulate private business. Wabash v. Illinois later weakened
+    them.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: law
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1524–1533
+  - label: Encyclopedia.com, Granger Movement
+    kind: reference
+    url: https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/granger-movement
+    accessed: '2026-12-19'
+- id: munn-v-illinois
+  term: Munn v. Illinois
+  definition: The 1877 Supreme Court ruling that a state could cap grain elevator rates because the public depended
+    on that business.
+  whyItMatters: Backed state regulation until Wabash v. Illinois (1886) took away state power over trips between
+    states.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: case
+  sources:
+  - label: Chief Justice Morrison Waite, opinion of the Court, Munn v. Illinois, 1877
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/94/113
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1533
+- id: farmers-alliance
+  term: Farmers' Alliance
+  definition: The farm movement that began in Texas in the 1870s, spread across the South and Plains, and asked
+    for federal loans on stored crops.
+  whyItMatters: Moved farmers from cooperatives to national politics and led to the Populist Party.
+  topic: 6-2-west-economy
+  mustKnow: true
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1530–1532
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: colored-farmers-alliance
+  term: Colored Farmers' Alliance
+  definition: The organization formed in Texas in 1886 for Black farmers and farm workers, who were barred from
+    the southern white group.
+  whyItMatters: Shows both the reach of farm protest and how racism and class kept poor southerners divided.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: term
+  sources:
+  - label: Encyclopedia.com, Colored Farmers' Alliance
+    kind: reference
+    url: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/colored-farmers-alliance-0
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1531
+- id: subtreasury-plan
+  term: Subtreasury plan
+  definition: The Farmers' Alliance proposal that the federal government store crops in public warehouses and lend
+    farmers money on them until prices rose.
+  whyItMatters: Asked Washington to step directly into the farm economy. When Democrats refused, Alliance members
+    turned to the Populist Party.
+  topic: 6-2-west-economy
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1531–1532
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: homesteaders
+  term: Homesteaders
+  definition: Settlers, including immigrants, single women and formerly enslaved people, who claimed public land
+    and had to farm it for five years to own it.
+  whyItMatters: They came for independence, and their claims increased the pressure on American Indian land.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: term
+  sources:
+  - label: National Park Service, About the Homestead Act
+    kind: web
+    url: https://www.nps.gov/home/learn/historyculture/abouthomesteadactlaw.htm
+    accessed: '2026-12-19'
+  - label: Encyclopedia of the Great Plains, Women Homesteaders
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.gen.040.html
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.II.B
+- id: exodusters
+  term: Exodusters
+  definition: Black southerners who moved to Kansas and other Plains states after Reconstruction, most famously
+    in 1879.
+  whyItMatters: Their move was a protest against violence, lost rights and dead-end farm work in the South.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: term
+  sources:
+  - label: Encyclopedia of the Great Plains, Exodusters
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.afam.018.html
+    accessed: '2026-12-19'
+- id: las-gorras-blancas
+  term: Las Gorras Blancas
+  definition: Masked New Mexico villagers who cut fences at night from 1889 to 1891 to defend shared land.
+  whyItMatters: Shows Mexican Americans resisting the loss of land to ranchers and speculators.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: term
+  aliases:
+  - White Caps
+  sources:
+  - label: Encyclopedia of the Great Plains, Gorras Blancas
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.ha.016.html
+    accessed: '2026-12-19'
+  - label: Las Gorras Blancas, Nuestra Plataforma, Las Vegas Daily Optic (New Mexico), March 12, 1890
+    kind: primary
+    url: https://whobuiltamerica.org/item/nuestra-plataforma-las-gorras-blancas-platform-1
+    accessed: '2026-12-19'
+- id: reservation-system
+  term: Reservation system
+  definition: The federal policy of limiting each American Indian nation to a set area under government agents.
+  whyItMatters: Cleared land for settlers and left Plains nations dependent on rations. Allotment later broke up
+    even that land.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Indian Wars and Federal Peace Policies
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Allotment Era and Resistance in the Native West
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+- id: fort-laramie-treaties
+  term: Fort Laramie treaties
+  definition: Agreements of 1851 and 1868 in which the United States recognized the territory of Plains nations,
+    the second one reserving the Black Hills for the Lakota.
+  whyItMatters: The United States broke the second one after gold was found, which led to war in 1876.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Park Service, Horse Creek Treaty (Fort Laramie, 1851)
+    kind: web
+    url: https://www.nps.gov/articles/000/horse-creek-treaty.htm
+    accessed: '2026-12-19'
+  - label: National Archives, Treaty of Fort Laramie (1868)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/fort-laramie-treaty
+    accessed: '2026-12-19'
+- id: sand-creek-massacre
+  term: Sand Creek Massacre
+  definition: The November 1864 attack in which Colorado volunteers killed about 230 Cheyenne and Arapaho, mostly
+    women, children and elders, camped where officials had told them to stay.
+  whyItMatters: Strong evidence for a pattern of broken US promises to Plains nations.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: event
+  sources:
+  - label: National Park Service, Sand Creek Massacre
+    kind: web
+    url: https://www.nps.gov/sand/learn/historyculture/index.htm
+    accessed: '2026-12-19'
+- id: little-bighorn
+  term: Battle of the Little Bighorn
+  definition: The June 1876 fight in Montana in which Lakota and Cheyenne fighters killed George Custer and more
+    than 200 of his soldiers.
+  whyItMatters: 'A Native victory that backfired: the army sent more troops, and the United States took the Black
+    Hills in 1877.'
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: event
+  aliases:
+  - Greasy Grass
+  - Custer's Last Stand
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Indian Wars and Federal Peace Policies
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: National Archives, Treaty of Fort Laramie (1868)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/fort-laramie-treaty
+    accessed: '2026-12-19'
+- id: sitting-bull
+  term: Sitting Bull
+  definition: The Lakota leader who resisted US expansion in the 1870s, surrendered in 1881, and was killed by Indian
+    police in December 1890.
+  whyItMatters: Officials feared he would use the Ghost Dance to lead resistance. His death came two weeks before
+    Wounded Knee.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: person
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Indian Wars and Federal Peace Policies
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Allotment Era and Resistance in the Native West
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: Encyclopedia of the Great Plains, Ghost Dance
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.rel.023.html
+    accessed: '2026-12-19'
+- id: chief-joseph
+  term: Chief Joseph
+  definition: The Nez Perce leader whose band fled over 1,000 miles toward Canada in 1877 and who later argued for
+    equal treatment under the law.
+  whyItMatters: His people were sent to Indian Territory instead of home, a well-known case of broken US promises.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: person
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Indian Wars and Federal Peace Policies
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: Chief Joseph, An Indian's View of Indian Affairs, North American Review, 1879
+    kind: primary
+    url: https://www.americanyawp.com/reader/17-conquering-the-west/chief-joseph-on-indian-affairs-1877-1879/
+    accessed: '2026-12-19'
+- id: dawes-act
+  term: Dawes Act
+  definition: The 1887 law that divided tribal land into family plots held in trust for 25 years and opened the
+    leftover acres to settlers.
+  whyItMatters: Aimed to end tribal life. Indian land fell from 138 million acres in 1887 to 48 million in 1934.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: law
+  aliases:
+  - Dawes Severalty Act
+  - General Allotment Act
+  sources:
+  - label: National Archives, Dawes Act (1887)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/dawes-act
+    accessed: '2026-12-19'
+  - label: Indian Land Tenure Foundation, Land Tenure History
+    kind: web
+    url: https://iltf.org/land-issues/history/
+    accessed: '2026-12-19'
+- id: carlisle-indian-school
+  term: Carlisle Indian School
+  definition: The first off-reservation boarding school for American Indian children, founded in Pennsylvania in
+    1879 under Richard Henry Pratt.
+  whyItMatters: Used schooling far from home to erase Native identity, the same goal the Dawes Act pursued through
+    land.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Indian Wars and Federal Peace Policies
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+- id: assimilation
+  term: Assimilation
+  definition: The policy of pressuring American Indians to give up tribal land, languages and religions and live
+    like white Americans.
+  whyItMatters: Replaced separation as the main federal goal by the 1880s and linked allotment to boarding schools.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Allotment Era and Resistance in the Native West
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.II.E
+- id: ghost-dance
+  term: Ghost Dance
+  definition: The religious movement that the Paiute prophet Wovoka spread from 1889, which promised that the dead
+    and the bison would return.
+  whyItMatters: Gave hope to people facing hunger and land loss. Frightened officials sent troops, which led to
+    Wounded Knee.
+  topic: 6-3-west-society
+  mustKnow: false
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Allotment Era and Resistance in the Native West
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: Encyclopedia of the Great Plains, Ghost Dance
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.rel.023.html
+    accessed: '2026-12-19'
+- id: wounded-knee
+  term: Wounded Knee
+  definition: The December 29, 1890, killing of at least 150 Lakota men, women and children by US soldiers in South
+    Dakota.
+  whyItMatters: Marked the end of large-scale armed resistance on the Plains.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: The Allotment Era and Resistance in the Native West
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: Encyclopedia of the Great Plains, Ghost Dance
+    kind: reference
+    url: https://plainshumanities.unl.edu/encyclopedia/doc/egp.rel.023.html
+    accessed: '2026-12-19'
+- id: frontier-thesis
+  term: Turner's frontier thesis
+  definition: Historian Frederick Jackson Turner's 1893 argument that free western land had shaped American democracy
+    and individualism.
+  whyItMatters: Shaped how Americans saw the West while leaving out Native nations, Mexican Americans and federal
+    help.
+  topic: 6-3-west-society
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Frederick Jackson Turner, The Significance of the Frontier in American History, 1893
+    kind: primary
+    url: https://www.americanyawp.com/reader/17-conquering-the-west/frederick-jackson-turner-significance-of-the-frontier-in-american-history-1893/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: Rodeos, Wild West Shows, and the Mythic American West
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+- id: new-south
+  term: New South
+  definition: The vision promoted after Reconstruction of a southern economy built on factories, railroads and varied
+    farming instead of slavery and cotton.
+  whyItMatters: Mills and steel did grow, but cotton farming by tenants and the old racial order stayed in place.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.II.D
+- id: henry-grady
+  term: Henry Grady
+  definition: The Atlanta Constitution editor whose 1886 New York speech asked northerners to invest in southern
+    industry.
+  whyItMatters: The best-known booster of southern industry. Ida B. Wells answered that little had changed for Black
+    southerners.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: person
+  sources:
+  - label: Henry Grady, The New South, speech in New York, December 1886
+    kind: primary
+    url: https://www.americanyawp.com/reader/16-capital-and-labor/henry-grady-on-the-new-south-1886/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+  - label: Ida B. Wells, Southern Horrors, 1892
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/14975
+    accessed: '2026-12-19'
+- id: sharecropping
+  term: Sharecropping
+  definition: Farming a landowner's fields, usually with the owner's tools and seed, in return for part of the harvest.
+  whyItMatters: Became a main farm labor system after slavery and kept Black and poor white families in debt.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: New Georgia Encyclopedia, Sharecropping
+    kind: reference
+    url: https://www.georgiaencyclopedia.org/articles/history-archaeology/sharecropping/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+- id: tenant-farming
+  term: Tenant farming
+  definition: Renting farmland for cash or a set part of the harvest, usually while supplying one's own mule or
+    tools.
+  whyItMatters: Gave a family more control than working for shares, but still left it without land. Nearly half
+    of southern farms in 1900 were worked by people who didn't own them.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: New Georgia Encyclopedia, Sharecropping
+    kind: reference
+    url: https://www.georgiaencyclopedia.org/articles/history-archaeology/sharecropping/
+    accessed: '2026-12-19'
+  - label: Historical Statistics of the United States, Colonial Times to 1970, Part 1, Chapter K
+    kind: reference
+    locator: Series K 124 to 128, p. 465
+    url: https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf
+    accessed: '2026-12-19'
+- id: crop-lien
+  term: Crop lien
+  definition: A lender's legal claim on a farmer's future harvest in exchange for seed, food and tools on credit.
+  whyItMatters: Kept farm families in debt from one year to the next, and pushed many of them toward the Farmers'
+    Alliance.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: New Georgia Encyclopedia, Sharecropping
+    kind: reference
+    url: https://www.georgiaencyclopedia.org/articles/history-archaeology/sharecropping/
+    accessed: '2026-12-19'
+  - label: Encyclopedia.com, Colored Farmers' Alliance
+    kind: reference
+    url: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/colored-farmers-alliance-0
+    accessed: '2026-12-19'
+- id: convict-leasing
+  term: Convict leasing
+  definition: The southern practice of renting out state prisoners, most of them Black, to mines, railroads and
+    plantations.
+  whyItMatters: Gave states money and companies forced labor. The 13th Amendment's exception for crime allowed it.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1739
+  - label: National Archives, 13th Amendment (1865)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/13th-amendment
+    accessed: '2026-12-19'
+- id: lynching
+  term: Lynching
+  definition: Murder without any trial, used by white mobs across the South to terrorize Black people.
+  whyItMatters: Reached its height in the 1890s, as Black men were being pushed out of politics. Ida B. Wells led
+    the campaign against it.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+- id: disfranchisement
+  term: Disfranchisement
+  definition: Taking away a group's ability to vote, as southern states did to Black men from 1890 to 1908.
+  whyItMatters: Got around the 15th Amendment without naming race and left Democrats in control of the South.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1735–1737
+- id: poll-tax
+  term: Poll tax
+  definition: A fee a person had to pay before voting.
+  whyItMatters: Kept many poor Black men from voting, and many poor white men too.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: law
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+- id: literacy-test
+  term: Literacy test
+  definition: A reading or interpretation requirement for voters, graded by local officials who could pass or fail
+    anyone they chose.
+  whyItMatters: Let white registrars turn away Black voters while the law itself never mentioned race.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: law
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+  - label: Mississippi Constitution of 1890, section 244, as quoted in Williams v. Mississippi, 1898
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/170/213
+    accessed: '2026-12-19'
+- id: grandfather-clause
+  term: Grandfather clause
+  definition: A rule that excused men from new voting requirements if their father or grandfather could vote in
+    1867, before Black men in the state could.
+  whyItMatters: Brought poor white voters back while keeping Black voters out. The Supreme Court rejected such clauses
+    in 1915.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: law
+  sources:
+  - label: 64 Parishes, Louisiana Constitution of 1898
+    kind: reference
+    url: https://64parishes.org/entry/louisiana-constitution-of-1898
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1736
+- id: williams-v-mississippi
+  term: Williams v. Mississippi
+  definition: The 1898 Supreme Court ruling that let a state's poll tax and literacy test stand because the rules
+    didn't mention race and no unfair use was proved.
+  whyItMatters: Let Mississippi's rules stand as a model for other southern states.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: case
+  sources:
+  - label: Williams v. Mississippi, 1898
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/170/213
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1736
+- id: civil-rights-cases
+  term: Civil Rights Cases
+  definition: The 1883 Supreme Court decision that struck down the 1875 ban on discrimination in hotels, theaters
+    and railroads because the 14th Amendment limits states, not private owners.
+  whyItMatters: Let private businesses turn Black customers away. Victims had to look to the states for help, not
+    Congress.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: case
+  sources:
+  - label: Justice Joseph Bradley, opinion of the Court, Civil Rights Cases, 1883
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/109/3
+    accessed: '2026-12-19'
+  - label: National Archives, Plessy v. Ferguson (1896)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/plessy-v-ferguson
+    accessed: '2026-12-19'
+- id: jim-crow
+  term: Jim Crow
+  definition: State and local laws from the 1880s on that required racial separation in trains, schools and other
+    public places.
+  whyItMatters: Turned custom into law and lasted until the civil rights victories of the 1950s and 1960s.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: law
+  aliases:
+  - Jim Crow laws
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+  - label: National Archives, Plessy v. Ferguson (1896)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/plessy-v-ferguson
+    accessed: '2026-12-19'
+- id: plessy-v-ferguson
+  term: Plessy v. Ferguson
+  definition: The 1896 Supreme Court ruling that upheld separate railroad cars in Louisiana and the idea of "separate
+    but equal."
+  whyItMatters: Gave segregation laws constitutional cover until Brown v. Board of Education (1954).
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: case
+  sources:
+  - label: National Archives, Plessy v. Ferguson (1896)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/plessy-v-ferguson
+    accessed: '2026-12-19'
+  - label: Justice John Marshall Harlan, dissent, Plessy v. Ferguson, 1896
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/163/537
+    accessed: '2026-12-19'
+- id: ida-b-wells
+  term: Ida B. Wells
+  definition: The Black journalist who investigated lynching after three friends were murdered in Memphis and published
+    Southern Horrors in 1892.
+  whyItMatters: Showed that lynching often punished Black success, and urged boycotts and migration in response.
+  topic: 6-4-new-south
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Ida B. Wells, Southern Horrors, 1892
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/14975
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1607–1608
+- id: booker-t-washington
+  term: Booker T. Washington
+  definition: The formerly enslaved educator who led Tuskegee Institute in Alabama and taught that job skills should
+    come before political protest.
+  whyItMatters: A leading Black voice of the 1890s. Younger leaders later said he gave up too much.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1597–1599
+  - label: Booker T. Washington, speech at the Atlanta exposition, 1895
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/2376
+    accessed: '2026-12-19'
+- id: atlanta-compromise
+  term: Atlanta Compromise
+  definition: Booker T. Washington's 1895 speech urging Black southerners to put work and training ahead of protest
+    over social equality.
+  whyItMatters: Sets up the contrast with Ida B. Wells and with later critics who wanted open protest.
+  topic: 6-4-new-south
+  mustKnow: false
+  kind: event
+  sources:
+  - label: Booker T. Washington, speech at the Atlanta exposition, 1895
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/2376
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1597–1599
+- id: bessemer-process
+  term: Bessemer process
+  definition: A fast way of making steel by blowing air through melted iron to burn out carbon and other impurities
+  whyItMatters: It made steel cheap enough for rails and tall buildings, so it tied new technology to railroad growth
+    and big business.
+  topic: 6-5-technology
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Edward W. Byrn, The Progress of Invention in the Nineteenth Century (1900)
+    kind: primary
+    locator: Chapter on iron and steel
+    url: https://www.gutenberg.org/ebooks/41538
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1477–1478
+- id: standard-gauge
+  term: Standard gauge
+  definition: The shared width of 4 feet 8.5 inches between rails that let trains run from one company's track onto
+    another's
+  whyItMatters: Southern companies reset about 13,000 miles of railroad to a matching width in 1886, which helped
+    join the South to a national market.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Railroad gauge
+  sources:
+  - label: 'Gross, The Ties That Bind: Railroad Gauge Standards, Collusion, and Internal Trade in the 19th Century
+      U.S., NBER conference paper'
+    kind: reference
+    locator: Introduction and Section 1
+    url: https://conference.nber.org/conf_papers/f95143/f95143.pdf
+    accessed: 2026-12-19
+- id: standard-time-zones
+  term: Standard time zones
+  definition: The regions with one shared clock time that railroad companies set up across the country in November
+    1883
+  whyItMatters: They replaced dozens of local times and show private companies reorganizing public life. Congress
+    did not make them law until 1918.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Railroad time
+  sources:
+  - label: A Brief History of Standardized Time Zones in the United States, Law Library of Congress
+    kind: reference
+    url: https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/
+    accessed: 2026-12-19
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: telegraph
+  term: Telegraph
+  definition: A system that sent coded messages over wires as electric signals, run after 1866 mostly by Western
+    Union
+  whyItMatters: It let railroads, meatpackers, and markets coordinate over long distances, and it became an early
+    national monopoly.
+  topic: 6-5-technology
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Western Union
+  sources:
+  - label: History of the U.S. Telegraph Industry, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/history-of-the-u-s-telegraph-industry/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1486
+- id: transatlantic-cable
+  term: Transatlantic cable
+  definition: An undersea wire, lasting from 1866 on, that carried messages between North America and Europe without
+    a ship
+  whyItMatters: It tied American merchants and investors to world prices, part of the growth of international communication
+    that supported industry.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Atlantic cable
+  sources:
+  - label: History of the U.S. Telegraph Industry, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/history-of-the-u-s-telegraph-industry/
+    accessed: 2026-12-19
+  - label: Henry M. Field, The Story of the Atlantic Telegraph (1892)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/34765
+    accessed: 2026-12-19
+- id: telephone
+  term: Telephone
+  definition: A device patented in 1876 that carried a speaker's voice over wires, used mostly for local calls through
+    1900
+  whyItMatters: It sped up city business and gave women new jobs as operators, but it did not replace long-distance
+    telegrams in this period.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: History of the U.S. Telegraph Industry, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/history-of-the-u-s-telegraph-industry/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1494
+- id: alexander-graham-bell
+  term: Alexander Graham Bell
+  definition: The inventor who patented a way to send the human voice over a wire in 1876
+  whyItMatters: Western Union turned down the chance to buy his patent. The new industry later became its rival
+    and a large employer of women.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: person
+  sources:
+  - label: History of the U.S. Telegraph Industry, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/history-of-the-u-s-telegraph-industry/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1494
+- id: thomas-edison
+  term: Thomas Edison
+  definition: The inventor who ran the Menlo Park laboratory and built an early commercial system of electric light
+    and power
+  whyItMatters: He turned invention into a planned business with a paid team, and corporate research labs later
+    worked the same way.
+  topic: 6-5-technology
+  mustKnow: true
+  kind: person
+  aliases:
+  - Menlo Park
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: electric-power
+  term: Electric power
+  definition: Energy made in central stations and sent by wire to run lights, trolleys, elevators, and later factory
+    machines
+  whyItMatters: It let cities spread out and build up, and let work go on after dark. It changed cities before it
+    changed most factories.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Electricity
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1639–1640
+- id: petroleum-refining
+  term: Petroleum refining
+  definition: The process of turning crude oil into useful products, above all kerosene for lamps
+  whyItMatters: It replaced scarce whale oil and became the base of John D. Rockefeller's Standard Oil.
+  topic: 6-5-technology
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Kerosene
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1484
+- id: refrigerated-rail-car
+  term: Refrigerated rail car
+  definition: A cooled freight car that kept fresh meat and produce from spoiling on long trips
+  whyItMatters: It let Chicago packers slaughter cattle in one place and sell beef across the country, which undercut
+    local butchers.
+  topic: 6-5-technology
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Refrigerator car
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1483
+  - label: History of the U.S. Telegraph Industry, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/history-of-the-u-s-telegraph-industry/
+    accessed: 2026-12-19
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: mass-production
+  term: Mass production
+  definition: Making large numbers of identical goods with standard parts, special machines, and divided tasks
+  whyItMatters: It cut the cost of each item and pushed firms to find bigger markets, while skilled workers lost
+    control of their work.
+  topic: 6-5-technology
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1496
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: deskilling
+  term: Deskilling
+  definition: The breaking up of a craft into small, simple tasks that workers with little training can do
+  whyItMatters: It let employers pay less and replace workers easily. That loss of control helps explain the growth
+    of unions and strikes.
+  topic: 6-5-technology
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1496
+  - label: John Morrison, machinist, testimony to a U.S. Senate committee, 1883
+    kind: primary
+    locator: Report upon the Relations between Labor and Capital (1885)
+    url: https://gompers.umd.edu/hearings%20machinist.pdf
+    accessed: 2026-12-19
+- id: gilded-age
+  term: Gilded Age
+  definition: The late nineteenth century in America, named for an 1873 novel that mocked a shiny surface over greed
+    and corruption
+  whyItMatters: 'Use it to set the scene: fast industrial growth and huge fortunes next to poverty, low wages, and
+    dishonest politics.'
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Rise of Inequality
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: economies-of-scale
+  term: Economies of scale
+  definition: The savings that come when a firm makes so much that the cost of each item drops
+  whyItMatters: They rewarded the biggest producers, which pushed firms to grow, hunt for new markets, and fight
+    price wars.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: corporation
+  term: Corporation
+  definition: A business owned by shareholders, who can lose only the money they invested if it fails
+  whyItMatters: It let railroads and factories raise far more money than one owner could, which made giant industry
+    possible.
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Limited liability
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: management-revolution
+  term: Management revolution
+  definition: The shift, begun by railroads, to separate top executives, middle managers, and departments that each
+    handle one task
+  whyItMatters: It let one firm run operations across the country, and it created the office jobs of a new middle
+    class.
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1482, 1491
+- id: vertical-integration
+  term: Vertical integration
+  definition: One company's control of every stage of its business, from raw materials to final sale
+  whyItMatters: It cut out middlemen and lowered costs. Swift, Carnegie, and Rockefeller all used it.
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1483, 1486
+- id: horizontal-integration
+  term: Horizontal integration
+  definition: A company's takeover of competing firms that do the same kind of work
+  whyItMatters: It cut down competition in an industry. Standard Oil used it to control most American oil refining
+    by the 1880s.
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1486
+- id: predatory-pricing
+  term: Predatory pricing
+  definition: Selling below cost in one market until rivals there fail, then raising prices again
+  whyItMatters: Only large firms with profits from elsewhere could afford it, so it helped the giants wipe out local
+    competitors.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1484
+- id: pool
+  term: Pool
+  definition: An informal deal in which rival companies agree to divide business or hold up prices
+  whyItMatters: It was an early try at ending price wars. Members could break the deal, so owners moved on to tighter
+    forms of control.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Pooling
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1534
+- id: trust
+  term: Trust
+  definition: A legal arrangement in which stockholders of several firms hand control to one board that runs them
+    together
+  whyItMatters: Standard Oil's lawyers created it in 1882. Anger at it led to state bans and the Sherman Antitrust
+    Act of 1890.
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1486–1487
+  - label: Sherman Anti-Trust Act (1890), National Archives
+    kind: reference
+    locator: Background
+    url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
+    accessed: 2026-12-19
+- id: holding-company
+  term: Holding company
+  definition: A corporation set up to own a controlling share of other companies' stock
+  whyItMatters: New Jersey allowed it in 1889, so owners could keep rivals combined after states outlawed the older
+    arrangement.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1487
+- id: monopoly
+  term: Monopoly
+  definition: Control of nearly all of an industry's output by one seller, who can then set prices
+  whyItMatters: Fear of it drove farmers, workers, and small businesses to demand that government regulate big business.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1485, 1487
+  - label: Henry Demarest Lloyd, Wealth Against Commonwealth (1894)
+    kind: primary
+    locator: Chapter 1
+    url: https://www.gutenberg.org/ebooks/60473
+    accessed: 2026-12-19
+- id: andrew-carnegie
+  term: Andrew Carnegie
+  definition: A Scottish immigrant who led the American steel industry by using new technology and watching costs
+    closely
+  whyItMatters: 'He stands for both sides of the age: cheaper steel and big gifts, but also the crushing of the
+    union at Homestead in 1892.'
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1477–1478, 1482
+- id: john-d-rockefeller
+  term: John D. Rockefeller
+  definition: The Cleveland businessman who built Standard Oil with rail rebates, mergers with squeezed rivals,
+    and control of each stage
+  whyItMatters: His company became the model for combining rivals under one board and the main target of people
+    who opposed monopoly.
+  topic: 6-6-industrial-capitalism
+  mustKnow: true
+  kind: person
+  aliases:
+  - Standard Oil
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1484–1486
+- id: gustavus-swift
+  term: Gustavus Swift
+  definition: The Chicago meatpacker who combined line slaughtering, cooled rail cars, and his own branch houses
+  whyItMatters: He shows vertical integration and a national market at work, and he pushed local butchers out of
+    business.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1483–1484
+- id: j-p-morgan
+  term: J. P. Morgan
+  definition: The New York banker who financed mergers and in 1901 combined steel firms into the first billion-dollar
+    corporation
+  whyItMatters: He shows power moving from people who made goods to people who financed and combined companies.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: person
+  aliases:
+  - John Pierpont Morgan
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1487
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: mass-marketing
+  term: Mass marketing
+  definition: The use of national advertising, brand names, and traveling salesmen to sell the same goods to buyers
+    everywhere
+  whyItMatters: It created steady demand for factories built to run at high volume, and it helped form a national
+    consumer culture.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Advertising
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1489–1491
+- id: foreign-markets
+  term: Search for foreign markets
+  definition: The push by business and government leaders to sell goods and control resources in Latin America,
+    Asia, and the Pacific
+  whyItMatters: Heavy output at home made leaders look abroad, which links industrial growth to overseas expansion
+    from 1898 on.
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.E
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: Patterns of Foreign Interventions
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: 2026-12-19
+- id: real-wages
+  term: Real wages
+  definition: What a worker's pay can actually buy once changes in prices are counted
+  whyItMatters: They rose in this period because prices fell, so many workers lived better even as the gap between
+    rich and poor grew.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.C
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1481
+- id: wealth-gap
+  term: Wealth gap
+  definition: The large difference between what the richest Americans and everyone else owned
+  whyItMatters: In 1890 the top 10 percent held over 70 percent of assets. Anger about it fed unions, third parties,
+    and calls for reform.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Rise of Inequality
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.C
+- id: child-labor
+  term: Child labor
+  definition: Paid work by boys and girls under about 16, common in mills and mines and even more common on farms
+  whyItMatters: Families needed the pay, and machines needed little skill. It grew in this period and became a target
+    of reformers.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.II.B
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1499, 1527–1528
+  - label: Child Labor in the United States, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/child-labor-in-the-united-states/
+    accessed: 2026-12-19
+- id: women-wage-work
+  term: Women's wage work
+  definition: Paid jobs held by over 4 million American women by 1900, mostly in homes, factories, and offices
+  whyItMatters: New machines and offices opened jobs to women, but at low pay, and many male unions kept them out.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1492–1494, 1498
+- id: scientific-management
+  term: Scientific management
+  definition: Frederick Taylor's system in which experts time and direct each step of a job and workers just follow
+    orders
+  whyItMatters: It took the loss of craft control a step further. Firms adopted parts of it around 1900, and workers
+    fought it.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Taylorism
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1496–1497
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: collective-bargaining
+  term: Collective bargaining
+  definition: Talks in which a union speaks for all its members to reach one deal on pay, hours, and conditions
+  whyItMatters: It was the main goal of the AFL. Carnegie Steel ended it at Homestead in 1892 so it could deal with
+    each worker alone.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1478, 1536
+  - label: F. T. F. Lovejoy, secretary of the Carnegie Steel Company, July 1892, quoted in Arthur Burgoyne, Homestead
+      (1893)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42589
+    accessed: 2026-12-19
+- id: great-railroad-strike-1877
+  term: Great Railroad Strike of 1877
+  definition: A walkout over pay cuts that spread along rail lines in many states until militia and federal troops
+    ended it
+  whyItMatters: Workers saw that they needed lasting unions, and owners looked for more political power and government
+    help.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: Introduction
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1523
+- id: knights-of-labor
+  term: Knights of Labor
+  definition: A national union founded in 1869 that took in skilled and unskilled workers, women, and Black members
+  whyItMatters: It hoped to replace the wage system with worker-owned shops. It collapsed after Haymarket linked
+    unions to violence.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1527–1530
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: terence-powderly
+  term: Terence Powderly
+  definition: The leader of the Knights of Labor in the 1880s, who preferred reform and cooperation to strikes
+  whyItMatters: His caution clashed with members, since strikes he disliked brought in many of the union's new recruits.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1528
+  - label: Hours of Work in U.S. History, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/hours-of-work-in-u-s-history/
+    accessed: 2026-12-19
+- id: leonora-barry
+  term: Leonora Barry
+  definition: A widowed factory worker whom the Knights of Labor hired to investigate conditions and organize women
+  whyItMatters: Her reports on fines, low pay, and harassment show women as active members of the labor movement.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1528
+  - label: Leonora Barry, report as the Knights of Labor's investigator of women's work, 1887
+    kind: primary
+    locator: Reprinted by the New Jersey Bureau of Statistics of Labor and Industries (1888)
+    url: https://njwomenshistory.org/learn/topics/leonora-m-barrys-report/
+    accessed: 2026-12-19
+- id: producerism
+  term: Producerism
+  definition: The belief that wealth should go to people who make things, not to bankers, lawyers, and middlemen
+    who live off them
+  whyItMatters: It drew farmers and workers together in the Greenback-Labor Party and shaped who could join the
+    Knights of Labor.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1526–1527
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: Labor Unions in the United States, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/labor-unions-in-the-united-states/
+    accessed: 2026-12-19
+- id: haymarket-square
+  term: Haymarket Square
+  definition: The Chicago site of an 1886 labor rally where a bomb killed police officers and officers fired into
+    the crowd
+  whyItMatters: The public tied unions to anarchism. The Knights of Labor shrank, and the drive for an eight-hour
+    day stalled.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: event
+  aliases:
+  - Haymarket riot
+  - Haymarket affair
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1528–1530
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: american-federation-of-labor
+  term: American Federation of Labor (AFL)
+  definition: A group of skilled workers' trade unions, formed in 1886, that bargained for better pay, hours, and
+    conditions
+  whyItMatters: Its narrow goals and hard-to-replace members helped it outlast the Knights, but it left out most
+    unskilled workers.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: term
+  aliases:
+  - AFL
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1535–1538
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: American Federation of Labor, Samuel Gompers Papers, University of Maryland
+    kind: reference
+    url: https://gompers.umd.edu/AFL.htm
+    accessed: 2026-12-19
+- id: samuel-gompers
+  term: Samuel Gompers
+  definition: The cigar maker who led the AFL for nearly forty years and kept it focused on practical gains
+  whyItMatters: His "pure-and-simple" unionism kept away from political parties and from plans to replace capitalism.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1535–1538
+  - label: Samuel Gompers, quoted in the New York Herald, January 11, 1891
+    kind: primary
+    url: https://gompers.umd.edu/quotes.htm
+    accessed: 2026-12-19
+- id: homestead-strike
+  term: Homestead Strike
+  definition: The 1892 fight at a Carnegie steel mill near Pittsburgh in which workers battled Pinkerton guards
+    and then lost to state militia
+  whyItMatters: It destroyed a strong union of skilled steelworkers and showed that owners would use force to end
+    bargaining.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: event
+  aliases:
+  - Homestead lockout
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1477–1478
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: pullman-strike
+  term: Pullman Strike
+  definition: The 1894 walkout at a railroad car company that grew into a national boycott, ended by a court order
+    and federal troops
+  whyItMatters: It showed that Washington would stop a strike to keep mail and trade moving, whatever a governor
+    wanted.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: event
+  aliases:
+  - Pullman boycott
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: The Strike of 1894, National Park Service
+    kind: reference
+    url: https://www.nps.gov/pull/learn/historyculture/the-strike-of-1894.htm
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1764
+- id: eugene-debs
+  term: Eugene V. Debs
+  definition: The head of the American Railway Union who was jailed for leading the 1894 boycott and later became
+    a socialist
+  whyItMatters: His path shows how the defeat of strikes pushed some labor leaders toward politics and socialism.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: person
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1764
+  - label: The Strike of 1894, National Park Service
+    kind: reference
+    url: https://www.nps.gov/pull/learn/historyculture/the-strike-of-1894.htm
+    accessed: 2026-12-19
+- id: labor-injunction
+  term: Injunction (in labor disputes)
+  definition: A court order telling a union to stop a strike or boycott, with jail for leaders who disobey
+  whyItMatters: Courts gave employers a fast way to break strikes. The Supreme Court upheld its use in In re Debs
+    in 1895.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: law
+  aliases:
+  - In re Debs
+  sources:
+  - label: In re Debs, 158 U.S. 564 (1895), opinion of the Court by Justice David Brewer
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/158/564
+    accessed: 2026-12-19
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: panic-of-1873
+  term: Panic of 1873
+  definition: The crash that began when overbuilt railroads and the bank of Jay Cooke failed, leading to a long
+    depression
+  whyItMatters: Railroads cut pay during the slump, which set off the national strike of 1877.
+  topic: 6-7-labor
+  mustKnow: false
+  kind: event
+  sources:
+  - label: Banking Panics of the Gilded Age, Federal Reserve History
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age
+    accessed: 2026-12-19
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: Introduction
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1523
+- id: panic-of-1893
+  term: Panic of 1893
+  definition: The crash of railroads and banks that led to five or more years of unemployment above 10 percent
+  whyItMatters: Pay cuts led to the Pullman Strike, and hard times fed protests such as Coxey's Army.
+  topic: 6-7-labor
+  mustKnow: true
+  kind: event
+  aliases:
+  - Depression of 1893
+  sources:
+  - label: Banking Panics of the Gilded Age, Federal Reserve History
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age
+    accessed: 2026-12-19
+  - label: The Depression of 1893, EH.net
+    kind: reference
+    url: https://eh.net/encyclopedia/the-depression-of-1893/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1732–1733
+- id: old-immigrants
+  term: Old immigrants
+  definition: People who came mostly from northern and western Europe, above all Ireland, Germany, and Britain,
+    and who made up most arrivals from the 1840s through the 1880s.
+  whyItMatters: They were still the larger group in the 1880s. Some of them later joined the push to keep newer
+    groups out, because they feared losing jobs and pay.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: Department of Homeland Security, Yearbook of Immigration Statistics 2022, Table 2
+    kind: reference
+    locator: Arrivals by last country of residence and decade
+    url: https://ohss.dhs.gov/topics/immigration/yearbook/2022/table2
+    accessed: '2026-12-19'
+- id: new-immigrants
+  term: New immigrants
+  definition: People from southern and eastern Europe, such as Italians, Poles, Slavs, Greeks, and Russian Jews,
+    whose numbers climbed in the 1880s and passed the Irish and Germans in the 1890s.
+  whyItMatters: Most were Catholic, Orthodox, or Jewish, and many were poor and unskilled. They filled factories
+    and mines, and their arrival set off new demands for limits.
+  topic: 6-8-immigration
+  mustKnow: true
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: Department of Homeland Security, Yearbook of Immigration Statistics 2022, Table 2
+    kind: reference
+    locator: Arrivals by last country of residence and decade
+    url: https://ohss.dhs.gov/topics/immigration/yearbook/2022/table2
+    accessed: '2026-12-19'
+- id: push-and-pull-factors
+  term: Push and pull factors
+  definition: The conditions that drive people out of a home country, such as poverty or persecution, and the ones
+    that draw them to a new place, such as jobs.
+  whyItMatters: AP questions ask you to explain migration, not just describe it. Name one of each, and remember
+    that industrial work was the biggest draw to the United States.
+  topic: 6-8-immigration
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.A
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: pogroms
+  term: Pogroms
+  definition: Violent attacks on Jewish communities in the Russian Empire, which spread after the czar was killed
+    in 1881.
+  whyItMatters: They turned religious persecution into a push factor. Jewish arrivals from eastern Europe jumped,
+    and most settled in New York and other big cities.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1517
+  - label: 'Library of Congress, From Haven to Home: A Century of Immigration'
+    kind: reference
+    url: https://www.loc.gov/exhibits/haventohome/haven-century.html
+    accessed: '2026-12-19'
+  - label: Jewish Virtual Library, Escape from the Pogroms (from Judaic Treasures of the Library of Congress)
+    kind: reference
+    url: https://www.jewishvirtuallibrary.org/escape-from-the-pogroms-judaic-treasures
+    accessed: '2026-12-19'
+- id: chain-migration
+  term: Chain migration
+  definition: A pattern in which people who had already settled wrote home, sent money or tickets, and helped relatives
+    and neighbors follow them to the same place.
+  whyItMatters: It explains why whole villages seemed to land on one city block, and why arrivals kept coming even
+    when nobody recruited them.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: return-migration
+  term: Return migration
+  definition: Moving back to the home country after working in America for a few years, often to buy land with the
+    savings.
+  whyItMatters: Perhaps a third of immigrants in this era went home. It shows that many came to earn wages, not
+    to become Americans, which critics held against them.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1512
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: ellis-island
+  term: Ellis Island
+  definition: The federal station in New York Harbor, opened in 1892, where steerage passengers from Europe were
+    inspected before they could enter the country.
+  whyItMatters: It marks the shift from state to federal control of immigration. Officials there enforced the new
+    national rules on who could be turned away.
+  topic: 6-8-immigration
+  mustKnow: true
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1512
+  - label: Statue of Liberty-Ellis Island Foundation, Overview and History
+    kind: reference
+    url: https://www.statueofliberty.org/ellis-island/overview-history/
+    accessed: '2026-12-19'
+- id: padrone
+  term: Padrone
+  definition: A labor boss, usually Italian himself, who found jobs and housing for newly arrived countrymen and
+    took a cut from both the workers and the employers.
+  whyItMatters: 'He shows both sides of relying on your own community: newcomers got work fast in a strange language,
+    and often paid too much for it.'
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: person
+  aliases:
+  - Padroni
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1642
+  - label: Jacob Riis, How the Other Half Lives (1890)
+    kind: primary
+    locator: Chapter V
+    url: https://www.gutenberg.org/ebooks/45502
+    accessed: '2026-12-19'
+- id: chinese-laborers
+  term: Chinese laborers
+  definition: Workers, mostly men from southern China, who mined, built western railroads, farmed, and ran laundries,
+    and who lived mainly on the Pacific Coast.
+  whyItMatters: Employers wanted their labor while many white workers blamed them for low pay. That clash led to
+    the first federal ban aimed at one nationality.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1514
+  - label: U.S. Department of State, Chinese Immigration and the Chinese Exclusion Acts
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/chinese-immigration
+    accessed: '2026-12-19'
+- id: rural-to-urban-migration
+  term: Rural to urban migration
+  definition: The move of Americans off farms and out of small towns into cities, including Black southerners who
+    left the countryside for southern and some northern cities.
+  whyItMatters: Cities grew from inside the country as well as from overseas. It also explains why the new industrial
+    workforce was so mixed.
+  topic: 6-8-immigration
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.A
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: III. Urbanization
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1645
+- id: ethnic-enclave
+  term: Ethnic enclave
+  definition: A city neighborhood where people from the same country or region lived close together, with their
+    own shops, churches, newspapers, and clubs.
+  whyItMatters: Both choice and discrimination built these neighborhoods. They let newcomers keep their culture
+    while learning to live in America.
+  topic: 6-8-immigration
+  mustKnow: true
+  kind: term
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.B
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1643
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: mutual-benefit-society
+  term: Mutual benefit society
+  definition: A club run by immigrants that collected small dues and paid members or their families after an injury,
+    illness, or death.
+  whyItMatters: With no government safety net, immigrants built their own. Chicago's Italians had 66 of these groups
+    by 1903, and Mexican Americans formed mutualistas across the Southwest.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: term
+  aliases:
+  - Mutual aid society
+  - Mutualista
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1642-1643
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: ethnic-parish
+  term: Ethnic parish
+  definition: A separate Catholic congregation for one nationality, such as Poles or Italians, where people worshipped
+    with their own language and customs.
+  whyItMatters: Bishops argued over it. Some wanted Catholics to blend in fast, and others thought separate churches
+    protected the faith, so it is a good example of the fight over assimilation.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1561-1562
+- id: tenement
+  term: Tenement
+  definition: A cheap apartment building, often five or six stories high, that packed twenty or more working-class
+    families into small rooms with little air or light.
+  whyItMatters: It shows the cost of fast city growth. Workers had to live near their jobs, land was expensive,
+    and owners made money by crowding people in.
+  topic: 6-8-immigration
+  mustKnow: true
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1646-1647
+- id: streetcar-suburb
+  term: Streetcar suburb
+  definition: A neighborhood of houses at the edge of a city that grew up along trolley lines, so people with steady,
+    better-paid jobs could ride to work.
+  whyItMatters: Transit split cities by class. Those who could pay the fare moved out, while poorer workers and
+    new immigrants stayed near the factories.
+  topic: 6-8-immigration
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1636-1638
+- id: nativism
+  term: Nativism
+  definition: The belief that people born in a country deserve protection from immigrants, who are seen as a threat
+    to its jobs, religion, or way of life.
+  whyItMatters: It came back in waves. The Know-Nothings fought Irish Catholics in the 1850s, and in this period
+    the targets were Chinese workers, Catholics, and southern and eastern Europeans.
+  topic: 6-9-responses-to-immigration
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1564
+- id: chinese-exclusion-act
+  term: Chinese Exclusion Act
+  definition: An 1882 federal law that stopped Chinese laborers from entering the country for ten years and said
+    Chinese immigrants could not become citizens.
+  whyItMatters: It was the first major law to bar immigrants by race or nationality. Congress kept renewing it,
+    and it stood until 1943.
+  topic: 6-9-responses-to-immigration
+  mustKnow: true
+  kind: law
+  sources:
+  - label: Chinese Exclusion Act (May 6, 1882), National Archives
+    kind: primary
+    locator: Secs. 1 and 14
+    url: https://www.archives.gov/milestone-documents/chinese-exclusion-act
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1516
+- id: page-act
+  term: Page Act
+  definition: An 1875 law that banned bringing in convicts, Asian workers forced to come, and women brought for
+    prostitution.
+  whyItMatters: Officials used it mainly to keep out Chinese women, even wives. That kept Chinese communities mostly
+    male and pointed the way to wider exclusion.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: law
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1516
+  - label: National Park Service, Chinese Women, Immigration, and the First U.S. Exclusion Law
+    kind: reference
+    url: https://www.nps.gov/safr/blogs/chinese-women-immigration-and-the-first-u-s-exclusion-law-the-page-act-of-1875.htm
+    accessed: '2026-12-19'
+- id: dennis-kearney
+  term: Dennis Kearney
+  definition: The leader of California's Workingmen's Party, who told crowds of jobless white workers in the 1870s
+    that the Chinese must go.
+  whyItMatters: He turned anger over a depression into an attack on one group. His movement helped make exclusion
+    a national issue that both parties chased votes on.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: person
+  aliases:
+  - Denis Kearney
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1514
+- id: rock-springs-massacre
+  term: Rock Springs massacre
+  definition: An 1885 attack in Wyoming Territory in which white miners burned the Chinese part of town and killed
+    at least 28 Chinese men.
+  whyItMatters: It came three years after exclusion became law, so closing the gate did not bring safety to Chinese
+    workers already here.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: event
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1514
+- id: wong-kim-ark
+  term: United States v. Wong Kim Ark
+  definition: The 1898 Supreme Court ruling that a man born in San Francisco to Chinese parents was a citizen because
+    of the Fourteenth Amendment.
+  whyItMatters: It limited exclusion. Chinese immigrants still couldn't become citizens, but their children born
+    here were citizens at birth.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: case
+  sources:
+  - label: United States v. Wong Kim Ark, 169 U.S. 649 (1898)
+    kind: primary
+    locator: Opinion of the Court
+    url: https://www.law.cornell.edu/supremecourt/text/169/649
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1516
+- id: american-protective-association
+  term: American Protective Association
+  definition: A Protestant group started in Iowa in 1887 that wanted Catholics kept out of public office and out
+    of teaching jobs in public schools.
+  whyItMatters: It shows that nativism was about religion as well as race and wages. It claimed over two million
+    members at its peak in the 1890s, then faded fast.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: term
+  aliases:
+  - APA
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1564
+  - label: American Protective Association, declaration of principles, printed in The American (Omaha), October
+      12, 1894
+    kind: primary
+    locator: p. 7
+    url: https://nebnewspapers.unl.edu/lccn/2017270212/1894-10-12/ed-1/seq-7/ocr.txt
+    accessed: '2026-12-19'
+- id: immigration-restriction-league
+  term: Immigration Restriction League
+  definition: A small Boston group started by three Harvard graduates in 1894 to lobby for laws that would cut immigration
+    from southern and eastern Europe.
+  whyItMatters: It gave nativism a respectable, expert look. Its main idea, making immigrants pass a reading test,
+    reached the president's desk in 1897.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: term
+  sources:
+  - label: National Endowment for the Humanities, Immigration and the Brahmins
+    kind: reference
+    url: https://www.neh.gov/humanities/2009/mayjune/feature/immigration-and-the-brahmins
+    accessed: '2026-12-19'
+- id: immigrant-literacy-test
+  term: Literacy test for immigrants
+  definition: A plan, passed by Congress in the 1890s and vetoed by Grover Cleveland in 1897, to turn away most
+    adults who couldn't read.
+  whyItMatters: It looked neutral but was meant to cut arrivals from southern and eastern Europe. Don't mix it up
+    with the tests southern states used to stop Black men from voting.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: law
+  sources:
+  - label: Grover Cleveland, Veto Message, March 2, 1897
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/veto-message-31
+    accessed: '2026-12-19'
+  - label: Henry Cabot Lodge, speech in the U.S. Senate, March 16, 1896
+    kind: primary
+    url: https://billofrightsinstitute.org/activities/handout-d-selections-from-henry-cabot-lodges-speech-in-the-senate-march-16-1896/
+    accessed: '2026-12-19'
+  - label: National Endowment for the Humanities, Immigration and the Brahmins
+    kind: reference
+    url: https://www.neh.gov/humanities/2009/mayjune/feature/immigration-and-the-brahmins
+    accessed: '2026-12-19'
+- id: americanization
+  term: Americanization
+  definition: The push to get immigrants to speak English and take on the customs and values of native-born, mostly
+    Protestant, Americans.
+  whyItMatters: The outline wants you to see a two-way process. Immigrants took what was useful, kept what mattered
+    to them, and worked out compromises.
+  topic: 6-9-responses-to-immigration
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Assimilation of immigrants
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.C
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: settlement-house
+  term: Settlement house
+  definition: A home in a poor city neighborhood where educated reformers, many of them women, lived and offered
+    classes, child care, and other help.
+  whyItMatters: It gave immigrants real services and gave college-educated women a public role. It also led reformers
+    to push for new laws on housing and factories.
+  topic: 6-9-responses-to-immigration
+  mustKnow: true
+  kind: term
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.B
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1683-1686
+- id: hull-house
+  term: Hull House
+  definition: The best-known American center of its kind, opened on Chicago's West Side in 1889 by two women in
+    a neighborhood of Italian and eastern European immigrants.
+  whyItMatters: It began with art classes and changed to what neighbors asked for, such as a kindergarten, day care,
+    and a bathhouse. Then its residents studied the area and pushed for laws.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1683-1684
+- id: jane-addams
+  term: Jane Addams
+  definition: The middle-class reformer who started Hull House with Ellen Gates Starr and argued that rich and poor
+    both gained from living as neighbors.
+  whyItMatters: She is the outline's own example of women who took on reform work. Use her as evidence for reform
+    in cities and for women's wider roles.
+  topic: 6-9-responses-to-immigration
+  mustKnow: true
+  kind: person
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.B
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1683-1684
+  - label: Jane Addams, Twenty Years at Hull-House (1910)
+    kind: primary
+    locator: Chapter VI, reprinting her 1892 talk on the need for settlements
+    url: https://www.gutenberg.org/ebooks/1325
+    accessed: '2026-12-19'
+- id: social-darwinism
+  term: Social Darwinism
+  definition: The idea, taken from biology, that people and businesses compete to survive, so the rich have earned
+    their place and the poor should not be helped.
+  whyItMatters: It made huge gaps in wealth look natural and gave people a reason to reject relief, unions, and
+    regulation. Critics said it only excused the worst of industry.
+  topic: 6-9-responses-to-immigration
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.A
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: III. The Rise of Inequality
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1555
+- id: william-graham-sumner
+  term: William Graham Sumner
+  definition: The Yale professor who argued in What Social Classes Owe to Each Other (1883) that reform forces hard-working
+    people to pay for others.
+  whyItMatters: He was the best-known American champion of Social Darwinism. Pair him with critic Lester Frank Ward,
+    who said people progress by protecting the weak.
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  kind: person
+  sources:
+  - label: William Graham Sumner, What Social Classes Owe to Each Other (1883)
+    kind: primary
+    locator: Chapter IX
+    url: https://www.gutenberg.org/ebooks/18603
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1555
+- id: white-collar-work
+  term: White-collar work
+  definition: Jobs done at a desk or counter for a salary, such as managing, selling, bookkeeping, and typing, instead
+    of with tools or machines.
+  whyItMatters: These jobs built a middle class that lived on pay from big companies, not from owning a farm or
+    shop.
+  topic: 6-10-middle-class
+  mustKnow: true
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1490-1491
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.E
+- id: middle-managers
+  term: Middle managers
+  definition: Salaried employees who ran departments and passed orders and reports between a company's top executives
+    and its workers.
+  whyItMatters: Railroads and national companies were too big for one owner to watch. The people hired to run them
+    became the core of the new middle class.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1491
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: II. The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.E
+- id: women-clerical-workers
+  term: Women clerical workers
+  definition: Typists, stenographers, and other female office staff, mostly young, single, and white, who took over
+    routine paperwork at large firms.
+  whyItMatters: They show both gain and limit. The work was cleaner and better paid than factory work, but it rarely
+    led to promotion.
+  topic: 6-10-middle-class
+  mustKnow: true
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1492-1494
+  - label: U.S. Department of Labor, Women's Bureau, Women's Occupations Through Seven Decades (1947)
+    kind: reference
+    locator: Bulletin 218, pp. 75-76
+    url: https://fraser.stlouisfed.org/files/text/publications/women/b0218_dolwb_1947.txt
+    accessed: '2026-12-19'
+- id: department-store
+  term: Department store
+  definition: A huge city shop that sold clothes, furniture, and housewares under one roof, with window displays,
+    credit, and services aimed at middle-class women.
+  whyItMatters: It turned shopping into a pastime and gave women a respectable place downtown, while the clerks
+    behind the counter earned very little.
+  topic: 6-10-middle-class
+  mustKnow: true
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1489-1490
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1576
+- id: mail-order-catalog
+  term: Mail-order catalog
+  definition: A thick book of goods from companies such as Montgomery Ward and Sears that let families pick items
+    at home and have them shipped.
+  whyItMatters: It brought farm families into the same national market as city shoppers.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1490
+- id: conspicuous-consumption
+  term: Conspicuous consumption
+  definition: Spending money on things meant to be seen, in order to show wealth and standing. Thorstein Veblen
+    named it in 1899.
+  whyItMatters: It explains how buying became a way to show class. The very rich did it on a grand scale, and middle-class
+    families did it on a small one.
+  topic: 6-10-middle-class
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Thorstein Veblen, The Theory of the Leisure Class (1899)
+    kind: primary
+    locator: Chapter 4
+    url: https://www.gutenberg.org/ebooks/833
+    accessed: '2026-12-19'
+- id: commercial-leisure
+  term: Commercial leisure
+  definition: Free-time fun that businesses sold by the ticket, such as shows, ball games, and rides.
+  whyItMatters: It grew with city wages and transit, and it helped build a shared consumer culture.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.E
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1575-1583
+- id: vaudeville
+  term: Vaudeville
+  definition: Live theater made up of many short acts, such as songs, comedy, magic, and juggling, at its height
+    from about 1880 on.
+  whyItMatters: Owners dropped the rowdy saloon style to win families, so it reached across class lines. Its jokes
+    also spread insulting stereotypes of Black people and immigrants.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: term
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: V. Gender, Religion, and Culture
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1649
+- id: professional-baseball
+  term: Professional baseball
+  definition: A paid team sport run as a business, with stadiums and ticket-buying fans, that took shape when the
+    National League began in 1876.
+  whyItMatters: It shows leisure turning from something people played into something they watched. Black players
+    were pushed out and formed their own teams.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1581-1584
+- id: amusement-parks
+  term: Amusement parks
+  definition: Places with rides, shows, and crowds, such as the ones built at Coney Island from 1895, that city
+    people could visit for a day.
+  whyItMatters: They gave young working people a cheap day out, away from parents and bosses, and tested middle-class
+    ideas about proper behavior.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1649-1650
+  - label: PBS American Experience, Coney Island
+    kind: reference
+    url: https://www.pbs.org/wgbh/amex/coney/sfeature/history.html
+    accessed: '2026-12-19'
+- id: muscular-christianity
+  term: Muscular Christianity
+  definition: A movement, spread by the YMCA, that joined faith with sports and gyms to make men strong in body
+    and character.
+  whyItMatters: It grew from a fear that desk jobs were making middle-class men weak. The same worry later fed support
+    for war and empire.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1580
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: V. Gender, Religion, and Culture
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: land-grant-colleges
+  term: Land-grant colleges
+  definition: State schools funded by federal land under the Morrill Act of 1862 and set up to teach farming, engineering,
+    and other practical subjects.
+  whyItMatters: They opened higher education to more people and trained experts that industry needed. A second act
+    in 1890 led to more Black colleges.
+  topic: 6-10-middle-class
+  mustKnow: true
+  kind: law
+  aliases:
+  - Morrill Act
+  sources:
+  - label: Morrill Act (July 2, 1862), National Archives
+    kind: reference
+    locator: Background
+    url: https://www.archives.gov/milestone-documents/morrill-act
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: V. Gender, Religion, and Culture
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.E
+- id: womens-colleges
+  term: Women's colleges
+  definition: Schools such as Vassar, Smith, and Wellesley that gave female students a course of study like the
+    one at top men's schools.
+  whyItMatters: Their graduates had training but few careers open to them. Many went into teaching, settlement houses,
+    and reform.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1599-1601
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.B
+- id: gospel-of-wealth
+  term: Gospel of Wealth
+  definition: Andrew Carnegie's 1889 argument that the rich earned their fortunes but must use the extra for the
+    public good during their lives.
+  whyItMatters: It defended inequality and asked for giving at the same time. Compare it with Social Darwinists,
+    who said nobody owed the poor anything.
+  topic: 6-10-middle-class
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Andrew Carnegie, Wealth, North American Review (June 1889)
+    kind: primary
+    url: https://www.swarthmore.edu/SocSci/rbannis1/AIH19th/Carnegie.html
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.B
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1488
+- id: philanthropy
+  term: Philanthropy
+  definition: Large private giving for public purposes, such as libraries, universities, museums, and concert halls.
+  whyItMatters: It improved schooling and city life. It also let a few rich people decide what the public needed.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.B
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1655-1656
+- id: columbian-exposition
+  term: World's Columbian Exposition
+  definition: The giant 1893 fair in Chicago that showed off American industry, science, and art to millions of
+    visitors.
+  whyItMatters: It presented the United States as a modern power, with the first Ferris wheel on its midway, just
+    as a deep depression was starting.
+  topic: 6-10-middle-class
+  mustKnow: false
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: VI. Conclusion
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: V. The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+- id: social-gospel
+  term: Social Gospel
+  definition: A Protestant reform movement which taught that Christians must fix poverty and unfair working conditions,
+    not only save individual souls.
+  whyItMatters: It turned churches toward labor and city problems and gave a religious answer to the idea that poverty
+    was the poor person's own fault. The outline names its advocates among the critics of the industrial order.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.C
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1565-1566
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Gender, Religion, and Culture
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+- id: henry-george
+  term: Henry George
+  definition: The author of Progress and Poverty (1879), who wanted to replace other taxes with one "single tax"
+    on the value of land.
+  whyItMatters: He asked why poverty grew alongside new wealth and blamed rising land values. His answer left private
+    business alone, so he was a critic of inequality without being a socialist.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: person
+  aliases:
+  - single tax
+  - Progress and Poverty
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1523-1524
+  - label: Henry George, Progress and Poverty (1879)
+    kind: primary
+    locator: chapter on taxing land values
+    url: https://www.gutenberg.org/ebooks/55308
+    accessed: '2026-12-19'
+- id: edward-bellamy
+  term: Edward Bellamy
+  definition: The novelist whose Looking Backward (1888) imagined Boston in the year 2000, after the nation had
+    peacefully taken over all industry.
+  whyItMatters: The outline's utopians are people like him. Instead of breaking up big business, he pictured the
+    public owning it, and some of his readers joined the Populists.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: person
+  aliases:
+  - Looking Backward
+  sources:
+  - label: Edward Bellamy, Looking Backward (1888)
+    kind: primary
+    locator: Chapter 5
+    url: https://www.gutenberg.org/ebooks/624
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.C
+- id: socialism
+  term: Socialism
+  definition: The belief that workers or the public, not private owners, should own factories, railroads and other
+    means of production.
+  whyItMatters: It was the most complete rejection of industrial capitalism in this period. It is different from
+    regulation, which leaves private owners in charge but limits what they can do.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: American Radicalism
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.C
+- id: socialist-labor-party
+  term: Socialist Labor Party
+  definition: A small Marxist political party, started by workers in the 1870s, that wanted to end private ownership
+    of industry.
+  whyItMatters: It shows that radical ideas had an organized party in the Gilded Age, well before the larger Socialist
+    Party of America formed in 1901.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: other
+  aliases:
+  - SLP
+  sources:
+  - label: New York University, Tamiment Library, Socialist Labor Party records
+    kind: reference
+    locator: historical note
+    url: https://findingaids.library.nyu.edu/tamwag/pe_028/all
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: American Radicalism
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: wctu
+  term: Woman's Christian Temperance Union (WCTU)
+  definition: The national women's organization founded in 1874 to fight alcohol, which grew to work on prisons,
+    kindergartens and the vote.
+  whyItMatters: It drew more women into public reform than any other group of its time, because it presented politics
+    as a way to protect the home.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: other
+  aliases:
+  - WCTU
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1603-1604
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.B
+- id: frances-willard
+  term: Frances Willard
+  definition: The leader of the national temperance movement from 1879, who used the slogan "Home Protection" to
+    argue that women needed the ballot.
+  whyItMatters: She linked a traditional idea, women as guardians of the home, to new demands such as suffrage,
+    an eight-hour day and an end to child labor.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: person
+  aliases:
+  - Home Protection
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1603-1604, 1613-1615
+  - label: Frances Willard, Home Protection Manual (1879)
+    kind: primary
+    url: https://archive.org/details/homeprotectionma00will
+    accessed: '2026-12-19'
+- id: nawsa
+  term: National American Woman Suffrage Association (NAWSA)
+  definition: The group created in 1890 when two rival women's voting rights organizations joined together.
+  whyItMatters: It ended a split that went back to the 1869 fight over the Fifteenth Amendment. It then worked for
+    the vote mostly state by state, and won first in the West.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: other
+  aliases:
+  - NAWSA
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1610
+  - label: National Archives, Woman Suffrage and the 19th Amendment
+    kind: reference
+    url: https://www.archives.gov/education/lessons/woman-suffrage
+    accessed: '2026-12-19'
+- id: elizabeth-cady-stanton
+  term: Elizabeth Cady Stanton
+  definition: The organizer of the 1848 Seneca Falls convention who became the first president of the united national
+    suffrage association in 1890.
+  whyItMatters: In her 1892 address "Solitude of Self" she defended the vote as an individual right, not a tool
+    for protecting homes. That makes her a useful contrast with Willard.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: person
+  aliases:
+  - Solitude of Self
+  sources:
+  - label: National Archives, Woman Suffrage and the 19th Amendment
+    kind: reference
+    url: https://www.archives.gov/education/lessons/woman-suffrage
+    accessed: '2026-12-19'
+  - label: Elizabeth Cady Stanton, "Solitude of Self" (1892)
+    kind: primary
+    url: https://www.nps.gov/wori/learn/historyculture/solitude-of-self.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1592
+- id: susan-b-anthony
+  term: Susan B. Anthony
+  definition: The suffrage leader who was arrested for voting in Rochester, New York, in 1872 and later led the
+    national suffrage association from 1892 to 1900.
+  whyItMatters: Her arrest tested the claim that the Constitution already let women citizens vote. The Supreme Court
+    rejected that claim in 1875, so suffragists needed new laws or a new amendment.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: person
+  sources:
+  - label: National Park Service, Susan B. Anthony
+    kind: reference
+    url: https://www.nps.gov/people/susan-b-anthony.htm
+    accessed: '2026-12-19'
+  - label: Minor v. Happersett, 88 U.S. 162 (1875)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/88/162
+    accessed: '2026-12-19'
+- id: comstock-act
+  term: Comstock Act
+  definition: The 1873 federal law that made it a crime to mail "obscene" material, including information about
+    birth control.
+  whyItMatters: It shows that some reform meant using federal power to enforce moral standards. It limited what
+    women could legally learn about their own bodies, though an illegal trade continued.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: law
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1595
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Gender, Religion, and Culture
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+- id: maternalism
+  term: Maternalism
+  definition: The argument that women should shape public life because of their special role as mothers.
+  whyItMatters: It let women enter politics without openly challenging ideas about gender. It was a step between
+    domesticity, which kept women at home, and demands for full equality.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1602
+- id: national-association-of-colored-women
+  term: National Association of Colored Women (NACW)
+  definition: The national union of Black women's clubs formed in 1896, with Mary Church Terrell as its first president.
+  whyItMatters: Black women were largely shut out of white women's groups, so they built their own. Local clubs
+    ran kindergartens, trained nurses and opened homes for the elderly as lynching and disfranchisement spread.
+  topic: 6-11-reform
+  mustKnow: true
+  kind: other
+  aliases:
+  - NACW
+  - Lifting as we climb
+  sources:
+  - label: National Park Service, Black Women's Club Movement
+    kind: reference
+    url: https://www.nps.gov/articles/000/black-women-s-club-movement.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1607
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.C
+  - label: Mary Church Terrell, "The Progress of Colored Women" (1898)
+    kind: primary
+    url: https://teachinglegalhistory.unl.edu/s/oer/item/2336
+    accessed: '2026-12-19'
+- id: jacob-riis
+  term: Jacob Riis
+  definition: The Danish-born journalist and photographer who exposed New York slum life in How the Other Half Lives
+    (1890).
+  whyItMatters: His flash photographs made better-off readers look at crowded housing they had ignored, and helped
+    build support for city reform.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: person
+  aliases:
+  - How the Other Half Lives
+  sources:
+  - label: Jacob Riis, How the Other Half Lives (1890)
+    kind: primary
+    locator: Introduction
+    url: https://www.gutenberg.org/ebooks/45502
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1674
+- id: realism
+  term: Realism
+  definition: A movement in literature and art that showed ordinary life accurately, including its hardships, instead
+    of making it look ideal.
+  whyItMatters: Writers such as William Dean Howells, Hamlin Garland and Stephen Crane gave readers evidence of
+    farm debt and city poverty. That makes art part of the period's social criticism.
+  topic: 6-11-reform
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1568-1569
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.C
+- id: laissez-faire
+  term: Laissez-faire
+  definition: The belief that the economy works best when the government leaves businesses and markets alone.
+  whyItMatters: Defenders said free competition would bring growth in the long run, so they opposed federal help
+    even in a depression. In practice, the government still gave business tariffs and land grants.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: concept
+  aliases:
+  - hands-off government
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.II.A
+  - label: William Graham Sumner, What Social Classes Owe to Each Other (1883)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/18603
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Rise of Inequality
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: wabash-v-illinois
+  term: Wabash v. Illinois
+  definition: The Supreme Court decision that states couldn't set railroad rates for trips crossing state lines.
+  whyItMatters: It undercut the Granger laws that farmers had won in the states. That pushed the fight to Congress,
+    which passed a federal railroad law the next year.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: case
+  sources:
+  - label: Wabash, St. Louis & Pacific Railway Co. v. Illinois, 118 U.S. 557 (1886)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/118/557
+    accessed: '2026-12-19'
+  - label: National Archives, Interstate Commerce Act (1887)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/interstate-commerce-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1533
+- id: interstate-commerce-act
+  term: Interstate Commerce Act
+  definition: The first federal law to regulate a private industry. It required "reasonable and just" railroad rates
+    and created a five-member commission, the ICC.
+  whyItMatters: It set a new rule that Congress could oversee private business. It was weak at first, because courts
+    usually sided with the railroads, but later agencies were modeled on it.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: law
+  aliases:
+  - Interstate Commerce Commission
+  - ICC
+  sources:
+  - label: National Archives, Interstate Commerce Act (1887)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/interstate-commerce-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1533-1534
+- id: sherman-antitrust-act
+  term: Sherman Antitrust Act
+  definition: The first federal law against business combinations "in restraint of trade."
+  whyItMatters: It answered public anger at trusts but didn't define its main terms. Courts read it narrowly in
+    the 1890s, so it did little to stop big mergers at first.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Sherman Anti-Trust Act (1890)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1726
+- id: united-states-v-e-c-knight
+  term: United States v. E. C. Knight Co.
+  definition: The Supreme Court ruling that let a sugar monopoly stand because making goods is not the same as interstate
+    trade.
+  whyItMatters: It shows how judges limited federal power over business. After it, the government could rarely use
+    the 1890 antitrust law against manufacturers.
+  topic: 6-12-role-of-government
+  mustKnow: false
+  kind: case
+  aliases:
+  - Sugar Trust case
+  sources:
+  - label: United States v. E. C. Knight Co., 156 U.S. 1 (1895), majority opinion
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/156/1
+    accessed: '2026-12-19'
+  - label: National Archives, Sherman Anti-Trust Act (1890)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
+    accessed: '2026-12-19'
+- id: protective-tariff
+  term: Protective tariff
+  definition: A tax on imports set high enough to make foreign goods cost more than American ones.
+  whyItMatters: It was one of the main fights between the parties. Republicans said it protected industry and wages.
+    Most Democrats and many farmers said it raised prices and helped trusts.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Grover Cleveland, Third Annual Message to Congress (1887)
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/third-annual-message-first-term
+    accessed: '2026-12-19'
+  - label: Republican Party Platform of 1888
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1888
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1712
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.A
+- id: mckinley-tariff
+  term: McKinley Tariff
+  definition: The Republican law that raised import taxes to some of the highest levels yet and let the president
+    make trade deals with other countries.
+  whyItMatters: Voters blamed it for higher prices and Republicans lost the House that fall. It also shows the government
+    protecting the home market while looking for buyers abroad.
+  topic: 6-12-role-of-government
+  mustKnow: false
+  kind: law
+  sources:
+  - label: U.S. House of Representatives, History, Art & Archives, The McKinley Tariff of 1890
+    kind: reference
+    url: https://history.house.gov/Historical-Highlights/1851-1900/The-McKinley-Tariff-of-1890/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1727-1728
+- id: federal-land-grants
+  term: Federal land grants to railroads
+  definition: Public land that Congress gave companies to pay for building lines across the West, about 175 million
+    acres in all.
+  whyItMatters: This is the clearest sign that the government wasn't really hands-off. The outline says subsidies
+    for transportation and communication opened new markets.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: term
+  aliases:
+  - railroad subsidies
+  sources:
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: 'Western Economic Expansion: Railroads and Cattle'
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: National Archives, Pacific Railway Act (1862)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/pacific-railway-act
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.A
+- id: texas-seed-bill-veto
+  term: Texas Seed Bill veto
+  definition: Grover Cleveland's refusal to let Congress spend $10,000 on seed grain for farmers ruined by drought.
+  whyItMatters: It is the standard example of limited government in action. Cleveland wrote that though the people
+    support the government, the government should not support the people.
+  topic: 6-12-role-of-government
+  mustKnow: false
+  kind: event
+  sources:
+  - label: Grover Cleveland, Veto of the Texas Seed Bill (1887)
+    kind: primary
+    url: https://en.wikisource.org/wiki/Cleveland%27s_Veto_of_the_Texas_Seed_Bill
+    accessed: '2026-12-19'
+- id: coxeys-army
+  term: Coxey's Army
+  definition: A march on Washington by unemployed men, led by an Ohio businessman, to ask Congress for paid public
+    works jobs.
+  whyItMatters: It turned the depression of 1893 into a demand for federal action. Its leader was arrested at the
+    Capitol, but paying the jobless to build public works became policy in the New Deal.
+  topic: 6-12-role-of-government
+  mustKnow: true
+  kind: event
+  aliases:
+  - Jacob Coxey
+  sources:
+  - label: 'U.S. House of Representatives, History, Art & Archives, Jacob Coxey: Guerrilla Lobbyist'
+    kind: reference
+    url: https://history.house.gov/Blog/2014/May/5-01-coxey/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1733-1734
+- id: pollock-v-farmers-loan
+  term: Pollock v. Farmers' Loan & Trust Co.
+  definition: The Supreme Court decision that struck down the federal income tax passed in 1894.
+  whyItMatters: It blocked a main demand of the Populists and showed the courts limiting reform. A federal income
+    tax then needed a constitutional amendment.
+  topic: 6-12-role-of-government
+  mustKnow: false
+  kind: case
+  sources:
+  - label: Pollock v. Farmers' Loan & Trust Co., 158 U.S. 601 (1895)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/158/601
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1746
+- id: reciprocity
+  term: Reciprocity
+  definition: A trade agreement in which two countries lower taxes on some of each other's goods.
+  whyItMatters: Republicans paired it with high tariffs to find foreign buyers for farm and factory surpluses, especially
+    in Latin America. It connects domestic policy to the search for markets abroad.
+  topic: 6-12-role-of-government
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Republican Party Platform of 1896
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
+    accessed: '2026-12-19'
+  - label: U.S. House of Representatives, History, Art & Archives, The McKinley Tariff of 1890
+    kind: reference
+    url: https://history.house.gov/Historical-Highlights/1851-1900/The-McKinley-Tariff-of-1890/
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, James G. Blaine and Pan Americanism
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/blaine
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.E
+- id: alfred-thayer-mahan
+  term: Alfred Thayer Mahan
+  definition: The naval officer whose The Influence of Sea Power upon History (1890) said a nation needs merchant
+    ships, a strong navy and overseas bases.
+  whyItMatters: He argued that American industry would soon make more than Americans could buy. His ideas gave policymakers
+    a plan for reaching markets in Asia and Latin America.
+  topic: 6-12-role-of-government
+  mustKnow: false
+  kind: person
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Mahan's The Influence of Sea Power upon History
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/mahan
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.E
+- id: waving-the-bloody-shirt
+  term: Waving the bloody shirt
+  definition: Reminding voters of the Civil War dead to win elections, as Republicans did when they called Democrats
+    the party of rebellion.
+  whyItMatters: It kept old loyalties strong and let parties avoid newer economic questions. The outline says parties
+    appealed to lingering divisions from the Civil War.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: term
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.A
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1712
+  - label: Republican Party Platform of 1876
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1876
+    accessed: '2026-12-19'
+- id: lodge-bill
+  term: Lodge Bill
+  definition: A failed plan for federal oversight of congressional elections, meant to protect Black men's votes
+    in the South.
+  whyItMatters: It passed the House and died in the Senate. Its defeat showed that the national government was giving
+    up on protecting Black voters, just as southern states moved to disfranchise them.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: law
+  aliases:
+  - Federal Elections Bill
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1727
+- id: political-machine
+  term: Political machine
+  definition: A party organization that held power in a city by trading jobs, favors and services for votes.
+  whyItMatters: Machines gave immigrants and the poor help that city governments didn't. That support let them survive
+    even when their leaders took bribes and kickbacks.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.D
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1659-1661
+- id: tammany-hall
+  term: Tammany Hall
+  definition: The Democratic organization that ran much of New York City politics in the late 1800s.
+  whyItMatters: It is the best-known example of boss rule. It found jobs and emergency aid for Irish and other immigrant
+    voters, while insiders profited from city contracts.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1659-1660
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+- id: boss-tweed
+  term: Boss Tweed
+  definition: William M. Tweed, the New York City leader whose power collapsed in 1871 over wildly overpriced courthouse
+    contracts.
+  whyItMatters: He became the symbol of city corruption. Machine politics survived him, though its corruption became
+    harder to see.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: person
+  aliases:
+  - William M. Tweed
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1660
+- id: spoils-system
+  term: Spoils system
+  definition: The practice of giving government jobs to people who worked for the winning party.
+  whyItMatters: It tied officeholders to party bosses, who expected work and money in return. The fight over these
+    jobs split the Republicans and led to civil service reform.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: concept
+  aliases:
+  - patronage
+  sources:
+  - label: George William Curtis, "The Spoils System and the Progress of Civil Service Reform" (1881)
+    kind: primary
+    locator: American Eloquence, vol. 4
+    url: https://www.gutenberg.org/ebooks/15394
+    accessed: '2026-12-19'
+  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
+    kind: reference
+    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1723
+- id: stalwarts-and-half-breeds
+  term: Stalwarts and Half-Breeds
+  definition: Two rival Republican factions around 1880, led by Roscoe Conkling and James G. Blaine, that fought
+    over who controlled federal jobs.
+  whyItMatters: Their rivalry gave the party a compromise candidate, James Garfield, in 1880. Stalwarts defended
+    patronage, while Half-Breeds were more open to civil service reform.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: other
+  sources:
+  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
+    kind: reference
+    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
+    accessed: '2026-12-19'
+- id: garfields-assassination
+  term: Garfield's assassination
+  definition: The killing of a president by Charles Guiteau, who believed he was owed a government job.
+  whyItMatters: Reformers blamed the fight over patronage. Public anger helped Congress pass civil service reform
+    in 1883.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: event
+  sources:
+  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
+    kind: reference
+    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1723
+- id: pendleton-act
+  term: Pendleton Act
+  definition: The law that created the Civil Service Commission and filled some federal jobs by competitive exam.
+  whyItMatters: It was the first big step away from the spoils system. It covered only about a tenth of federal
+    jobs at first, so patronage shrank slowly.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Pendleton Act (1883)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/pendleton-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1723
+- id: mugwumps
+  term: Mugwumps
+  definition: Reform-minded Republicans who refused to back James G. Blaine in 1884 and voted for Grover Cleveland
+    instead.
+  whyItMatters: They cared more about honest, limited government than about party. In elections as close as these,
+    a small group of voters could decide the winner.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1724
+- id: gold-standard
+  term: Gold standard
+  definition: A money system in which paper currency can be exchanged for a fixed amount of one metal, gold.
+  whyItMatters: It kept the dollar stable, which helped lenders and trade with Europe. It also limited the money
+    supply, so debtors blamed it for falling prices.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Republican Party Platform of 1896
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1734
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: William Jennings Bryan and the Politics of Gold
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: crime-of-1873
+  term: '"Crime of 1873"'
+  definition: Silver supporters' name for the Coinage Act that stopped the minting of silver dollars.
+  whyItMatters: Few people objected at the time. Later, as prices fell, silver supporters called it a secret plot,
+    and it became a rallying cry for changing the currency.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: law
+  aliases:
+  - Coinage Act of 1873
+  sources:
+  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
+    kind: reference
+    url: https://www.gutenberg.org/ebooks/15394
+    accessed: '2026-12-19'
+  - label: Democratic Party Platform of 1896
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/1896-democratic-party-platform
+    accessed: '2026-12-19'
+- id: free-silver
+  term: Free silver
+  definition: The demand that the government coin as much silver as people brought in, at a fixed ratio of 16 to
+    1 with gold.
+  whyItMatters: It would have raised the money supply and prices, making debts easier to pay. Farmers and western
+    miners liked it. Bankers and many wage workers feared inflation.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: concept
+  aliases:
+  - bimetallism
+  - 16 to 1
+  sources:
+  - label: Populist Party Platform (1892)
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1734
+- id: bland-allison-act
+  term: Bland-Allison Act
+  definition: The law, passed over President Hayes's veto, that had the Treasury buy and coin $2 million to $4 million
+    of silver a month.
+  whyItMatters: It was a compromise. It brought back some silver money but not unlimited coinage, so the fight over
+    currency went on.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: law
+  sources:
+  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
+    kind: reference
+    url: https://www.gutenberg.org/ebooks/15394
+    accessed: '2026-12-19'
+- id: sherman-silver-purchase-act
+  term: Sherman Silver Purchase Act
+  definition: The law that had the Treasury buy 4.5 million ounces of silver each month. Congress repealed it in
+    1893.
+  whyItMatters: President Cleveland blamed it for draining the gold reserve during the Panic of 1893. Its repeal
+    split the Democrats and opened the way for Bryan.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: law
+  sources:
+  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
+    kind: reference
+    url: https://www.gutenberg.org/ebooks/15394
+    accessed: '2026-12-19'
+  - label: Grover Cleveland, Special Session Message (August 8, 1893)
+    kind: primary
+    url: https://millercenter.org/the-presidency/presidential-speeches/august-8-1893-special-session-message
+    accessed: '2026-12-19'
+  - label: 'Miller Center, Grover Cleveland: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/cleveland/domestic-affairs
+    accessed: '2026-12-19'
+- id: greenback-labor-party
+  term: Greenback-Labor Party
+  definition: The 1870s party that wanted more paper money, limits on corporations and an eight-hour day.
+  whyItMatters: It won more than a million votes in 1878 by joining farmers and workers. The Populists later built
+    on the same alliance and many of the same ideas.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1526
+- id: populist-party
+  term: Populist (People's) Party
+  definition: The third party that farmers' groups and some labor allies formed in the early 1890s to win a stronger
+    federal role in the economy.
+  whyItMatters: It grew out of the Farmers' Alliances and answered economic instability with demands for public
+    railroads and more money. In 1896 it backed Bryan, and it faded soon after.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: other
+  aliases:
+  - People's Party
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.III.C
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1729-1730
+- id: omaha-platform
+  term: Omaha Platform
+  definition: The Populist program calling for government ownership of railroads, free silver and a graduated income
+    tax.
+  whyItMatters: It said the powers of government should expand to end poverty and injustice. Many of its ideas failed
+    at the time but became law in later decades.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: other
+  sources:
+  - label: Populist Party Platform (1892)
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: mary-e-lease
+  term: Mary E. Lease
+  definition: The Kansas speaker who told farmers that Wall Street, not the people, ran the government.
+  whyItMatters: She spoke for the Populists, the Knights of Labor, temperance and women's suffrage. Her career shows
+    how Gilded Age reform movements shared members and ideas.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1708, 1730
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: william-jennings-bryan
+  term: William Jennings Bryan
+  definition: The Nebraska Democrat, age 36, who ran for president in 1896 with both Democratic and Populist support.
+  whyItMatters: He turned the Democrats toward using government to help ordinary producers. He won the South and
+    much of the West but lost the industrial Northeast and Midwest.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: person
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: William Jennings Bryan and the Politics of Gold
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1740-1743
+- id: cross-of-gold
+  term: Cross of Gold speech
+  definition: The address at the Democratic convention that attacked the gold standard and won its speaker the presidential
+    nomination.
+  whyItMatters: It presented the currency debate as a fight between working producers and the wealthy. It put free
+    silver at the center of the campaign.
+  topic: 6-13-politics
+  mustKnow: false
+  kind: event
+  sources:
+  - label: William Jennings Bryan, "Cross of Gold" speech (1896)
+    kind: primary
+    url: https://en.wikisource.org/wiki/Cross_of_Gold_Speech
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: William Jennings Bryan and the Politics of Gold
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+- id: election-of-1896
+  term: Election of 1896
+  definition: The contest in which William McKinley beat William Jennings Bryan on a platform of high tariffs and
+    sound money.
+  whyItMatters: It ended the Populists as a major party, settled the currency fight in favor of gold and began a
+    period of Republican strength in the North.
+  topic: 6-13-politics
+  mustKnow: true
+  kind: event
+  sources:
+  - label: The American Presidency Project, Election of 1896
+    kind: reference
+    url: https://www.presidency.ucsb.edu/statistics/elections/1896
+    accessed: '2026-12-19'
+  - label: 'Miller Center, William McKinley: Campaigns and Elections'
+    kind: reference
+    url: https://millercenter.org/president/mckinley/campaigns-and-elections
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: William Jennings Bryan and the Politics of Gold
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'

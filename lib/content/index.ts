@@ -21,7 +21,8 @@ async function load(id: string, admin: boolean): Promise<Course | null> {
 }
 
 export const getCourses = cache(async (admin = false): Promise<Course[]> =>
-  (await Promise.all(Object.keys(loaders).map((id) => load(id, admin)))).filter((c) => c !== null));
+  (await Promise.all(Object.keys(loaders).map((id) => load(id, admin)))).filter((c) => c !== null)
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title)));
 export const getCourse = (id: string, admin = false) => load(id, admin);
 
 export async function getUnit(courseId: string, unitSlug: string, admin = false): Promise<{ course: Course; unit: Unit } | null> {

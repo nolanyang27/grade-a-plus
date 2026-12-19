@@ -137,7 +137,7 @@ test("the leaderboard keeps its choices in the address, and hiding takes effect 
     await admin.rpc("join_group", { p_user: shy.id, p_code: data.code });
 
     await page.goto("/leaderboard");
-    await expect(page.getByText("Week resets Monday at midnight Pacific.")).toBeVisible();
+    await expect(page.getByText("Resets Monday.")).toBeVisible();
     await expect(page.getByRole("row").filter({ hasText: "Maya R. (you)" })).toHaveCount(1);
     await expectAccessible(page);
     await fits(page);

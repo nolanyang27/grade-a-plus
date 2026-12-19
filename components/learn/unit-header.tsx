@@ -13,7 +13,7 @@ export function UnitHeader({ course, unit, state }: { course: Course; unit: Unit
   );
   const base = `/c/${course.id}/${unit.slug}`;
   return (
-    <div className="mx-auto w-full max-w-[1040px] px-5 pt-6">
+    <div className="wrap pt-6">
       <nav aria-label="Breadcrumb" className="no-print text-muted">
         <Link href={`/c/${course.id}`} className="hover:text-text inline-flex min-h-11 items-center">
           {course.shortTitle}
@@ -23,9 +23,7 @@ export function UnitHeader({ course, unit, state }: { course: Course; unit: Unit
         </span>
         <span aria-current="page">Unit {unit.number}</span>
       </nav>
-      {unit.status !== "verified" && (
-        <p className="mb-3 border-l-2 pl-3 font-semibold">Not yet verified. Only admins can see this.</p>
-      )}
+      {unit.status !== "verified" && <p className="mb-3 border-l-2 pl-3 font-semibold">In review</p>}
       <p className="text-28 font-semibold tracking-tight">{unit.title}</p>
       {unit.subtitle && <p className="text-muted mt-1">{unit.subtitle}</p>}
       <div className="no-print mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">

@@ -79,5 +79,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|_vercel|favicon.ico|icon.svg|robots.txt|content/).*)"],
+  matcher: [
+    "/((?!_next/static|_next/image|_vercel|favicon.ico|icon.svg|apple-icon|opengraph-image|robots.txt|content/).*)",
+  ],
 };

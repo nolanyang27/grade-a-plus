@@ -14,7 +14,8 @@ export function UnitTabs({ base }: { base: string }) {
             href={href}
             prefetch
             aria-current={path.startsWith(href) ? "page" : undefined}
-            className="text-muted hover:text-text aria-[current]:border-accent aria-[current]:text-text flex h-11 items-center border-b-2 border-transparent aria-[current]:font-semibold"
+            data-label={label}
+            className="hold text-muted hover:text-text aria-[current]:border-accent aria-[current]:text-text flex h-11 flex-col items-center justify-center border-b-2 border-transparent transition-colors aria-[current]:font-semibold"
           >
             {label}
           </Link>

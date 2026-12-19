@@ -41,7 +41,7 @@ export default async function StudyGuide({ params }: Props) {
   ];
   return (
     <LearnFrame base={base} unit={unit} state={state} sections={sections} minutes={guideMinutes(unit)}>
-      <div className="guide max-w-[40.5rem] print:max-w-none">
+      <div className="guide max-w-[52rem] print:max-w-none">
         <h1 className="text-28">Study guide</h1>
         <div data-sections>
           <section className="mt-8 print:mt-4">
@@ -104,7 +104,6 @@ export default async function StudyGuide({ params }: Props) {
                 </Link>
               </div>
               {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
-              {topic.status !== "verified" && <p className="mt-2 font-semibold">Not yet verified.</p>}
               <p className={`mt-3 ${SERIF}`}>{topic.summary ?? topic.focus}</p>
               {terms.length > 0 && (
                 <dl className="mt-5 space-y-3 print:mt-2 print:space-y-1">

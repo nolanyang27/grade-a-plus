@@ -3,7 +3,7 @@ import type { DocType, SearchDoc } from "./docs";
 
 export const PAGES: SearchDoc[] = (
   [
-    ["/", "Home", "today plan"],
+    ["/", "Dashboard", "home today plan"],
     ["/courses", "Courses"],
     ["/review", "Review", "mistakes flashcards due"],
     ["/leaderboard", "Leaderboard", "rank xp"],

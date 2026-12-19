@@ -39,7 +39,7 @@ export default async function GroupPage({ params }: Props) {
             <BoardTable rows={rows} caption={`${group.name}, this week`} me={user} />
           )}
           <p className="text-13 text-muted mt-4">
-            Week resets Monday at midnight Pacific. Students who hide themselves in{" "}
+            Resets Monday. Students who hide themselves in{" "}
             <Link href="/settings#profile" className="link">
               Settings
             </Link>{" "}
@@ -50,9 +50,7 @@ export default async function GroupPage({ params }: Props) {
           <section>
             <h2 className="text-17">Invite code</h2>
             <InviteCode code={group.code} />
-            <p className="text-13 text-muted mt-1.5">
-              Show it to someone in person. Anyone with it can join.
-            </p>
+            <p className="text-13 text-muted mt-1.5">Anyone with this code can join.</p>
           </section>
           <Members group={group.id} members={group.members} canRemove={group.isOwner} />
           <LeaveOrDelete group={group.id} isOwner={group.isOwner} alone={group.members.length === 1} />

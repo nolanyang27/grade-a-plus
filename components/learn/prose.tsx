@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import { Fragment, type ReactNode } from "react";
+import { ChartFigure, FlowFigure } from "@/components/learn/graphics";
 import { Popover } from "@/components/ui/popover";
 import type { Node, Rich, Term } from "@/lib/content/types";
 
@@ -167,6 +168,10 @@ export function Prose({ nodes, terms }: { nodes: Node[]; terms: Term[] }) {
           </figure>
         );
       }
+      case "chart":
+        return <ChartFigure chart={n} draw={draw} />;
+      case "flow":
+        return <FlowFigure flow={n} draw={draw} />;
       case "math":
         return <MathMl html={n.html} />;
       case "cite":

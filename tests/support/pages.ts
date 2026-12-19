@@ -78,7 +78,7 @@ export const PAGES: Visit[] = [
     title: "Create an account · Grade A+",
     signedOut: true,
   },
-  { name: "home", path: "/", title: "Home · Grade A+" },
+  { name: "home", path: "/", title: "Dashboard · Grade A+" },
   { name: "courses", path: "/courses", title: "Courses · Grade A+" },
   { name: "course", path: course, title: `${sample.title} · Grade A+` },
   { name: "unit overview", path: `${course}/${unit.slug}/learn`, title: `Learn · ${inUnit(unit.number)}` },

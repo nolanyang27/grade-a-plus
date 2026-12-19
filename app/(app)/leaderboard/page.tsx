@@ -30,7 +30,7 @@ export default async function Leaderboard({ searchParams }: PageProps<"/leaderbo
     "Everyone";
   const caption = `${scope}, ${board.period === "week" ? "this week" : "all time"}`;
   return (
-    <div className="page max-w-2xl">
+    <div className="page">
       <h1 className="text-28">Leaderboard</h1>
       <BoardControls board={board} courses={courses} groups={groups} />
       <p role="status" className="sr-only">
@@ -64,9 +64,7 @@ export default async function Leaderboard({ searchParams }: PageProps<"/leaderbo
           <BoardTable rows={rows} caption={caption} me={user} />
         )}
       </div>
-      {board.period === "week" && (
-        <p className="text-13 text-muted mt-4">Week resets Monday at midnight Pacific.</p>
-      )}
+      {board.period === "week" && <p className="text-13 text-muted mt-4">Resets Monday.</p>}
     </div>
   );
 }
