@@ -66,7 +66,7 @@
         "email": { "enabled": false, "max_frequency": "1m0s" },
         "external": {
           "azure": {
-            "enabled": "env(MICROSOFT_ENABLED)",
+            "enabled": true,
             "client_id": "env(MICROSOFT_CLIENT_ID)",
             "secret": "env(MICROSOFT_CLIENT_SECRET)",
             // Bellarmine's own directory, so no other school or personal account can even start a sign-in.

@@ -284,6 +284,8 @@ try {
     ["Maya Rivera", "Maya R."],
     ["Rivera, Maya E. '27", "Maya R."],
     ["", "Student"],
+    ["Rivera", "Student"],
+    ["Rivera,", "Student"],
   ]) {
     const email = `name-${crypto.randomUUID()}@bcp.org`;
     const made = await admin.auth.admin.createUser({

@@ -40,7 +40,11 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
     const back = { step: "email", email } as const;
     if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !z.email().safeParse(email).success)
       return { ...back, error: "Use your @bcp.org email address." };
-    if (!(await allow("codeIp", ip)) || !(await allow("codeEmail", email)))
+    if (
+      !(await allow("codeIp", ip)) ||
+      !(await allow("codeEmail", email)) ||
+      !(await allow("codeEmailDay", email))
+    )
       return { ...back, error: SLOW_DOWN };
     const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
     if (error) return { ...back, error: "We couldn't send a code. Wait a minute and try again." };

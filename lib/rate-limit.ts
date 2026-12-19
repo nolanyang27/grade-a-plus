@@ -11,6 +11,7 @@ const DAY = 86400;
 const LIMITS = {
   signInIp: [10, MINUTE],
   codeEmail: [3, 15 * MINUTE],
+  codeEmailDay: [10, DAY],
   codeIp: [10, HOUR],
   verifyEmail: [5, 10 * MINUTE],
   verifyIp: [20, HOUR],
