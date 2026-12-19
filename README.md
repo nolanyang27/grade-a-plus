@@ -54,6 +54,7 @@ You never need production keys to work on the site. Nobody should paste a secret
 | `pnpm test:rls` | Proves students can't read or change each other's data (needs the local database) |
 | `pnpm build`, then `pnpm test:e2e` | Browser tests, run against a production build |
 | `pnpm build`, then `pnpm test:spam` | Floods the site with requests and proves every limit holds (needs the local database) |
+| `pnpm test:empty` | Builds the site with no courses, in a separate folder, and checks every page a new student reaches |
 | `pnpm content:check` | Checks every content file. CI and every build run it too |
 | `pnpm typecheck` and `pnpm lint` | Type and style checks |
 | `pnpm format` | Fixes formatting |
