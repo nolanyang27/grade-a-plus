@@ -16,15 +16,7 @@ if [ -d "$main/docs/private" ]; then
   cp -R "$main/docs/private/." docs/private/
 fi
 
-# The first port no other worktree has claimed and nothing is listening on.
-claimed="$(git worktree list --porcelain | sed -n 's/^worktree //p' | while read -r dir; do
-  [ "$dir" = "$PWD" ] || sed -n 's/^SITE_URL=http:\/\/localhost://p' "$dir/.env.local" 2>/dev/null || true
-done)"
-port="$(sh scripts/port.sh)"
-if [ "$port" = 3000 ]; then
-  port=3101
-  while echo "$claimed" | grep -qx "$port" || lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; do port=$((port + 1)); done
-fi
+port="$(./scripts/claim-port.sh)"
 
 pnpm install --frozen-lockfile --prefer-offline
 PORT="$port" ./scripts/local-env.sh
