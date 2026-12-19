@@ -50,8 +50,8 @@
 }
 
 :root {
-  --header: 64px;
-  --gutter: clamp(20px, 4vw, 80px);
+  --header: 60px;
+  --gutter: clamp(20px, 3vw, 56px);
   --below-header: calc(var(--header) + 16px);
   color-scheme: light;
   --bg: #ffffff;
@@ -71,7 +71,7 @@
 
 @media (width >= 48rem) {
   :root {
-    --header: 96px;
+    --header: 76px;
   }
 }
 
@@ -292,7 +292,8 @@
   .page {
     margin-inline: auto;
     width: 100%;
-    max-width: 1800px;
+    /* Halfway between a 1040px page and the whole window. */
+    max-width: clamp(1040px, 50vw + 520px, 1420px);
     padding-inline: var(--gutter);
   }
   .page {

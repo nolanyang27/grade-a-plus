@@ -155,3 +155,5 @@ One line each: date, decision, why.
   no type (it defaults to General, which isn't shown), and the sorts are New and Top. Top counts Helpful votes. No downvotes.
 - 2026-12-19: Nolan wants on-page instructions as short as possible, so helper text stays only where a student needs it to finish, or
   where it says who can see what they send.
+- 2026-12-19: Nolan liked the wider pages but wanted them halfway back, and the top bar too. Pages are halfway between 1040px and the window,
+  up to 1420px. The top bar is 76px, between 56 and 96.
