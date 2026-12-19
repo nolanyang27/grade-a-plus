@@ -16,10 +16,18 @@ Nothing here blocks the build.
 - [ ] Put the client secret's expiry date in your calendar. Sign-in stops working the day it expires.
 
 ## Before you tell people about the site
+- [ ] **Turn on the firewall rule.** It's drafted: 20 requests a minute per network address on sign-in. Vercel requires a person to
+      approve it. Look it over with `vercel firewall diff`, then run `vercel firewall publish`. Until then the database enforces
+      the same sign-in limit on its own.
 - [ ] Ask a parent or adviser to read `/privacy`, `/terms`, and `/community-guidelines`.
 - [ ] Replace the placeholder contact address on `/privacy`.
 - [ ] Turn on two-factor sign-in for GitHub, Vercel, Supabase, and Microsoft.
 - [ ] Make yourself an admin (README, "Make someone an admin").
+
+## Worth deciding
+- [ ] The spec limits sign-ins to 10 a minute per network address. Everyone on school Wi-Fi may share one address, so a whole class
+      signing in at once could be asked to wait a minute. Students stay signed in, so this mostly matters on the first day. To raise
+      it, change `signInIp` in `lib/rate-limit.ts` and the "Sign-in rate limit" rule in Vercel's Firewall.
 
 ## Optional
 - [ ] **Email-code sign-in** in case the school blocks Microsoft sign-in. Create a free Resend
