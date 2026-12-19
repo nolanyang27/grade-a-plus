@@ -636,7 +636,7 @@ test("a card rated in one browser is scheduled in another", async ({ page, brows
     .update({ due: new Date(Date.now() - 60_000).toISOString() })
     .eq("user_id", student.id);
   await there.goto("/review");
-  await expect(there.getByText("None right now.")).toBeVisible();
+  await expect(there.getByText("None right now")).toBeVisible();
   await there.goto("/review?start=cards");
   await expect(there.getByText("No flashcards are due right now.")).toBeVisible();
   await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });

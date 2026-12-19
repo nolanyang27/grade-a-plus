@@ -59,7 +59,7 @@ export function MatchBoard({ round, busy, play, finish }: { round: ViewOf<"match
       <div className="grid gap-6 md:grid-cols-[2fr_3fr]">
         <section aria-label="Terms">
           <h2 className="text-15 mb-2">Terms</h2>
-          <ul className="grid grid-cols-2 gap-2 md:grid-cols-1">
+          <ul className="text-13 sm:text-15 grid grid-cols-2 gap-2 md:grid-cols-1">
             {round.terms.map((text, i) => (
               <li key={i} className="flex">
                 <Piece
@@ -77,7 +77,7 @@ export function MatchBoard({ round, busy, play, finish }: { round: ViewOf<"match
         </section>
         <section aria-label="Definitions">
           <h2 className="text-15 mb-2">Definitions</h2>
-          <ul className="grid gap-2">
+          <ul className="text-13 sm:text-15 grid gap-2">
             {round.definitions.map((text, i) => (
               <li key={i} className="flex">
                 <Piece
