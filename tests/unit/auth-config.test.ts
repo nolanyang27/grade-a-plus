@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 type Config = {
   auth: {
-    email: { template: Record<string, { content_path: string }> };
+    minimum_password_length: number;
     jwt_expiry: number;
     enable_refresh_token_rotation: boolean;
     sessions?: unknown;
@@ -14,7 +14,8 @@ type Config = {
       auth: {
         site_url: string;
         additional_redirect_urls: string[];
-        email: { enabled: boolean; smtp: Record<string, unknown> };
+        enable_signup: boolean;
+        email: { enabled: boolean; smtp?: unknown };
         external?: unknown;
       };
     };
@@ -25,21 +26,13 @@ const config = ts.parseConfigFileTextToJson(file, readFileSync(file, "utf8")).co
 const live = config.remotes.production.auth;
 
 describe("sign-in settings for the live site", () => {
-  it("holds no sending account, and leaves codes off until the site is told otherwise", () => {
-    for (const name of ["user", "pass", "admin_email"]) expect(live.email.smtp[name], name).toMatch(/^env\(/);
-    expect(readFileSync(".env.example", "utf8")).toMatch(/^EMAIL_CODE_ENABLED=$/m);
-  });
-  it("has one way in: a code sent to a school email", () => {
+  it("has one way in: an email and a password", () => {
     expect(live.email.enabled).toBe(true);
     expect(live.external).toBeUndefined();
+    expect(config.auth.minimum_password_length).toBe(10);
   });
-  it("sends a code, never a link, to new and returning students", () => {
-    for (const { content_path } of Object.values(config.auth.email.template)) {
-      const body = readFileSync(content_path, "utf8");
-      expect(body).toContain("{{ .Token }}");
-      expect(body).not.toMatch(/ConfirmationURL|href|https?:/);
-    }
-    expect(Object.keys(config.auth.email.template).sort()).toEqual(["confirmation", "magic_link"]);
+  it("lets only our own server create accounts", () => {
+    expect(live.enable_signup).toBe(false);
   });
   it("only returns people to the live address", () => {
     expect(live.additional_redirect_urls).toEqual([`${live.site_url}/auth/callback`]);

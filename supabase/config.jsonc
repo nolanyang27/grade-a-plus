@@ -28,7 +28,7 @@
     "enable_signup": true,
     "enable_anonymous_sign_ins": false,
     "enable_manual_linking": false,
-    "minimum_password_length": 32,
+    "minimum_password_length": 10,
     "rate_limit": {
       "email_sent": 500,
       "token_refresh": 1000,
@@ -63,21 +63,9 @@
         "site_url": "https://grade-a-plus.vercel.app",
         // Exact addresses only. A wildcard for preview links could send a sign-in to someone else's site.
         "additional_redirect_urls": ["https://grade-a-plus.vercel.app/auth/callback"],
-        "rate_limit": { "email_sent": 200 },
-        // Codes come from a Gmail account made for the site. `scripts/save-email-sender.sh` puts its details in the Keychain.
-        "email": {
-          "enabled": true,
-          "max_frequency": "1m0s",
-          "smtp": {
-            "enabled": true,
-            "host": "smtp.gmail.com",
-            "port": 587,
-            "user": "env(EMAIL_SENDER)",
-            "pass": "env(EMAIL_SENDER_PASSWORD)",
-            "admin_email": "env(EMAIL_SENDER)",
-            "sender_name": "Grade A+"
-          }
-        }
+        // Only our own server creates accounts, after its checks. Turning this on would let anyone skip them.
+        "enable_signup": false,
+        "email": { "enabled": true, "max_frequency": "1m0s" }
       }
     }
   }
