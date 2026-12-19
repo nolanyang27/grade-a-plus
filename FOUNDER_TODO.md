@@ -37,3 +37,7 @@ Nothing here blocks the build.
 - Free Supabase projects pause after a week or so with no use, such as over summer. Open the project in the
   dashboard and click Restore.
 - Free projects don't include automatic backups. README explains the manual backup command.
+
+- [ ] Ask a Bellarmine counselor to read the message students see when a comment suggests they might hurt themselves
+      (`components/community/support-panel.tsx`). The site doesn't post or save that text, and no one is told about it. Ask
+      whether that's the right choice, and whether the panel should name a school contact.

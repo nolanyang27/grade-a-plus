@@ -45,7 +45,8 @@ const OWN = any(
   `\\bi ${SOFT}cut ${SELF}(?: (?:again|every|last night|on purpose|sometimes|because|when im|to (?:feel|cope|calm))\\b|${END})`,
   `\\b(?:${PLAN}|just) (?:off|offing) ${SELF}`,
   "\\b(?:slit|slitting|cut|cutting) my (?:own )?wrists?\\b|\\bcutting my (?:arms?|thighs?|legs?|skin)\\b",
-  `${I}cutting again\\b`,
+  `${I}cutting(?: again\\b|${END})`,
+  `\\bi ${SOFT}(?:cut|hurt|burned|burnt) ${SELF} on purpose\\b`,
   `${I}(?:(?:${PLAN}|to) )?self harm`,
   "\\bmy (?:own )?(?:self harm|suicidal|suicide (?:note|attempt|plan)\\b)",
   // Wanting to die
@@ -70,6 +71,8 @@ const OWN = any(
   "\\b(?:world|every(?:one|body)|they|theyd|theyll|people|family|parents|friends|mom|dad) [^.!?\\n]{0,24}better (?:off )?(?:without me|if i (?:died|was dead|were dead|was gone))\\b",
   `\\b(?:miss me|care|notice|sad) if i ${SOFT}(?:died|die|was dead|were dead|was gone|disappeared)\\b`,
   `(?:${START}|\\bi(?:ve)? ${SOFT})(?:(?:got|see|dont have|dont see|cant see|cant find|whats) )?(?:no|any|a|the) (?:reason|point) (?:to live|of living|to keep living|to be alive|in living|in being alive)\\b`,
+  `${START}${SOFT}there(?:s| is) ${SOFT}(?:no|any) (?:reason|point) (?:to live|of living|to keep living|to be alive|in living|in being alive)(?: any ?more\\b|${END})`,
+  `(?:${START}|${I})${SOFT}(?:think(?:ing)?|thought) (?:of|about) (?:just )?ending it(?: (?:all|tonight|now|soon)\\b|${END})`,
   `(?:${START}|\\bi(?:ve)? ${SOFT}(?:got )?)nothing (?:left )?to live for\\b`,
   `${I}(?:done with|tired of|sick of|hate) (?:life|living|being alive|existing)${END}`,
   `(?:${START}|\\bmy )(?:own )?life (?:isnt|is not|aint) worth (?:living|it)\\b`,
@@ -80,6 +83,7 @@ const OWN = any(
   "\\b(?:me quiero|yo quiero|quiero) (?:morir(?:me)?|matarme|suicidarme)\\b|\\bme voy a (?:matar|suicidar)\\b",
   // Hurt by someone else
   `\\bmy (?:step ?)?(?:dad|father|mom|mother|uncle|aunt|brother|sister|cousin|grandpa|grandfather|coach|teacher|boyfriend|girlfriend) ${SOFT}(?:hits|abuses|molests|touches) me(?: (?:when|every|and|at night)\\b|${END})`,
+  `${I}(?:scared|afraid|terrified) (?:to go|of going) home\\b`,
   "(?<!\\b(?:test|quiz|exam|final|midterm|class|homework|hw|problem|unit) (?:\\p{L}+ )?)\\b(?:raped|molested|sexually (?:assaulted|abused)) me\\b",
   `${I}(?:got )?(?:raped|molested|sexually (?:assaulted|abused))\\b`,
 );
