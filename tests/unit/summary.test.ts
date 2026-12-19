@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { levelChange, summary } from "@/lib/practice/summary";
+import { challengeText, levelChange, summary } from "@/lib/practice/summary";
 import type { Feedback, QuizKind, QuizView } from "@/lib/practice/types";
 
 const topic = { label: "1.2 The River Compact", href: "/" };
@@ -24,6 +24,12 @@ function say(answers: (Feedback | null)[], fields: { kind?: QuizKind; closed?: b
     ...{ xp: 0, levels: [] },
   });
 }
+
+it('describes a course challenge by its real size, and one unit isn\'t "every unit"', () => {
+  expect(challengeText(30, 2)).toBe("30 questions across every unit. About 35 minutes.");
+  expect(challengeText(30, 1)).toBe("30 questions. About 35 minutes.");
+  expect(challengeText(1, 1)).toBe("1 question. About 1 minute.");
+});
 
 describe("what the results say", () => {
   it("only says nothing was missed when there's nothing to look over", () => {

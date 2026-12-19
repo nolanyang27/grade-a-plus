@@ -128,6 +128,8 @@ export const QuestionFile = z
     /** Worked solution for numeric questions, or a model answer for free response. */
     explanation: short(2000).optional(),
     rubric: z.array(z.strictObject({ point: short(400) })).optional(),
+    /** Ids from terms.yaml that this question tests. Never sent to students: one is often the answer. */
+    terms: z.array(slug).optional(),
     skill: short(60).optional(),
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     sources: z.array(Source),

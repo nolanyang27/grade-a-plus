@@ -10,6 +10,8 @@ import { getCourse } from "@/lib/content";
 import { duration, longDate, pacificToday, shortDate } from "@/lib/format";
 import { upcoming } from "@/lib/learning/exam";
 import { progressOf } from "@/lib/learning/mastery";
+import { pickChallenge } from "@/lib/practice/choose";
+import { challengeText } from "@/lib/practice/summary";
 import { courseState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]">;
@@ -27,6 +29,7 @@ export default async function CoursePage({ params }: Props) {
     course.units.flatMap((u) => u.topics.map((t) => t.id)),
     state.mastery,
   );
+  const challenge = pickChallenge(course.units, {}, {}).length;
   const today = pacificToday();
   const test = upcoming(state.testDate, today);
   const exam = upcoming(course.exam?.date, today);
@@ -95,11 +98,11 @@ export default async function CoursePage({ params }: Props) {
           );
         })}
       </ul>
-      {course.units.length > 0 && (
+      {challenge > 0 && (
         <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
           <div>
             <h2 className="text-17">Course challenge</h2>
-            <p className="text-muted mt-1">30 questions across every unit. About 35 minutes.</p>
+            <p className="text-muted mt-1">{challengeText(challenge, course.units.length)}</p>
           </div>
           <Link href={`/c/${course.id}/challenge`} className="btn">
             See the challenge
