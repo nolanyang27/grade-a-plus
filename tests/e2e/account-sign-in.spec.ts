@@ -23,7 +23,8 @@ const HOUR = 60 * MINUTE;
 const ONLY_BCP = "You need an @bcp.org email. Try again with your school one.";
 const WRONG = "That email or password isn't right.";
 const TOO_MANY = "Too many tries. Wait 10 minutes and try again.";
-const CLOSED = "Sign-up isn't open yet. Check back soon.";
+const EIGHT = "x7$kQ2mV";
+const CLOSED = "Sign-up isn't open yet.";
 const email = (page: Page) => page.getByLabel("School email");
 /** The one message that's showing. The empty places where others would show don't count. */
 const alert = (page: Page) => page.getByRole("main").getByRole("alert").filter({ hasText: /\S/ });
@@ -60,17 +61,15 @@ test("a new student makes an account with only the keyboard and lands on the pag
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
   await (await tabTo(page, "Create an account", "link")).press("Enter");
   await expect(email(page)).toBeFocused();
-  await expect(email(page)).toHaveAccessibleDescription("Use your own. It's never shown on the site.");
+  await expect(email(page)).toHaveAccessibleDescription("");
   await page.keyboard.type(visitor.email.toUpperCase());
   await page.keyboard.press("Tab");
   await expect(username(page)).toBeFocused();
-  await expect(username(page)).toHaveAccessibleDescription(
-    "Your public nickname. Other people see it, so don't use your full name.",
-  );
+  await expect(username(page)).toHaveAccessibleDescription("Other people see it.");
   await page.keyboard.type("Night Owl");
   await page.keyboard.press("Tab");
   await expect(passwordField(page)).toBeFocused();
-  await expect(passwordField(page)).toHaveAccessibleDescription(/At least 10 characters.+can't email you/);
+  await expect(passwordField(page)).toHaveAccessibleDescription("At least 8 characters.");
   await page.keyboard.type(PASSWORD);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Show password" })).toBeFocused();
@@ -198,12 +197,9 @@ test("weak passwords are refused with a reason, and a password never shows up an
   page.on("console", (m) => spoken.push(m.text()));
   const name = visitor.email.split("@")[0]!;
   for (const [password, why] of [
-    ["Password2027!", "That password is too easy to guess. Try three or four words that don't go together."],
-    [`${name}-river-otter`, "Leave your name out of your password. Classmates would try it first."],
-    [
-      "river otter piano ".repeat(5),
-      "That's too long. Use 72 characters or fewer. Accents and emoji count as more than one.",
-    ],
+    ["Password2027!", "Too easy to guess. Try a few random words."],
+    [`${name}-river-otter`, "Leave your name out of your password."],
+    ["river otter piano ".repeat(5), "Use 72 characters or fewer. Accents and emoji count as more than one."],
   ] as const) {
     await signUp(page, visitor.email, { password });
     await expect(alert(page)).toHaveText(why);
@@ -218,14 +214,15 @@ test("weak passwords are refused with a reason, and a password never shows up an
     .first()
     .evaluate((form: HTMLFormElement) => (form.noValidate = true));
   await create(page).click();
-  await expect(alert(page)).toHaveText("Use at least 10 characters.");
+  await expect(alert(page)).toHaveText("Use at least 8 characters.");
   expect(await findUser(visitor.email)).toBeUndefined();
 
-  await passwordField(page).fill(PASSWORD);
+  // Eight is enough, for us and for Supabase.
+  await passwordField(page).fill(EIGHT);
   await create(page).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   for (const text of [...sent, ...spoken]) {
-    expect(decodeURIComponent(text)).not.toContain(PASSWORD);
+    expect(decodeURIComponent(text)).not.toContain(EIGHT);
     expect(decodeURIComponent(text)).not.toContain(visitor.email);
   }
 });

@@ -105,3 +105,5 @@ One line each: date, decision, why.
   Patterns fail only past what luck would do 1 time in 1,000, because four choices split unevenly all the time in a small unit. The
   40% warning stays for the rest. CP courses and unverified units get warnings only.
 - 2026-12-19: The terms a question tests are dropped when the content is built. One of them is often the answer.
+- 2026-12-19: Nolan asked for passwords of 8 characters or more, down from 10, and for far fewer words on the account forms. That makes a
+  password easier to guess than before. Common passwords and the student's own name are still refused, and the limits on tries stay the same.

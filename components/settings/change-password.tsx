@@ -33,7 +33,7 @@ export function ChangePassword({ next }: { next?: string }) {
           label="New password"
           autoComplete="new-password"
           isNew
-          hint="At least 10 characters. Three or four random words work well."
+          hint="At least 8 characters."
           error={state.field === "password" ? state.error : undefined}
         />
       </div>
