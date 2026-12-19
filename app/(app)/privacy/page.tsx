@@ -71,8 +71,8 @@ export default function Privacy() {
         visits aren&apos;t tied to your account.
       </p>
       <p>
-        To stop spam, we also count how often someone does things like send a comment. Those counts use a
-        scrambled code in place of your account, email, or IP address, and we clear them after about two days.
+        To stop spam, we also count things like sign-ins and answers sent. Those counts use a scrambled code
+        in place of your account, email, or IP address, and we clear them after about two days.
       </p>
 
       <h2>Who sees what</h2>
@@ -107,7 +107,7 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>
         We keep your data until you delete your account. We plan to delete accounts that haven&apos;t been
-        used for two years, but that isn&apos;t set up yet, so right now nothing is deleted on its own.
+        used for two years, but that isn&apos;t set up yet, so right now no account is deleted on its own.
       </p>
       <p>
         When you delete a comment, its text is erased. If it has replies, the thread stays and shows
