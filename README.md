@@ -57,7 +57,11 @@ You never need production keys to work on the site. Nobody should paste a secret
 | `pnpm content:check` | Checks every content file. CI and every build run it too |
 | `pnpm typecheck` and `pnpm lint` | Type and style checks |
 | `pnpm format` | Fixes formatting |
-| `pnpm check:bundle` | Run after a build. Checks page size and that no answers or keys reach the browser |
+| `pnpm check:bundle` | Run after a build. Checks that no answers or keys reach the browser |
+| `pnpm check:js` | Run after a build. Lists each page's JavaScript and fails if one is over its limit |
+| `pnpm check:lighthouse` | Run after a build. Scores every page as a signed-in student (needs the local database) |
+| `pnpm measure:answers` | Run after a build. Times answering questions and lists the database calls behind each one |
+| `pnpm measure:taps` | Run after a build. Times how fast the screen reacts to taps on a slow phone |
 | `pnpm check:secrets` | Scans committed files for secrets |
 | `pnpm exec supabase stop` | Stops the local database and keeps its data |
 
@@ -68,6 +72,9 @@ requests many at once and one after another: rate limits, XP caps, study time, c
 requests. It prints a table of what it sent and what got through, then deletes everything it made. It only runs when the
 site and the database are both on your computer. If you add a limit to `lib/rate-limit.ts` or change one, the test fails
 until you add it to `scripts/test-spam.ts` too.
+When you add a page, add a line for it in `tests/support/pages.ts`. The accessibility tests, the slow-connection test, and
+Lighthouse all visit every page in that list. Speed numbers from a busy computer don't mean much, so close other things
+first. Each script prints how busy the computer was.
 
 ## How changes ship
 
