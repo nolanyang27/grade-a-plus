@@ -27,7 +27,7 @@ export default async function Courses() {
               </Link>
             }
           >
-            No courses yet. They&apos;re on the way.
+            No courses yet. They&apos;re on the way. Add yours here once they&apos;re ready.
           </Empty>
         </div>
       ) : (

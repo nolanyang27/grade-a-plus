@@ -20,7 +20,15 @@ const TABS: Record<string, string> = {
   community: "Community",
 };
 
-function Today({ plan, hasCourses }: { plan: TodayPlan; hasCourses: boolean }) {
+function Today({
+  plan,
+  hasCourses,
+  anyCourses,
+}: {
+  plan: TodayPlan;
+  hasCourses: boolean;
+  anyCourses: boolean;
+}) {
   const { items, minutes } = plan;
   return (
     <section aria-labelledby="today" className="rounded-card mt-6 border">
@@ -58,7 +66,9 @@ function Today({ plan, hasCourses }: { plan: TodayPlan; hasCourses: boolean }) {
       )}
       {minutes === 0 && (
         <p className="text-muted border-t px-5 py-4">
-          {!hasCourses ? (
+          {!anyCourses ? (
+            "Your plan shows up here once there are courses to study."
+          ) : !hasCourses ? (
             <>
               Your plan shows up here once you{" "}
               <Link href="/courses" className="link">
@@ -203,7 +213,7 @@ export async function Home({ user }: { user: User }) {
         {greeting()}, {user.nickname.split(" ")[0]!.replace(/\.$/, "")}.
       </h1>
       {state.announcement && <Announcement key={state.announcement.id} {...state.announcement} />}
-      <Today plan={plan} hasCourses={mine.length > 0} />
+      <Today plan={plan} hasCourses={mine.length > 0} anyCourses={courses.length > 0} />
       <Continue place={user.lastPlace} courses={courses} />
       <MyCourses
         courses={mine}

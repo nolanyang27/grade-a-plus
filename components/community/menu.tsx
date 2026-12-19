@@ -44,7 +44,7 @@ export function Menu({
           <button
             key={item.text}
             type="button"
-            className="hover:bg-surface flex min-h-11 w-full items-center px-4 text-left"
+            className="hover:bg-surface flex min-h-11 w-full items-center px-4 text-left -outline-offset-2"
             onClick={() => {
               ref.current!.open = false;
               item.onSelect();

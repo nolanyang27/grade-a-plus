@@ -18,6 +18,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:empty": "tsx scripts/test-empty.ts",
     "test:rls": "tsx scripts/test-rls.ts",
     "test:spam": "tsx scripts/test-spam.ts",
     "content:check": "tsx scripts/content-check.ts",

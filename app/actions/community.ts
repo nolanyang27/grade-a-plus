@@ -1,5 +1,5 @@
 "use server";
-import { refresh } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { actor, BAD_INPUT, type Failure } from "@/lib/action";
 import type { User } from "@/lib/auth";
@@ -15,6 +15,12 @@ const Id = z.int().positive();
 // Longer than a comment can be, so trimming and tidying happen before the real 500-character check.
 const Body = z.string().max(4000);
 
+/**
+ * Shows the page's new state. `refresh()` isn't enough: a student who came from another tab has a saved copy of this
+ * page, and Next would keep showing that copy, without the comment they just posted.
+ */
+const update = () => revalidatePath("/", "layout");
+
 /** Runs one database function, then shows the page's new state. Codes become sentences; nothing else is sent back. */
 async function save(
   user: User,
@@ -25,7 +31,7 @@ async function save(
   const { error } = await rpc<{ error?: string }>(name, { p_user: user.id, ...args });
   if (error && error !== "not_found")
     return { error: explain(error, { isReply, mutedUntil: user.mutedUntil }) };
-  if (show) refresh();
+  if (show) update();
   return error ? { error: explain(error) } : { ok: true };
 }
 
@@ -41,7 +47,7 @@ async function change(
   if (error) throw new Error(`comments: ${error.code} ${error.message}`);
   if (data && (await findUnit(data.unit_id, user.isAdmin)))
     return save(user, name, { p_comment: id, ...args }, { show });
-  refresh();
+  update();
   return { error: explain("not_found") };
 }
 

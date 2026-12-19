@@ -258,6 +258,7 @@ newcomerTest("losing the session or the connection during setup is explained", a
   await expect(page.getByRole("main").getByRole("alert")).toHaveText(
     "That didn't save. Check your connection and try again.",
   );
+  await expect(button(page, "Skip for now")).toBeFocused();
   await page.context().setOffline(false);
   await page.context().clearCookies();
   await button(page, "Skip for now").click();

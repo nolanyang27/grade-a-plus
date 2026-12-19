@@ -400,16 +400,17 @@ function DeleteForm({ id, onDone }: { id: number; onDone: () => void }) {
       )}
       <button
         type="button"
-        disabled={pending}
+        aria-disabled={pending}
         className="btn btn-danger mt-5 w-full"
-        onClick={() =>
+        onClick={() => {
+          if (pending) return;
           start(async () => {
             const result = await deleteComment(id).catch(offline);
             if ("error" in result) return setError(result.error);
             onDone();
             toast("Deleted.");
-          })
-        }
+          });
+        }}
       >
         {pending ? "Deleting" : "Delete"}
       </button>
