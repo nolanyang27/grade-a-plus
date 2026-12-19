@@ -105,3 +105,13 @@ One line each: date, decision, why.
   Patterns fail only past what luck would do 1 time in 1,000, because four choices split unevenly all the time in a small unit. The
   40% warning stays for the rest. CP courses and unverified units get warnings only.
 - 2026-12-19: The terms a question tests are dropped when the content is built. One of them is often the answer.
+- 2026-12-19: Notes can use `<Chart>` and `<Flow>`, which the spec's list of components doesn't have, because Nolan wants graphics
+  instead of a wall of text. The server draws both as SVG and HTML with no script, and they take only plain text and `<Cite>`.
+- 2026-12-19: A chart's second column is an outline or a dashed line, not a color, because green means progress. It also works in
+  print and high contrast.
+- 2026-12-19: Every chart starts at zero and has one scale, so it can't make a small change look big. Numbers below zero are an error.
+- 2026-12-19: A chart prints its numbers on the bars and dots. If they don't all fit at 320px wide, the table shows under the chart at
+  every size, so nothing depends on hovering.
+- 2026-12-19: A chart with no `<Cite>` inside it is a warning while the topic is being written and an error once it's verified,
+  because every claim needs a source.
+- 2026-12-19: Printing always uses the light colors. In dark mode, text printed pale gray and chart bars printed white.

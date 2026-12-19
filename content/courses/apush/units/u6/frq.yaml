@@ -1,0 +1,731 @@
+- id: apush.u6.q0290
+  topic: 6-2-west-economy
+  kind: frq
+  stimulus:
+    type: table
+    content: 'Year | Acres (millions) | Bushels (millions) | Price per bushel
+
+      1866 | 15.4 | 170 | $2.06
+
+      1880 | 38.1 | 502 | $0.95
+
+      1890 | 36.7 | 449 | $0.84
+
+      1895 | 39.0 | 542 | $0.51'
+    source:
+      label: Historical Statistics of the United States, Colonial Times to 1970, Part 1, Chapter K
+      kind: reference
+      locator: Series K 506 to 508, p. 512
+      url: https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf
+      accessed: '2026-12-19'
+  prompt: 'a. Identify ONE cause of the change in wheat prices shown in the table.
+
+    b. Explain ONE way farmers organized in response to economic problems between 1867 and 1890.
+
+    c. Explain ONE reason those efforts fell short before 1892.'
+  explanation: 'a. Wheat output more than tripled as settlers planted new land on the Plains and used machines such
+    as reapers, so supply grew faster than demand.
+
+
+    b. Farmers joined the Grange, which ran cooperative stores and grain elevators so that members could avoid middlemen.
+    Its members also pushed midwestern states to pass Granger laws that capped what railroads and elevators could
+    charge. (The Farmers'' Alliance cooperatives also work.)
+
+
+    c. In Wabash v. Illinois (1886), the Supreme Court said states couldn''t regulate trips that crossed state lines,
+    so state laws couldn''t control the big railroads. (Cooperatives that failed for lack of credit, or Democrats
+    refusing the subtreasury plan, also work.)'
+  rubric:
+  - point: Names a specific cause of falling prices, such as more land in wheat, machines, or supply growing faster
+      than demand
+  - point: Explains how a farm group or cooperative tried to solve a problem farmers faced, with a specific example
+  - point: Explains why a specific effort failed or was limited, such as Wabash v. Illinois, lack of credit, or
+      the rejected subtreasury plan
+  skill: Causation
+  terms:
+  - the-grange
+  - granger-laws
+  - farmers-alliance
+  - subtreasury-plan
+  - mechanized-farming
+  difficulty: 3
+  sources:
+  - label: Historical Statistics of the United States, Colonial Times to 1970, Part 1, Chapter K
+    kind: reference
+    locator: Series K 506 to 508, p. 512
+    url: https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1524–1533
+  - label: Encyclopedia.com, Granger Movement
+    kind: reference
+    url: https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/granger-movement
+    accessed: '2026-12-19'
+  status: review
+- id: apush.u6.q0390
+  topic: 6-3-west-society
+  kind: frq
+  stimulus:
+    type: text
+    content: 'Argument 1: Free land made the West. Families who started over on the frontier became independent
+      and self-governing, and the country became more democratic because of them.
+
+
+      Argument 2: Conquest made the West. The land was already home to other people, and settlers got it through
+      the army, the courts and acts of Congress.'
+    source:
+      label: Two historical arguments written for this question. The first follows Frederick Jackson Turner's 1893
+        thesis
+      kind: reference
+  prompt: 'a. Describe ONE major difference between the two arguments about the American West.
+
+    b. Explain how ONE event or development from 1862 to 1898 that isn''t mentioned in the arguments supports Argument
+    1.
+
+    c. Explain how ONE event or development from 1862 to 1898 that isn''t mentioned in the arguments supports Argument
+    2.'
+  explanation: 'a. Argument 1 says open land and settlers'' own effort shaped the West, while Argument 2 says the
+    land had to be taken from other people by the government first.
+
+
+    b. The Homestead Act let immigrants, single women and Black families claim 160 acres for a small fee. Some people
+    who had never owned land became landowners, which fits the idea that free land made Americans independent.
+
+
+    c. After gold was found in the Black Hills in 1874, the United States broke the 1868 Treaty of Fort Laramie
+    and took the land in 1877 after a war with the Lakota. Settlers got the land through force, not because it was
+    empty. (The Dawes Act and lost Mexican American land grants also work.)'
+  rubric:
+  - point: States a real difference between the two arguments, covering both of them
+  - point: Uses a specific, accurate example from 1862 to 1898 and explains how it supports the idea that open land
+      built independence
+  - point: Uses a specific, accurate example from 1862 to 1898 and explains how it shows land taken by force, courts
+      or law
+  skill: Argumentation
+  terms:
+  - frontier-thesis
+  - homesteaders
+  - fort-laramie-treaties
+  - dawes-act
+  difficulty: 3
+  sources:
+  - label: Frederick Jackson Turner, The Significance of the Frontier in American History, 1893
+    kind: primary
+    url: https://www.americanyawp.com/reader/17-conquering-the-west/frederick-jackson-turner-significance-of-the-frontier-in-american-history-1893/
+    accessed: '2026-12-19'
+  - label: National Park Service, About the Homestead Act
+    kind: web
+    url: https://www.nps.gov/home/learn/historyculture/abouthomesteadactlaw.htm
+    accessed: '2026-12-19'
+  - label: National Archives, Treaty of Fort Laramie (1868)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/fort-laramie-treaty
+    accessed: '2026-12-19'
+  - label: National Archives, Dawes Act (1887)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/dawes-act
+    accessed: '2026-12-19'
+  status: review
+- id: apush.u6.q0490
+  topic: 6-4-new-south
+  kind: frq
+  stimulus:
+    type: text
+    content: Henry W. Grady in his well-remembered speeches in New England and New York pictured the Afro-American
+      as incapable of self-government. Through him and other leading men the cry of the South to the country has
+      been "Hands off! Leave us to solve our problem." To the Afro-American the South says, "the white man must
+      and will rule." There is little difference between the Antebellum South and the New South.
+    source:
+      label: Ida B. Wells, Southern Horrors, 1892
+      kind: primary
+      url: https://www.gutenberg.org/ebooks/14975
+      accessed: '2026-12-19'
+  prompt: 'a. Describe Wells''s view of the New South in this excerpt.
+
+    b. Explain how ONE specific development from 1877 to 1898 supports her view.
+
+    c. Explain how ONE specific development from 1877 to 1898 could be used to challenge or qualify her view.'
+  explanation: 'a. Wells thinks the New South is mostly a new name. White southerners still mean to rule Black southerners
+    and want the North to stay out of it.
+
+
+    b. Sharecropping kept many Black families working white owners'' land and in debt from one year to the next.
+    Like slavery, it gave landowners control over Black labor. (Disfranchisement, convict leasing, lynching and
+    Plessy v. Ferguson also work.)
+
+
+    c. The South built textile mills, railroads, and coal and iron works, so its economy did change in some ways.
+    Black southerners also had freedoms they had lacked under slavery. They founded towns such as Mound Bayou in
+    1887, and 3,000 Atlanta laundresses struck for higher pay in 1881.'
+  rubric:
+  - point: States that Wells sees the New South as little changed, or as still built on white control
+  - point: Uses a specific, accurate example from 1877 to 1898 and explains how it shows continued white control
+  - point: Uses a specific, accurate example from 1877 to 1898 and explains how it shows real change or Black independence
+  skill: Argumentation
+  terms:
+  - ida-b-wells
+  - new-south
+  - sharecropping
+  - henry-grady
+  difficulty: 3
+  sources:
+  - label: Ida B. Wells, Southern Horrors, 1892
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/14975
+    accessed: '2026-12-19'
+  - label: New Georgia Encyclopedia, Sharecropping
+    kind: reference
+    url: https://www.georgiaencyclopedia.org/articles/history-archaeology/sharecropping/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: Black Life and The New South
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1498–1501
+  status: review
+- id: apush.u6.q0590
+  topic: 6-5-technology
+  kind: frq
+  prompt: 'Answer all three parts.
+
+    a) Briefly explain how ONE new technology increased the production of goods in the United States between 1865
+    and 1898.
+
+    b) Briefly explain how ONE development in communication or transportation changed how businesses sold goods
+    in the same period.
+
+    c) Briefly explain ONE way that new methods of production changed the position of skilled workers in the same
+    period.'
+  explanation: a) The Bessemer process blew air through melted iron to burn out carbon, so mills could make steel
+    quickly and cheaply. Steel output rose from under 70,000 long tons in 1870 to over 4 million in 1890. b) Refrigerated
+    rail cars let Chicago packers such as Swift kill cattle in one place and sell fresh beef in eastern cities.
+    That turned a local trade into a national one and undercut local butchers. c) Factories split crafts into small
+    tasks done with machines and standard parts. Employers could then hire workers with little training, so skilled
+    workers lost pay and the power to bargain.
+  rubric:
+  - point: 'Part a: names one specific technology from 1865 to 1898 and explains how it raised output (for example,
+      the Bessemer process, machines with standard parts, or electric light)'
+  - point: 'Part b: names one specific development in communication or transportation and explains how it changed
+      selling (for example, refrigerated rail cars, the telegraph, the Atlantic cable, or shared rail standards)'
+  - point: 'Part c: explains one change in the position of skilled workers and ties it to new methods (for example,
+      divided tasks made workers easier to replace)'
+  skill: Causation
+  difficulty: 2
+  terms:
+  - bessemer-process
+  - refrigerated-rail-car
+  - deskilling
+  status: review
+  sources:
+  - label: Historical Statistics of the United States, 1789–1945 (Census Bureau, 1949)
+    kind: reference
+    locator: Series J 165–168
+    url: https://www2.census.gov/library/publications/1949/compendia/hist_stats_1789-1945/hist_stats_1789-1945.pdf
+    accessed: 2026-12-19
+  - label: Edward W. Byrn, The Progress of Invention in the Nineteenth Century (1900)
+    kind: primary
+    locator: Chapter on iron and steel
+    url: https://www.gutenberg.org/ebooks/41538
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1483, 1496
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: apush.u6.q0690
+  topic: 6-6-industrial-capitalism
+  kind: frq
+  prompt: 'Answer all three parts.
+
+    a) Briefly explain ONE reason that large corporations grew so quickly in the United States between 1865 and
+    1898.
+
+    b) Briefly explain ONE difference between vertical integration and horizontal integration, using a specific
+    company as an example.
+
+    c) Briefly explain ONE way that Americans challenged the power of large corporations in the same period.'
+  explanation: a) Factories and railroads had high fixed costs, so the more they produced, the less each item cost.
+    Firms that grew could undersell smaller rivals, and the corporate form let them raise money from many investors
+    with limited risk. b) In vertical integration, one firm controls many stages of its business. Swift owned refrigerator
+    cars, branch houses, and delivery wagons. In horizontal integration, a firm takes over rivals at the same stage,
+    as Standard Oil did with other refineries. c) Reformers pushed for laws against combinations. Some states banned
+    trusts, and Congress passed the Sherman Antitrust Act in 1890, though owners used holding companies to keep
+    control.
+  rubric:
+  - point: 'Part a: gives one specific cause of corporate growth and explains the link (for example, economies of
+      scale, limited liability, railroad markets, or government support)'
+  - point: 'Part b: states a correct difference between the two strategies and ties it to a real company'
+  - point: 'Part c: explains one specific challenge to corporate power from 1865 to 1898 (for example, state antitrust
+      laws, the Sherman Antitrust Act, the Knights of Labor, or critics such as Henry Demarest Lloyd)'
+  skill: Causation
+  difficulty: 2
+  terms:
+  - corporation
+  - vertical-integration
+  - horizontal-integration
+  - economies-of-scale
+  status: review
+  sources:
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The March of Capital
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1483–1487
+  - label: Sherman Anti-Trust Act (1890), National Archives
+    kind: reference
+    locator: Background
+    url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
+    accessed: 2026-12-19
+- id: apush.u6.q0790
+  topic: 6-7-labor
+  kind: frq
+  stimulus:
+    type: text
+    content: '"Pullman, both the man and the town, is an ulcer on the body politic. He owns the houses, the schoolhouses,
+      and churches of God in the town he gave his once humble name. The revenue he derives from these, the wages
+      he pays out with one hand—the Pullman Palace Car Company, he takes back with the other—the Pullman Land Association.
+      He is able by this to bid under any contract car shop in this country. His competitors in business, to meet
+      this, must reduce the wages of their men."'
+    source:
+      label: Statement of the Pullman strikers to the American Railway Union, June 1894
+      kind: primary
+      locator: U.S. Strike Commission, Report on the Chicago Strike
+      url: https://history.hanover.edu/courses/excerpts/336pullman.html
+      accessed: 2026-12-19
+  prompt: 'Use the passage to answer all three parts.
+
+    a) Briefly explain ONE complaint about the economy of the period that the strikers make in the passage.
+
+    b) Briefly explain how ONE event or development before May 1894 helped cause the Pullman strike.
+
+    c) Briefly explain ONE way that the outcome of the Pullman strike showed the relationship between the federal
+    government and labor.'
+  explanation: a) The strikers say that George Pullman controlled both their pay and their rent. The company could
+    cut wages and still take money back as landlord, so workers had nowhere to turn. b) The Panic of 1893 began
+    a deep depression. Pullman cut pay by about a quarter but did not lower rents, so workers could not cover their
+    costs. c) The federal government sided with employers. A federal court ordered Eugene Debs's union to end its
+    boycott, and President Cleveland sent troops over the governor's protest, saying he was protecting the mail
+    and trade between states.
+  rubric:
+  - point: 'Part a: states one complaint found in the passage and explains it in the student''s own words (for example,
+      one man controlling both wages and rent, or low pay at Pullman pushing down pay elsewhere)'
+  - point: 'Part b: names one specific earlier event or development and explains how it led to the strike (for example,
+      the Panic of 1893, the wage cuts, company towns, or the founding of the American Railway Union in 1893)'
+  - point: 'Part c: explains one specific federal action and what it shows about government and labor (for example,
+      the injunction, the troops, or In re Debs)'
+  skill: Causation
+  difficulty: 2
+  terms:
+  - pullman-strike
+  - panic-of-1893
+  - labor-injunction
+  status: review
+  sources:
+  - label: Statement of the Pullman strikers to the American Railway Union, June 1894
+    kind: primary
+    locator: U.S. Strike Commission, Report on the Chicago Strike
+    url: https://history.hanover.edu/courses/excerpts/336pullman.html
+    accessed: 2026-12-19
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+  - label: The Strike of 1894, National Park Service
+    kind: reference
+    url: https://www.nps.gov/pull/learn/historyculture/the-strike-of-1894.htm
+    accessed: 2026-12-19
+  - label: In re Debs, 158 U.S. 564 (1895), opinion of the Court by Justice David Brewer
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/158/564
+    accessed: 2026-12-19
+- id: apush.u6.q0890
+  topic: 6-8-immigration
+  kind: frq
+  stimulus:
+    type: table
+    content: 'Year | Percent of immigrants living in cities of 100,000 or more | Percent of native-born people living
+      in cities of 100,000 or more
+
+      1870 | 26.4 | 8.1
+
+      1880 | 29.2 | 9.8
+
+      1890 | 33.3 | 12.4
+
+      1900 | 38.8 | 15.5'
+    source:
+      label: U.S. Census Bureau, Working Paper 29, Table 18
+      kind: reference
+      locator: Nativity by size of place, 1870 to 1900
+      url: https://www2.census.gov/library/working-papers/1999/demo/pop-twps0029/table18.xlsx
+      accessed: '2026-12-19'
+  prompt: 'Use the table and your knowledge of U.S. history from 1865 to 1898 to answer parts a, b, and c.
+
+
+    a) Briefly explain ONE reason for the change in where immigrants lived, as shown in the table.
+
+
+    b) Briefly explain ONE reason for the change in where native-born Americans lived, as shown in the table.
+
+
+    c) Briefly explain ONE way immigrants kept part of their own culture while living in American cities.'
+  explanation: 'a) Immigrants moved to big cities because that is where the work was. Steam power let factories
+    locate in cities, and mills, packinghouses, and clothing shops hired unskilled workers who had just arrived
+    from places such as Italy and Russia.
+
+
+    b) Native-born Americans also moved off farms in search of wages. Farm prices were falling and machines were
+    doing more of the work, so sons and daughters of farm families took jobs in factories, stores, and offices.
+    Black southerners also moved to cities such as Montgomery and Charleston to get away from sharecropping and
+    look for other work.
+
+
+    c) Immigrants formed ethnic neighborhoods with their own institutions. Italians in Chicago joined mutual benefit
+    societies made up of people from the same town, Jews in New York read Yiddish newspapers, and Poles built their
+    own Catholic parishes. These groups helped people adjust while keeping their language and customs.'
+  rubric:
+  - point: 'Part a: gives one accurate reason immigrants moved to or settled in big cities, such as industrial jobs
+      or joining relatives, and explains how it led to the change'
+  - point: 'Part b: gives one accurate reason native-born Americans moved to big cities, such as falling farm income,
+      machines, or Black migration from the rural South, and explains it'
+  - point: 'Part c: names one specific way immigrants kept their culture, such as a mutual benefit society, parish,
+      or newspaper, and explains how it did so'
+  skill: Causation
+  terms:
+  - rural-to-urban-migration
+  - push-and-pull-factors
+  - ethnic-enclave
+  - mutual-benefit-society
+  difficulty: 2
+  status: review
+  sources:
+  - label: U.S. Census Bureau, Working Paper 29, Table 18
+    kind: reference
+    locator: Nativity by size of place, 1870 to 1900
+    url: https://www2.census.gov/library/working-papers/1999/demo/pop-twps0029/table18.xlsx
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: III. Urbanization
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1635-1645
+- id: apush.u6.q0990
+  topic: 6-9-responses-to-immigration
+  kind: frq
+  prompt: 'Use your knowledge of U.S. history from 1865 to 1898 to answer parts a, b, and c.
+
+
+    a) Briefly explain ONE economic reason that some Americans wanted to limit immigration.
+
+
+    b) Briefly explain ONE reason that was not economic.
+
+
+    c) Briefly explain ONE way that other Americans, or immigrants themselves, pushed back against these views.'
+  explanation: 'a) Many white workers believed immigrants pulled down wages. In California during the depression
+    of the 1870s, Dennis Kearney and the Workingmen''s Party blamed Chinese laborers for unemployment, and that
+    pressure helped lead to the Chinese Exclusion Act of 1882.
+
+
+    b) Some Protestants feared the growing Catholic population. The American Protective Association, founded in
+    1887, claimed Catholics were loyal to the pope before the United States, so it tried to keep them out of public
+    office and public school teaching.
+
+
+    c) Some people used the courts. In United States v. Wong Kim Ark (1898), a man born in San Francisco to Chinese
+    parents won a ruling that the Fourteenth Amendment made him a citizen. Others offered help in place of limits.
+    Jane Addams opened Hull House in 1889, where immigrants could find child care, classes, and allies in pushing
+    for better city services.'
+  rubric:
+  - point: 'Part a: gives one accurate economic reason, such as fear of lower wages or lost jobs, and supports it
+      with a specific example'
+  - point: 'Part b: gives one accurate reason that isn''t economic, such as anti-Catholic feeling, racism, or fear
+      of radicals, and supports it with a specific example'
+  - point: 'Part c: names one specific form of pushback, such as a court case, a veto, a settlement house, or a
+      speech, and explains how it went against limits or prejudice'
+  skill: Causation
+  terms:
+  - nativism
+  - chinese-exclusion-act
+  - american-protective-association
+  - wong-kim-ark
+  - hull-house
+  difficulty: 2
+  status: review
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1514-1516
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1564
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1683-1686
+  - label: United States v. Wong Kim Ark, 169 U.S. 649 (1898)
+    kind: primary
+    locator: Opinion of the Court
+    url: https://www.law.cornell.edu/supremecourt/text/169/649
+    accessed: '2026-12-19'
+- id: apush.u6.q1090
+  topic: 6-10-middle-class
+  kind: frq
+  prompt: 'Use your knowledge of U.S. history from 1865 to 1898 to answer parts a, b, and c.
+
+
+    a) Briefly explain ONE way the growth of large companies helped create a new middle class.
+
+
+    b) Briefly explain ONE way middle-class life for women changed in this period.
+
+
+    c) Briefly explain ONE way that access to the new consumer culture stayed unequal.'
+  explanation: 'a) Railroads and national manufacturers became too large for owners to run alone. They hired salaried
+    managers, salesmen, and office staff. These white-collar workers earned steady pay without owning a farm or
+    a shop, and they became the core of a new middle class.
+
+
+    b) More women went to college. Their share of students rose from about a fifth in 1870 to more than a third
+    in 1900, at new schools such as Smith and Wellesley and at state universities in the West. Many graduates then
+    used their education in teaching or in settlement houses.
+
+
+    c) Department stores welcomed middle-class women with tearooms and credit, but the cash girls who worked there
+    earned about $1.50 a week. Race mattered too. Black baseball players were forced off white teams in the 1880s
+    and 1890s, even as the sport drew fans across the country.'
+  rubric:
+  - point: 'Part a: names one kind of job or opportunity that large companies created, such as management or clerical
+      work, and explains how it produced a middle class'
+  - point: 'Part b: names one specific change for middle-class women, such as college, office work, or shopping,
+      and explains how it changed their lives'
+  - point: 'Part c: gives one specific example of unequal access by class, race, or place, and explains it'
+  skill: Continuity and change
+  terms:
+  - middle-managers
+  - white-collar-work
+  - womens-colleges
+  - department-store
+  - professional-baseball
+  difficulty: 2
+  status: review
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.E
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1490-1494
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1573-1601
+  - label: National Center for Education Statistics, Digest of Education Statistics 2019, Table 301.20
+    kind: reference
+    url: https://nces.ed.gov/programs/digest/d19/tables/dt19_301.20.asp
+    accessed: '2026-12-19'
+- id: apush.u6.q1190
+  topic: 6-11-reform
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE way a writer or religious leader criticized the industrial economy between 1870 and
+    1898.
+
+
+    b. Briefly explain ONE way women used ideas about home or motherhood to enter public life between 1870 and 1898.
+
+
+    c. Briefly explain ONE limit on what reformers of this period achieved by 1898.'
+  explanation: 'a. In Progress and Poverty (1879), Henry George argued that industrial growth was making a few people
+    rich while leaving many poor. He blamed landowners who gained from rising land values without working for it,
+    and proposed a single tax on the value of land.
+
+
+    b. The Woman''s Christian Temperance Union said alcohol harmed wives and children, so fighting it was part of
+    a woman''s duty to her home. Under Frances Willard''s slogan of Home Protection, the same idea became an argument
+    for the vote, because women could use the ballot to close saloons.
+
+
+    c. The suffrage movement won full voting rights in only four western states by 1898: Wyoming, Utah, Colorado
+    and Idaho. Most American women still couldn''t vote, and white suffrage and temperance groups often shut Black
+    women out, which is one reason the National Association of Colored Women formed in 1896.'
+  rubric:
+  - point: Describes a specific criticism of the industrial economy and names who made it, such as Henry George,
+      Edward Bellamy or a Social Gospel minister.
+  - point: Explains how a claim about home or motherhood led women into public action, with a specific example such
+      as the WCTU, women's clubs or the NACW.
+  - point: Explains a real limit on reform by 1898, such as few suffrage states, the exclusion of Black women, or
+      no single tax or public ownership.
+  skill: Causation
+  terms:
+  - henry-george
+  - wctu
+  - maternalism
+  - nawsa
+  difficulty: 2
+  status: review
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.I.C
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.3.II.B
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1523-1524
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1602-1610
+- id: apush.u6.q1290
+  topic: 6-12-role-of-government
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE way the federal government helped business between 1865 and 1898.
+
+
+    b. Briefly explain ONE reason Congress began to regulate business between 1886 and 1890.
+
+
+    c. Briefly explain ONE way the Supreme Court limited reform between 1886 and 1898.'
+  explanation: 'a. Congress gave railroad companies about 175 million acres of public land between 1850 and 1871.
+    This subsidy helped pay for lines across the West.
+
+
+    b. Farmers had won state laws that limited railroad rates, but in Wabash v. Illinois (1886) the Supreme Court
+    said states couldn''t regulate trips that crossed state lines. Pressure then moved to Congress, which passed
+    the Interstate Commerce Act in 1887 and created the Interstate Commerce Commission.
+
+
+    c. In United States v. E. C. Knight Co. (1895), the Court said manufacturing was not interstate commerce. That
+    kept the Sherman Antitrust Act from breaking up a company that controlled almost all sugar refining, and it
+    made the act hard to use against other manufacturers.'
+  rubric:
+  - point: Describes a specific form of federal help for business after 1865, such as railroad land grants or protective
+      tariffs.
+  - point: Explains why Congress acted, linking a cause such as Wabash, farmers' pressure or anger at trusts to
+      the 1887 or 1890 law.
+  - point: Explains how a specific ruling, such as Wabash, Knight or Pollock, held back state or federal reform.
+  skill: Causation
+  terms:
+  - federal-land-grants
+  - interstate-commerce-act
+  - wabash-v-illinois
+  - united-states-v-e-c-knight
+  difficulty: 2
+  status: review
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.I.A
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.II.A
+  - label: The American Yawp, Chapter 16
+    kind: textbook
+    locator: 'Western Economic Expansion: Railroads and Cattle'
+    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+    accessed: '2026-12-19'
+  - label: National Archives, Interstate Commerce Act (1887)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/interstate-commerce-act
+    accessed: '2026-12-19'
+  - label: Wabash, St. Louis & Pacific Railway Co. v. Illinois, 118 U.S. 557 (1886)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/118/557
+    accessed: '2026-12-19'
+  - label: United States v. E. C. Knight Co., 156 U.S. 1 (1895), majority opinion
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/156/1
+    accessed: '2026-12-19'
+- id: apush.u6.q1390
+  topic: 6-13-politics
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE way political machines kept the support of immigrants and the urban poor.
+
+
+    b. Briefly explain ONE reason farmers and workers formed new political parties between 1875 and 1892.
+
+
+    c. Briefly explain ONE reason the Populists lost influence after 1896.'
+  explanation: 'a. Machines such as New York''s Tammany Hall helped people directly. A ward boss might find an immigrant
+    a city job or find a family a place to stay after a fire. In return, families voted for the machine''s candidates.
+
+
+    b. Farmers were caught between falling crop prices and debts that didn''t shrink. Many believed that both major
+    parties served banks and railroads, so they formed the People''s Party. Its Omaha Platform of 1892 asked for
+    free silver, an income tax and government ownership of railroads.
+
+
+    c. In 1896 the Populists backed the Democrat William Jennings Bryan, who had taken up their demand for free
+    silver. When he lost to McKinley, the Populists had no separate message left. In the South, Democrats had already
+    used racism, fraud and violence to break up alliances between Black and white farmers.'
+  rubric:
+  - point: Describes a specific service or favor, such as jobs, food, housing after a fire or help with funerals,
+      and links it to votes.
+  - point: Explains how an economic problem, such as debt, falling prices, railroad rates or long hours, led to
+      a named party such as the Greenback-Labor Party or the Populists.
+  - point: Explains a specific cause of decline, such as fusion with Bryan's Democrats, the loss of 1896, or Democratic
+      racism and fraud in the South.
+  skill: Causation
+  terms:
+  - political-machine
+  - tammany-hall
+  - populist-party
+  - omaha-platform
+  difficulty: 2
+  status: review
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.2.I.D
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-6.1.III.C
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1659-1661
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1729-1743
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Populist Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: William Jennings Bryan and the Politics of Gold
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: '2026-12-19'

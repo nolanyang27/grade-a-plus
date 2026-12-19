@@ -1,0 +1,10 @@
+id: apush
+title: AP U.S. History
+shortTitle: APUSH
+level: AP
+exam: United States History
+type: history
+description: American history from 1491 to today, built around the AP exam. Unit 6 is first.
+units:
+- u6
+status: review

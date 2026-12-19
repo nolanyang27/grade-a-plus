@@ -438,8 +438,11 @@
 }
 
 @media print {
-  :root {
+  /* Twice, to outrank the dark colors. Otherwise a student in dark mode prints white bars and pale text. */
+  :root:root {
     --bg: #ffffff;
+    --border: #cccccc;
+    --control: #8a8a8a;
     --text: #000000;
     --muted: #444444;
     --accent: #000000;
