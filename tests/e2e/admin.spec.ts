@@ -546,6 +546,7 @@ test("a new nickname follows the same rules students have", async ({ page, scene
     await dialog.getByRole("textbox").fill(bad);
     await dialog.getByRole("button", { name: "Change nickname" }).click();
     await expect(dialog.getByRole("alert")).toContainText(why);
+    await expect(dialog.getByRole("button", { name: "Change nickname" })).toBeFocused();
   }
   expect(await logOf(scene.boss)).toEqual([]);
 });

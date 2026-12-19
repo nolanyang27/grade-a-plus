@@ -78,7 +78,7 @@ export function Act({
       <button
         ref={button}
         type="button"
-        // Not `disabled`, which would drop keyboard focus while the action runs.
+        // aria-disabled throughout this file, because `disabled` drops keyboard focus while an action runs.
         aria-disabled={pending}
         className={`btn ${confirm?.danger === true ? "btn-danger" : ""} ${className}`}
         onClick={() => {
@@ -95,7 +95,7 @@ export function Act({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              run(new FormData(e.currentTarget));
+              if (!pending) run(new FormData(e.currentTarget));
             }}
           >
             <p>{confirm.text}</p>
@@ -113,7 +113,7 @@ export function Act({
               </p>
             )}
             <button
-              disabled={pending}
+              aria-disabled={pending}
               className={`btn mt-5 w-full ${confirm.danger ? "btn-danger" : "btn-primary"}`}
             >
               {pending ? "Saving" : confirm.button}
@@ -188,6 +188,7 @@ export function StudentSearch() {
         className="mt-6 flex max-w-md items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
+          if (pending) return;
           const query = String(new FormData(e.currentTarget).get("nickname"));
           start(() => search(query));
         }}
@@ -196,7 +197,7 @@ export function StudentSearch() {
           <span className="mb-1.5 block font-semibold">Nickname</span>
           <input name="nickname" type="search" required maxLength={24} autoComplete="off" className="field" />
         </label>
-        <button className="btn" disabled={pending}>
+        <button className="btn" aria-disabled={pending}>
           Search
         </button>
       </form>
