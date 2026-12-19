@@ -10,11 +10,11 @@ export async function GET(request: NextRequest) {
   if (!code) {
     // The database refused to create the account: the email isn't @bcp.org.
     const wrongDomain = /@bcp\.org|hook|signup/i.test(searchParams.get("error_description") ?? "");
-    return go(`/sign-in?error=${wrongDomain ? "domain" : "google"}`);
+    return go(`/sign-in?error=${wrongDomain ? "domain" : "microsoft"}`);
   }
   const supabase = await userClient();
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) return go("/sign-in?error=google");
+  if (error) return go("/sign-in?error=microsoft");
   const { user } = data;
   if (!isAllowedEmail(user.email, env().ALLOWED_EMAIL_DOMAIN) || !user.email_confirmed_at) {
     await supabase.auth.signOut();

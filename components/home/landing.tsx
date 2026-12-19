@@ -19,11 +19,11 @@ export function Landing() {
             Study guides, practice questions, flashcards and games for honors and AP courses. Every fact
             sourced and checked.
           </p>
-          <a href="/auth/google" className="btn btn-primary text-17 mt-8 px-6">
-            Continue with Google
+          <a href="/auth/microsoft" className="btn btn-primary text-17 mt-8 px-6">
+            Continue with Microsoft
           </a>
           <p className="text-13 text-muted mt-3">
-            Use your @bcp.org account.{" "}
+            Use your @bcp.org Outlook account.{" "}
             <a href="/sign-in" className="link">
               Other ways to sign in
             </a>

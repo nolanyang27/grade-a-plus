@@ -6,7 +6,7 @@ import { cookieOptions } from "@/lib/supabase/cookies";
 const PUBLIC = new Set([
   "/",
   "/sign-in",
-  "/auth/google",
+  "/auth/microsoft",
   "/auth/callback",
   "/privacy",
   "/terms",

@@ -28,10 +28,10 @@ export async function signInAs(page: Page, user: TestUser) {
 
 /** `student` is a new, onboarded student whose browser is signed in. Removed after the test. */
 export const test = base.extend<{ student: TestUser }>({
-  student: async ({ page }, use) => {
+  student: async ({ page }, run) => {
     const user = await makeUser("student");
     await signInAs(page, user);
-    await use(user);
+    await run(user);
     await removeUser(user);
   },
 });

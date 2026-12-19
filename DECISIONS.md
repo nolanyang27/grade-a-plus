@@ -27,3 +27,5 @@ One line each: date, decision, why.
 - 2026-12-19: A mute survives deleting the account. We keep a hash of the email until the mute ends, and nothing else.
 - 2026-12-19: Group totals leave out students who hid themselves. In a two-person group the total would reveal the other person's XP.
 - 2026-12-19: Parallel work happens in git worktrees. `pnpm worktree:setup` gives each one its own port, env file, and dependencies. They share one local database, so only one branch at a time may change migrations.
+- 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`.
+- 2026-12-19: Default nicknames handle "Last, First" directory names, so a student's last name is never shown in full.

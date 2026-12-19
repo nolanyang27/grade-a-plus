@@ -278,6 +278,24 @@ try {
     (await b.client.from("groups").select("name")).data?.length === 1,
   );
 
+  // Default nicknames never show a full last name, whichever way round the school stores it
+  for (const [given, expected] of [
+    ["Rivera, Maya", "Maya R."],
+    ["Maya Rivera", "Maya R."],
+    ["Rivera, Maya E. '27", "Maya R."],
+    ["", "Student"],
+  ]) {
+    const email = `name-${crypto.randomUUID()}@bcp.org`;
+    const made = await admin.auth.admin.createUser({
+      email,
+      email_confirm: true,
+      user_metadata: { full_name: given },
+    });
+    const row = await admin.from("profiles").select("nickname").eq("id", made.data.user!.id).single();
+    check(`"${given}" becomes "${expected}"`, row.data?.nickname === expected, row.data);
+    await admin.auth.admin.deleteUser(made.data.user!.id);
+  }
+
   // A mute follows the student through delete and re-signup
   const muted = await makeUser("muted", { muted_until: "infinity" });
   await admin.rpc("prepare_account_deletion", { p_user: muted.id });

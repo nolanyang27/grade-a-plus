@@ -29,7 +29,7 @@ export type CodeState = { step: "email" | "code"; email: string; error?: string 
 /** Email-code sign-in, for students whose school account blocks outside apps. Off until email sending is set up. */
 export async function emailCode(previous: CodeState, form: FormData): Promise<CodeState> {
   if (!emailCodeEnabled())
-    return { step: "email", email: "", error: "Email codes aren't available right now. Use Google." };
+    return { step: "email", email: "", error: "Email codes aren't available right now. Use Microsoft." };
   const ip = await clientIp();
   const supabase = await userClient();
 
