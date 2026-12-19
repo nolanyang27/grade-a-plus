@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { actor, BAD_INPUT, type Failure } from "@/lib/action";
+import { actor, actorAnd, BAD_INPUT, type Failure } from "@/lib/action";
 import type { User } from "@/lib/auth";
 import { normalize } from "@/lib/community/text";
 import { findQuestion, findTopic, findUnit, getCourse } from "@/lib/content";
@@ -144,10 +144,14 @@ export async function startQuiz(input: z.input<typeof Start>): Promise<Failure |
   return { href: `${quiz.href}?session=${data.id}${timer}` };
 }
 
+/** Who is answering and which quiz, in one step, so a student waits less for the result. */
+const answering = (session?: string) =>
+  actorAnd("answer", (id) => (session ? findSession({ id }, session) : null));
+
 /** The checks every answer goes through: the quiz is this student's, is open, and has this question. */
-async function open(user: User, session: string, question: string) {
-  const [row, found] = await Promise.all([findSession(user, session), findQuestion(question, user.isAdmin)]);
+async function open(user: User, row: SessionRow | null, question: string) {
   if (!row) return MISSING;
+  const found = await findQuestion(question, user.isAdmin);
   if (!row.item_ids.includes(question)) return { error: BAD_INPUT };
   if (!found) return CHANGED;
   return { row, found };
@@ -203,12 +207,13 @@ const Submission = z.object({
 export async function answerQuestion(
   input: z.input<typeof Submission>,
 ): Promise<Problem | { feedback: Feedback } | { guide: Guide }> {
-  const user = await actor("answer");
-  if ("error" in user) return user;
   const parsed = Submission.safeParse(input);
+  const ready = await answering(parsed.data?.session);
+  if ("error" in ready) return ready;
   if (!parsed.success) return { error: BAD_INPUT };
-  const { session, question: questionId, answer } = parsed.data;
-  const checked = await open(user, session, questionId);
+  const { user, value } = ready;
+  const { question: questionId, answer } = parsed.data;
+  const checked = await open(user, value, questionId);
   if ("error" in checked) return checked;
   const { row, found } = checked;
   const q = found.question;
@@ -230,12 +235,13 @@ const SelfScore = z.object({ session: z.uuid(), question: id, points: z.array(z.
 
 /** Saves how a student scored their own written answer. */
 export async function selfScore(input: z.input<typeof SelfScore>): Promise<Problem | { feedback: Feedback }> {
-  const user = await actor("answer");
-  if ("error" in user) return user;
   const parsed = SelfScore.safeParse(input);
+  const ready = await answering(parsed.data?.session);
+  if ("error" in ready) return ready;
   if (!parsed.success) return { error: BAD_INPUT };
-  const { session, question, points } = parsed.data;
-  const checked = await open(user, session, question);
+  const { user, value } = ready;
+  const { question, points } = parsed.data;
+  const checked = await open(user, value, question);
   if ("error" in checked) return checked;
   const { row, found } = checked;
   if (found.question.kind !== "frq") return { error: BAD_INPUT };

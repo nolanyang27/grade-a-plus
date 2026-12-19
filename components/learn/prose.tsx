@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { Popover } from "@/components/ui/popover";
 import type { Node, Rich, Term } from "@/lib/content/types";
@@ -134,22 +134,25 @@ export function Prose({ nodes, terms }: { nodes: Node[]; terms: Term[] }) {
           </Popover>
         );
       }
-      case "figure":
+      case "figure": {
+        // The same sizes and formats as <Image>, without its script.
+        const { props } = getImageProps({
+          src: n.src,
+          alt: n.alt,
+          width: n.width,
+          height: n.height,
+          sizes: "(min-width: 768px) 640px, 100vw",
+        });
         return (
           <figure className="my-6">
-            <Image
-              src={n.src}
-              alt={n.alt}
-              width={n.width}
-              height={n.height}
-              sizes="(min-width: 768px) 640px, 100vw"
-              className="rounded-card h-auto w-full border"
-            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...props} alt={n.alt} className="rounded-card h-auto w-full border" />
             <figcaption className="text-13 text-muted mt-2 font-sans">
               {n.caption} {n.credit} ({n.license})
             </figcaption>
           </figure>
         );
+      }
       case "math":
         return <MathMl html={n.html} />;
       case "cite":

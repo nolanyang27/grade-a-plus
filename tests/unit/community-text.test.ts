@@ -14,6 +14,8 @@ describe("normalize keeps what a student wrote and drops what a reader can't see
     ["\u2800\u3164\u115f", ""],
     [ZERO_WIDTH.repeat(20), ""],
     ["a\u0000\u0007b\tc", "ab c"],
+    // Half an emoji can't be stored. A whole one can.
+    ["half \ud83d\ude00 \ud83d here\udc00", "half \ud83d\ude00 here"],
     // Math has to survive: turning these into plain digits would change what they mean.
     ["E = mc²", "E = mc²"],
     ["H₂O and 10⁻³ and ½", "H₂O and 10⁻³ and ½"],

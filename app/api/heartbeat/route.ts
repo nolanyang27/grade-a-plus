@@ -11,6 +11,29 @@ const Beat = z.object({
   beat: z.boolean(),
 });
 
+const MAX_BYTES = 500;
+/** Null when the body is too long. Counts what arrives, because a request doesn't have to say how long it is. */
+async function readBody(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (let part = await reader?.read(); part?.value; part = await reader?.read()) {
+    if ((size += part.value.length) > MAX_BYTES) {
+      await reader?.cancel();
+      return null;
+    }
+    chunks.push(part.value);
+  }
+  return Buffer.concat(chunks).toString();
+}
+const parse = (text: string): unknown => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
+
 /** The database decides how much time a beat is worth, so sending more of them gains nothing. */
 export async function POST(request: NextRequest) {
   const done = new Response(null, { status: 204 });
@@ -20,8 +43,9 @@ export async function POST(request: NextRequest) {
     request.headers.get("sec-fetch-site") !== "same-origin"
   )
     return new Response(null, { status: 403 });
-  if (Number(request.headers.get("content-length") ?? 0) > 500) return new Response(null, { status: 413 });
-  const body = Beat.safeParse(await request.json().catch(() => null));
+  const text = await readBody(request);
+  if (text === null) return new Response(null, { status: 413 });
+  const body = Beat.safeParse(parse(text));
   const user = await getUser();
   // The proxy's answer too. A deleted student's token still passes there until it runs out.
   const signedOut = Response.json({ error: "signed_out" }, { status: 401 });

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlainPage } from "./plain-page";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", robots: { index: true, follow: true } };
 
 export default function About() {
   return (

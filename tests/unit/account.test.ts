@@ -30,7 +30,8 @@ vi.mock("@/lib/env", () => ({
 }));
 vi.mock("@/lib/supabase/server", () => {
   const query = { select: () => query, eq: () => query, maybeSingle: async () => fake.profile };
-  return { userClient: async () => ({ from: () => query, auth: { signOut: vi.fn() } }) };
+  const getClaims = async () => ({ data: fake.user && { claims: { sub: fake.user.id } } });
+  return { userClient: async () => ({ from: () => query, auth: { signOut: vi.fn(), getClaims } }) };
 });
 
 beforeEach(() => {
