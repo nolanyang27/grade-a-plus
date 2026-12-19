@@ -52,6 +52,13 @@ test("the download holds what the privacy page says, and nobody else's data", as
     .from("activity_sessions")
     .insert({ ...started, choice_orders: { round: "ZQX-ANSWER-CANARY" } });
   expect(error).toBeNull();
+  const report = {
+    user_id: student.id,
+    target_id: "sample-course.u1",
+    kind: "typo",
+    resolved_by: student.id,
+  };
+  expect((await admin.from("reports").insert(report)).error).toBeNull();
   await page.goto("/settings");
   const response = await page.request.get("/api/export");
   expect(response.status()).toBe(200);
@@ -61,16 +68,10 @@ test("the download holds what the privacy page says, and nobody else's data", as
   expect(data.account.email).toBe(student.email);
   expect(data.profile).toMatchObject({ theme: "system", muted_until: null });
   expect(data.quiz_and_game_sessions).toHaveLength(1);
+  expect(data.reports).toHaveLength(1);
+  expect(text).not.toContain("resolved_by");
   expect(data.sign_in_records.signed_in_devices.length).toBeGreaterThan(0);
-  for (const key of [
-    "attempts",
-    "comments",
-    "comment_reports",
-    "groups",
-    "reports",
-    "feedback",
-    "study_time",
-  ])
+  for (const key of ["attempts", "comments", "comment_reports", "groups", "feedback", "study_time"])
     expect(data[key], key).toEqual([]);
   expect(text.match(/[\w.+-]+@bcp\.org/g)!.every((email) => email === student.email)).toBe(true);
 });

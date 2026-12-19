@@ -317,7 +317,7 @@ try {
   const age = (id: string) =>
     sql(`update auth.users set created_at=${old}, last_sign_in_at=${old} where id='${id}';
       update auth.sessions set created_at=${old}, updated_at=${old}, refreshed_at=null where user_id='${id}'`);
-  const names = ["unused", "session", "studied", "signedin", "newacct"] as const;
+  const names = ["unused", "session", "studied", "signedin", "newacct", "wrote"] as const;
   const aged = Object.fromEntries(
     await Promise.all(names.map(async (n) => [n, await makeUser(n)])),
   ) as Record<(typeof names)[number], Awaited<ReturnType<typeof makeUser>>>;
@@ -326,17 +326,29 @@ try {
   sql(`insert into public.daily_activity (user_id, day) values ('${aged.studied.id}', current_date - 700)`);
   sql(`update auth.users set last_sign_in_at=now() - interval '700 days' where id='${aged.signedin.id}'`);
   sql(`update auth.users set created_at=now() - interval '700 days' where id='${aged.newacct.id}'`);
+  sql(
+    `insert into public.comments (user_id, course_id, unit_id, kind, body, created_at) values ('${aged.wrote.id}', 'c', 'c.old', 'question', 'old', now() - interval '700 days')`,
+  );
+  // An account that refuses to be deleted mustn't stop the rest.
+  const stuck = await makeUser("stuck");
+  age(stuck.id);
+  sql(`create function public.rls_refuse() returns trigger language plpgsql as 'begin raise exception ''no''; end';
+    create trigger rls_refuse before delete on auth.users for each row when (old.id = '${stuck.id}') execute function public.rls_refuse()`);
   const before = Number(sql("select count(*) from auth.users"));
   const removed = Number(sql("select public.delete_inactive_accounts()"));
   const left = (id: string) => sql(`select count(*) from auth.users where id='${id}'`) === "1";
+  check("one stuck account doesn't stop the others", left(stuck.id));
+  sql("drop function public.rls_refuse() cascade");
+  await removeUser(stuck);
   check("an account unused for two years is deleted", !left(aged.unused.id) && removed === 1, removed);
   check(
     "a live session, studying, a sign-in, or a newer account keeps it",
     names.slice(1).every((n) => left(aged[n].id)),
     names.filter((n) => left(aged[n].id)),
   );
-  check("the clean-up deletes nothing else", Number(sql("select count(*) from auth.users")) >= before - 1);
+  check("the clean-up deletes nothing else", Number(sql("select count(*) from auth.users")) >= before - 2);
   for (const n of names.slice(1)) await removeUser(aged[n]);
+  sql("delete from public.comments where unit_id = 'c.old'");
 
   // The nightly clean-up
   sql(`insert into auth.audit_log_entries (instance_id, id, payload, created_at, ip_address) values

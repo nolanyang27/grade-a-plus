@@ -19,15 +19,23 @@ begin
 end $$;
 update public.carried_mutes set note = null;
 
-create function public.clean_up() returns void
-language sql security definer set search_path = '' as $$
-  delete from auth.audit_log_entries where created_at < now() - interval '7 days';
+create or replace function public.clean_up() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
   delete from public.carried_mutes where muted_until <= now();
   delete from public.rate_limits where window_start < now() - interval '2 days';
-$$;
+  -- Deleted comments with no text left and no replies. Two days keeps the daily posting limit honest.
+  delete from public.comments c where c.status = 'deleted' and c.body = '-' and c.created_at < now() - interval '2 days'
+    and not exists (select 1 from public.comments r where r.parent_id = c.id);
+  -- The sign-in system owns this table. If it ever changes, the two deletes above still count.
+  begin
+    delete from auth.audit_log_entries where created_at < now() - interval '7 days';
+  exception when others then raise warning 'sign-in log clean-up failed: %', sqlerrm;
+  end;
+end $$;
 
--- Signing in, keeping a session going, and studying all count as using the account.
-create function public.delete_inactive_accounts() returns int
+-- Signing in, keeping a session going, studying, and commenting all count as using the account.
+create or replace function public.delete_inactive_accounts() returns int
 language plpgsql security definer set search_path = '' as $$
 declare
   cutoff constant timestamptz := now() - interval '2 years';
@@ -42,19 +50,26 @@ begin
         and greatest(s.created_at, s.updated_at, s.refreshed_at at time zone 'utc') >= cutoff)
       and not exists (select 1 from public.daily_activity d where d.user_id = a.id and d.day >= cutoff::date)
       and not exists (select 1 from public.study_time t where t.user_id = a.id and t.day >= cutoff::date)
+      and not exists (select 1 from public.comments c where c.user_id = a.id and c.created_at >= cutoff)
   loop
-    perform public.prepare_account_deletion(u);
-    delete from auth.users where id = u;
-    n := n + 1;
+    -- One account that can't be deleted doesn't stop the others.
+    begin
+      perform public.prepare_account_deletion(u);
+      delete from auth.users where id = u;
+      n := n + 1;
+    exception when others then raise warning 'could not delete inactive account %: %', u, sqlerrm;
+    end;
   end loop;
   return n;
 end $$;
 
 -- The parts of "Download my data" that live in the sign-in system.
-create function public.export_sign_in_records(p_user uuid) returns jsonb
+create or replace function public.export_sign_in_records(p_user uuid) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'name_from_microsoft', coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name'),
+    'microsoft_account', (select jsonb_agg(jsonb_build_object('provider', i.provider, 'account_id', i.provider_id))
+      from auth.identities i where i.user_id = u.id),
     'account_created', u.created_at,
     'last_sign_in', u.last_sign_in_at,
     'signed_in_devices', coalesce((select jsonb_agg(jsonb_build_object('since', s.created_at, 'last_used',

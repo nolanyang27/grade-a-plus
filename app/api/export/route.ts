@@ -4,19 +4,19 @@ import { allow } from "@/lib/rate-limit";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 
-const OWN = [
-  "enrollments",
-  "topic_reviewed",
-  "topic_mastery",
-  "attempts",
-  "mistakes",
-  "card_state",
-  "xp_events",
-  "study_time",
-  "daily_activity",
-  "reports",
-  "feedback",
-];
+// Each table with the columns that put its rows in a fixed order, so paging can't skip or repeat one.
+const OWN: Record<string, string[]> = {
+  enrollments: ["course_id"],
+  topic_reviewed: ["topic_id"],
+  topic_mastery: ["topic_id"],
+  attempts: ["id"],
+  mistakes: ["question_id"],
+  card_state: ["card_id"],
+  xp_events: ["id"],
+  study_time: ["day", "unit_id"],
+  daily_activity: ["day"],
+  feedback: ["id"],
+};
 const PAGE = 1000;
 
 const failed = () =>
@@ -28,49 +28,47 @@ export async function GET() {
   if (!user || !(await allow("any", user.id)))
     return NextResponse.json({ error: "signed_out" }, { status: 401 });
   const supabase = await userClient();
-  const data: Record<string, unknown> = {
-    account: { email: user.email },
-  };
-  for (const table of OWN) {
-    const rows: unknown[] = [];
-    for (let from = 0; ; from += PAGE) {
-      const { data: page, error } = await supabase
-        .from(table)
-        .select("*")
-        .range(from, from + PAGE - 1);
-      if (error) return failed();
-      rows.push(...page);
-      if (page.length < PAGE) break;
-    }
-    data[table] = rows;
-  }
   const db = adminClient();
-  // Read with the secret key because students can't read these tables directly. Every query is limited to this student.
-  const mine: [string, string, string][] = [
-    ["comments", "comments", "unit_id, topic_id, kind, body, status, created_at"],
-    ["helpful_votes", "comment_votes", "comment_id, created_at"],
-    ["comment_reports", "comment_reports", "comment_id, reason, note, status, created_at"],
-    ["groups", "group_members", "joined_at, groups(name)"],
-    // Not choice_orders: for games it holds the answers.
-    [
-      "quiz_and_game_sessions",
-      "activity_sessions",
-      "kind, ref, item_ids, started_at, finished_at, score, result",
-    ],
-  ];
-  for (const [key, table, columns] of mine) {
+  const data: Record<string, unknown> = { account: { email: user.email } };
+  const add = async (key: string, from: typeof db, table: string, columns: string, order: string[]) => {
     const rows: unknown[] = [];
-    for (let from = 0; ; from += PAGE) {
-      const { data: page, error } = await db
-        .from(table)
-        .select(columns)
-        .eq("user_id", user.id)
-        .range(from, from + PAGE - 1);
-      if (error) return failed();
+    for (;;) {
+      let query = from.from(table).select(columns).eq("user_id", user.id);
+      for (const column of order) query = query.order(column);
+      const { data: page, error } = await query.range(rows.length, rows.length + PAGE - 1);
+      if (error) throw new Error(`export ${table}: ${error.code}`);
       rows.push(...page);
       if (page.length < PAGE) break;
     }
     data[key] = rows;
+  };
+  try {
+    for (const [table, order] of Object.entries(OWN)) await add(table, supabase, table, "*", order);
+    // Read with the secret key because students can't read these tables directly, or because a column is left out:
+    // the admin who resolved a report, and choice_orders, which holds the answers to a game.
+    await add(
+      "reports",
+      db,
+      "reports",
+      "target_id, kind, message, comment_id, status, created_at, resolved_at, resolution_note",
+      ["id"],
+    );
+    await add("comments", db, "comments", "unit_id, topic_id, kind, body, status, created_at", ["id"]);
+    await add("helpful_votes", db, "comment_votes", "comment_id, created_at", ["comment_id"]);
+    await add("comment_reports", db, "comment_reports", "comment_id, reason, note, status, created_at", [
+      "comment_id",
+    ]);
+    await add("groups", db, "group_members", "joined_at, groups(name)", ["group_id"]);
+    await add(
+      "quiz_and_game_sessions",
+      db,
+      "activity_sessions",
+      "kind, ref, item_ids, started_at, finished_at, score, result",
+      ["id"],
+    );
+  } catch (error) {
+    console.error((error as Error).message);
+    return failed();
   }
   const { data: profile, error } = await db
     .from("profiles")
