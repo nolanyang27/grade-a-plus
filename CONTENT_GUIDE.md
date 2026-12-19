@@ -86,6 +86,7 @@ status: verified
 | `level` | `AP`, `Honors`, or `CP` |
 | `type` | `history`, `science`, `math`, `english`, `language`, `social-science`, or `other` |
 | `description` | One sentence, up to 200 characters |
+| `exam` | Optional, AP only. The exam's name exactly as it's written in `content/courses/exam-dates.yaml`, like `exam: Biology` |
 | `units` | Unit ids, in order. **A unit folder that isn't listed is skipped without an error.** |
 
 ## unit.yaml

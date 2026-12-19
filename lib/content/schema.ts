@@ -21,8 +21,22 @@ export const CourseFile = z.strictObject({
   level: z.enum(["AP", "Honors", "CP"]),
   type: z.enum(["history", "science", "math", "english", "language", "social-science", "other"]),
   description: short(200),
+  /** The exam's name in exam-dates.yaml. Leave it out and the course shows no exam date. */
+  exam: short(80).optional(),
   units: z.array(slug),
   status: Status,
+});
+
+export const ExamDatesFile = z.strictObject({
+  source: z.url({ protocol: /^https$/ }),
+  lateSource: z.url({ protocol: /^https$/ }).optional(),
+  checked: day,
+  exams: z.record(
+    short(80),
+    z
+      .strictObject({ date: day, late: day.optional() })
+      .refine((e) => !e.late || e.late > e.date, "late testing comes after the exam"),
+  ),
 });
 
 export const UnitFile = z.strictObject({

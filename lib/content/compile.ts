@@ -5,7 +5,7 @@ import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
 import { imageSize } from "./image-size";
 import { mathml, parseMdx, rich } from "./mdx";
-import { CardFile, CourseFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
+import { CardFile, CourseFile, ExamDatesFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
 import type { Course, Question, Status, Topic, Unit } from "./types";
 
 export type Report = { courses: Course[]; errors: string[]; warnings: string[] };
@@ -58,6 +58,8 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
 
   for (const { dir, isFixture } of roots) {
     if (!existsSync(dir)) continue;
+    const examPath = join(dir, "exam-dates.yaml");
+    const exams = existsSync(examPath) ? load(ExamDatesFile, yaml(examPath, "exam-dates.yaml"), "exam-dates.yaml")?.exams : {};
     for (const folder of readdirSync(dir, { withFileTypes: true })) {
       if (!folder.isDirectory() || folder.name.startsWith("_")) continue;
       const at = (...path: string[]) => join(dir, folder.name, ...path);
@@ -72,6 +74,10 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
       if (c.id !== folder.name) errors.push(`${c.id}: the id must match its folder name, ${folder.name}`);
       if (courseIds.has(c.id)) errors.push(`${c.id}: course id used twice`);
       courseIds.add(c.id);
+      const exam = c.exam !== undefined && exams && Object.hasOwn(exams, c.exam) ? exams[c.exam] : undefined;
+      // When the dates file itself is broken, that error is enough.
+      if (c.exam && exams && !exam) errors.push(`${c.id}: exam "${c.exam}" isn't in exam-dates.yaml. Copy its name exactly, or leave "exam" out`);
+      if (c.exam && c.level !== "AP") errors.push(`${c.id}: only AP courses have an exam date`);
       const units: Unit[] = [];
 
       // A file nobody lists would be skipped without a word, so say so.
@@ -246,7 +252,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           })),
         });
       }
-      courses.push({ ...c, units, isFixture });
+      courses.push({ ...c, exam, units, isFixture });
     }
   }
   return { courses, errors, warnings };
