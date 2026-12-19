@@ -115,3 +115,5 @@ One line each: date, decision, why.
 - 2026-12-19: A chart with no `<Cite>` inside it is a warning while the topic is being written and an error once it's verified,
   because every claim needs a source.
 - 2026-12-19: Printing always uses the light colors. In dark mode, text printed pale gray and chart bars printed white.
+- 2026-12-19: Nolan asked for passwords of 8 characters or more, down from 10, and for far fewer words on the account forms. That makes a
+  password easier to guess than before. Common passwords and the student's own name are still refused, and the limits on tries stay the same.

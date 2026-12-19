@@ -29,7 +29,7 @@ describe("sign-in settings for the live site", () => {
   it("has one way in: an email and a password", () => {
     expect(live.email.enabled).toBe(true);
     expect(live.external).toBeUndefined();
-    expect(config.auth.minimum_password_length).toBe(10);
+    expect(config.auth.minimum_password_length).toBe(8);
   });
   it("lets only our own server create accounts", () => {
     expect(live.enable_signup).toBe(false);

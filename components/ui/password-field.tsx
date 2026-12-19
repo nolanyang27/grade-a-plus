@@ -39,7 +39,7 @@ export function PasswordField({
           name={name}
           type={shown ? "text" : "password"}
           required
-          minLength={isNew ? 10 : undefined}
+          minLength={isNew ? 8 : undefined}
           autoComplete={autoComplete}
           autoCapitalize="none"
           autoCorrect="off"

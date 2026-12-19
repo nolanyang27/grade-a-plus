@@ -36,7 +36,7 @@ test("a new student makes an account with a join code and only the keyboard", as
   await page.keyboard.press("Tab");
   await expect(joinCode(page)).toBeFocused();
   await expect(joinCode(page)).toHaveAttribute("autocomplete", "off");
-  await expect(joinCode(page)).toHaveAccessibleDescription("The Grade A+ team gives this out at school.");
+  await expect(joinCode(page)).toHaveAccessibleDescription("Ask a Grade A+ admin.");
   await expectAccessible(page);
   await page.keyboard.type(JOIN_CODE);
   await page.keyboard.press("Enter");

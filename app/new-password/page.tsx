@@ -18,9 +18,7 @@ export default async function NewPassword({ searchParams }: PageProps<"/new-pass
     <PlainShell>
       <div className="mx-auto w-full max-w-sm px-5 py-12 sm:py-20">
         <h1 className="text-28">Pick your own password</h1>
-        <p className="text-muted mt-2">
-          The admin who gave you a temporary password knows it, so pick one that only you know.
-        </p>
+        <p className="text-muted mt-2">Pick one only you know.</p>
         <ChangePassword next={target} />
         <form action={signOut}>
           <button className="btn btn-quiet text-muted mt-2 w-full">Sign out</button>

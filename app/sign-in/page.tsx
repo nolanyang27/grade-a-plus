@@ -31,12 +31,10 @@ export default async function SignIn(props: Props) {
         {!creating ? (
           <>
             <AccountForm key="sign-in" next={target} />
-            <p className="text-muted mt-4">
-              Forgot your password? Ask a Grade A+ admin in person. They&apos;ll give you a temporary one.
-            </p>
+            <p className="text-muted mt-4">Forgot your password? Ask a Grade A+ admin.</p>
           </>
         ) : mode === "closed" ? (
-          <p className="mt-4">Sign-up isn&apos;t open yet. Check back soon.</p>
+          <p className="mt-4">Sign-up isn&apos;t open yet.</p>
         ) : (
           <AccountForm key="create" next={target} create={mode} />
         )}

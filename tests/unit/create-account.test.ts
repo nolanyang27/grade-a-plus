@@ -79,7 +79,7 @@ it("checks every field before it makes an account, and never returns the passwor
     expect(JSON.stringify(answer)).not.toContain("river-otter");
   }
   fake.mode = "closed";
-  expect((await send()).error).toBe("Sign-up isn't open yet. Check back soon.");
+  expect((await send()).error).toBe("Sign-up isn't open yet.");
   expect(fake.createUser).not.toHaveBeenCalled();
 });
 
