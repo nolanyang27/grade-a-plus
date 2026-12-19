@@ -483,7 +483,8 @@ async function gameCaps() {
 
   // On a busy computer "right away" can take longer than 1.8 seconds, which proves nothing, so it tries again.
   const hasty = await student();
-  for (let tries = 0; tries < 5; tries++) {
+  for (let tries = 0; ; tries++) {
+    if (tries === 5) throw new Error("Couldn't finish a round in 1.7 seconds. Is this computer very busy?");
     const began = Date.now();
     const end = await finishGame(hasty, await startGame(hasty, "order"));
     if (Date.now() - began > 1700) continue;
@@ -694,9 +695,10 @@ async function studyTime() {
     first === 30,
   );
   let sent = 0;
+  // Slow enough to stay under 300 requests a minute. Past that the site drops every beat, and this proves nothing.
   while (Date.now() - began < 20_000) {
     await beat(s, sent++ % 2 ? U1 : U2);
-    await sleep(120);
+    await sleep(250);
   }
   const early = (await studied(s)) - first;
   result(
@@ -709,7 +711,7 @@ async function studyTime() {
   while (Date.now() - began < 58_000) {
     await Promise.all([beat(s, U1), beat(s, U2)]);
     sent += 2;
-    await sleep(400);
+    await sleep(1000);
   }
   const real = Math.ceil((Date.now() - began) / 1000);
   const total = await studied(s);
@@ -1134,12 +1136,13 @@ async function brokenRequests() {
     thrown.length ? `an error thrown by ${thrown.join(", ")}` : "none threw",
     !thrown.length && actions.length >= 20,
   );
+  const kept = await rows(admin.from("comments").select("body").eq("user_id", s.id));
   result(
     "Broken requests",
     "Half of an emoji in a group name, feedback, and a comment",
     "3",
     texts.map((t) => t || "saved without it").join(", "),
-    texts.every((t) => !t),
+    texts.every((t) => !t) && (kept as { body: string }[]).map((c) => c.body).join() === "Half an emoji here",
   );
 
   const alive =
@@ -1171,13 +1174,15 @@ function sourceOf(name: string): string {
 
 let cleaning: Promise<string[]> | undefined;
 const clean = () => (cleaning ??= cleanUp(Object.keys(LIMITS)));
-process.once("SIGINT", () => {
-  void stopSite()
-    .then(clean)
-    .finally(() => process.exit(130));
-});
+for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const)
+  process.once(signal, () => {
+    void stopSite()
+      .then(clean)
+      .finally(() => process.exit(130));
+  });
 
 const started = Date.now();
+let finished = false;
 try {
   setClock();
   await avoidMidnight(12);
@@ -1206,6 +1211,7 @@ try {
     `${unexpected}`,
     unexpected === 0,
   );
+  finished = true;
 } catch (error) {
   console.error(error);
   console.error(
@@ -1230,6 +1236,6 @@ try {
 printReport();
 const failed = failures();
 console.log(
-  `\n${failed ? `${failed} FAILED` : "Every limit held"}, in ${Math.round((Date.now() - started) / 1000)} seconds.`,
+  `\n${failed ? `${failed} FAILED` : finished ? "Every limit held" : "STOPPED EARLY, so some limits weren't tested"}, in ${Math.round((Date.now() - started) / 1000)} seconds.`,
 );
 if (failed) process.exitCode = 1;

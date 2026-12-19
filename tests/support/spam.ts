@@ -109,7 +109,8 @@ export async function startSite() {
   );
   if (taken) throw new Error(`Something is already running at ${SITE}. Stop it first.`);
   server = spawn("node_modules/.bin/next", ["start", "-H", "localhost", "-p", new URL(SITE).port], {
-    env: { ...process.env, NODE_ENV: "production" },
+    // Color codes would hide the mark that error lines start with.
+    env: { ...process.env, NODE_ENV: "production", NO_COLOR: "1", FORCE_COLOR: undefined },
   });
   for (const stream of [server.stdout!, server.stderr!]) stream.on("data", (chunk) => (log += chunk));
   for (let i = 0; i < 100; i++) {
