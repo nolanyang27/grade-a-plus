@@ -1,46 +1,51 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { EmailCode } from "@/components/sign-in/email-code";
+import { AccountForm } from "@/components/sign-in/account-form";
 import { PlainShell } from "@/components/shell/shell";
-import { getUser } from "@/lib/auth";
-import { emailCodeEnabled } from "@/lib/env";
+import { getSession } from "@/lib/auth";
+import { signUpMode } from "@/lib/env";
 import { safeNext } from "@/lib/safe-next";
 
-export const metadata: Metadata = { title: "Sign in" };
+type Props = PageProps<"/sign-in">;
+const isCreating = async ({ searchParams }: Props) => (await searchParams).view === "create";
 
-const ERRORS: Record<string, string> = {
-  domain: "Grade A+ is only for @bcp.org accounts. Try again with your school account.",
-  closed: "Sign-in isn't open yet. Check back soon.",
-  slow: "Slow down a little and try again in a minute.",
-  approval: "The school has to approve Grade A+ first. Until it does, you can't sign in with Microsoft.",
-  declined:
-    'Microsoft sign-in didn\'t finish. If it said "Need admin approval," the school has to approve Grade A+ first.',
-  microsoft: "Microsoft sign-in didn't finish. Try again.",
-};
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  return { title: (await isCreating(props)) ? "Create an account" : "Sign in" };
+}
 
-export default async function SignIn({ searchParams }: PageProps<"/sign-in">) {
-  const { next, error } = await searchParams;
-  const target = safeNext(next);
-  if (await getUser()) redirect(target);
-  const message = typeof error === "string" && Object.hasOwn(ERRORS, error) ? ERRORS[error] : null;
-  const microsoft = (extra = "") => `/auth/microsoft?next=${encodeURIComponent(target)}${extra}`;
+export default async function SignIn(props: Props) {
+  const target = safeNext((await props.searchParams).next);
+  const user = await getSession();
+  if (user) redirect(user.mustChangePassword ? `/new-password?next=${encodeURIComponent(target)}` : target);
+  const creating = await isCreating(props);
+  const mode = signUpMode();
+  const query = new URLSearchParams();
+  if (!creating) query.set("view", "create");
+  if (target !== "/") query.set("next", target);
+  const other = query.size ? `/sign-in?${query}` : "/sign-in";
   return (
     <PlainShell>
-      <div className="mx-auto w-full max-w-sm px-5 py-20">
-        <h1 className="text-28">{error === "domain" ? "That isn't a school account" : "Sign in"}</h1>
-        <p role={message ? "alert" : undefined} className={`mt-2 ${message ? "" : "text-muted"}`}>
-          {message ?? "Use your @bcp.org Outlook account."}
-        </p>
-        {/* Plain links, not next/link: prefetching would start a sign-in. */}
-        <a href={microsoft(error === "domain" ? "&switch=1" : "")} className="btn btn-primary mt-8 w-full">
-          {error === "domain" ? "Use your school account" : "Continue with Microsoft"}
-        </a>
-        {error !== "domain" && (
-          <a href={microsoft("&switch=1")} className="btn btn-quiet mt-2 w-full">
-            Use a different account
-          </a>
+      <div className="mx-auto w-full max-w-sm px-5 py-12 sm:py-20">
+        <h1 className="text-28">{creating ? "Create an account" : "Sign in"}</h1>
+        {!creating ? (
+          <>
+            <AccountForm key="sign-in" next={target} />
+            <p className="text-muted mt-4">
+              Forgot your password? Ask a Grade A+ admin in person. They&apos;ll give you a temporary one.
+            </p>
+          </>
+        ) : mode === "closed" ? (
+          <p className="mt-4">Sign-up isn&apos;t open yet. Check back soon.</p>
+        ) : (
+          <AccountForm key="create" next={target} create={mode} />
         )}
-        {emailCodeEnabled() && <EmailCode next={target} />}
+        <div className="mt-8 border-t pt-6">
+          <p className="font-semibold">{creating ? "Already have an account?" : "New to Grade A+?"}</p>
+          <Link href={other} className="btn mt-3 w-full">
+            {creating ? "Sign in" : "Create an account"}
+          </Link>
+        </div>
       </div>
     </PlainShell>
   );

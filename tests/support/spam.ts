@@ -101,7 +101,7 @@ export const serverErrors = () => log.split("\n").filter((line) => line.startsWi
 export const serverLog = () => log;
 
 /** Starts this checkout's own build. Never uses a server that's already running, which could be another build. */
-export async function startSite() {
+export async function startSite(settings: Record<string, string> = {}) {
   if (!existsSync(".next/BUILD_ID")) throw new Error("There's no build to test. Run pnpm build first.");
   const taken = await fetch(SITE).then(
     () => true,
@@ -110,7 +110,7 @@ export async function startSite() {
   if (taken) throw new Error(`Something is already running at ${SITE}. Stop it first.`);
   server = spawn("node_modules/.bin/next", ["start", "-H", "localhost", "-p", new URL(SITE).port], {
     // Color codes would hide the mark that error lines start with.
-    env: { ...process.env, NODE_ENV: "production", NO_COLOR: "1", FORCE_COLOR: undefined },
+    env: { ...process.env, ...settings, NODE_ENV: "production", NO_COLOR: "1", FORCE_COLOR: undefined },
   });
   for (const stream of [server.stdout!, server.stderr!]) stream.on("data", (chunk) => (log += chunk));
   for (let i = 0; i < 100; i++) {
@@ -196,7 +196,7 @@ export async function cleanUp(limits: string[]): Promise<string[]> {
 }
 
 async function sweep(limits: string[]): Promise<string[]> {
-  // The sign-in form makes accounts of its own, and a run that was killed may have left some behind.
+  // The sign-up form makes accounts of its own, and a run that was killed may have left some behind.
   const found = sql(
     `select id || ' ' || email from auth.users where email in (${list(made.emails)})
       or (email like 'test-${PREFIX}-%@bcp.org' and created_at < now() - interval '1 hour')`,
@@ -223,12 +223,6 @@ async function sweep(limits: string[]): Promise<string[]> {
     delete from auth.audit_log_entries where ${logged};
     delete from public.rate_limits where key in (${keys});
     commit;`);
-  const mail = new URL(process.env.SUPABASE_URL!);
-  mail.port = "55324";
-  for (const email of made.emails)
-    await fetch(new URL(`/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`, mail), {
-      method: "DELETE",
-    });
 
   const columns = sql(
     `select c.table_schema || '.' || c.table_name || '.' || c.column_name from information_schema.columns c

@@ -31,6 +31,19 @@ test("signed-out visitors can read every policy page", async ({ page }) => {
   await expect(page).toHaveURL("/privacy");
 });
 
+test("the policy pages say that nobody checks who owns an address", async ({ page }) => {
+  for (const [path, words] of [
+    ["/privacy", "We don't check that the address is yours"],
+    ["/terms", "We don't check that an address belongs to the person who typed it."],
+    ["/community-guidelines", "We don't check who people are."],
+  ] as const) {
+    await page.goto(path);
+    const main = page.getByRole("main");
+    await expect(main, path).toContainText(words);
+    await expect(main, path).not.toContainText(/join code|verified|confirmed student/i);
+  }
+});
+
 test("signed-in students can read every policy page", async ({ page, student }) => {
   expect(student.id).toBeTruthy();
   await checkPages(page);
@@ -71,6 +84,7 @@ test("the download holds what the privacy page says, and nobody else's data", as
   expect(data.reports).toHaveLength(1);
   expect(text).not.toContain("resolved_by");
   expect(data.sign_in_records.signed_in_devices.length).toBeGreaterThan(0);
+  expect(text).not.toContain("microsoft");
   for (const key of ["attempts", "comments", "comment_reports", "groups", "feedback", "study_time"])
     expect(data[key], key).toEqual([]);
   expect(text.match(/[\w.+-]+@bcp\.org/g)!.every((email) => email === student.email)).toBe(true);

@@ -18,11 +18,11 @@ const forbidden: [string, RegExp][] = [
   ["a Supabase secret key", /sb_secret_[A-Za-z0-9_-]{10,}/],
   ["a JWT", /eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\./],
   ["a private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
-  ["the name of a server-only setting", /SUPABASE_(SECRET|PUBLISHABLE)_KEY/],
+  ["the name of a server-only setting", /SUPABASE_(SECRET|PUBLISHABLE)_KEY|JOIN_CODE/],
   ["an answer explanation", /ZQX-ANSWER-CANARY/],
   ["admin code", /admin_mute|admin_reset_xp|admin_resolve_report/],
 ];
-const secrets = ["SUPABASE_SECRET_KEY", "SUPABASE_PUBLISHABLE_KEY"].flatMap((k) =>
+const secrets = ["SUPABASE_SECRET_KEY", "SUPABASE_PUBLISHABLE_KEY", "JOIN_CODE"].flatMap((k) =>
   process.env[k] ? [[k, process.env[k]] as const] : [],
 );
 for (const file of files) {

@@ -9,7 +9,7 @@ export default function About() {
     <PlainPage title="About Grade A+">
       <p>
         Grade A+ is a study site for Bellarmine students, mostly for honors and AP classes. Each unit has a
-        study guide, practice questions, flashcards, games, and a place to ask other students for help.
+        study guide, practice questions, flashcards, games, and a place to ask questions.
       </p>
 
       <h2>Where the content comes from</h2>
