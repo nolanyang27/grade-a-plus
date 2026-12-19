@@ -11,8 +11,14 @@ set -euo pipefail
 ending="Stopped early. Nothing was changed."
 finish() { ending=""; echo "$*"; }
 stop() { ending=""; echo "Stopped: $*" >&2; exit 1; }
-trap '[ -z "$ending" ] || echo "$ending" >&2' EXIT
-trap 'exit 130' INT TERM
+interrupted=""
+leave() {
+  [ -z "$ending" ] || echo "$ending" >&2
+  # Ctrl-C can leave a half-started Docker client behind, and it would hold the database password.
+  [ -z "$interrupted" ] || { sleep 2; docker ps -aq --filter "label=grade-aplus-restore=$$" | while read -r id; do docker rm -f "$id" > /dev/null 2>&1 || true; done; }
+}
+trap leave EXIT
+trap 'interrupted=1; exit 130' INT TERM
 
 mode=restore
 case "${1:-}" in --live | --check | --migrations | --recheck) mode="${1#--}"; shift ;; esac
@@ -90,7 +96,7 @@ export PGPASSWORD PGSSLMODE="$ssl"
 # psql comes from the Supabase image Docker already has, so there is nothing to install.
 image="$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -m1 'supabase/postgres:17' || true)"
 db() {
-  docker run --rm -i -e PGPASSWORD -e PGSSLMODE "${image:-public.ecr.aws/supabase/postgres:17.12.0.009}" \
+  docker run --rm -i --label "grade-aplus-restore=$$" -e PGPASSWORD -e PGSSLMODE "${image:-public.ecr.aws/supabase/postgres:17.12.0.009}" \
     psql --no-psqlrc --quiet --tuples-only --no-align --field-separator ' ' --variable ON_ERROR_STOP=1 --dbname "$address" "$@"
 }
 ask() { db "$@" < /dev/null; }
@@ -108,10 +114,13 @@ if [ "$mode" = restore ]; then
   echo "Loading..."
   ending="Can't tell whether the data loaded. Run this again. If it says the database already has accounts, the data is in, so run --recheck."
   # psql's own errors can quote a student's row, so only the table, row number, and error code are shown.
+  # COMMIT is sent only after the whole file. psql's --single-transaction would save half a backup if its input were cut off.
   if ! errors="$(LC_ALL=C awk '
+      BEGIN { print "BEGIN;" }
+      END { print "COMMIT;" }
       !inside && !skip && /^COPY / { if (/^COPY "supabase_migrations"\./) skip = 1; else inside = 1 }
       !skip { print }
-      $0 == "\\." { inside = 0; skip = 0 }' "$file" | db --single-transaction --variable VERBOSITY=verbose 2>&1 > /dev/null)"; then
+      $0 == "\\." { inside = 0; skip = 0 }' "$file" | db --variable VERBOSITY=verbose 2>&1 > /dev/null)"; then
     echo "Loading failed." >&2
     echo "$errors" | sed -nE 's/^CONTEXT:  COPY ([a-z_]+), line ([0-9]+).*/  Table \1, row \2 of that table in the backup./p' | head -n 1 >&2
     echo "$errors" | sed -nE 's/^(psql:[^ ]* )?(ERROR|FATAL):  ([0-9A-Z]{5}):.*/  Postgres error code \3./p' | head -n 1 >&2

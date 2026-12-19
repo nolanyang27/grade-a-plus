@@ -286,7 +286,8 @@ database.
 - A signed-in student could read only their own rows, and a signed-out visitor could read nothing.
 - Backups from three and four migrations ago restored, took the newer migrations, and passed the second check.
 - The script refused the live project before and after step 5, other people's local databases, and databases with accounts in
-  them. A damaged file and a dropped connection saved nothing, and no student data showed on screen.
+  them. A damaged file, a dropped connection, and stopping it halfway saved nothing, and no student data
+  showed on screen.
 - With a 13 MB file, the backup took about 4 seconds, step 3 took under 5, and step 4 took 14. Expect longer over the
   internet.
 
