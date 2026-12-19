@@ -61,7 +61,7 @@ export function ClassRequest() {
       </div>
       <div className="mt-4">
         <BodyField
-          label="Anything we should know? (optional)"
+          label="Unit order or notes (optional)"
           value={note}
           onChange={setNote}
           error=""
@@ -69,9 +69,6 @@ export function ClassRequest() {
           required={false}
         />
       </div>
-      <p className="text-muted mt-1">
-        Your teacher&apos;s unit order helps. Only the Grade A+ team sees what you send.
-      </p>
       <button disabled={!name.trim()} aria-disabled={pending} className="btn btn-primary mt-4">
         {pending ? "Sending" : "Ask for this class"}
       </button>

@@ -88,8 +88,6 @@ try {
   ]) {
     const viaAdmin = await admin.auth.admin.createUser({ email, email_confirm: true });
     check(`rejects ${email} (admin API)`, !!viaAdmin.error);
-    const viaOtp = await anon().auth.signInWithOtp({ email });
-    check(`rejects ${email} (email code)`, !!viaOtp.error);
   }
   const change = await admin.auth.admin.updateUserById(a.id, {
     email: "alice@gmail.com",
@@ -512,6 +510,50 @@ try {
     check(`"${given}" becomes "${expected}"`, row.data?.nickname === expected, row.data);
     await admin.auth.admin.deleteUser(made.data.user!.id);
   }
+
+  // Accounts come only from our server. Supabase refuses anyone who asks it directly.
+  const direct = `direct-${crypto.randomUUID()}@bcp.org`;
+  const password = "river-otter-piano-41";
+  for (const [what, tried] of [
+    ["sign up with a password", await anon().auth.signUp({ email: direct, password })],
+    ["sign up with an email code", await anon().auth.signInWithOtp({ email: direct })],
+    ["sign up without an email", await anon().auth.signInAnonymously()],
+  ] as const)
+    check(`a visitor can't ${what}`, !!tried.error, tried);
+  check(
+    "a refused sign-up leaves no account",
+    sql(`select count(*) from auth.users where email = '${direct}'`) === "0",
+  );
+
+  // Temporary passwords
+  const reset = (who: string, target: string) =>
+    admin.rpc("admin_reset_password", { p_admin: who, p_user: target });
+  const second = await makeUser("admin2", { role: "admin" });
+  check("a student can't reset a password", !!(await reset(a.id, b.id)).error);
+  check("an admin can't reset another admin's password", !!(await reset(boss.id, second.id)).error);
+  check("an admin can't reset their own password", !!(await reset(boss.id, boss.id)).error);
+  check(
+    "a refused reset changes and logs nothing",
+    sql(
+      `select count(*) from public.profiles where must_change_password and id in ('${b.id}','${second.id}','${boss.id}')`,
+    ) === "0" &&
+      sql(
+        `select count(*) from public.moderation_log where action='reset_password' and target='user:${second.id}'`,
+      ) === "0",
+  );
+  for (const column of [{ must_change_password: false }, { sessions_from: null }])
+    check(
+      `a student can't change ${Object.keys(column)[0]}`,
+      !!(await a.client.from("profiles").update(column).eq("id", a.id)).error,
+    );
+  const byEmail = async (query: string) =>
+    (await admin.rpc("admin_students", { p_admin: boss.id, p_query: query })).data?.length;
+  check("an admin finds an account by its whole email", (await byEmail(b.email.toUpperCase())) === 1);
+  check(
+    "but not by part of one",
+    (await byEmail(b.email.slice(1))) === 0 && (await byEmail("@bcp.org")) === 0,
+  );
+  await removeUser(second);
 
   // A mute follows the student through delete and re-signup
   const muted = await makeUser("muted", { muted_until: "infinity" });

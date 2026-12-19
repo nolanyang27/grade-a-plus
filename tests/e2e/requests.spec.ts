@@ -39,7 +39,7 @@ test("ask for a class, with one vote each and nothing about who else asked", asy
       {},
     );
     await page.goto("/courses");
-    await page.getByLabel("Anything we should know? (optional)").fill("Poetry comes first");
+    await page.getByLabel("Unit order or notes (optional)").fill("Poetry comes first");
     await request(page, `ap LATIN ${word}`);
     await expect(page.getByText("Thanks. We got your request.")).toBeVisible();
     await expect(name(page)).toHaveValue("");
@@ -87,7 +87,7 @@ test("a class that's here already, and a message that needs an answer, aren't se
 
   const sent: string[] = [];
   page.on("request", (r) => r.method() === "POST" && sent.push(r.postData() ?? ""));
-  await page.getByLabel("Anything we should know? (optional)").fill(HARD);
+  await page.getByLabel("Unit order or notes (optional)").fill(HARD);
   await request(page, "AP Psychology");
   await expect(page.getByRole("alert").filter({ hasText: PANEL })).toBeVisible();
   await fits(page);

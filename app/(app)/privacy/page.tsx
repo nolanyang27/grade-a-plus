@@ -8,8 +8,8 @@ export default function Privacy() {
   return (
     <PlainPage title="Privacy" draft>
       <p>
-        Other students see your nickname, never your email. We don&apos;t show ads or sell your data. You can
-        download your data or delete your account in{" "}
+        Other people on the site see your nickname, never your email. We don&apos;t show ads or sell your
+        data. You can download your data or delete your account in{" "}
         <Link href="/settings#data" className="link">
           Settings
         </Link>
@@ -18,24 +18,24 @@ export default function Privacy() {
 
       <h2>Signing in</h2>
       <p>
-        You sign in with Microsoft, using your @bcp.org account. We never see your password. Microsoft sends
-        us your school email and an account ID, and it may send your name. If it does, we suggest your first
-        name and last initial as a nickname, and you can change that on the first screen. The name stays in
-        your sign-in record until you delete your account.
+        You make an account with your @bcp.org email and a password. We don&apos;t check that the address is
+        yours, because we don&apos;t send email. So anyone who types an @bcp.org address can get in, and
+        someone could sign up with yours. If that happens, tell a Grade A+ admin. They can give the account to
+        you.
       </p>
       <p>
-        Your Microsoft account belongs to the school, so Bellarmine&apos;s IT staff may be able to see that
-        you signed in to Grade A+.
+        We never store your password itself. Supabase keeps a scrambled version that can check a password but
+        can&apos;t be turned back into one. If you forget it, an admin can set a temporary one. They see that
+        one, so you have to pick your own the next time you sign in.
       </p>
 
       <h2>What we collect and why</h2>
       <ul>
         <li>
-          <strong>Your school email</strong>, to check that you go to Bellarmine and to sign you in.
+          <strong>Your school email and a password</strong>, to sign you in.
         </li>
         <li>
-          <strong>Your nickname and settings</strong>, such as dark mode and whether other students can see
-          you.
+          <strong>Your nickname and settings</strong>, such as dark mode and whether other people can see you.
         </li>
         <li>
           <strong>Your courses and test dates</strong>, to plan what you study.
@@ -62,10 +62,11 @@ export default function Privacy() {
 
       <h2>Cookies and visit counts</h2>
       <p>
-        We use cookies to sign you in, keep you signed in, and remember your theme and motion settings. None
-        of them are for ads or tracking. Answers you&apos;re still typing are saved in your browser, on that
-        device only, until you hand them in, the quiz closes, or you sign out. Comments you&apos;re still
-        writing are kept the same way, until you post them, close the tab, or sign out.
+        We use cookies to sign you in, keep you signed in, remember your theme and motion settings, and
+        remember that you&apos;ve signed in on this device, so someone guessing your password can&apos;t lock
+        you out of it. None of them are for ads or tracking. Answers you&apos;re still typing are saved in
+        your browser, on that device only, until you hand them in, the quiz closes, or you sign out. Comments
+        you&apos;re still writing are kept the same way, until you post them, close the tab, or sign out.
       </p>
       <p>
         Vercel Web Analytics counts page visits. It records the page, the time, the site you came from, your
@@ -79,7 +80,8 @@ export default function Privacy() {
 
       <h2>Who sees what</h2>
       <p>
-        <strong>Other students</strong> see your nickname in these places:
+        <strong>Anyone with an account</strong> can see your nickname in these places. We don&apos;t check
+        that they go to Bellarmine, so don&apos;t pick a nickname that gives away who you are.
       </p>
       <ul>
         <li>Leaderboards, with your XP.</li>
@@ -97,14 +99,13 @@ export default function Privacy() {
       <p>
         <strong>Admins</strong> run the site. Their tools show your nickname, courses, XP, time studied, and
         whether you&apos;re muted, plus the reports, feedback, and class requests you send. Other students
-        can&apos;t see any of those three. Anyone who manages our database can see everything in it, including
-        emails and answers.
+        can&apos;t see any of those three. Admins can look up an account by typing its whole email. Anyone who
+        manages our database can see everything in it, including emails and answers.
       </p>
       <p>
         <strong>Supabase</strong> stores our data and handles sign-in. <strong>Vercel</strong> runs the
-        website. Your data passes through both, and they keep short-term logs of requests.{" "}
-        <strong>Microsoft</strong> knows when you use your account to sign in. We don&apos;t give your data to
-        anyone else.
+        website. Your data passes through both, and they keep short-term logs of requests. We don&apos;t give
+        your data to anyone else.
       </p>
 
       <h2>How long we keep it</h2>

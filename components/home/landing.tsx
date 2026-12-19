@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- getImageProps gives these the same optimized files as <Image>. */
 import { getImageProps } from "next/image";
+import Link from "next/link";
 import { Footer, Wordmark } from "@/components/shell/shell";
 import dark from "@/public/landing-dark.png";
 import light from "@/public/landing-light.png";
@@ -24,15 +25,10 @@ export function Landing() {
             Study guides, practice questions, flashcards and games for honors and AP courses. Every fact
             sourced and checked.
           </p>
-          <a href="/auth/microsoft" className="btn btn-primary text-17 mt-8 px-6">
-            Continue with Microsoft
-          </a>
-          <p className="text-13 text-muted mt-3">
-            Use your @bcp.org Outlook account.{" "}
-            <a href="/sign-in" className="link">
-              Other ways to sign in
-            </a>
-          </p>
+          <Link href="/sign-in" className="btn btn-primary text-17 mt-8 px-6">
+            Sign in or create an account
+          </Link>
+          <p className="text-13 text-muted mt-3">Use your @bcp.org email.</p>
         </div>
         <div className="rounded-card overflow-hidden border">
           <img

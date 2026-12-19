@@ -58,7 +58,7 @@ export function Composer({
       <BodyField label="Write a post" value={body} onChange={setBody} error={error} ref={field} />
       <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-[12rem_1fr_auto] sm:items-end">
         <label className="block">
-          <span className="text-muted mb-1 block">Type (optional)</span>
+          <span className="text-muted mb-1 block">Type</span>
           <select value={kind} onChange={(e) => setKind(e.target.value)} className="field">
             {Object.entries(KINDS).map(([key, text]) => (
               <option key={key} value={key}>
@@ -68,7 +68,7 @@ export function Composer({
           </select>
         </label>
         <label className="block min-w-0">
-          <span className="text-muted mb-1 block">Topic {mistake ? "(required)" : "(optional)"}</span>
+          <span className="text-muted mb-1 block">Topic{mistake && " (required)"}</span>
           <select
             value={topic}
             onChange={(e) => setTopic(e.target.value)}

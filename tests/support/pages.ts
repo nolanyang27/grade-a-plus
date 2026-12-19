@@ -72,6 +72,12 @@ const topicTitle = (t: { number: string; title: string }) =>
 
 export const PAGES: Visit[] = [
   { name: "sign in", path: "/sign-in", title: "Sign in · Grade A+", signedOut: true },
+  {
+    name: "create an account",
+    path: "/sign-in?view=create",
+    title: "Create an account · Grade A+",
+    signedOut: true,
+  },
   { name: "home", path: "/", title: "Home · Grade A+" },
   { name: "courses", path: "/courses", title: "Courses · Grade A+" },
   { name: "course", path: course, title: `${sample.title} · Grade A+` },

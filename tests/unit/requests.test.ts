@@ -28,7 +28,7 @@ describe("isPage", () => {
     "https://evil.com",
     "/c/../api/export",
     "/api/export",
-    "/auth/x",
+    "/sign-in",
     "/courses?name=Ada",
     "/courses#x",
     `/${"a".repeat(200)}`,

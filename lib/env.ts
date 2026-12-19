@@ -7,10 +7,16 @@ const schema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(20),
   SITE_URL: z.url().optional(),
   ALLOWED_EMAIL_DOMAIN: z.string().default("bcp.org"),
-  EMAIL_CODE_ENABLED: z.string().optional(),
+  SIGN_UP: z.string().optional(),
+  JOIN_CODE: z.string().optional(),
 });
 
 let cached: z.infer<typeof schema> | undefined;
 /** Parsed on first use, so a build never needs real keys. Error messages name the variable, not its value. */
 export const env = () => (cached ??= schema.parse(process.env));
-export const emailCodeEnabled = () => env().EMAIL_CODE_ENABLED === "true";
+/** Who can create an account. Anything that isn't set up right means nobody. A code under 8 characters can be guessed. */
+export function signUpMode(): "code" | "open" | "closed" {
+  const { SIGN_UP, JOIN_CODE = "" } = env();
+  if (SIGN_UP === "open") return "open";
+  return SIGN_UP === "code" && JOIN_CODE.trim().length >= 8 ? "code" : "closed";
+}

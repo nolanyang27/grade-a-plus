@@ -14,6 +14,7 @@ import {
 import { SupportPanel } from "@/components/community/support-panel";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
+import { ChangePassword } from "./change-password";
 import { applyAppearance } from "@/lib/appearance";
 import { needsSupport } from "@/lib/community/harm";
 import { clearDrafts } from "@/lib/drafts";
@@ -180,6 +181,10 @@ export function SettingsForms(props: Props) {
         </form>
       </Section>
 
+      <Section id="password-section" title="Password">
+        <ChangePassword />
+      </Section>
+
       <Section id="courses" title="My courses">
         {props.courses.length === 0 ? (
           <p className="text-muted">
@@ -303,7 +308,7 @@ export function SettingsForms(props: Props) {
           }}
         >
           <label className="block">
-            <span className="mb-1.5 block font-semibold">Suggest something, or ask us a question</span>
+            <span className="mb-1.5 block font-semibold">Idea or question</span>
             <textarea
               {...describe("message")}
               id="message"
@@ -330,11 +335,9 @@ export function SettingsForms(props: Props) {
           {support && <SupportPanel report />}
         </div>
         <p className="text-muted mt-4">
-          Want a class added?{" "}
           <Link href="/courses#request" className="link">
-            Ask for it on the Courses page
+            Ask for a class
           </Link>
-          .
         </p>
       </Section>
 

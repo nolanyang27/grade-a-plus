@@ -76,11 +76,10 @@ export default async function Community({ params, searchParams }: Props) {
             Discussion
           </h2>
           <p className="text-muted mt-1">
-            Everyone here can read what you post. See the{" "}
+            Everyone here can read your posts.{" "}
             <Link href="/community-guidelines" className="link">
               Community guidelines
             </Link>
-            .
           </p>
           <a href="#studying" className="link inline-flex min-h-11 items-center">
             See who&apos;s studying
@@ -135,10 +134,10 @@ export default async function Community({ params, searchParams }: Props) {
                     </Link>
                   }
                 >
-                  No posts match these filters.
+                  No posts match.
                 </Empty>
               ) : (
-                <Empty>No posts yet. Ask a question, share a tip, or just say hi.</Empty>
+                <Empty>No posts yet.</Empty>
               )}
             </div>
           ) : (
@@ -160,11 +159,7 @@ export default async function Community({ params, searchParams }: Props) {
               Load more
             </Link>
           )}
-          {more && pages >= MAX_PAGES && (
-            <p className="text-muted mt-6">
-              Older posts aren&apos;t shown. Pick a type or topic above to narrow the list.
-            </p>
-          )}
+          {more && pages >= MAX_PAGES && <p className="text-muted mt-6">Older posts aren&apos;t shown.</p>}
           <FindComment all={more && pages < MAX_PAGES ? link({ pages: String(MAX_PAGES) }) : null} />
         </section>
 
@@ -172,12 +167,9 @@ export default async function Community({ params, searchParams }: Props) {
           <h2 id="studying" tabIndex={-1} className="text-20">
             Who&apos;s studying this unit
           </h2>
-          <p className="text-muted mt-1">
-            Time counts while you&apos;re actively studying this unit: reading, practicing, flashcards, games.
-          </p>
           {!user.visible && (
             <p className="mt-3">
-              You&apos;re hidden, so other students don&apos;t see you here.{" "}
+              You&apos;re hidden here.{" "}
               <Link href="/settings#profile" className="link">
                 Change this in Settings
               </Link>

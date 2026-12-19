@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
+  // `pnpm dev` would print what each action was sent, which includes passwords.
+  logging: { serverFunctions: false },
   images: { formats: ["image/avif", "image/webp"] },
   turbopack: {
     // Worktrees live inside the main checkout, which has its own lockfile. Without this, Next picks the wrong root.

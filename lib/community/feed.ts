@@ -97,7 +97,9 @@ export async function getFeed(
       }),
     ),
   );
-  const rows = [...new Map(chunks.flat().map((row) => [row.id, row])).values()];
+  const loaded = chunks.flat();
+  // A post that arrives while the parts load can push another one into two of them.
+  const rows = [...new Map(loaded.map((row) => [row.id, row])).values()];
   const view = ({ topic, createdAt, ...row }: CommentRow): Comment => {
     const found = unit.topics.find((t) => t.id === topic);
     return {
@@ -112,6 +114,6 @@ export async function getFeed(
       // Resolving a mistake also posts the note as a team reply. The thread already shows the note.
       replies: replies.filter((r) => !(r.team && r.body === row.resolutionNote)).map(view),
     })),
-    more: rows.length > wanted,
+    more: loaded.length > wanted,
   };
 }

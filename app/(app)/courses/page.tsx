@@ -37,7 +37,7 @@ export default async function Courses() {
       <h1 className="text-28">Courses</h1>
       {courses.length === 0 ? (
         <div className="mt-8">
-          <Empty>No courses yet. They&apos;re on the way. Add yours here once they&apos;re ready.</Empty>
+          <Empty>No courses yet.</Empty>
         </div>
       ) : (
         <ul className="mt-8 divide-y border-y">
@@ -75,9 +75,6 @@ export default async function Courses() {
         <h2 id="request-title" className="text-20">
           {courses.length ? "Don't see your class?" : "Ask for your class"}
         </h2>
-        <p className="text-muted mt-1">
-          Tell us what you&apos;re taking. We see how many students ask for each class.
-        </p>
         <ClassRequest />
         {asked.length > 0 && (
           <>

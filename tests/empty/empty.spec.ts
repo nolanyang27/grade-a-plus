@@ -79,11 +79,12 @@ test("the build holds nothing from the sample course", () => {
 
 test("a visitor who isn't signed in", async ({ page }) => {
   await open(page, "/", "landing");
-  await page.getByRole("link", { name: "Other ways to sign in" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Sign in or create an account" }).click();
   await expect(h1(page, "Sign in")).toBeVisible();
   await check(page, "sign-in");
-  await page.getByRole("button", { name: "Use an email code instead" }).click();
-  await check(page, "sign-in-code");
+  await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(h1(page, "Create an account")).toBeVisible();
+  await check(page, "create-account");
   for (const path of ["/privacy", "/terms", "/community-guidelines", "/about"])
     await open(page, path, `visitor${path.replace("/", "-")}`);
   await page.goto("/c/made-up");
@@ -107,7 +108,7 @@ test("a new student, from setup to every page", async ({ page, signUp }) => {
   await check(page, "home");
   await page.getByRole("link", { name: "See courses" }).click();
   await expect(h1(page, "Courses")).toBeVisible();
-  await expect(page.getByText("No courses yet. They're on the way.")).toBeVisible();
+  await expect(page.getByText("No courses yet.")).toBeVisible();
   await check(page, "courses");
   await page.getByLabel("Class name").fill("AP Nothing Here");
   await page.getByRole("button", { name: "Ask for this class" }).click();

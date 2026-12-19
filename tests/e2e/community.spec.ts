@@ -403,7 +403,7 @@ test("replies, helpful votes, filters, and sorting", async ({ page, student, mak
   await expect(comment(page, `${word} question`)).toBeVisible();
   await page.getByRole("link", { name: "All", exact: true }).click();
   await expect(comment(page, `${word} tip`)).toBeVisible();
-  const filter = page.getByRole("combobox", { name: "Topic", exact: true });
+  const filter = page.getByRole("combobox", { name: "Filter by topic" });
   await filter.focus();
   await page.keyboard.type("1.2");
   await expect(filter).toHaveValue("1-2-river-compact");

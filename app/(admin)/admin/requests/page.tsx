@@ -65,9 +65,7 @@ export default async function Requests() {
   const decided = all.filter((r) => !waiting.includes(r));
   return (
     <Frame path="/admin/requests" title="Requests">
-      <p className="text-muted mt-1">
-        Classes students asked for, the most wanted first. Each student sees what you decide about theirs.
-      </p>
+      <p className="text-muted mt-1">Students see the status of classes they asked for.</p>
       {waiting.length === 0 ? (
         <div className="mt-6">
           <Empty>No class requests waiting.</Empty>

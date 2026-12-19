@@ -7,6 +7,7 @@ import { HANDLED, staleReason, type CommentAction, type Seen } from "@/lib/admin
 import { requireAdmin, type User } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourses } from "@/lib/content";
+import { temporaryPassword } from "@/lib/password";
 import type { ClassStatus } from "@/lib/requests";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 
@@ -150,6 +151,22 @@ export async function resetXp(ref: string, form: FormData): Promise<Result> {
   return save("admin_reset_xp", { p_admin: me.id, p_user: student, p_note: why.text });
 }
 
+/**
+ * For a student who forgot their password, or whose email someone else signed up with. The password is in this answer
+ * and nowhere else. The database refuses when the account is an admin's, signs the student out, and logs it.
+ */
+export async function setTemporaryPassword(ref: string): Promise<Failure | { password: string }> {
+  const me = await adminActor();
+  if ("error" in me) return me;
+  const student = openId(ref);
+  if (!student) return { error: BAD_INPUT };
+  const reset = await save("admin_reset_password", { p_admin: me.id, p_user: student });
+  if ("error" in reset) return reset;
+  const password = temporaryPassword();
+  const { error } = await adminClient().auth.admin.updateUserById(student, { password });
+  return error ? { error: "That didn't finish, and they're signed out. Try again." } : { password };
+}
+
 const oneLine = (value: unknown) => (typeof value === "string" ? value.replace(/\s+/g, " ") : value);
 export async function announce(form: FormData): Promise<Result> {
   const me = await adminActor();
@@ -196,13 +213,13 @@ export type StudentRow = {
 };
 type Found = Omit<StudentRow, "ref" | "isAdmin"> & { id: string; role: string };
 
-/** Nicknames go in a request body, not the address, so they stay out of logs and analytics. */
+/** Nicknames and emails go in a request body, not the address, so they stay out of logs and analytics. */
 export async function findStudents(query: string): Promise<Failure | { students: StudentRow[] }> {
   const me = await adminActor();
   if ("error" in me) return me;
-  const name = text(24).safeParse(query);
+  const name = text(100).safeParse(query);
   if (!name.success) return { error: BAD_INPUT };
-  if (!name.data) return { error: "Type part of a nickname." };
+  if (!name.data) return { error: "Type part of a nickname, or a whole school email." };
   try {
     const [found, courses] = await Promise.all([
       rpc<Found[]>("admin_students", { p_admin: me.id, p_query: name.data }),

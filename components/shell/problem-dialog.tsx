@@ -68,10 +68,7 @@ export function ProblemDialog({ open, onClose }: ProblemDialogProps) {
             ref={field}
             max={MAX_MESSAGE}
           />
-          <p className="text-muted mt-2">
-            We&apos;ll also see which page you&apos;re on. If a question or a fact is wrong, use &quot;Report
-            a mistake&quot; next to it instead.
-          </p>
+          <p className="text-muted mt-2">We&apos;ll see which page you&apos;re on.</p>
           <button disabled={!message.trim()} aria-disabled={pending} className="btn btn-primary mt-5 w-full">
             {pending ? "Sending" : "Send report"}
           </button>
