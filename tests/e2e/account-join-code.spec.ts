@@ -29,6 +29,8 @@ test("a new student makes an account with a join code and only the keyboard", as
   await expect(email(page)).toBeFocused();
   await page.keyboard.type(visitor.email);
   await page.keyboard.press("Tab");
+  await page.keyboard.type("Night Owl");
+  await page.keyboard.press("Tab");
   await page.keyboard.type(PASSWORD);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
@@ -38,7 +40,7 @@ test("a new student makes an account with a join code and only the keyboard", as
   await expectAccessible(page);
   await page.keyboard.type(JOIN_CODE);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/onboarding\?next=%2Fc%2Fsample-course$/);
+  await expect(page).toHaveURL(/:\d+\/c\/sample-course$/);
 });
 
 test("the wrong join code makes no account, and the right one can be typed loosely", async ({
@@ -60,13 +62,14 @@ test("the wrong join code makes no account, and the right one can be typed loose
   expect(await page.content()).not.toContain(JOIN_CODE);
   await joinCode(page).fill(`  ${JOIN_CODE.toUpperCase()} `);
   await create(page).click();
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
 });
 
 test("the server asks for the join code even when the form doesn't", async ({ page, visitor }) => {
   await page.goto("/sign-in?view=create");
   await joinCode(page).evaluate((field) => field.remove());
   await email(page).fill(visitor.email);
+  await page.getByLabel("Username").fill("Night Owl");
   await passwordField(page).fill(PASSWORD);
   await create(page).click();
   await expect(page.locator("#code-error")).toHaveText("That join code isn't right.");

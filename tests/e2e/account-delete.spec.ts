@@ -63,15 +63,10 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   // What the heartbeat route looks for when an account disappears in the middle of a save.
   const gone = { p_user: randomUUID(), p_course: "c", p_unit: "c.u1", p_place: "learn", p_active: true };
   expect((await admin.rpc("heartbeat", gone)).error?.code).toBe("23503");
-  await signUp(page, visitor.email);
-  await expect(page).toHaveURL(/\/onboarding$/);
-  await page.getByLabel("Nickname").fill("Going Away");
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("group").getByRole("checkbox").first().check();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Start studying" }).click();
+  await signUp(page, visitor.email, { nickname: "Going Away" });
   await expect(page).toHaveURL(/:\d+\/$/);
   const id = (await findUser(visitor.email))!.id;
+  await admin.from("enrollments").insert({ user_id: id, course_id: "sample-course" });
 
   // One row in every table that holds a student's data.
   const course_id = "sample-course";
@@ -190,9 +185,8 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   }
 
   await page.setExtraHTTPHeaders({ "x-real-ip": visitor.ip });
-  await signUp(page, visitor.email);
-  await expect(page).toHaveURL(/\/onboarding$/);
-  await expect(page.getByLabel("Nickname")).toHaveValue("");
+  await signUp(page, visitor.email, { nickname: "Back Again" });
+  await expect(page).toHaveURL(/:\d+\/$/);
   const again = (await findUser(visitor.email))!;
   expect(again.id).not.toBe(id);
   expect((await admin.from("enrollments").select("*").eq("user_id", again.id)).data).toEqual([]);

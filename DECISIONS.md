@@ -69,14 +69,15 @@ One line each: date, decision, why.
   instead of cutting it. We refuse common passwords even with numbers or symbols added, and any that contain the student's name.
 - 2026-12-19: Sign-in limits. One email gets 10 tries per 10 minutes from new devices, which is 1,440 a day at most. A device that has
   signed in to that account before has its own 10, so a classmate who keeps guessing can't lock a student out of their own laptop. On a new
-  device the student waits up to 10 minutes after the guessing stops. One network gets 100 tries per 10 minutes, because a class may share an
-  address. A try refused for its email doesn't count against the network, and a network that's out of tries doesn't use up any email's.
-- 2026-12-19: Sign-up limits. One network gets 100 new accounts an hour, enough for three classes at once, and 100 join-code tries per 10
-  minutes when a code is on. While sign-up is open, one person at school could use up the 100 and make everyone else there wait up to an
-  hour. A lower number would make that easier, and a higher one would let a stranger make more accounts.
+  device the student waits up to 10 minutes after the guessing stops. One network gets 300 tries per 10 minutes, because the whole school may
+  share an address. A try refused for its email doesn't count against the network, and a network that's out of tries doesn't use up any email's.
+- 2026-12-19: Sign-up limits. One network gets 300 new accounts an hour, so several classes can join on the same day from one school
+  address, and 100 join-code tries per 10 minutes when a code is on. While sign-up is open, one person at school could use up the 300 and
+  make everyone else there wait up to an hour. A lower number would make that easier, and a higher one would let a stranger make more accounts.
 - 2026-12-19: A failed sign-in takes at least 0.6 seconds. Supabase answers in 5 ms when there's no such account and about 100 ms when there
-  is, which would tell them apart. Creating an account does say when an email is taken, because a student needs to know.
-  While sign-up is open, that lets anyone check whether an address has an account. Each check uses up one of the network's 100 an hour, and
+  is, which would tell them apart. Creating an account does say when an email is taken, because without
+  email there's no other honest way to tell a student to sign in.
+  While sign-up is open, that lets anyone check whether an address has an account. Each check uses up one of the network's 300 an hour, and
   a wrong guess makes an account.
 - 2026-12-19: Changing a password ends every other session right away. Supabase alone would let an old one work for up to an hour, so each
   profile keeps the time its sessions start counting from (`sessions_from`).
@@ -84,4 +85,8 @@ One line each: date, decision, why.
   account can't take the rest.
 - 2026-12-19: The change-password form doesn't name the account for password managers, because we never send an email to the browser. Some
   managers will ask which login to update.
+- 2026-12-19: Nolan decided that creating an account is one form: email, username, and password. No two-step sign-in. The username is the
+  public nickname, with the same rules, so there's no separate setup. New students start out visible on leaderboards and in Community, as
+  they did before, and can turn that off in Settings. `/onboarding` stays for an account whose username didn't get saved.
 - 2026-12-19: A student with no name on file starts setup with an empty nickname, not "Student," so a leaderboard isn't full of Students.
+- 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.

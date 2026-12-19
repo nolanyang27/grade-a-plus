@@ -27,6 +27,7 @@ const CLOSED = "Sign-up isn't open yet. Check back soon.";
 const email = (page: Page) => page.getByLabel("School email");
 /** The one message that's showing. The empty places where others would show don't count. */
 const alert = (page: Page) => page.getByRole("main").getByRole("alert").filter({ hasText: /\S/ });
+const username = (page: Page) => page.getByLabel("Username");
 const create = (page: Page) => page.getByRole("button", { name: "Create account" });
 
 test("the landing page has one way in, and sign-in leads to creating an account", async ({ page }) => {
@@ -42,8 +43,8 @@ test("the landing page has one way in, and sign-in leads to creating an account"
   await page.getByRole("link", { name: "Create an account" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account");
   await expect(page).toHaveTitle("Create an account · Grade A+");
-  // Sign-up is open, so the form is an email and a password, and nothing on the page mentions a code.
-  await expect(main.locator("form").locator("input:not([type=hidden])")).toHaveCount(2);
+  // Sign-up is open, so the form is an email, a username, and a password, and nothing on the page mentions a code.
+  await expect(main.locator("form").locator("input:not([type=hidden])")).toHaveCount(3);
   expect(await page.content()).not.toMatch(/join.?code|"code"/i);
   await expect(email(page)).toBeFocused();
   await expectAccessible(page);
@@ -51,7 +52,7 @@ test("the landing page has one way in, and sign-in leads to creating an account"
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in");
 });
 
-test("a new student makes an account with only the keyboard, does setup, and gets the page they wanted", async ({
+test("a new student makes an account with only the keyboard and lands on the page they wanted", async ({
   page,
   visitor,
 }) => {
@@ -59,10 +60,14 @@ test("a new student makes an account with only the keyboard, does setup, and get
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
   await (await tabTo(page, "Create an account", "link")).press("Enter");
   await expect(email(page)).toBeFocused();
-  await expect(email(page)).toHaveAccessibleDescription(
-    "Use your own. Other people on the site never see it.",
-  );
+  await expect(email(page)).toHaveAccessibleDescription("Use your own. It's never shown on the site.");
   await page.keyboard.type(visitor.email.toUpperCase());
+  await page.keyboard.press("Tab");
+  await expect(username(page)).toBeFocused();
+  await expect(username(page)).toHaveAccessibleDescription(
+    "Your public nickname. Other people see it, so don't use your full name.",
+  );
+  await page.keyboard.type("Night Owl");
   await page.keyboard.press("Tab");
   await expect(passwordField(page)).toBeFocused();
   await expect(passwordField(page)).toHaveAccessibleDescription(/At least 10 characters.+can't email you/);
@@ -73,30 +78,64 @@ test("a new student makes an account with only the keyboard, does setup, and get
   await expect(create(page)).toBeFocused();
   await page.keyboard.press("Enter");
 
-  await expect(page).toHaveURL(/\/onboarding\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
-  // We have no name for them, so nothing from their email becomes one.
-  const nickname = page.getByLabel("Nickname");
-  await expect(nickname).toHaveValue("");
-  await expect(page.getByText(visitor.email.split("@")[0]!)).toHaveCount(0);
+  // Straight there, with no setup in between.
+  await expect(page).toHaveURL(/\/c\/sample-course\?from=link$/);
   const { id } = (await findUser(visitor.email))!;
-  const saved = await admin.from("profiles").select("nickname").eq("id", id).single();
-  expect(saved.data).toEqual({ nickname: "Student" });
+  const saved = await admin.from("profiles").select("nickname, visible, onboarded_at").eq("id", id).single();
+  expect(saved.data).toEqual({ nickname: "Night Owl", visible: true, onboarded_at: expect.any(String) });
+  await expect(page.getByText(visitor.email.split("@")[0]!)).toHaveCount(0);
   const cookies = (await page.context().cookies()).filter((c) => /^(sb-|known)/.test(c.name));
   expect(cookies.length).toBeGreaterThan(1);
   for (const c of cookies) expect([c.httpOnly, c.sameSite], c.name).toEqual([true, "Lax"]);
+  // They stay signed in after the browser closes.
+  for (const c of cookies) expect(c.expires, c.name).toBeGreaterThan(Date.now() / 1000 + 300 * 86_400);
+  await page.goto("/");
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.getByLabel(/^Account menu/)).toBeVisible();
+});
 
-  await nickname.fill("Night Owl");
-  await nickname.press("Enter");
+test("a username follows the nickname rules, and a refused one makes no account", async ({
+  page,
+  visitor,
+}) => {
+  for (const [nickname, why] of [
+    ["<b>Sam</b>", "Use letters, numbers, spaces, periods, dashes, or underscores."],
+    ["sam@bcp.org", "Use letters, numbers, spaces, periods, dashes, or underscores."],
+    ["   ", "Nicknames are 2 to 24 characters."],
+    ["Grade A Team", "That name is reserved."],
+    ["s h i t", "Pick a different nickname."],
+  ] as const) {
+    await signUp(page, visitor.email, { nickname });
+    await expect(alert(page), nickname).toHaveText(why);
+    await expect(username(page)).toBeFocused();
+    await expect(username(page)).toHaveValue(nickname);
+    await expect(username(page)).toHaveAttribute("aria-invalid", "true");
+    await expect(passwordField(page)).toHaveValue(PASSWORD);
+    expect(await findUser(visitor.email)).toBeUndefined();
+  }
+  await expectAccessible(page);
+  await username(page).fill(" Sam_2.0-ok ");
+  await create(page).click();
+  await expect(page).toHaveURL(/:\d+\/$/);
+  const { id } = (await findUser(visitor.email))!;
+  const saved = await admin.from("profiles").select("nickname").eq("id", id).single();
+  expect(saved.data).toEqual({ nickname: "Sam_2.0-ok" });
+});
+
+test("an account whose username didn't get saved asks for one at sign-in", async ({ page, visitor }) => {
+  await makeAccount(visitor.email, { onboarded_at: null, nickname: "Student" });
+  await signIn(page, visitor.email, "/courses");
+  await expect(page).toHaveURL(/\/onboarding\?next=%2Fcourses$/);
+  await expect(page.getByLabel("Nickname")).toHaveValue("");
+  await page.getByLabel("Nickname").fill("Night Owl");
+  await page.getByRole("button", { name: "Next" }).click();
   await page.getByRole("button", { name: "Skip for now" }).click();
-  await expect(page).toHaveURL(/\/c\/sample-course\?from=link$/);
+  await expect(page).toHaveURL(/:\d+\/courses$/);
 });
 
 test("an account made with sign-up open has the same limits as any other", async ({ page, visitor }) => {
   await signUp(page, visitor.email, { next: "/c/sample-course/u2/community" });
-  // Nothing in Community opens, for reading or posting, until setup is done.
-  await expect(page).toHaveURL(/\/onboarding/);
-  await page.goto("/c/sample-course/u2/community");
-  await expect(page).toHaveURL(/\/onboarding/);
+  await expect(page).toHaveURL(/:\d+\/c\/sample-course\/u2\/community$/);
   const { id } = (await findUser(visitor.email))!;
   const post = (body: string) =>
     admin.rpc("create_comment", {
@@ -108,11 +147,6 @@ test("an account made with sign-up open has the same limits as any other", async
       p_kind: "general",
       p_body: body,
     });
-  expect((await post("Before setup")).data).toEqual({ error: "not_onboarded" });
-  await page.getByLabel("Nickname").fill("New Here");
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Skip for now" }).click();
-  await expect(page).toHaveURL(/\/community$/);
   expect((await post("The first post")).data).toHaveProperty("id");
   expect((await post("A second, right after")).data).toEqual({ error: "too_fast" });
   // An admin can stop it like any other.
@@ -189,7 +223,7 @@ test("weak passwords are refused with a reason, and a password never shows up an
 
   await passwordField(page).fill(PASSWORD);
   await create(page).click();
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
   for (const text of [...sent, ...spoken]) {
     expect(decodeURIComponent(text)).not.toContain(PASSWORD);
     expect(decodeURIComponent(text)).not.toContain(visitor.email);
@@ -202,12 +236,14 @@ test("the forms work with password managers, pasting, and the Show button", asyn
   await expect(passwordField(page)).toHaveAttribute("autocomplete", "current-password");
   await page.goto("/sign-in?view=create");
   await expect(email(page)).toHaveAttribute("autocomplete", "username");
+  await expect(username(page)).toHaveAttribute("autocomplete", "nickname");
   await expect(passwordField(page)).toHaveAttribute("autocomplete", "new-password");
 
   // 72 characters is the most bcrypt reads. Pasted in whole, not cut short.
   const long = "river otter piano lamp cactus waffle trombone moss cabinet window kettle";
   expect(long).toHaveLength(72);
   await email(page).fill(visitor.email);
+  await username(page).fill("Night Owl");
   await passwordField(page).evaluate((field: HTMLInputElement, text) => {
     const clipboardData = new DataTransfer();
     clipboardData.setData("text/plain", text);
@@ -234,12 +270,12 @@ test("the forms work with password managers, pasting, and the Show button", asyn
   );
   await create(page).click();
   expect(await typeWhenSent).toBe("password");
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
   await page.context().clearCookies();
   await signIn(page, visitor.email, "/", `${long}x`);
   await expect(alert(page)).toHaveText(WRONG);
   await fillSignIn(page, visitor.email, long);
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
 });
 
 test("a wrong email and a wrong password look the same and take as long", async ({ page, visitor }) => {
@@ -314,14 +350,14 @@ test("guessing a password runs out of tries, but doesn't lock the student out of
   await context.close();
 
   // The student's own computer has its own tries, even when the whole network is out.
-  await setCount("signInIp", visitor.ip, 100, 10 * MINUTE);
+  await setCount("signInIp", visitor.ip, 300, 10 * MINUTE);
   await signIn(page, visitor.email);
   await expect(page).toHaveURL(/:\d+\/$/);
 });
 
 test("one network can't try passwords or make accounts without end", async ({ page, visitor }) => {
   test.setTimeout(90_000);
-  await setCount("createIp", visitor.ip, 100, HOUR);
+  await setCount("createIp", visitor.ip, 300, HOUR);
   await signUp(page, visitor.email);
   await expect(alert(page)).toHaveText(
     "A lot of accounts were just made on this network. Try again in an hour.",
@@ -329,7 +365,7 @@ test("one network can't try passwords or make accounts without end", async ({ pa
   expect(await findUser(visitor.email)).toBeUndefined();
 
   await makeAccount(visitor.email);
-  await setCount("signInIp", visitor.ip, 100, 10 * MINUTE);
+  await setCount("signInIp", visitor.ip, 300, 10 * MINUTE);
   await signIn(page, visitor.email);
   await expect(alert(page)).toHaveText(TOO_MANY);
   // A network that's out of tries can't use up this student's.
@@ -341,9 +377,9 @@ for (const next of ["https://evil.example", "//evil.example", "/\\evil.example",
     const left: string[] = [];
     page.on("request", (r) => !r.url().startsWith(baseURL!) && left.push(r.url()));
     await signUp(page, visitor.email, { next });
-    await expect(page).toHaveURL(`${baseURL}/onboarding`);
+    await expect(page).toHaveURL(`${baseURL}/`);
     await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
-    await expect(page).toHaveURL(`${baseURL}/onboarding`);
+    await expect(page).toHaveURL(`${baseURL}/`);
     expect(left).toEqual([]);
   });
 
@@ -395,6 +431,7 @@ for (const [what, settings] of [
         await route.fulfill({ response: await route.fetch({ url: `${site}/sign-in`, headers }) });
       });
       await email(page).fill(visitor.email);
+      await username(page).fill("Night Owl");
       await passwordField(page).fill(PASSWORD);
       await create(page).click();
       await expect(alert(page)).toHaveText(CLOSED);

@@ -109,10 +109,7 @@ test("an admin frees an email that someone else signed up with", async ({
   const [taker, owner] = await Promise.all(devices.map((d) => d.newPage()));
   try {
     // Someone who isn't the student signs up with their email.
-    await signUp(taker!, visitor.email);
-    await taker!.getByLabel("Nickname").fill("Not Them");
-    await taker!.getByRole("button", { name: "Next" }).click();
-    await taker!.getByRole("button", { name: "Skip for now" }).click();
+    await signUp(taker!, visitor.email, { nickname: "Not Them" });
     await expect(taker!).toHaveURL(/:\d+\/$/);
     const { id } = (await findUser(visitor.email))!;
 
@@ -190,7 +187,7 @@ test("an admin frees an email that someone else signed up with", async ({
     await owner!.keyboard.press("Enter");
     await expect(owner!).toHaveURL(/:\d+\/$/);
     await signUp(owner!, visitor.email);
-    await expect(owner!).toHaveURL(/\/onboarding$/);
+    await expect(owner!).toHaveURL(/:\d+\/$/);
     expect((await findUser(visitor.email))!.id).not.toBe(id);
   } finally {
     for (const device of devices) await device.close();

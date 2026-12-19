@@ -144,12 +144,13 @@ export async function signIn(page: Page, email: string, next = "/", password = P
   await fillSignIn(page, email, password);
 }
 
-type SignUp = { next?: string; password?: string; code?: string };
+type SignUp = { next?: string; nickname?: string; password?: string; code?: string };
 /** Opens the "Create an account" view, fills it in, and sends it. */
 export async function signUp(page: Page, email: string, options: SignUp = {}) {
-  const { next = "/", password = PASSWORD, code = JOIN_CODE } = options;
+  const { next = "/", nickname = "Night Owl", password = PASSWORD, code = JOIN_CODE } = options;
   await page.goto(viewAt(next, "view=create&"));
   await page.getByLabel("School email").fill(email);
+  await page.getByLabel("Username").fill(nickname);
   await passwordField(page).fill(password);
   if (await page.getByLabel("Join code").count()) await page.getByLabel("Join code").fill(code);
   await page.getByRole("button", { name: "Create account" }).click();

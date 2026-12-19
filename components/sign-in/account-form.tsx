@@ -41,10 +41,36 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
       />
       {create && (
         <p id="email-hint" className="text-muted mt-1.5">
-          Use your own. Other people on the site never see it.
+          Use your own. It&apos;s never shown on the site.
         </p>
       )}
       <FieldError name="email" error={errorOn("email")} />
+      {create && (
+        <div className="mt-5">
+          <label htmlFor="nickname" className="mb-1.5 block font-semibold">
+            Username
+          </label>
+          <input
+            id="nickname"
+            name="nickname"
+            required
+            minLength={2}
+            maxLength={24}
+            // Not "username": password managers would save it as the login, and the login is the email.
+            autoComplete="nickname"
+            autoCapitalize="none"
+            spellCheck={false}
+            defaultValue={state.nickname}
+            aria-invalid={state.field === "nickname"}
+            aria-describedby="nickname-hint nickname-error"
+            className="field"
+          />
+          <p id="nickname-hint" className="text-muted mt-1.5">
+            Your public nickname. Other people see it, so don&apos;t use your full name.
+          </p>
+          <FieldError name="nickname" error={errorOn("nickname")} />
+        </div>
+      )}
       <PasswordField
         name="password"
         label="Password"

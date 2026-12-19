@@ -8,15 +8,15 @@ const HOUR = 3600;
 const DAY = 86400;
 
 /**
- * [max, window in seconds]. The ones ending in Ip are per network address. They're high because a whole class on school
- * Wi-Fi may share one. DECISIONS.md explains the sign-in numbers.
+ * [max, window in seconds]. The ones ending in Ip are per network address. They're high because the whole school
+ * may share one. DECISIONS.md explains the sign-in numbers.
  */
 const LIMITS = {
   signInEmail: [10, 10 * MINUTE],
   signInKnown: [10, 10 * MINUTE],
-  signInIp: [100, 10 * MINUTE],
+  signInIp: [300, 10 * MINUTE],
   joinIp: [100, 10 * MINUTE],
-  createIp: [100, HOUR],
+  createIp: [300, HOUR],
   changePassword: [5, 10 * MINUTE],
   answer: [60, MINUTE],
   game: [20, MINUTE],

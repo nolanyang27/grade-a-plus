@@ -77,7 +77,12 @@ const signIn = (email: string, ip: string, password = "not-their-password-9", co
   act("/sign-in", "signIn", [{ email: "" }, form({ email, password })], { ip, cookie });
 /** Sign-up is open on the site these flood, so `code` only counts where the join code is on. */
 const signUp = (email: string, ip: string, code = "") =>
-  act("/sign-in", "createAccount", [{ email: "" }, form({ email, password: PASSWORD, code })], { ip });
+  act(
+    "/sign-in",
+    "createAccount",
+    [{ email: "" }, form({ email, nickname: "Spam test", password: PASSWORD, code })],
+    { ip },
+  );
 const tried = (reply: Reply) => ![TOO_MANY_TRIES, TOO_MANY_ACCOUNTS].includes(reply.error ?? "");
 /** The cookie a browser keeps once it has signed in to this account. */
 async function knownDevice(s: Student): Promise<string> {
@@ -112,9 +117,9 @@ const LIMITS: Record<string, Limit> = {
     },
   },
   signInIp: {
-    max: 100,
+    max: 300,
     window: 10 * MINUTE,
-    what: "Passwords tried from one network, 100 per 10 minutes",
+    what: "Passwords tried from one network, 300 per 10 minutes",
     fresh: async () => {
       const ip = newIp();
       return async () => tried(await signIn(newEmail(), ip));
@@ -130,9 +135,9 @@ const LIMITS: Record<string, Limit> = {
     },
   },
   createIp: {
-    max: 100,
+    max: 300,
     window: HOUR,
-    what: "Accounts made from one network, 100 an hour",
+    what: "Accounts made from one network, 300 an hour",
     fresh: async () => {
       const ip = newIp();
       return async () => tried(await signUp(newEmail(), ip));
@@ -257,7 +262,7 @@ async function sharedNetwork() {
     const stranger = await signIn(s.email, newIp(), PASSWORD);
     const own = await signIn(s.email, ip, PASSWORD, cookie);
     const start = Math.floor(Date.now() / 600_000) * 600_000;
-    const row = { key: limitKey("signInIp", full), window_start: new Date(start).toISOString(), count: 100 };
+    const row = { key: limitKey("signInIp", full), window_start: new Date(start).toISOString(), count: 300 };
     await rows(admin.from("rate_limits").insert(row).select("key"));
     for (let i = 0; i < 50; i++) await signIn(other, full);
     return {

@@ -54,6 +54,7 @@ You never need production keys to work on the site. Nobody should paste a secret
 | `pnpm test:rls` | Proves students can't read or change each other's data (needs the local database) |
 | `pnpm build`, then `pnpm test:e2e` | Browser tests, run against a production build |
 | `pnpm build`, then `pnpm test:spam` | Floods the site with requests and proves every limit holds (needs the local database) |
+| `pnpm test:empty` | Builds the site with no courses, in a separate folder, and checks every page a new student reaches |
 | `pnpm content:check` | Checks every content file. CI and every build run it too |
 | `pnpm typecheck` and `pnpm lint` | Type and style checks |
 | `pnpm format` | Fixes formatting |
@@ -172,6 +173,9 @@ Two settings in Vercel (Settings → Environment Variables) decide. Redeploy aft
 
 Students who already have an account can always sign in.
 
+To open sign-up for the first time, go in this order: run the database migration, merge, apply the sign-in settings with
+`./scripts/push-auth-config.sh --yes`, then set `SIGN_UP=open` and redeploy.
+
 The live site is meant to use `open`. To switch to a join code later, set `JOIN_CODE`, change `SIGN_UP` to `code`, redeploy, and
 give the code out at school. To stop new accounts in a hurry, delete `SIGN_UP` and redeploy.
 
@@ -179,7 +183,7 @@ give the code out at school. To stop new accounts in a hurry, delete `SIGN_UP` a
 with dashes. Capital letters don't matter. Change it if it gets out. That doesn't affect anyone who already has an account.
 
 **The site sends no email, so it can't check that someone owns the address they type.** While sign-up is open, anyone on the
-internet can make an account, as many as they like up to 100 an hour from one network, and can use another student's address.
+internet can make an account, as many as they like up to 300 an hour from one network, and can use another student's address.
 Never treat the email on an account as proof of who someone is, or that they go to Bellarmine.
 
 ## Forgotten passwords and taken emails

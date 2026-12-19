@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
+import { nicknameProblem, normalize } from "@/lib/community/text";
 import { env, signUpMode } from "@/lib/env";
 import {
   NOT_SAVED,
@@ -25,10 +26,17 @@ import { userClient } from "@/lib/supabase/server";
 // Passwords are never logged, returned, or put in an address or an error. Supabase keeps only a bcrypt hash.
 // The site sends no email, so it can't tell whether an address belongs to the person typing it.
 
-/** Goes back to the form. The email is there for browsers without JavaScript, where the page loads again. */
-export type SignInState = { email: string; error?: string; field?: "email" | "password" | "code" };
+/** Goes back to the form. The email and the username are there for browsers without JavaScript, where the page loads again. */
+export type SignInState = {
+  email: string;
+  nickname?: string;
+  error?: string;
+  field?: "email" | "nickname" | "password" | "code";
+};
 
 const WRONG = "That email or password isn't right.";
+const READY = "Your account is ready, but we couldn't sign you in. Try signing in.";
+const NOT_CREATED = "We couldn't create your account. Try again in a minute.";
 const UNAVAILABLE = "Sign-in isn't working right now. Try again in a few minutes.";
 /** Supabase answers at once when there's no such account, and takes about 0.1 s to check a password when there is. */
 const SAME_WAIT = 600;
@@ -50,9 +58,30 @@ async function openSession(email: string, password: string): Promise<{ id: strin
   return { wrong: error?.status === 400 };
 }
 
+/** Runs the part of an action that can break. Anything it throws becomes a message, so nobody loses what they typed. */
+async function orElse<T>(work: () => Promise<T>, failed: T): Promise<T> {
+  try {
+    return await work();
+  } catch (error) {
+    console.error("Account action failed:", error instanceof Error ? error.message : "unknown");
+    return failed;
+  }
+}
+
+/** Nice to have. A student who has the right password gets in even when these fail. */
+const settleIn = (id: string, email: string) =>
+  Promise.allSettled([restorePreferences(id), rememberDevice(email)]);
+
 export async function signIn(_: SignInState, form: FormData): Promise<SignInState> {
-  const started = Date.now();
   const email = readEmail(form);
+  const problem = await orElse(() => trySignIn(email, form), { email, error: UNAVAILABLE });
+  if (problem) return problem;
+  redirect(safeNext(form.get("next")));
+}
+
+/** Returns what went wrong, or null once the student is signed in. A limit that can't be checked throws, so it refuses. */
+async function trySignIn(email: string, form: FormData): Promise<SignInState | null> {
+  const started = Date.now();
   const password = cleanPassword(form.get("password"));
   if (!isSchoolEmail(email)) return { email, error: ONLY_SCHOOL, field: "email" };
   if (!password) return { email, error: "Type your password.", field: "password" };
@@ -66,8 +95,8 @@ export async function signIn(_: SignInState, form: FormData): Promise<SignInStat
     await new Promise((done) => setTimeout(done, SAME_WAIT - (Date.now() - started)));
     return session.wrong ? { email, error: WRONG, field: "password" } : { email, error: UNAVAILABLE };
   }
-  await Promise.all([restorePreferences(session.id), rememberDevice(email)]);
-  redirect(safeNext(form.get("next")));
+  await settleIn(session.id, email);
+  return null;
 }
 
 /** Compares hashes, so the time it takes says nothing about how much of the code was right, or how long it is. */
@@ -85,36 +114,60 @@ const isJoinCode = (typed: unknown) => {
 
 /** The only way to make an account. Supabase refuses sign-ups that don't come from here. */
 export async function createAccount(_: SignInState, form: FormData): Promise<SignInState> {
+  const typed = { email: readEmail(form), nickname: String(form.get("nickname") ?? "").slice(0, 100) };
+  const problem = await orElse(() => tryCreate(typed, form), { ...typed, error: NOT_CREATED });
+  if (problem) return problem;
+  redirect(safeNext(form.get("next")));
+}
+
+async function tryCreate(
+  typed: { email: string; nickname: string },
+  form: FormData,
+): Promise<SignInState | null> {
   const mode = signUpMode();
-  const email = readEmail(form);
+  const { email, nickname } = typed;
   const password = cleanPassword(form.get("password"));
-  if (mode === "closed") return { email, error: SIGN_UP_CLOSED };
-  if (!isSchoolEmail(email)) return { email, error: ONLY_SCHOOL, field: "email" };
+  if (mode === "closed") return { ...typed, error: SIGN_UP_CLOSED };
+  if (!isSchoolEmail(email)) return { ...typed, error: ONLY_SCHOOL, field: "email" };
+  const badNickname = nicknameProblem(nickname);
+  if (badNickname) return { ...typed, error: badNickname, field: "nickname" };
   const problem = passwordProblem(password, email);
-  if (problem) return { email, error: problem, field: "password" };
+  if (problem) return { ...typed, error: problem, field: "password" };
 
   const ip = await clientIp();
   if (mode === "code") {
-    if (!(await allow("joinIp", ip))) return { email, error: TOO_MANY_TRIES };
-    if (!isJoinCode(form.get("code"))) return { email, error: "That join code isn't right.", field: "code" };
+    if (!(await allow("joinIp", ip))) return { ...typed, error: TOO_MANY_TRIES };
+    if (!isJoinCode(form.get("code")))
+      return { ...typed, error: "That join code isn't right.", field: "code" };
   }
-  if (!(await allow("createIp", ip))) return { email, error: TOO_MANY_ACCOUNTS };
+  if (!(await allow("createIp", ip))) return { ...typed, error: TOO_MANY_ACCOUNTS };
 
   // Confirmed only so Supabase lets them sign in. Nobody checked the address.
-  const { error } = await adminClient().auth.admin.createUser({ email, password, email_confirm: true });
+  const { data, error } = await adminClient().auth.admin.createUser({ email, password, email_confirm: true });
   if (error?.code === "email_exists")
     return {
-      email,
+      ...typed,
       error:
         "That email already has an account. Sign in instead. If you didn't make it, tell a Grade A+ admin.",
       field: "email",
     };
-  if (error) return { email, error: "We couldn't create your account. Try again in a minute." };
-  const session = await openSession(email, password);
-  if (!("id" in session))
-    return { email, error: "Your account is ready, but we couldn't sign you in. Try signing in." };
-  await Promise.all([restorePreferences(session.id), rememberDevice(email)]);
-  redirect(safeNext(form.get("next")));
+  if (error) return { ...typed, error: NOT_CREATED };
+  // From here on the account exists, so a failure can't say that it wasn't created.
+  const { id } = data.user!;
+  return orElse(() => enterNewAccount(id, typed, password), { ...typed, error: READY });
+}
+
+async function enterNewAccount(id: string, typed: { email: string; nickname: string }, password: string) {
+  // The username is all the setup there is. If it can't be saved, /onboarding asks for it when they get in.
+  const saved = adminClient()
+    .from("profiles")
+    .update({ nickname: normalize(typed.nickname), onboarded_at: new Date().toISOString() })
+    .eq("id", id);
+  await Promise.allSettled([saved]);
+  const session = await openSession(typed.email, password);
+  if (!("id" in session)) return { ...typed, error: READY };
+  await settleIn(id, typed.email);
+  return null;
 }
 
 export type PasswordState = { done?: number; error?: string; field?: "current" | "password" };
@@ -124,6 +177,14 @@ export type PasswordState = { done?: number; error?: string; field?: "current" |
  * computer that was left signed in can't take the account. Then every other device is signed out.
  */
 export async function changePassword(_: PasswordState, form: FormData): Promise<PasswordState> {
+  const problem = await orElse(() => tryChange(form), { error: NOT_SAVED });
+  if (problem) return problem;
+  revalidatePath("/", "layout");
+  if (form.has("next")) redirect(safeNext(form.get("next")));
+  return { done: Date.now() };
+}
+
+async function tryChange(form: FormData): Promise<PasswordState | null> {
   const user = await getSession();
   if (!user) return { error: SIGNED_OUT };
   if (!(await allow("any", user.id))) return { error: SLOW_DOWN };
@@ -154,8 +215,6 @@ export async function changePassword(_: PasswordState, form: FormData): Promise<
     const { error } = await profile.update({ must_change_password: false }).eq("id", user.id);
     if (error) return { error: NOT_SAVED };
   }
-  await rememberDevice(user.email);
-  revalidatePath("/", "layout");
-  if (form.has("next")) redirect(safeNext(form.get("next")));
-  return { done: Date.now() };
+  await Promise.allSettled([rememberDevice(user.email)]);
+  return null;
 }
