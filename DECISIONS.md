@@ -24,7 +24,7 @@ One line each: date, decision, why.
 - 2026-12-19: Geist loads through `next/font/google` like the other two fonts, so all three are subset and self-hosted the same way.
 - 2026-12-19: A 100% topic quiz from Not started reaches Familiar. The mastery table read literally gives Attempted, which is worse than scoring 70%.
 - 2026-12-19: `+` addresses (`name+1@bcp.org`) can't sign up. They reach one inbox, so each would be another account with its own limits.
-- 2026-12-19: A mute survives deleting the account. We keep a hash of the email until the mute ends, and nothing else.
+- 2026-12-19: A mute survives deleting the account. We keep a hash of the email and the end date until the mute ends, and nothing else.
 - 2026-12-19: Group totals leave out students who hid themselves. In a two-person group the total would reveal the other person's XP.
 - 2026-12-19: Parallel work happens in git worktrees. `pnpm worktree:setup` gives each one its own port, env file, and dependencies. They share one local database, so only one branch at a time may change migrations.
 - 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`.
@@ -34,3 +34,5 @@ One line each: date, decision, why.
 - 2026-12-19: Merging to `main` doesn't deploy until launch (`vercel.json`). Remove that setting when the launch checklist passes.
 - 2026-12-19: All unit tabs share one loading layout.
 - 2026-12-19: Vercel's free plan allows one rate-limit rule, so it covers sign-in (`/auth/`, 20 requests a minute per IP, which is 10 sign-ins). Every other limit is enforced per student in the database.
+- 2026-12-19: The database cleans up after itself every night (`pg_cron`): sign-in log entries older than 7 days, ended mutes, old rate-limit counts, and accounts unused for 2 years. Those two functions can't be called with any key. Signing in, an active session, or studying all count as use.
+- 2026-12-19: `content:check` fails on a unit or topic file that isn't listed in `course.yaml` or `unit.yaml`, and on `\( \)` math. Both used to be skipped without a word.

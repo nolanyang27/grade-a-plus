@@ -8,7 +8,8 @@ Do all of it without asking questions. Follow `CONTENT_GUIDE.md`.
 1. `git checkout main && git pull`, then branch `course/<course-id>-<unit-id>`.
 2. Read everything in `resources/<course-id>/<unit-id>/`. If it's empty, say so in the pull request and use the
    CED and reputable sources.
-3. Draft the files under `content/courses/<course-id>/units/<unit-id>/`. Touch nothing else.
+3. Draft the files under `content/courses/<course-id>/units/<unit-id>/`. Add the unit's id to
+   `units` in `course.yaml`. Touch nothing else.
 4. Check pass 1 yourself, claim by claim, against the cited sources. Record it.
 5. Check pass 2 in a **fresh subagent** that hasn't seen the draft being written. It re-verifies every claim and
    solves every question before looking at the key. Record it.
