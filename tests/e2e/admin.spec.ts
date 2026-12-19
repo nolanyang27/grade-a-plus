@@ -100,7 +100,7 @@ const isAction = (r: Request) => r.method() === "POST" && !!r.headers()["next-ac
 async function findStudent(page: Page, nickname: string) {
   await page.goto("/admin/students");
   await page.getByLabel("Nickname").fill(nickname);
-  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("button", { name: "Find student" }).click();
   await expect(page.getByRole("article", { name: nickname })).toBeVisible();
 }
 
@@ -263,7 +263,7 @@ test("a student who replays every admin action is refused, and each real one is 
       async () => {
         await page.goto("/admin/students");
         await page.getByLabel("Nickname").fill(nickname);
-        return () => page.getByRole("button", { name: "Search" }).click();
+        return () => page.getByRole("button", { name: "Find student" }).click();
       },
     ],
     [
@@ -666,10 +666,10 @@ test("focus moves only when the action removed the row", async ({ page, scene })
   await expect(card.getByRole("button", { name: "Unmute" })).toBeFocused();
   // Dropping out of a later search isn't the action's doing.
   await page.getByRole("searchbox").fill("zzzzzz");
-  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("button", { name: "Find student" }).click();
   await expect(card).toHaveCount(0);
   await expect(title).not.toBeFocused();
-  await expect(page.getByRole("button", { name: "Search" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Find student" })).toBeFocused();
 
   await page.goto("/admin");
   // This row stays, because the mistake report is still open.

@@ -198,7 +198,7 @@ export function StudentSearch() {
           <input name="nickname" type="search" required maxLength={24} autoComplete="off" className="field" />
         </label>
         <button className="btn" aria-disabled={pending}>
-          Search
+          Find student
         </button>
       </form>
       <p role="status" className="text-muted mt-4">
