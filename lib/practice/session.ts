@@ -1,0 +1,202 @@
+import "server-only";
+import type { User } from "@/lib/auth";
+import { findQuestion, findTopic, findUnit, getCourse } from "@/lib/content";
+import type { Question } from "@/lib/content/types";
+import type { MasteryMap } from "@/lib/learning/mastery";
+import { adminClient } from "@/lib/supabase/admin";
+import { userClient } from "@/lib/supabase/server";
+import type { Seen } from "./choose";
+import { feedback, guide, publicQuestion, type Attempt, type Response } from "./grade";
+import { scoreOf, type Outcome } from "./outcome";
+import type { LevelChange, QuizKind, QuizView, Results, TopicLink } from "./types";
+
+/** A quiz closes a day after it starts. */
+export const OPEN_FOR = 24 * 3600 * 1000;
+
+type Row = {
+  id: string;
+  kind: QuizKind;
+  ref: string;
+  item_ids: string[];
+  choice_orders: Record<string, string>;
+  started_at: string;
+  expires_at: string;
+  finished_at: string | null;
+  /** Written answers waiting to be scored, then the final levels once the quiz is finished. */
+  result: { drafts?: Record<string, string>; levels?: LevelChange[]; bonus?: number } | null;
+};
+type Found = NonNullable<Awaited<ReturnType<typeof findQuestion>>>;
+type Saved = Attempt & { question_id: string };
+
+const fail = (what: string, error: { code?: string; message: string }) => {
+  throw new Error(`${what}: ${error.code} ${error.message}`);
+};
+
+/** Only this student's own quiz, found by their id from the verified token. Null for anything else. */
+export async function findSession(user: User, id: string): Promise<Row | null> {
+  const { data, error } = await adminClient()
+    .from("activity_sessions")
+    .select("id, kind, ref, item_ids, choice_orders, started_at, expires_at, finished_at, result")
+    .eq("id", id)
+    .eq("user_id", user.id)
+    .neq("kind", "game")
+    .maybeSingle();
+  if (error) fail("session", error);
+  return data;
+}
+
+async function attemptsIn(session: string): Promise<Saved[]> {
+  const { data, error } = await (
+    await userClient()
+  )
+    .from("attempts")
+    .select("question_id, correct, xp, response")
+    .eq("session_id", session);
+  if (error) fail("attempts", error);
+  return data as Saved[];
+}
+
+/** The latest attempt at each question in a topic, unit, or course. */
+export async function seenIn(column: "topic_id" | "question_id", id: string): Promise<Seen> {
+  const query = (await userClient()).from("attempts").select("question_id, correct, created_at");
+  const { data, error } = await (
+    column === "topic_id" ? query.eq("topic_id", id) : query.like("question_id", `${id}.%`)
+  )
+    // The API returns 1,000 rows at most. Anything older than that counts as unseen.
+    .order("created_at", { ascending: false })
+    .limit(1000);
+  if (error) fail("history", error);
+  const seen: Seen = {};
+  for (const a of data!) seen[a.question_id] ??= { correct: a.correct, at: a.created_at };
+  return seen;
+}
+
+/** Questions still in the mistakes bank, longest waiting first. Ones since removed from the site are skipped. */
+export async function mistakesIn(user: User, where: { unit?: string; course?: string }): Promise<Found[]> {
+  let query = (await userClient()).from("mistakes").select("question_id").is("cleared_at", null);
+  if (where.unit) query = query.eq("unit_id", where.unit);
+  if (where.course) query = query.eq("course_id", where.course);
+  const { data, error } = await query.order("added_at");
+  if (error) fail("mistakes", error);
+  return questions(
+    user,
+    data!.map((m) => m.question_id),
+  );
+}
+
+async function questions(user: User, ids: string[]): Promise<Found[]> {
+  return (await Promise.all(ids.map((id) => findQuestion(id, user.isAdmin)))).filter((f) => f !== null);
+}
+
+export const topicLink = ({ course, unit, topic }: Pick<Found, "course" | "unit" | "topic">): TopicLink => ({
+  label: `${topic.number} ${topic.title}`,
+  href: `/c/${course.id}/${unit.slug}/learn/${topic.slug}`,
+});
+export const orderOf = (row: Pick<Row, "choice_orders">, q: Pick<Question, "id">) =>
+  row.choice_orders[q.id] ?? "ABCD";
+
+const outcomes = (found: Found[], saved: Saved[]): Outcome[] =>
+  found.flatMap(({ question, topic }) => {
+    const a = saved.find((s) => s.question_id === question.id);
+    if (!a) return [];
+    return [
+      {
+        topicId: topic.id,
+        correct: a.correct,
+        ...(question.kind === "frq" && { points: a.response?.points ?? [] }),
+      },
+    ];
+  });
+
+function resultsOf(
+  found: Found[],
+  saved: Saved[],
+  done: { levels?: LevelChange[]; bonus?: number },
+): Results {
+  return {
+    ...scoreOf(outcomes(found, saved)),
+    xp: saved.reduce((sum, a) => sum + a.xp, done.bonus ?? 0),
+    levels: (done.levels ?? []).flatMap((l) => {
+      const topic = found.find((f) => f.topic.id === l.topic)?.topic;
+      return topic ? [{ ...l, topic: `${topic.number} ${topic.title}` }] : [];
+    }),
+  };
+}
+
+async function titleOf(row: Row, admin: boolean): Promise<string> {
+  if (row.kind === "mistakes") return "Fix your mistakes";
+  if (row.kind === "topic_quiz") return (await findTopic(row.ref, admin))?.topic.title ?? "Topic quiz";
+  if (row.kind === "unit_test")
+    return `${(await findUnit(row.ref, admin))?.unit.title ?? ""} unit test`.trim();
+  return `${(await getCourse(row.ref, admin))?.shortTitle ?? ""} course challenge`.trim();
+}
+
+/** A quiz as this student should see it right now. Answers come along only for questions they've answered. */
+export async function loadQuiz(
+  user: User,
+  id: string,
+): Promise<(QuizView & { ref: string; closed: boolean }) | null> {
+  const [row, saved] = await Promise.all([findSession(user, id), attemptsIn(id)]);
+  if (!row) return null;
+  const found = await questions(user, row.item_ids);
+  const view: QuizView = {
+    id: row.id,
+    kind: row.kind,
+    title: await titleOf(row, user.isAdmin),
+    items: found.map((f) => publicQuestion(f.question, orderOf(row, f.question), f.unit.id)),
+    answers: {},
+    guides: {},
+    elapsed: Math.round((Date.now() - Date.parse(row.started_at)) / 1000),
+    results: row.finished_at ? resultsOf(found, saved, row.result ?? {}) : null,
+  };
+  for (const f of found) {
+    const attempt = saved.find((a) => a.question_id === f.question.id);
+    const draft = row.result?.drafts?.[f.question.id];
+    if (attempt)
+      view.answers[f.question.id] = feedback(f.question, orderOf(row, f.question), attempt, topicLink(f));
+    else if (draft && f.question.kind === "frq") view.guides[f.question.id] = guide(f.question, draft);
+  }
+  const unanswered = view.items.some((q) => !view.answers[q.id]);
+  return {
+    ...view,
+    ref: row.ref,
+    closed: !row.finished_at && unanswered && Date.parse(row.expires_at) < Date.now(),
+  };
+}
+
+/** What finishing needs. `left` is how many questions still need an answer. */
+export async function readyToFinish(user: User, row: Row) {
+  const [saved, found] = await Promise.all([attemptsIn(row.id), questions(user, row.item_ids)]);
+  const done = outcomes(found, saved);
+  const topics = [...new Set(done.map((o) => o.topicId))];
+  const { data, error } = await (
+    await userClient()
+  )
+    .from("topic_mastery")
+    .select("topic_id, level")
+    .in("topic_id", topics);
+  if (error) fail("mastery", error);
+  return {
+    done,
+    left: found.length - done.length,
+    mastery: Object.fromEntries(data!.map((m) => [m.topic_id, m.level])) as MasteryMap,
+    place: (topicId: string) => found.find((f) => f.topic.id === topicId)!,
+    results: (result: { levels?: LevelChange[]; bonus?: number }) => resultsOf(found, saved, result),
+  };
+}
+
+/** Keeps a written answer before it's scored, so a refresh doesn't lose it. The first version stands. */
+export async function saveDraft(user: User, row: Row, question: string, text: string): Promise<string> {
+  const existing = row.result?.drafts?.[question];
+  if (existing) return existing;
+  const { error } = await adminClient()
+    .from("activity_sessions")
+    .update({ result: { drafts: { ...row.result?.drafts, [question]: text } } })
+    .eq("id", row.id)
+    .eq("user_id", user.id)
+    .is("finished_at", null);
+  if (error) fail("draft", error);
+  return text;
+}
+
+export type { Row as SessionRow, Response };
