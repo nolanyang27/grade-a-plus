@@ -54,6 +54,12 @@ async function noSidewaysScroll(page: Page) {
   expect(content).toBeLessThanOrEqual(screen!);
 }
 
+test("Order it says how it's scored before you start", async ({ page, student }) => {
+  expect(student.id).toBeTruthy();
+  await page.goto(`${PLAY}/order`);
+  await expect(page.getByText(/One out of place only costs you that one/)).toBeVisible();
+});
+
 test.describe("each game, start to finish by keyboard (laptop) and touch (phone)", () => {
   // Tabbing to every control takes a while on a busy computer.
   test.beforeEach(() => test.slow());
@@ -74,7 +80,7 @@ test.describe("each game, start to finish by keyboard (laptop) and touch (phone)
     for (const [term, definition] of round.answer.entries()) {
       await press(page, definitions.nth(definition));
       await press(page, terms.nth(term));
-      if (term < 5) await expect(terms.nth(term).getByLabel("Right")).toBeVisible();
+      if (term < 5) await expect(terms.nth(term).getByLabel("Right")).toHaveAttribute("role", "img");
     }
     await expect(page.getByRole("heading", { name: "6 of 6 matched, 1 miss" })).toBeFocused();
     await expect(page.getByRole("heading", { name: "You missed these" })).toBeVisible();
@@ -148,8 +154,11 @@ test.describe("each game, start to finish by keyboard (laptop) and touch (phone)
     }
     await page.waitForTimeout(1800);
     await press(page, page.getByRole("button", { name: "Check my order" }));
-    await expect(page.getByRole("heading", { name: "6 of 6 in the right place" })).toBeFocused();
+    await expect(page.getByRole("heading", { name: "6 of 6 in the right order" })).toBeFocused();
     await expect(page.getByRole("heading", { name: "The real order" })).toBeVisible();
+    const marks = page.locator("ol svg");
+    await expect(marks).toHaveCount(6);
+    for (const mark of await marks.all()) await expect(mark).toHaveAttribute("role", "img");
     await expect(score(page, "XP")).toHaveText("+100");
     await expect(page.getByRole("button", { name: "Add to flashcard review" })).toHaveCount(0);
     await expectAccessible(page);
@@ -276,7 +285,7 @@ test.describe("cheating", () => {
     if (round.game !== "order") throw new Error();
     await page.waitForTimeout(1800);
     await page.getByRole("button", { name: "Check my order" }).click();
-    await expect(page.getByRole("heading", { name: /in the right place/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /in the right order/ })).toBeVisible();
     const real = sent.at(-1)!;
     const paid = await xpOf(student);
     const firstScore = (await row(id)).score;
@@ -377,9 +386,51 @@ test.describe("cheating", () => {
     await page.waitForTimeout(3000);
     await page.getByRole("button", { name: "Check my answers" }).click();
     await expect(score(page, "XP")).toHaveText("+40");
-    await expect(page.getByText(/all the XP you can earn here today/)).toBeVisible();
+    await expect(page.getByText(/all the XP Sort it gives in a day/)).toBeVisible();
     expect(await pay("sort", 100)).toBe(0);
     expect(await pay("order", 100)).toBe(100);
+  });
+
+  test("says which XP limit you hit", async ({ page, student }) => {
+    await page.clock.install();
+    // A perfect streak in Speed recall is worth more than a round can pay.
+    const { id, round } = await open(page, student, "recall");
+    if (round.game !== "recall") throw new Error();
+    const moves = round.questions.slice(0, 20).map((q, i) => ({ a: i, b: q.answer, ms: 1000 * (i + 1) }));
+    const played = { choice_orders: { round: { ...round, moves }, turn: 20 } };
+    await admin.from("activity_sessions").update(played).eq("id", id);
+    await page.clock.runFor(61_000);
+    await expect(score(page, "XP")).toHaveText("+100");
+    await expect(page.getByText("A round can give up to 100 XP, and you got all of it.")).toBeVisible();
+    await expect(page.getByText(/in a day|for today/)).toHaveCount(0);
+
+    // 1,390 earned elsewhere leaves 10 of the 1,500 a day.
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+    for (const amount of [500, 500, 390])
+      await admin.rpc("award_xp", {
+        p_user: student.id,
+        p_amount: amount,
+        p_reason: "test",
+        p_ref: null,
+        p_course: null,
+      });
+    const { data: day } = await admin
+      .from("daily_activity")
+      .select("xp")
+      .eq("user_id", student.id)
+      .eq("day", today)
+      .single();
+    expect(day!.xp).toBe(1490);
+    const order = await open(page, student, "order");
+    if (order.round.game !== "order") throw new Error();
+    await admin
+      .from("activity_sessions")
+      .update({ choice_orders: { round: { ...order.round, answer: [0, 1, 2, 3, 4, 5] }, turn: 0 } })
+      .eq("id", order.id);
+    await page.waitForTimeout(1800);
+    await page.getByRole("button", { name: "Check my order" }).click();
+    await expect(score(page, "XP")).toHaveText("+10");
+    await expect(page.getByText(/all the XP you can earn on Grade A\+ today/)).toBeVisible();
   });
 
   test("adding to review only moves the due date, and only on your own cards", async ({ page, student }) => {
@@ -391,7 +442,7 @@ test.describe("cheating", () => {
     const friend = await makeUser("friend");
     expect((await friend.client.from("card_state").insert(known)).error).toBeNull();
 
-    // Reverse the right order, so all six are wrong.
+    // Reverse the right order, so at most one is in order.
     const shown = round.items.map((_, i) => i);
     for (const [place, item] of [...round.answer].reverse().entries())
       for (let at = shown.indexOf(item); at > place; at--) {
@@ -401,9 +452,14 @@ test.describe("cheating", () => {
       }
     await page.waitForTimeout(1800);
     await page.getByRole("button", { name: "Check my order" }).click();
-    await expect(page.getByRole("heading", { name: "0 of 6 in the right place" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "1 of 6 in the right order" })).toBeVisible();
     const button = page.getByRole("button", { name: "Add to flashcard review" });
-    const expected = [...new Set(round.cards.flat())].sort();
+    const { data: ended } = await admin
+      .from("activity_sessions")
+      .select("result")
+      .eq("user_id", student.id)
+      .single();
+    const expected = [...(ended!.result.cards as string[])].sort();
     expect(expected.length).toBeGreaterThan(0);
     await button.click();
     await expect(page.getByText(/due now\./)).toBeVisible();
@@ -418,35 +474,114 @@ test.describe("cheating", () => {
   });
 });
 
-test("the clock speaks up twice in Speed recall, and losing the connection loses nothing", async ({
-  page,
-  student,
-}) => {
+test("the clock speaks up twice in Speed recall", async ({ page, student }) => {
   await page.clock.install();
-  const { round } = await open(page, student, "recall");
-  if (round.game !== "recall") throw new Error();
+  await open(page, student, "recall");
   await expect(page.getByRole("timer")).toHaveAttribute("aria-live", "off");
   await expect(page.getByText(/seconds left\.$/)).toHaveCount(0);
-
-  await page.context().setOffline(true);
-  const option = page.getByRole("button", {
-    name: round.questions[0]!.options[round.questions[0]!.answer]!,
-    exact: true,
-  });
-  await option.click();
-  await expect(page.getByRole("alert").filter({ hasText: "That didn't save" })).toBeVisible();
-  await page.context().setOffline(false);
-  await option.click();
-  await expect(page.getByText(round.questions[1]!.definition, { exact: true })).toBeVisible();
-
   await page.clock.fastForward(31_000);
   await expect(page.getByText("30 seconds left.")).toBeAttached();
   await page.clock.fastForward(20_000);
   await expect(page.getByText("10 seconds left.")).toBeAttached();
+});
+
+test("going offline ends a live round, says so, and offers a new one once back", async ({
+  page,
+  student,
+}) => {
+  const { id, round } = await open(page, student, "recall");
+  if (round.game !== "recall") throw new Error();
   await page.context().setOffline(true);
-  await page.clock.fastForward(15_000);
-  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  await page.getByRole("button", { name: round.questions[0]!.options[0]!, exact: true }).click();
+  await expect(page.getByRole("heading", { name: "You're offline" })).toBeFocused();
+  await expect(page.getByText("This round can't go on offline, and it won't count.")).toBeVisible();
+  const again = page.getByRole("button", { name: "Start a new round" });
+  await expect(again).toBeDisabled();
+  await page.context().setOffline(false);
+  await expect(again).toBeEnabled();
+  await expectAccessible(page);
+  await again.click();
+  await expect(page.getByRole("button", { name: "Quit this round" })).toBeVisible();
+  expect((await dealtTo(student)).id).not.toBe(id);
+  const { data } = await admin.from("activity_sessions").select("finished_at").eq("id", id).single();
+  expect(data!.finished_at).toBeNull();
+});
+
+test("Order it keeps your order if you check it offline, because it can still count", async ({
+  page,
+  student,
+}) => {
+  const { round } = await open(page, student, "order");
+  if (round.game !== "order") throw new Error();
+  await page.getByRole("button", { name: `Move down: ${round.items[0]}` }).click();
+  await page.waitForTimeout(1800);
+  await page.context().setOffline(true);
+  await page.getByRole("button", { name: "Check my order" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Your answers are still here" })).toBeVisible();
   await page.context().setOffline(false);
   await page.getByRole("button", { name: "Try again" }).click();
-  await expect(page.getByRole("heading", { name: "1 of 1 right" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /of 6 in the right order/ })).toBeVisible();
+});
+
+/** Makes the server think the round started this long ago. */
+const age = async (id: string, ms: number, limit: number) => {
+  const started = Date.now() - ms;
+  const row = {
+    started_at: new Date(started).toISOString(),
+    expires_at: new Date(started + limit).toISOString(),
+  };
+  expect((await admin.from("activity_sessions").update(row).eq("id", id)).error).toBeNull();
+};
+const show = (page: Page, state: "hidden" | "visible") =>
+  page.evaluate((to) => {
+    Object.defineProperty(document, "visibilityState", { value: to, configurable: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, state);
+
+test("a locked phone doesn't stop the clock, and coming back late is explained", async ({
+  page,
+  student,
+}) => {
+  await page.clock.install();
+  await page.goto(`${PLAY}/recall`);
+  await expect(page.getByText(/clock keeps running if you leave/)).toBeVisible();
+  const { id } = await open(page, student, "recall");
+  await show(page, "hidden");
+  await age(id, 300_000, 65_000);
+  // A sleeping phone stops the page's own timer too, so only the date has moved on.
+  await page.clock.setSystemTime(Date.now() + 300_000);
+  await show(page, "visible");
+  await expect(page.getByRole("heading", { name: "Time ran out while you were away" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Try again" })).toHaveCount(0);
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Start a new round" }).click();
+  await expect(page.getByRole("timer")).toContainText("1:00");
+  expect((await dealtTo(student)).id).not.toBe(id);
+  expect(await xpOf(student)).toEqual([]);
+});
+
+test("quitting asks first, but only once there's something to lose", async ({ page, student }) => {
+  await open(page, student, "sort");
+  const quit = page.getByRole("button", { name: "Quit this round" });
+  await press(page, quit);
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  for (const game of ["sort", "match"]) {
+    const { round } = await open(page, student, game);
+    if (round.game === "sort")
+      await page.getByRole("list", { name: "Categories" }).getByRole("button").first().click();
+    if (round.game === "match") {
+      await page.getByRole("region", { name: "Terms" }).getByRole("button").first().click();
+      await page.getByRole("region", { name: "Definitions" }).getByRole("button").first().click();
+      await expect(page.getByText(/^(Not a match|That's)/)).toBeVisible();
+    }
+    await press(page, quit);
+    const dialog = page.getByRole("dialog", { name: "Quit this round?" });
+    await expect(dialog).toBeVisible();
+    if (round.game === "sort") await expectAccessible(page);
+    await press(page, dialog.getByRole("button", { name: "Keep playing" }));
+    await expect(dialog).toBeHidden();
+    await press(page, quit);
+    await press(page, dialog.getByRole("button", { name: "Quit", exact: true }));
+    await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+  }
 });
