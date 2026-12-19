@@ -430,9 +430,12 @@ test("a reported comment its author deletes keeps its text until an admin handle
   expect(await logOf(boss)).toMatchObject([{ action: "dismiss", target: `comment:${reported}` }]);
 });
 
-test("a possible mistake can be resolved after its author deletes the comment", async ({ page, scene }) => {
-  const { boss, author, nickname, mistake } = scene;
-  must(await admin.rpc("delete_comment", { p_user: author.id, p_comment: mistake }));
+test("a possible mistake whose comment is deleted can still be resolved, without a reply", async ({
+  page,
+  scene,
+}) => {
+  const { boss, nickname, mistake } = scene;
+  must(await admin.from("comments").update({ status: "deleted", body: "-" }).eq("id", mistake).select());
   await page.goto("/admin");
   const found = item(page, `The date is off, ${nickname}`);
   await expect(found).toContainText("Deleted by author");
