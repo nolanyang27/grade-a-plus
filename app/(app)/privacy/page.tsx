@@ -63,7 +63,8 @@ export default function Privacy() {
       <h2>Cookies and visit counts</h2>
       <p>
         We use cookies to sign you in, keep you signed in, and remember your theme and motion settings. None
-        of them are for ads or tracking.
+        of them are for ads or tracking. Answers you&apos;re still typing are saved in your browser, on that
+        device only, until you hand them in or the quiz closes.
       </p>
       <p>
         Vercel Web Analytics counts page visits. It records the page, the time, the site you came from, your
