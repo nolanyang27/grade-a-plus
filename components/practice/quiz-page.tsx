@@ -55,7 +55,7 @@ export async function QuizPage({
       </Message>
     );
   return (
-    <div className="mx-auto max-w-[680px]">
+    <div className="mx-auto max-w-4xl">
       <Quiz
         key={view.id}
         view={view satisfies QuizView}

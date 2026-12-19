@@ -84,7 +84,7 @@ test.describe("home", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       /^Good (morning|afternoon|evening), student\.$/,
     );
-    await expect(page).toHaveTitle("Home · Grade A+");
+    await expect(page).toHaveTitle("Dashboard · Grade A+");
     await expect(page.getByText("No courses yet.")).toBeVisible();
     await expect(page.getByRole("link", { name: "See courses" })).toHaveAttribute("href", "/courses");
     await expect(page.getByRole("link", { name: "Continue", exact: true })).toHaveCount(0);
@@ -262,7 +262,7 @@ test.describe("home", () => {
     await admin.from("profiles").update({ last_place: last }).eq("id", student.id);
     await page.goto("/");
     await expect(page.getByText("No courses yet.")).toBeVisible();
-    await expect(today(page)).toContainText("Your plan shows up here once you add a course.");
+    await expect(today(page)).toContainText("Add a course to get started.");
     await today(page).getByRole("link", { name: "add a course" }).click();
     await expect(page).toHaveURL("/courses");
   });

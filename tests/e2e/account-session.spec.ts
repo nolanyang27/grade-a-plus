@@ -96,8 +96,8 @@ test("following a link with a revoked session remembers that page", async ({ pag
   await page.goto("/settings");
   await revoke(page);
   await expireAccess(page.context());
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Review" }).click();
-  await expect(page).toHaveURL(/\/sign-in\?next=%2Freview$/);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Leaderboard" }).click();
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fleaderboard$/);
 });
 
 test("saving with a revoked session says so, keeps what they typed, and saves nothing", async ({

@@ -17,7 +17,7 @@ export function Stimulus({ value }: { value: NonNullable<PublicQuestion["stimulu
             src={value.content}
             alt={value.alt ?? ""}
             fill
-            sizes="(min-width: 768px) 680px, 100vw"
+            sizes="(min-width: 940px) 896px, 100vw"
             className="object-contain object-left"
           />
         </div>

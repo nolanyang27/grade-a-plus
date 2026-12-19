@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseToggle } from "@/components/settings/course-toggle";
+import { CourseArt } from "@/components/ui/course-art";
+import { Empty } from "@/components/ui/empty";
 import { MasteryIcon } from "@/components/ui/mastery";
 import { Progress } from "@/components/ui/progress";
 import { requireUser } from "@/lib/auth";
@@ -37,9 +39,12 @@ export default async function CoursePage({ params }: Props) {
   return (
     <div className="page">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-28">{course.title}</h1>
-          <p className="text-muted mt-2">{course.description}</p>
+        <div className="flex min-w-0 items-center gap-5">
+          <CourseArt course={course} className="w-24 shrink-0 sm:w-32" />
+          <div className="min-w-0">
+            <h1 className="text-28">{course.title}</h1>
+            <p className="text-muted mt-1">{course.description}</p>
+          </div>
         </div>
         <CourseToggle course={course.id} title={course.title} on={state.enrolled} />
       </div>
@@ -62,8 +67,13 @@ export default async function CoursePage({ params }: Props) {
           </p>
         )}
       </div>
+      {course.units.length === 0 && (
+        <div className="mt-8">
+          <Empty>Coming soon</Empty>
+        </div>
+      )}
       <h2 className="sr-only">Units</h2>
-      <ul className="mt-10 divide-y border-y">
+      <ul className="mt-10 divide-y border-y empty:hidden">
         {course.units.map((u) => {
           const p = progressOf(
             u.topics.map((t) => t.id),
@@ -72,7 +82,7 @@ export default async function CoursePage({ params }: Props) {
           return (
             <li
               key={u.id}
-              className="hover:bg-surface relative flex flex-wrap items-center gap-x-6 gap-y-3 py-5 pr-8"
+              className="row hover:bg-surface relative flex flex-wrap items-center gap-x-6 gap-y-3 py-5 pr-8"
             >
               <div className="min-w-60 flex-1">
                 <h3 className="text-17">
@@ -98,6 +108,17 @@ export default async function CoursePage({ params }: Props) {
           );
         })}
       </ul>
+      {course.units.length > 0 && (
+        <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
+          <div>
+            <h2 className="text-17">Review</h2>
+            <p className="text-muted mt-1">Your mistakes and flashcards due</p>
+          </div>
+          <Link href={`/review?course=${course.id}`} className="btn">
+            Review
+          </Link>
+        </section>
+      )}
       {challenge > 0 && (
         <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
           <div>

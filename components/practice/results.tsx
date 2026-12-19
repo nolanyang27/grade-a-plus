@@ -27,7 +27,7 @@ export function ResultsScreen({
   return (
     <>
       <h1 className="text-muted">{view.title}</h1>
-      <h2 ref={heading} tabIndex={-1} className="text-40 mt-2 scroll-mt-24 outline-none">
+      <h2 ref={heading} tabIndex={-1} className="text-40 mt-2 scroll-mt-(--below-header) outline-none">
         {view.closed ? (
           "Quiz closed"
         ) : results.total ? (

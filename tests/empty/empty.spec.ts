@@ -100,15 +100,15 @@ test("a new student, from setup to every page", async ({ page, signUp }) => {
   await page.getByRole("button", { name: "Next" }).click();
   await expect(h1(page, "Your courses")).toBeFocused();
   await expect(page.getByText("Step 2 of 2")).toBeVisible();
-  await expect(page.getByText("No courses yet. They're on the way.")).toBeVisible();
+  await expect(page.getByText("No courses yet.")).toBeVisible();
   await check(page, "onboarding-2");
   await page.getByRole("button", { name: "Skip for now" }).click();
   await expect(h1(page, /^Good /)).toBeVisible();
-  await expect(page.getByText("Your plan shows up here once there are courses to study.")).toBeVisible();
+  await expect(page.getByText("Nothing to study yet.")).toBeVisible();
   await check(page, "home");
   await page.getByRole("link", { name: "See courses" }).click();
   await expect(h1(page, "Courses")).toBeVisible();
-  await expect(page.getByText("No courses yet. They're on the way.")).toBeVisible();
+  await expect(page.getByText("No courses yet.")).toBeVisible();
   await check(page, "courses");
   await page.getByRole("link", { name: "Ask for a course" }).click();
   await expect(page.getByLabel("Suggest a feature or a course")).toBeInViewport();
@@ -136,7 +136,7 @@ test("a new student, from setup to every page", async ({ page, signUp }) => {
 
   await page.getByRole("button", { name: "Search" }).click();
   const search = page.getByRole("combobox", { name: /^Search/ });
-  await expect(page.getByRole("option", { name: "Home" })).toBeVisible();
+  await expect(page.getByRole("option", { name: "Dashboard" })).toBeVisible();
   await check(page, "search");
   await search.fill("photosynthesis");
   await expect(page.getByText("There are no courses to search yet.")).toBeVisible();

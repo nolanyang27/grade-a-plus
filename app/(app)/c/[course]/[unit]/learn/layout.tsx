@@ -17,7 +17,7 @@ export default async function LearnLayout({ params, children }: LayoutProps<"/c/
     reviewed: state.reviewed.includes(t.id),
   }));
   return (
-    <div className="mx-auto w-full max-w-[1040px] gap-12 px-5 pt-6 pb-16 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:pt-10 print:block">
+    <div className="wrap gap-12 pt-6 pb-16 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:pt-10 print:block">
       <TopicList base={`/c/${course}/${unit}/learn`} topics={topics} />
       <article className="min-w-0">{children}</article>
     </div>

@@ -13,12 +13,11 @@ export default async function Groups() {
   const user = await requireUser();
   const groups = await myGroups(user.id);
   return (
-    <div className="page max-w-2xl">
+    <div className="page">
       <h1 className="text-28">Groups</h1>
-      <p className="text-muted mt-2">A group has its own weekly leaderboard, up to 30 students.</p>
       <div className="mt-8">
         {groups.length === 0 ? (
-          <Empty>You&apos;re not in any groups yet. Join one with a code, or make your own.</Empty>
+          <Empty>You&apos;re not in any groups yet.</Empty>
         ) : (
           <ul className="divide-y border-y">
             {groups.map((g) => (

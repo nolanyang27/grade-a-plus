@@ -79,6 +79,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
       // When the dates file itself is broken, that error is enough.
       if (c.exam && exams && !exam) errors.push(`${c.id}: exam "${c.exam}" isn't in exam-dates.yaml. Copy its name exactly, or leave "exam" out`);
       if (c.exam && c.level !== "AP") errors.push(`${c.id}: only AP courses have an exam date`);
+      if (c.image && !figureSize(`/content/${c.image}`)) errors.push(`${c.id}: image must exist under public/content/`);
       const units: Unit[] = [];
 
       // A file nobody lists would be skipped without a word, so say so.

@@ -29,14 +29,12 @@ export default async function TopicPage({ params }: Props) {
   const base = `/c/${course}/${unitSlug}`;
   const previous = unit.topics[index - 1];
   const next = unit.topics[index + 1];
-  const checked = topic.checks.pass3?.at;
   return (
     <>
       <h1 className="text-28">
         {topic.number} {topic.title}
       </h1>
       {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
-      {topic.status !== "verified" && <p className="mt-4 border-l-2 pl-3 font-semibold">Not yet verified.</p>}
       <p className="text-20 mt-5 max-w-[32em] font-serif">{topic.focus}</p>
       <div className="reading mt-8">
         <Prose nodes={topic.body} terms={unit.terms} />
@@ -102,17 +100,6 @@ export default async function TopicPage({ params }: Props) {
             </li>
           ))}
         </ol>
-        {checked && (
-          <p className="mt-3">
-            Checked three times. Last checked{" "}
-            {new Date(checked).toLocaleDateString("en-US", {
-              month: "short",
-              year: "numeric",
-              timeZone: "UTC",
-            })}
-            .
-          </p>
-        )}
       </section>
       <div className="mt-10 border-t pt-6">
         <TopicActions

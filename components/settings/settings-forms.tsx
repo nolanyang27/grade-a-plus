@@ -34,7 +34,11 @@ const focusOn = (field: string) => document.getElementById(field)?.focus();
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 border-t py-8 first:border-0">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-(--below-header) border-t py-8 first:border-0"
+    >
       <h2 id={`${id}-title`} className="text-20 mb-5">
         {title}
       </h2>
@@ -69,6 +73,11 @@ export function SettingsForms(props: Props) {
   const toast = useToast();
   const [pending, start] = useTransition();
   const [theme, setTheme] = useState(props.theme);
+  useEffect(() => {
+    const follow = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
+    addEventListener("theme", follow);
+    return () => removeEventListener("theme", follow);
+  }, []);
   const [reduce, setReduce] = useState(props.reduceMotion);
   const [feedback, setFeedback] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -166,10 +175,7 @@ export function SettingsForms(props: Props) {
             />
             <span>
               <span className="block font-semibold">Show me on leaderboards and in Community</span>
-              <span className="text-muted block">
-                When this is off, you won&apos;t appear in rankings or &quot;Who&apos;s studying.&quot;
-                Comments you post still show your nickname, and group members still see you in the group.
-              </span>
+              <span className="text-muted block">Your comments and groups still show your nickname.</span>
             </span>
           </label>
           <button className="btn mt-6" disabled={pending}>
@@ -296,7 +302,7 @@ export function SettingsForms(props: Props) {
             submit(
               "message",
               () => sendFeedback(feedback),
-              "Thanks. We read all of these.",
+              "Thanks for the feedback.",
               () => setFeedback(""),
             );
           }}
