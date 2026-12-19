@@ -72,6 +72,7 @@ requests many at once and one after another: rate limits, XP caps, study time, c
 requests. It prints a table of what it sent and what got through, then deletes everything it made. It only runs when the
 site and the database are both on your computer. If you add a limit to `lib/rate-limit.ts` or change one, the test fails
 until you add it to `scripts/test-spam.ts` too.
+
 When you add a page, add a line for it in `tests/support/pages.ts`. The accessibility tests, the slow-connection test, and
 Lighthouse all visit every page in that list. Speed numbers from a busy computer don't mean much, so close other things
 first. Each script prints how busy the computer was.
