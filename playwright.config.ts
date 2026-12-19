@@ -31,7 +31,8 @@ export default defineConfig({
   webServer: {
     command: "pnpm start",
     url: `${baseURL}/sign-in`,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse a running server: it could be another worktree's build.
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });
