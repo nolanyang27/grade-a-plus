@@ -16,7 +16,7 @@ const course = (id: string, title: string): OutlineCourse => ({
       id: `${id}.${slug}.t${n}`,
       slug: `t${n}`,
       title: `${i + 1}.${n} Topic`,
-      quiz: true,
+      quiz: 6,
     })),
   })),
 });
@@ -104,7 +104,7 @@ describe("scripted students", () => {
       {
         label: "Practice 2.3 Topic",
         detail: "You're at Attempted. Test in 5 days.",
-        minutes: 9,
+        minutes: 8,
         href: "/c/history/u2/practice?topic=t3",
         done: false,
       },
@@ -202,10 +202,10 @@ describe("scripted students", () => {
 });
 
 describe("limits", () => {
-  it("caps flashcards at 30 a day and mistakes at 8", () => {
+  it("caps flashcards at 30 a day, and mistakes at what Review deals", () => {
     const state = student({ cards: cards(50), mistakes: mistakes(12) });
-    expect(labels(state)).toEqual(["Review 30 flashcards", "Fix 8 questions from your mistakes"]);
-    expect(planToday(state, outline, DAY).minutes).toBe(25);
+    expect(labels(state)).toEqual(["Review 30 flashcards", "Fix 5 questions from your mistakes"]);
+    expect(planToday(state, outline, DAY).minutes).toBe(21);
     expect(labels({ ...state, cards: cards(40), cardReviewsToday: 10 })[0]).toBe("Review 20 flashcards");
     expect(labels({ ...state, cards: cards(20), cardReviewsToday: 30 })[0]).toBe(
       "done: Review 30 flashcards",
@@ -272,7 +272,7 @@ describe("test dates", () => {
   });
   it("skips topics that have no quiz questions", () => {
     const bare = course("history", "History");
-    bare.units[0]!.topics[0]!.quiz = false;
+    bare.units[0]!.topics[0]!.quiz = 0;
     const state = student({ enrollments: [{ course: "history", testDate: "2026-12-22" }] });
     expect(planToday(state, [bare], DAY).items[0]!.label).toBe("Practice 1.2 Topic");
   });

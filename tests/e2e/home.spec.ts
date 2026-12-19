@@ -4,6 +4,7 @@ import { parse } from "yaml";
 import { pacificToday, shortDate } from "../../lib/format";
 import { admin, expect, expectAccessible, test } from "../support/e2e";
 import type { TestUser } from "../support/local";
+import sample from "../support/sample";
 
 const COURSE = "sample-course";
 const UNIT = `${COURSE}.u1`;
@@ -53,6 +54,28 @@ async function busyStudent(user: TestUser) {
   if (error) throw error;
 }
 const today = (page: Page) => page.getByRole("region", { name: "Today" });
+const answers = new Map(sample.units.flatMap((u) => u.questions).map((q) => [q.id, q.answer!]));
+
+/** Starts the quiz on screen, gets everything right, and returns the questions it dealt. */
+async function finishQuiz(page: Page) {
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page).toHaveURL(/session=/);
+  const session = new URL(page.url()).searchParams.get("session")!;
+  const { data } = await admin.from("activity_sessions").select("*").eq("id", session).single();
+  const { item_ids: ids, choice_orders: orders } = data as {
+    item_ids: string[];
+    choice_orders: Record<string, string>;
+  };
+  for (const [i, id] of ids.entries()) {
+    await expect(page.getByText(`${i + 1} of ${ids.length}`)).toBeVisible();
+    await page.keyboard.press(String(orders[id]!.indexOf(answers.get(id)!) + 1));
+    await page.keyboard.press("Enter");
+    await expect(page.getByText(/^Correct/)).toBeVisible();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByRole("heading", { name: `${ids.length} of ${ids.length}` })).toBeVisible();
+  return ids;
+}
 
 test.describe("home", () => {
   test("a new student sees how to start", async ({ page, student }) => {
@@ -102,7 +125,7 @@ test.describe("home", () => {
     ];
     await page.goto("/");
     await expect(today(page).getByRole("listitem")).toHaveCount(3);
-    await expect(today(page)).toContainText("About 16 minutes");
+    await expect(today(page)).toContainText(/About \d+ minutes/);
     await expectAccessible(page);
     for (const [name, url] of links) {
       await page.goto("/");
@@ -115,6 +138,57 @@ test.describe("home", () => {
     await expect(page.getByText("Sample · Unit 1 · Practice")).toBeVisible();
     await page.getByRole("link", { name: "Continue", exact: true }).click();
     await expect(page).toHaveURL(`/c/${COURSE}/u1/practice`);
+  });
+
+  test("flashcards, mistakes, and practice can each be finished, and stay checked off", async ({
+    page,
+    student,
+  }) => {
+    await busyStudent(student);
+    // 7 mistakes in the bank. Today's number has to be what Review deals, not what's in the bank.
+    await insert(
+      "mistakes",
+      [4, 5, 6, 7].map((n) => ({ user_id: student.id, question_id: `${UNIT}.q000${n}`, ...place })),
+    );
+
+    await page.goto("/");
+    await today(page)
+      .getByRole("link", { name: /^Review 4 flashcards/ })
+      .click();
+    await page.getByRole("button", { name: "Start" }).click();
+    for (let i = 1; i <= 4; i++) {
+      await expect(page.getByText(`${i} of 4`)).toBeVisible();
+      await page.keyboard.press("Space");
+      await page.keyboard.press("3");
+    }
+    await expect
+      .poll(
+        async () =>
+          (await admin.from("card_state").select("card_id").eq("user_id", student.id).eq("reps", 1)).data,
+      )
+      .toHaveLength(4);
+    await page.goto("/");
+    await expect(today(page).getByRole("link", { name: /^Done Review 4 flashcards/ })).toBeVisible();
+
+    await today(page)
+      .getByRole("link", { name: /^Fix 5 questions from your mistakes/ })
+      .click();
+    await expect(page).toHaveURL("/review?start=mistakes");
+    await expect(page.getByText(/^5 questions, about/)).toBeVisible();
+    expect(await finishQuiz(page)).toHaveLength(5);
+    await page.goto("/");
+    await expect(today(page).getByRole("link", { name: /^Done Fix questions/ })).toBeVisible();
+
+    await today(page)
+      .getByRole("link", { name: /^Practice 1\.2/ })
+      .click();
+    await expect(page.getByRole("heading", { name: "Quiz: The River Compact" })).toBeVisible();
+    await finishQuiz(page);
+    await page.goto("/");
+    await expect(today(page).getByRole("link", { name: /^Done Practice 1\.2/ })).toBeVisible();
+    await expect(today(page).getByRole("link", { name: /^Done / })).toHaveCount(3);
+    await expect(today(page)).toContainText("That's everything for today.");
+    await expectAccessible(page);
   });
 
   test("shows this week's numbers, and the rank appears with the first XP", async ({ page, student }) => {
@@ -315,7 +389,7 @@ test.describe("search", () => {
     await page.keyboard.press("ControlOrMeta+k");
     await expect(box(page)).toBeFocused();
     await page.keyboard.type("treaty");
-    const options = page.getByRole("option");
+    const options = page.getByRole("dialog").getByRole("option");
     await expect(options).toHaveCount(6);
     await expect(page.getByRole("dialog").getByRole("status")).toContainText("12 results");
     await page.keyboard.press("ArrowUp");

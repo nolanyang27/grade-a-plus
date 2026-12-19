@@ -1,4 +1,5 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- getImageProps gives these the same optimized files as <Image>. */
+import { getImageProps } from "next/image";
 import { Footer, Wordmark } from "@/components/shell/shell";
 import dark from "@/public/landing-dark.png";
 import light from "@/public/landing-light.png";
@@ -6,6 +7,9 @@ import light from "@/public/landing-light.png";
 export function Landing() {
   const alt =
     "A Grade A+ study guide from a made-up sample course. The unit Salt and union shows 2 of 4 topics Proficient and tabs for Learn, Practice, Play, and Community, above the start of the notes for topic 1.2, The River Compact.";
+  // Home is the same route, so using <Image> here would send its script to signed-in students too.
+  const image = (src: typeof light) =>
+    getImageProps({ src, alt, sizes: "(min-width: 1024px) 540px, 100vw" }).props;
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="mx-auto flex h-16 w-full max-w-[1040px] items-center px-5">
@@ -31,20 +35,14 @@ export function Landing() {
           </p>
         </div>
         <div className="rounded-card overflow-hidden border">
-          <Image
-            src={light}
+          <img
+            {...image(light)}
             alt={alt}
-            priority
-            sizes="(min-width: 1024px) 540px, 100vw"
+            loading="eager"
+            fetchPriority="high"
             className="block dark:hidden"
           />
-          <Image
-            src={dark}
-            alt={alt}
-            loading="lazy"
-            sizes="(min-width: 1024px) 540px, 100vw"
-            className="hidden dark:block"
-          />
+          <img {...image(dark)} alt={alt} className="hidden dark:block" />
         </div>
       </main>
       <Footer />
