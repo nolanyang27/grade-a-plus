@@ -31,6 +31,19 @@ test("signed-out visitors can read every policy page", async ({ page }) => {
   await expect(page).toHaveURL("/privacy");
 });
 
+test("the policy pages say that nobody checks who owns an address", async ({ page }) => {
+  for (const [path, words] of [
+    ["/privacy", "We don't check that the address is yours"],
+    ["/terms", "We don't check that an address belongs to the person who typed it."],
+    ["/community-guidelines", "We don't check who people are."],
+  ] as const) {
+    await page.goto(path);
+    const main = page.getByRole("main");
+    await expect(main, path).toContainText(words);
+    await expect(main, path).not.toContainText(/join code|verified|confirmed student/i);
+  }
+});
+
 test("signed-in students can read every policy page", async ({ page, student }) => {
   expect(student.id).toBeTruthy();
   await checkPages(page);
