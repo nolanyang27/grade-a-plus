@@ -37,3 +37,4 @@ One line each: date, decision, why.
 - 2026-12-19: The database cleans up after itself every night (`pg_cron`): sign-in log entries older than 7 days, ended mutes, old rate-limit counts, and accounts unused for 2 years. Those two functions can't be called with any key. Signing in, an active session, or studying all count as use.
 - 2026-12-19: `content:check` fails on a unit or topic file that isn't listed in `course.yaml` or `unit.yaml`, and on `\( \)` math. Both used to be skipped without a word.
 - 2026-12-19: Due flashcards come only from courses a student has added, so dropping a course stops its cards. Mistakes come from every course, because the spec says "across all courses" and results promise that a miss is in Review.
+- 2026-12-19: Today offers up to 5 mistakes. The spec gives two numbers: up to 8 in the Today plan, and "Fix 5" on Review. Today links to Review, so it promises what Review deals.
