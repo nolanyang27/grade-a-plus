@@ -25,6 +25,8 @@ const LIMITS = {
   any: [300, MINUTE],
 } as const;
 
+export const isDaily = (limit: keyof typeof LIMITS) => LIMITS[limit][1] === DAY;
+
 /** Emails and IP addresses are hashed, so the limiter table holds no personal data. */
 export async function allow(limit: keyof typeof LIMITS, who: string): Promise<boolean> {
   const [max, seconds] = LIMITS[limit];

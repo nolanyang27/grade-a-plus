@@ -283,6 +283,41 @@ try {
     !!(await a.client.from("reports").select("resolved_by")).error,
   );
   check("a student can read their own reports", !(await a.client.from("reports").select("status")).error);
+  // Review counts study time without changing where Continue goes
+  const beat = (place: string | null) =>
+    admin.rpc("heartbeat", {
+      p_user: a.id,
+      p_course: "c",
+      p_unit: "c.timed",
+      p_place: place,
+      p_active: true,
+    });
+  const lastTab = async () =>
+    (await admin.from("profiles").select("last_place").eq("id", a.id).single()).data?.last_place?.tab;
+  sql(`delete from public.study_time where user_id = '${a.id}'`);
+  await beat("practice");
+  sql(`update public.study_time set last_beat_at = now() - interval '30 seconds' where user_id = '${a.id}'`);
+  check("a beat with no place is accepted", !(await beat(null)).error);
+  const timed = await admin.from("study_time").select("seconds").eq("user_id", a.id).eq("unit_id", "c.timed");
+  check("its time counts", timed.data?.[0]?.seconds === 60, timed);
+  check("Continue still points at the last real page", (await lastTab()) === "practice");
+
+  // Someone removed from a group can't use the old code to come back
+  type Group = { code: string; members: { key: string; nickname: string; isMe: boolean }[] };
+  const view = async (): Promise<Group> =>
+    (await admin.rpc("get_group", { p_user: b.id, p_group: group.data.id })).data;
+  const first = (await view()).code;
+  const join = (code: string) => admin.rpc("join_group", { p_user: a.id, p_code: code });
+  const remove = (by: string, key: string) =>
+    admin.rpc("remove_group_member", { p_user: by, p_group: group.data.id, p_key: key });
+  check("A can join with the code", (await join(first)).data?.id === group.data.id);
+  const { key } = (await view()).members.find((m) => !m.isMe)!;
+  check("a member can't remove anyone", (await remove(a.id, key)).data === false);
+  check("a wrong key removes no one", (await remove(b.id, "0000000000000000")).data === false);
+  check("the code stays the same until someone is removed", (await view()).code === first);
+  check("the owner can remove A", (await remove(b.id, key)).data === true);
+  check("the old code stops working", (await join(first)).data?.error === "not_found");
+  check("the new code is a fresh 8 characters", /^[A-HJKMNP-Z2-9]{8}$/.test((await view()).code));
 
   // Default nicknames never show a full last name, whichever way round the school stores it
   for (const [given, expected] of [
