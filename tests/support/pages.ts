@@ -122,6 +122,23 @@ export const PAGES: Visit[] = [
     title: `Course challenge · ${sample.shortTitle} · Grade A+`,
   },
   {
+    name: "mixed review",
+    path: async (s) => {
+      const { error } = await admin.from("topic_mastery").upsert(
+        unit.topics.slice(0, 2).map((t) => ({
+          user_id: s.id,
+          topic_id: t.id,
+          unit_id: unit.id,
+          course_id: sample.id,
+          level: "familiar",
+        })),
+      );
+      if (error) throw error;
+      return `${course}/mixed`;
+    },
+    title: `Mixed review · ${sample.shortTitle} · Grade A+`,
+  },
+  {
     name: "review",
     path: async (s) => {
       await startedQuiz(s);
