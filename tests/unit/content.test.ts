@@ -114,3 +114,49 @@ describe("exam dates", () => {
     expect(real.errors).toEqual([]);
   });
 });
+
+const QUESTIONS = "units/u1/questions.yaml";
+test("a term no question tests fails a verified AP unit, by name", () => {
+  edit(QUESTIONS, "terms: [osk-river]", "terms: []");
+  expect(errors()).toContain("units/u1: no question tests this term: osk-river");
+});
+
+test("a question that tests a term the unit doesn't have is an error", () => {
+  edit(QUESTIONS, "terms: [osk-river]", "terms: [osk-rivr]");
+  expect(errors()).toContain('terms: "osk-rivr" isn\'t in terms.yaml');
+});
+
+test("a question still in review doesn't count as testing a term", () => {
+  const text = readFileSync(course(QUESTIONS), "utf8");
+  const at = text.indexOf("terms: [osk-river]");
+  writeFileSync(
+    course(QUESTIONS),
+    text.slice(0, at) + text.slice(at).replace("status: verified", "status: review"),
+  );
+  expect(errors()).toContain("no question tests this term: osk-river");
+});
+
+test.each([
+  ["a CP course", "course.yaml", /level: AP\nexam:.*/, "level: CP"],
+  ["a unit in review", "units/u1/unit.yaml", "status: verified", "status: review"],
+])("%s gets the same news as a warning", (_, file, from, to) => {
+  edit(QUESTIONS, "terms: [osk-river]", "terms: []");
+  edit(file, from, to);
+  expect(errors()).toBe("");
+  expect(report().warnings.join("\n")).toContain("no question tests this term: osk-river");
+});
+
+test("the terms a question tests are left out of what the site loads", () => {
+  expect(JSON.stringify(report().courses)).not.toContain('"terms":["');
+});
+
+test("key terms are cards with the term in front and the definition on the back, ahead of extra cards", () => {
+  for (const unit of report().courses[0]!.units) {
+    const cards = unit.cards.slice(0, unit.terms.length);
+    expect(cards.map((c) => [c.front, c.back])).toEqual(unit.terms.map((t) => [t.term, t.definition]));
+    expect(cards.every((c) => c.isTerm)).toBe(true);
+    const extra = unit.cards.slice(unit.terms.length);
+    expect(extra.every((c) => !c.isTerm)).toBe(true);
+    expect(extra.length / unit.cards.length).toBeLessThanOrEqual(0.25);
+  }
+});

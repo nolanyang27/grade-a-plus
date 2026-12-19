@@ -71,6 +71,21 @@ export async function seenIn(column: "topic_id" | "question_id", id: string): Pr
   return seen;
 }
 
+/** True once this student has finished a test on the unit. One that closed partway doesn't count. */
+export async function finishedTest(unit: string): Promise<boolean> {
+  const { data, error } = await (
+    await userClient()
+  )
+    .from("activity_sessions")
+    .select("id")
+    .eq("kind", "unit_test")
+    .eq("ref", unit)
+    .not("finished_at", "is", null)
+    .limit(1);
+  if (error) fail("tests", error);
+  return data!.length > 0;
+}
+
 /** Questions still in the mistakes bank, longest waiting first. Ones since removed from the site are skipped. */
 export async function mistakesIn(user: User, where: { unit?: string; course?: string }): Promise<Found[]> {
   let query = (await userClient()).from("mistakes").select("question_id").is("cleared_at", null);
