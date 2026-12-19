@@ -11,6 +11,44 @@
   }
 }
 
+/*
+ * Stand-ins while our fonts load, stretched to the same size so lines don't rewrap when they arrive. Next.js makes
+ * them from Arial and Times New Roman, which Chromebooks, Linux, and Android don't have. A browser skips a name it
+ * can't find. Each size-adjust is our font's average letter width over the stand-in's.
+ */
+@font-face {
+  font-family: "Geist Linux";
+  src: local("Arimo"), local("Arimo Regular"), local("Liberation Sans");
+  size-adjust: 104.76%;
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Android";
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 104.99%;
+  ascent-override: 95.73%;
+  descent-override: 28.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Serif Linux";
+  src: local("Tinos"), local("Tinos Regular"), local("Liberation Serif");
+  size-adjust: 117.91%;
+  ascent-override: 87.87%;
+  descent-override: 28.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Serif Android";
+  src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif-Regular"), local("NotoSerif");
+  size-adjust: 99.58%;
+  ascent-override: 104.04%;
+  descent-override: 33.64%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -70,8 +108,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), "Geist Linux", "Geist Android", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), "Serif Linux", "Serif Android", ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --text-*: initial;
   --text-13: 0.8125rem;
@@ -100,7 +138,7 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-geist), "Geist Linux", "Geist Android", ui-sans-serif, system-ui, sans-serif;
     font-size: 0.9375rem;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
@@ -239,12 +277,12 @@
   .reading {
     /* About 68 characters. The ch unit would change the width, and every line break, when the font loads. */
     max-width: 36em;
-    font-family: var(--font-source-serif), ui-serif, Georgia, serif;
+    font-family: var(--font-source-serif), "Serif Linux", "Serif Android", ui-serif, Georgia, serif;
     font-size: 1.125rem;
     line-height: 1.65;
   }
   .reading :is(h2, h3) {
-    font-family: var(--font-geist), ui-sans-serif, sans-serif;
+    font-family: var(--font-geist), "Geist Linux", "Geist Android", ui-sans-serif, sans-serif;
     line-height: 1.35;
   }
   .reading h2 {
