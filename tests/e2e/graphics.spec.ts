@@ -18,7 +18,7 @@ for (const colorScheme of ["light", "dark"] as const)
     await page.emulateMedia({ colorScheme });
     for (const path of [BARS, FLOW, LINES]) {
       await page.goto(path);
-      await expect(page.locator(".reading figure")).toHaveCount(1);
+      await expect(page.locator(".reading figure")).toBeVisible();
       await expectAccessible(page);
       for (const width of [page.viewportSize()!.width, 320]) {
         await page.setViewportSize({ width, height: 800 });
@@ -62,6 +62,8 @@ test("bars show in high contrast, and dark mode prints dark on white with the ta
     await page.goto(BARS);
     expect(await css(page, "figure rect", "fill")).not.toBe(await css(page, "body", "background-color"));
   }
+  // The page arrives hidden behind its loading screen, so wait until it shows.
+  await expect(page.locator(".reading figure")).toBeVisible();
   await page.emulateMedia({ forcedColors: "none", colorScheme: "dark", media: "print" });
   expect(await css(page, "figure rect", "fill")).toBe("rgb(0, 0, 0)");
   expect(await css(page, ".reading", "color")).toBe("rgb(0, 0, 0)");
