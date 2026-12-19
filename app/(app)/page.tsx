@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Home } from "@/components/home/home";
 import { getUser } from "@/lib/auth";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return (await getUser()) ? { title: "Home" } : {};
+}
 
 export default async function HomePage() {
   const user = await getUser();

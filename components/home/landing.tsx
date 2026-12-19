@@ -4,7 +4,8 @@ import dark from "@/public/landing-dark.png";
 import light from "@/public/landing-light.png";
 
 export function Landing() {
-  const alt = "A Grade A+ practice question with an explanation for every choice, shown with sample data";
+  const alt =
+    "A Grade A+ study guide from a made-up sample course. The unit Salt and union shows 2 of 4 topics Proficient and tabs for Learn, Practice, Play, and Community, above the start of the notes for topic 1.2, The River Compact.";
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="mx-auto flex h-16 w-full max-w-[1040px] items-center px-5">
