@@ -409,6 +409,66 @@ try {
     check(`${name} works for an admin`, !(await admin.rpc(name, { p_admin: boss.id, ...args })).error);
   }
 
+  // Deleting or editing a comment can't reset the limits or hide what was reported
+  const poster = await makeUser("poster");
+  const post = (body: string) =>
+    admin.rpc("create_comment", {
+      p_user: poster.id,
+      p_course: "c",
+      p_unit: "c.evidence",
+      p_topic: "c.evidence.t",
+      p_parent: null,
+      p_kind: "mistake",
+      p_body: body,
+    });
+  const on = (name: string, id: number, extra: object = {}) =>
+    admin.rpc(name, { p_user: poster.id, p_comment: id, ...extra });
+  const bodyOf = async (id: number) =>
+    (await admin.from("comments").select("status, body").eq("id", id).single()).data;
+  const clean = (await post("first")).data.id as number;
+  check(
+    "an edit updates the linked report",
+    !(await on("edit_comment", clean, { p_body: "better" })).data.error,
+  );
+  const linked = await admin.from("reports").select("message").eq("comment_id", clean).single();
+  check("the admin sees the edited text", linked.data?.message === "better", linked);
+  await on("delete_comment", clean);
+  const erased = await bodyOf(clean);
+  check(
+    "deleting an unreported comment erases its text",
+    erased?.status === "deleted" && erased.body === "-",
+  );
+  check("deleting doesn't reset the 20-second wait", (await post("second")).data.error === "too_fast");
+  sql(`update public.comments set created_at = now() - interval '1 minute' where id = ${clean}`);
+  const bad = (await post("something mean")).data.id as number;
+  const flag = { p_user: b.id, p_comment: bad, p_reason: "mean", p_note: "" };
+  await admin.rpc("report_comment", flag);
+  check(
+    "a reported comment can't be edited",
+    (await on("edit_comment", bad, { p_body: "nice" })).data.error === "too_late",
+  );
+  await on("delete_comment", bad);
+  const kept = await bodyOf(bad);
+  check(
+    "a reported comment keeps its text for admins",
+    kept?.status === "deleted" && kept.body === "something mean",
+    kept,
+  );
+  const seen = await admin.rpc("get_comments", {
+    ...{ p_user: b.id, p_unit: "c.evidence", p_sort: "new", p_kind: null, p_topic: null, p_offset: 0 },
+  });
+  check("students don't see either one", seen.data.length === 0, seen.data);
+  await admin.rpc("admin_comment", { p_admin: boss.id, p_comment: bad, p_action: "dismiss", p_note: "" });
+  const handled = await bodyOf(bad);
+  check(
+    "handling the report erases the text",
+    handled?.status === "deleted" && handled.body === "-",
+    handled,
+  );
+  await admin.from("reports").delete().eq("target_id", "c.evidence.t");
+  await admin.from("comments").delete().eq("unit_id", "c.evidence");
+  await removeUser(poster);
+
   // What other students can see
   const board = await admin.rpc("get_leaderboard", {
     p_user: a.id,
