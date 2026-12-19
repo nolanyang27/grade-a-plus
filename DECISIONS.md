@@ -53,3 +53,17 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: A student's first unit test has 30 questions and every one after they finish one has 25. The spec says 15. The first takes
+  the hardest questions in the unit: every difficulty 3, then 2, and 1 only to fill up or to cover a topic that has nothing else.
+  Later ones start with questions they missed and questions they haven't seen, taking turns so neither crowds out the other, then hard
+  ones they know, then easy ones. Weaker topics get more in both. A test that closes partway doesn't count as finished.
+- 2026-12-19: The mastery rules stay as written, so a topic still needs every one of its questions right. With twice as many questions
+  that's harder to do. The founder decides whether to loosen it.
+- 2026-12-19: A topic quiz picks new questions, then missed ones, then known ones, as before. Difficulty only orders questions inside
+  new and missed. Known ones stay oldest first so they rotate, with easy ones last.
+- 2026-12-19: The course challenge picks inside each unit the way a later unit test does. It shared the old unit test's rules, and "missed
+  and new first" is closest to what it did before.
+- 2026-12-19: In verified AP and Honors units, `content:check` fails on answer patterns, too many easy questions, and untested key terms.
+  Patterns fail only past what luck would do 1 time in 1,000, because four choices split unevenly all the time in a small unit. The
+  40% warning stays for the rest. CP courses and unverified units get warnings only.
+- 2026-12-19: The terms a question tests are dropped when the content is built. One of them is often the answer.
