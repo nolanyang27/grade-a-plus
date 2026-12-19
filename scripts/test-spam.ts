@@ -184,12 +184,6 @@ const LIMITS: Record<string, Limit> = {
         : s.act(`/c/${COURSE}/u1/learn`, "reportMistake", { target: "nothing", kind: "wrong", message: "" }),
     ),
   },
-  feedback: {
-    max: 5,
-    window: DAY,
-    what: "Feedback, 5 a day",
-    fresh: perStudent(DAY_LIMIT, (s, i) => s.act("/settings", "sendFeedback", `Note ${i} from a test`)),
-  },
   groupCreate: {
     max: 5,
     window: DAY,
