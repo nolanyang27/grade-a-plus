@@ -51,8 +51,12 @@ One line each: date, decision, why.
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
 - 2026-12-19: Nolan decided that students create an account with their @bcp.org email and a password. No Microsoft sign-in, no email
   codes, and the site sends no email. **The known risk:** nothing proves that someone owns the address they type, so a person could sign up
-  as another student. A join code given out at school keeps strangers out, but not classmates. An admin can hand an account to its real
-  owner after checking in person. Nobody on the site sees an email, so a taken one can't be used to pose as that student to others.
+  as another student. An admin can hand an account to its real owner after checking in person.
+- 2026-12-19: Nolan decided that sign-up is open, with no join code (`SIGN_UP=open`), after hearing the risk. **The risk:** anyone on the
+  internet who types an @bcp.org address gets in, can read Community and post there, and can do it again with another made-up address. So
+  a mute or a suspension holds one address, not one person, and three accounts run by one person can hide a comment. What's left to hold
+  it back is the limit on accounts per network, the posting limits per account, the word filter, reports, and the admins. Nothing on the
+  site may say or imply that everyone here is a confirmed Bellarmine student. `SIGN_UP=code` turns the join code on without a code change.
 - 2026-12-19: Only `createAccount` makes accounts, with the secret key. Public sign-ups are off in Supabase, and the database also
   refuses them (`hook_before_user_created`), so a wrong setting alone can't open a way around the join code and the limits.
 - 2026-12-19: `SIGN_UP` has to be exactly `code` or `open`. Anything else means nobody can sign up, and so does a join code under 8
@@ -63,10 +67,13 @@ One line each: date, decision, why.
   signed in to that account before has its own 10, so a classmate who keeps guessing can't lock a student out of their own laptop. On a new
   device the student waits up to 10 minutes after the guessing stops. One network gets 100 tries per 10 minutes, because a class may share an
   address. A try refused for its email doesn't count against the network, and a network that's out of tries doesn't use up any email's.
-- 2026-12-19: Sign-up limits. One network gets 100 join-code tries per 10 minutes and 100 new accounts an hour, enough for three classes at
-  once. Someone who has the join code could use those up and make the rest wait an hour.
+- 2026-12-19: Sign-up limits. One network gets 100 new accounts an hour, enough for three classes at once, and 100 join-code tries per 10
+  minutes when a code is on. While sign-up is open, one person at school could use up the 100 and make everyone else there wait up to an
+  hour. A lower number would make that easier, and a higher one would let a stranger make more accounts.
 - 2026-12-19: A failed sign-in takes at least 0.6 seconds. Supabase answers in 5 ms when there's no such account and about 100 ms when there
   is, which would tell them apart. Creating an account does say when an email is taken, because a student needs to know.
+  While sign-up is open, that lets anyone check whether an address has an account. Each check uses up one of the network's 100 an hour, and
+  a wrong guess makes an account.
 - 2026-12-19: Changing a password ends every other session right away. Supabase alone would let an old one work for up to an hour, so each
   profile keeps the time its sessions start counting from (`sessions_from`).
 - 2026-12-19: A temporary password opens only the page for picking a new one. Admins can't set one for another admin, so one stolen admin

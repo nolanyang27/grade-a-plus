@@ -1,7 +1,10 @@
-// Runs this build a second time with different settings, the way the live site could be set up.
+// Runs this build again with different settings, the way the live site could be set up.
 import { spawn } from "node:child_process";
 import { createServer, type AddressInfo } from "node:net";
 import { expect } from "@playwright/test";
+
+/** A copy that asks for a join code. playwright.config.ts starts it next to the main one, where sign-up is open. */
+export const CODE_SITE = `http://localhost:${Number(new URL(process.env.SITE_URL!).port) + 1000}`;
 
 export async function withSettings(settings: Record<string, string>, run: (site: string) => Promise<void>) {
   const port = await new Promise<number>((done) => {

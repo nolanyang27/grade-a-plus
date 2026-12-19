@@ -42,7 +42,7 @@ const isSchoolEmail = (email: string) =>
   isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) && z.email().safeParse(email).success;
 
 /** Puts the session in this browser's cookies. Says "wrong" only when Supabase did. */
-async function openSession(email: string, password: string) {
+async function openSession(email: string, password: string): Promise<{ id: string } | { wrong: boolean }> {
   // No account has one this long, and bcrypt would ignore the end of it.
   if (Buffer.byteLength(password) > MAX_BYTES) return { wrong: true };
   const { data, error } = await (await userClient()).auth.signInWithPassword({ email, password });

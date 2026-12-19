@@ -41,7 +41,7 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
       />
       {create && (
         <p id="email-hint" className="text-muted mt-1.5">
-          Use your own. Other students never see it.
+          Use your own. Other people on the site never see it.
         </p>
       )}
       <FieldError name="email" error={errorOn("email")} />

@@ -8,8 +8,8 @@ export default function Privacy() {
   return (
     <PlainPage title="Privacy" draft>
       <p>
-        Other students see your nickname, never your email. We don&apos;t show ads or sell your data. You can
-        download your data or delete your account in{" "}
+        Other people on the site see your nickname, never your email. We don&apos;t show ads or sell your
+        data. You can download your data or delete your account in{" "}
         <Link href="/settings#data" className="link">
           Settings
         </Link>
@@ -18,9 +18,9 @@ export default function Privacy() {
 
       <h2>Signing in</h2>
       <p>
-        You make an account with your @bcp.org email and a password, and you may need a join code that we give
-        out at school. We don&apos;t send email, so we can&apos;t check that an address belongs to the person
-        who typed it. If someone signed up with yours, tell a Grade A+ admin, and they can give the account to
+        You make an account with your @bcp.org email and a password. We don&apos;t check that the address is
+        yours, because we don&apos;t send email. So anyone who types an @bcp.org address can get in, and
+        someone could sign up with yours. If that happens, tell a Grade A+ admin. They can give the account to
         you.
       </p>
       <p>
@@ -35,8 +35,7 @@ export default function Privacy() {
           <strong>Your school email and a password</strong>, to sign you in.
         </li>
         <li>
-          <strong>Your nickname and settings</strong>, such as dark mode and whether other students can see
-          you.
+          <strong>Your nickname and settings</strong>, such as dark mode and whether other people can see you.
         </li>
         <li>
           <strong>Your courses and test dates</strong>, to plan what you study.
@@ -81,7 +80,8 @@ export default function Privacy() {
 
       <h2>Who sees what</h2>
       <p>
-        <strong>Other students</strong> see your nickname in these places:
+        <strong>Anyone with an account</strong> can see your nickname in these places. We don&apos;t check
+        that they go to Bellarmine, so don&apos;t pick a nickname that gives away who you are.
       </p>
       <ul>
         <li>Leaderboards, with your XP.</li>

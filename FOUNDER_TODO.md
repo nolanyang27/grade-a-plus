@@ -3,8 +3,10 @@
 Nothing here blocks the build.
 
 ## Needed before students can sign in
-- [ ] Choose who can create an account. The site sends no email, so it can't check that someone owns the @bcp.org address they type.
-      A join code that you give out at school keeps strangers out. Without one, anyone who types an address ending in @bcp.org gets in.
+- [ ] Set `SIGN_UP` to `open` in Vercel and redeploy. Until then, nobody can create an account. You chose this on 2026-12-19:
+      anyone who types an address ending in @bcp.org gets in, and the site can't check that the address is theirs.
+      To switch to a join code later, set `JOIN_CODE` to something nobody would guess (8 characters or more), change `SIGN_UP`
+      to `code`, redeploy, and give the code out at school. People who already have an account aren't affected.
 - [ ] Try it yourself: create an account with your @bcp.org email, then try a personal email. The personal one has to be turned
       away. A week later, open the site again and check that you're still signed in.
 - [ ] Decide how students ask for a password reset. The site can't email one, so an admin sets a temporary password. Check who is asking,

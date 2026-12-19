@@ -7,4 +7,4 @@ export const PAST_DATE = "Pick a date that hasn't passed.";
 export const SIGN_UP_CLOSED = "Sign-up isn't open yet. Check back soon.";
 export const TOO_MANY_TRIES = "Too many tries. Wait 10 minutes and try again.";
 export const TOO_MANY_ACCOUNTS = "A lot of accounts were just made on this network. Try again in an hour.";
-export const ONLY_SCHOOL = "Grade A+ is only for @bcp.org accounts. Try again with your school account.";
+export const ONLY_SCHOOL = "You need an @bcp.org email. Try again with your school one.";

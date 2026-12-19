@@ -75,7 +75,8 @@ const perStudent =
 const PASSWORD = "river-otter-piano-41";
 const signIn = (email: string, ip: string, password = "not-their-password-9", cookie = "") =>
   act("/sign-in", "signIn", [{ email: "" }, form({ email, password })], { ip, cookie });
-const signUp = (email: string, ip: string, code = process.env.JOIN_CODE!) =>
+/** Sign-up is open on the site these flood, so `code` only counts where the join code is on. */
+const signUp = (email: string, ip: string, code = "") =>
   act("/sign-in", "createAccount", [{ email: "" }, form({ email, password: PASSWORD, code })], { ip });
 const tried = (reply: Reply) => ![TOO_MANY_TRIES, TOO_MANY_ACCOUNTS].includes(reply.error ?? "");
 /** The cookie a browser keeps once it has signed in to this account. */
@@ -134,14 +135,6 @@ const LIMITS: Record<string, Limit> = {
     what: "Accounts made from one network, 100 an hour",
     fresh: async () => {
       const ip = newIp();
-      // Room to spare under the join-code limit, so this one is what stops it.
-      const now = Math.floor(Date.now() / 600_000) * 600_000;
-      const spare = [now, now + 600_000].map((at) => ({
-        key: limitKey("joinIp", ip),
-        window_start: new Date(at).toISOString(),
-        count: -1000,
-      }));
-      await rows(admin.from("rate_limits").insert(spare).select("key"));
       return async () => tried(await signUp(newEmail(), ip));
     },
   },
@@ -287,9 +280,8 @@ async function sharedNetwork() {
   say("Guesses from a used-up network that use up an email's", "50", `${used.other}`, used.other === 0);
 }
 
-async function rateLimits() {
-  checkCoverage();
-  for (const { max, window, what, fresh } of Object.values(LIMITS)) {
+async function floodLimits(limits: Limit[]) {
+  for (const { max, window, what, fresh } of limits) {
     const extra = Math.max(5, Math.ceil(max / 5));
     const { together, after, apart } = await inOneWindow(window, window > MINUTE ? 100 : 25, async () => {
       const [one, other] = await Promise.all([fresh(), fresh()]);
@@ -316,6 +308,17 @@ async function rateLimits() {
       count(apart, Boolean) === max && inTurn === max,
     );
   }
+}
+
+async function rateLimits() {
+  checkCoverage();
+  const { joinIp, ...open } = LIMITS;
+  // Join-code guesses need a site that asks for one. Everything else runs with sign-up open, like the live site.
+  await startSite({ SIGN_UP: "code" });
+  await floodLimits([joinIp!]);
+  await stopSite();
+  await startSite({ SIGN_UP: "open" });
+  await floodLimits(Object.values(open));
 
   // A right invite code after twenty wrong ones.
   const { member } = await inOneWindow(10 * MINUTE, 15, async () => {
@@ -1225,7 +1228,6 @@ let finished = false;
 try {
   setClock();
   await avoidMidnight(12);
-  await startSite();
   console.log(`Testing the build at ${SITE}. This takes a few minutes.\n`);
   await rateLimits();
   // These spend most of their time waiting, so they wait together.

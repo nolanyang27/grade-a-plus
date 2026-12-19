@@ -40,8 +40,8 @@ pnpm exec supabase start    # the local database; the first run downloads a lot
 pnpm dev
 ```
 
-Open http://localhost:3000/sign-in, choose "Create an account," and use any made-up `@bcp.org` address. The join code on your
-computer is `local-join-code`.
+Open http://localhost:3000/sign-in, choose "Create an account," and use any made-up `@bcp.org` address. To try a join code, set
+`SIGN_UP=code` in `.env.local` and restart. The code there is `local-join-code`.
 
 You never need production keys to work on the site. Nobody should paste a secret into a chat, an issue, or a pull request.
 
@@ -164,11 +164,15 @@ Two settings in Vercel (Settings → Environment Variables) decide. Redeploy aft
 
 Students who already have an account can always sign in.
 
+The live site is meant to use `open`. To switch to a join code later, set `JOIN_CODE`, change `SIGN_UP` to `code`, redeploy, and
+give the code out at school. To stop new accounts in a hurry, delete `SIGN_UP` and redeploy.
+
 `JOIN_CODE` needs at least 8 characters, or sign-up stays closed. Pick something nobody would guess, like three random words
 with dashes. Capital letters don't matter. Change it if it gets out. That doesn't affect anyone who already has an account.
 
-**The site sends no email, so it can't check that someone owns the address they type.** Anyone with the join code could sign
-up as another student. Never treat the email on an account as proof of who someone is.
+**The site sends no email, so it can't check that someone owns the address they type.** While sign-up is open, anyone on the
+internet can make an account, as many as they like up to 100 an hour from one network, and can use another student's address.
+Never treat the email on an account as proof of who someone is, or that they go to Bellarmine.
 
 ## Forgotten passwords and taken emails
 
@@ -182,7 +186,15 @@ If someone else had signed up with their email, the account now belongs to the r
 Settings, or delete the account there and create a new one. If the account is muted and the real student did nothing wrong,
 unmute it first, because a mute comes back when the same email signs up again.
 
-Admins can't do this to each other. If an admin forgets their password, run this in the Supabase SQL Editor, then have them
+### Suspend an account
+
+A mute (Admin → Students) stops someone from posting. To keep them out completely, set a temporary password and don't give it to
+anyone. They're signed out everywhere, can't get back in, and can't sign up again with that email. Their comments stay until
+you delete them. While sign-up is open, they can still make a new account with a different address.
+
+### If an admin forgets their password
+
+Admins can't do this to each other. Run this in the Supabase SQL Editor, then have them
 change the password in Settings:
 
 ```sql

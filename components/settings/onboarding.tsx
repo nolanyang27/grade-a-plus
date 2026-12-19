@@ -94,7 +94,7 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
               aria-describedby="nickname-help setup-error"
             />
             <span id="nickname-help" className="text-muted mt-2 block">
-              This is the only name other students see.
+              This is the only name other people see.
             </span>
           </label>
           <label className="mt-6 flex min-h-11 items-start gap-3">

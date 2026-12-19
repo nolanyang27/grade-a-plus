@@ -147,6 +147,10 @@ test("an admin frees an email that someone else signed up with", async ({
     await expect(taker!).toHaveURL(/\/sign-in$/);
     expect(await works(visitor.email, PASSWORD)).toBe(false);
 
+    // So keeping the password is a suspension. They can't sign up again with that email either.
+    await signUp(taker!, visitor.email);
+    await expect(alert(taker!)).toHaveText(/^That email already has an account\./);
+
     // The log says who did it to whom, and never the password.
     const log = await admin.from("moderation_log").select("*").eq("admin_id", boss.id);
     expect(log.data).toHaveLength(1);
@@ -173,7 +177,7 @@ test("an admin frees an email that someone else signed up with", async ({
     await expect(alert(owner!)).toHaveText("Pick a password you haven't used here.");
     await passwordField(owner!, "New password").fill(NEW);
     await change(owner!).click();
-    await expect(owner!).toHaveURL(/\/settings$/);
+    await expect(owner!).toHaveURL(/:\d+\/settings$/);
     expect(await works(visitor.email, temporary)).toBe(false);
 
     // The taker still can't get back in, and the student can start over with a clean account.
