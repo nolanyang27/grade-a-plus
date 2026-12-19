@@ -53,6 +53,7 @@ You never need production keys to work on the site. Nobody should paste a secret
 | `pnpm test` | Unit tests |
 | `pnpm test:rls` | Proves students can't read or change each other's data (needs the local database) |
 | `pnpm build`, then `pnpm test:e2e` | Browser tests, run against a production build |
+| `pnpm build`, then `pnpm test:spam` | Floods the site with requests and proves every limit holds (needs the local database) |
 | `pnpm content:check` | Checks every content file. CI and every build run it too |
 | `pnpm typecheck` and `pnpm lint` | Type and style checks |
 | `pnpm format` | Fixes formatting |
@@ -61,6 +62,12 @@ You never need production keys to work on the site. Nobody should paste a secret
 | `pnpm exec supabase stop` | Stops the local database and keeps its data |
 
 The first time you run browser tests, run `pnpm exec playwright install chromium`.
+
+`pnpm test:spam` takes about five minutes. It starts the last build by itself, signs in made-up students, and sends
+requests many at once and one after another: rate limits, XP caps, study time, comments, reports, groups, and broken
+requests. It prints a table of what it sent and what got through, then deletes everything it made. It only runs when the
+site and the database are both on your computer. If you add a limit to `lib/rate-limit.ts` or change one, the test fails
+until you add it to `scripts/test-spam.ts` too.
 
 ## How changes ship
 
