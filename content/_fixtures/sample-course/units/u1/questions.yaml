@@ -8,6 +8,7 @@
     - { id: C, text: "Councils paid them to move", explanation: "Councils formed after the towns did." }
     - { id: D, text: "Salt let them store fish", explanation: "Stored fish meant families could live away from the sea. ZQX-ANSWER-CANARY" }
   answer: D
+  terms: [salt-spring]
   difficulty: 1
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -34,6 +35,7 @@
     - { id: C, text: "The town assembly", explanation: "The Assembly began in 1791." }
     - { id: D, text: "The river pilots", explanation: "Pilots never governed a town." }
   answer: B
+  terms: [spring-council]
   difficulty: 1
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -70,20 +72,23 @@
     - { id: D, text: "Fishing stops for good", explanation: "Salt made fishing more useful." }
   answer: A
   skill: Causation
+  terms: [salt-spring]
   difficulty: 3
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
 - id: sample-course.u1.q0006
   topic: 1-2-river-compact
   kind: mcq
-  prompt: "What ended the Toll War?"
+  prompt: "Salt shipments recovered after 1734. Which change best explains it?"
   choices:
-    - { id: A, text: "The Union Charter", explanation: "The Charter came 57 years later." }
-    - { id: B, text: "The Spring Law", explanation: "That law was about night work." }
-    - { id: C, text: "The Lantern Strike", explanation: "The strike was in 1768." }
-    - { id: D, text: "The River Compact", explanation: "The 1734 Compact replaced six tolls with one." }
+    - { id: A, text: "Workers won a say in tolls", explanation: "Workers had no vote until 1769." }
+    - { id: B, text: "The towns joined as one country", explanation: "That took until 1791." }
+    - { id: C, text: "Owners obeyed the night work ban", explanation: "The ban came in 1752, and owners ignored it." }
+    - { id: D, text: "One toll replaced six of them", explanation: "Six tolls had cost more than the salt was worth, so one made shipping pay again." }
   answer: D
-  difficulty: 1
+  skill: Causation
+  terms: [toll-war, river-compact]
+  difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
 - id: sample-course.u1.q0007
@@ -101,6 +106,7 @@
     - { id: D, text: "Tolls had no effect", explanation: "Shipments fell from 900 to 40." }
   answer: C
   skill: Data analysis
+  terms: [toll-war]
   difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -114,6 +120,7 @@
     - { id: C, text: "The spring workers", explanation: "Only councils signed, which left workers out." }
     - { id: D, text: "The council heads", explanation: "They signed for each town." }
   answer: C
+  terms: [river-compact]
   difficulty: 1
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -127,6 +134,7 @@
     - { id: C, text: "It paid the workers", explanation: "Workers got nothing from it." }
     - { id: D, text: "It built new springs", explanation: "Springs occur naturally." }
   answer: B
+  terms: [river-compact]
   difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -141,6 +149,7 @@
     - { id: D, text: "It banned all night work", explanation: "The Spring Law tried to." }
   answer: A
   skill: Comparison
+  terms: [river-compact, union-charter]
   difficulty: 3
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -154,6 +163,7 @@
     - { id: C, text: "A new river route", explanation: "The river was not the issue." }
     - { id: D, text: "A vote for workers", explanation: "Teld kept the demand to the vote." }
   answer: D
+  terms: [lantern-strike]
   difficulty: 1
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -172,20 +182,23 @@
     - { id: D, text: "Towns needed salt soon", explanation: "\"Before the snow\" points to winter stores." }
   answer: D
   skill: Sourcing
+  terms: [oma-teld, lantern-strike]
   difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
 - id: sample-course.u1.q0013
   topic: 1-3-lantern-strike
   kind: mcq
-  prompt: "How long did the Lantern Strike last?"
+  prompt: "Which detail best shows that the strike put real pressure on the councils?"
   choices:
-    - { id: A, text: "Six days", explanation: "Six is the number of towns." }
-    - { id: B, text: "One month", explanation: "It ended within two weeks." }
-    - { id: C, text: "Nine days", explanation: "Every spring closed for nine days." }
-    - { id: D, text: "Two years", explanation: "The vote came a year later." }
+    - { id: A, text: "Workers had paid for their own oil", explanation: "That explains the anger, not the pressure." }
+    - { id: B, text: "The Spring Law was already on the books", explanation: "The law existed for 16 years without moving the councils." }
+    - { id: C, text: "All six springs closed just before winter", explanation: "With no salt coming in, food stores were at risk." }
+    - { id: D, text: "Teld wrote the demand down in a letter", explanation: "Writing it down did not cost the councils anything." }
   answer: C
-  difficulty: 1
+  skill: Causation
+  terms: [lantern-strike]
+  difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
 - id: sample-course.u1.q0014
@@ -198,6 +211,7 @@
     - { id: C, text: "It raised the toll", explanation: "It had nothing to do with tolls." }
     - { id: D, text: "It closed the river", explanation: "The river stayed open." }
   answer: B
+  terms: [spring-law]
   difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
@@ -224,20 +238,23 @@
     - { id: C, text: "A second river toll", explanation: "It kept a single toll." }
     - { id: D, text: "A ban on strikes", explanation: "No such ban is described." }
   answer: A
+  terms: [union-charter, assembly]
   difficulty: 1
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
 - id: sample-course.u1.q0017
   topic: 1-4-union-of-veldra
   kind: mcq
-  prompt: "When did the Union Charter pass?"
+  prompt: "A document gives workers a vote in an Assembly shared by six towns. When could it be from?"
   choices:
-    - { id: A, text: "May 1734", explanation: "That is the River Compact." }
-    - { id: B, text: "November 1768", explanation: "That is the Lantern Strike." }
-    - { id: C, text: "March 1752", explanation: "The Spring Law was in 1752." }
-    - { id: D, text: "March 1791", explanation: "It passed on March 15, 1791." }
+    - { id: A, text: "The year of the Compact, 1734", explanation: "Councils alone signed that, and it made no Assembly." }
+    - { id: B, text: "The year of the strike, 1768", explanation: "Workers were still asking for a vote." }
+    - { id: C, text: "The first census year, 1702", explanation: "The towns had nothing in common but the river." }
+    - { id: D, text: "The year of the Charter, 1791", explanation: "The vote came in 1769, and the Assembly came with the Charter." }
   answer: D
-  difficulty: 1
+  skill: Sourcing
+  terms: [assembly]
+  difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
 - id: sample-course.u1.q0018
@@ -257,13 +274,207 @@
 - id: sample-course.u1.q0019
   topic: 1-4-union-of-veldra
   kind: mcq
-  prompt: "What did the Charter keep from the Compact?"
+  prompt: "Which part of the 1791 Charter was already settled 57 years before?"
   choices:
-    - { id: A, text: "Council-only voting", explanation: "Workers could vote by then." }
-    - { id: B, text: "One river toll", explanation: "The single toll carried over." }
-    - { id: C, text: "The night work ban", explanation: "That came from the Spring Law." }
-    - { id: D, text: "Six separate tolls", explanation: "The Compact ended those." }
+    - { id: A, text: "Voting by spring workers", explanation: "That began in 1769, 22 years before." }
+    - { id: B, text: "A single toll on the Osk", explanation: "The Compact set it in 1734, and the Charter kept it." }
+    - { id: C, text: "A shared lawmaking body", explanation: "The Assembly was new in 1791." }
+    - { id: D, text: "A ban on night work", explanation: "That was the Spring Law of 1752." }
   answer: B
-  difficulty: 1
+  skill: Continuity and change
+  terms: [union-charter, river-compact]
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0020
+  topic: 1-2-river-compact
+  kind: mcq
+  prompt: "Why could six tolls on the Osk hurt every town at once?"
+  choices:
+    - { id: A, text: "All six shipped salt on that one river", explanation: "No town had another route, so every cargo paid every toll." }
+    - { id: B, text: "Each town had stopped making its own salt", explanation: "Every town still ran a spring." }
+    - { id: C, text: "The tolls were all collected by one town", explanation: "Each town charged its own." }
+    - { id: D, text: "The census had raised what each town owed", explanation: "The census counted towns and set no tolls." }
+  answer: A
+  skill: Causation
+  terms: [osk-river]
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0021
+  topic: 1-2-river-compact
+  kind: mcq
+  prompt: "In 1729 one town drops its toll and the other five do not. What would most likely happen?"
+  choices:
+    - { id: A, text: "Trade would stop in that town alone", explanation: "Its ships still use the same river as the rest." }
+    - { id: B, text: "The Toll War would end before the next year was out", explanation: "It took one shared toll to end it." }
+    - { id: C, text: "Shippers would still pay five tolls each trip", explanation: "One town could not fix a cost that the others kept." }
+    - { id: D, text: "Workers would gain a vote in that town", explanation: "Tolls had nothing to do with voting then." }
+  answer: C
+  skill: Causation
+  terms: [toll-war]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0022
+  topic: 1-2-river-compact
+  kind: mcq
+  prompt: "Which claim about the Compact goes further than the evidence allows?"
+  choices:
+    - { id: A, text: "It replaced six tolls with one", explanation: "The towns did agree to this." }
+    - { id: B, text: "It was signed only by councils", explanation: "No worker signed it." }
+    - { id: C, text: "It split the toll money equally six ways", explanation: "The single toll was shared." }
+    - { id: D, text: "It made the six towns one country", explanation: "That was the Charter of 1791. The Compact settled only the toll." }
+  answer: D
+  skill: Argument
+  terms: [river-compact]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0023
+  topic: 1-2-river-compact
+  kind: mcq
+  prompt: "The almanac dates the signing to May 2, and one letter says May 4. What does the letter put in doubt?"
+  choices:
+    - { id: A, text: "Whether any toll was ever agreed", explanation: "Both sources describe the agreement." }
+    - { id: B, text: "The exact day, but not the agreement", explanation: "They differ by two days and agree on what happened." }
+    - { id: C, text: "Whether the councils met at Harrow Bridge at all", explanation: "Both sources have them meeting." }
+    - { id: D, text: "The year that the Toll War began", explanation: "The letter is about 1734, not 1731." }
+  answer: B
+  skill: Sourcing
+  terms: [river-compact]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0024
+  topic: 1-3-lantern-strike
+  kind: mcq
+  prompt: "The Spring Law and the Lantern Strike both dealt with night work. What made their results different?"
+  choices:
+    - { id: A, text: "The strike cost the councils something", explanation: "The law could be ignored for free. A closed spring could not." }
+    - { id: B, text: "The law had been written by the spring workers", explanation: "Councils wrote the laws in 1752." }
+    - { id: C, text: "The strike asked for a longer list", explanation: "It made a single demand." }
+    - { id: D, text: "The law covered only one of the towns", explanation: "It failed because nobody enforced it." }
+  answer: A
+  skill: Comparison
+  terms: [spring-law, lantern-strike]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0025
+  topic: 1-3-lantern-strike
+  kind: mcq
+  prompt: "Suppose the strike had begun in April. Why might it have failed?"
+  choices:
+    - { id: A, text: "The river was closed every spring", explanation: "Nothing in the notes closes the river." }
+    - { id: B, text: "The councils never met in April", explanation: "Councils met all year." }
+    - { id: C, text: "Workers did not work night shifts in the spring", explanation: "Night shifts ran all year." }
+    - { id: D, text: "Towns could have waited longer for salt", explanation: "Winter stores were the pressure, and April is months away from them." }
+  answer: D
+  skill: Causation
+  terms: [lantern-strike]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0026
+  topic: 1-3-lantern-strike
+  kind: mcq
+  prompt: "Which choice of Teld's did the most to keep the strikers united?"
+  choices:
+    - { id: A, text: "She moved the strike from town to town", explanation: "Every spring closed on the same day." }
+    - { id: B, text: "She promised to pay for the lantern oil out of her own money", explanation: "Workers paid for their own oil." }
+    - { id: C, text: "She asked for one thing that all of them wanted", explanation: "A single demand gave the councils no way to split the workers." }
+    - { id: D, text: "She had the Spring Law written out again", explanation: "The strike did not ask for a new law." }
+  answer: C
+  terms: [oma-teld]
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0027
+  topic: 1-3-lantern-strike
+  kind: mcq
+  prompt: "What changed in the towns between 1768 and 1769?"
+  choices:
+    - { id: A, text: "Who owned the six springs", explanation: "The owners stayed the same." }
+    - { id: B, text: "Who could take part in a vote", explanation: "Workers voted for the first time in 1769." }
+    - { id: C, text: "How many tolls ships had to pay", explanation: "There had been one toll since 1734." }
+    - { id: D, text: "Where the councils held meetings", explanation: "The notes describe no move." }
+  answer: B
+  skill: Continuity and change
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0028
+  topic: 1-4-union-of-veldra
+  kind: mcq
+  prompt: "Put these in order: the Charter, the workers' vote, the Compact, the Spring Law."
+  choices:
+    - { id: A, text: "Compact, Spring Law, vote, Charter", explanation: "1734, 1752, 1769, and 1791." }
+    - { id: B, text: "Spring Law, Compact, vote, Charter", explanation: "The Compact came 18 years before the Spring Law." }
+    - { id: C, text: "Compact, vote, Spring Law, Charter", explanation: "Workers won the vote after the law had failed." }
+    - { id: D, text: "Compact, Spring Law, Charter, vote", explanation: "Voters pushed for the Charter, so the vote came first." }
+  answer: A
+  skill: Chronology
+  terms: [union-charter, spring-law]
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0029
+  topic: 1-4-union-of-veldra
+  kind: mcq
+  prompt: "Why did the workers' vote lead to a union when the Compact had not?"
+  choices:
+    - { id: A, text: "Voters wanted to bring back the old tolls", explanation: "The Charter kept the single toll." }
+    - { id: B, text: "The Compact had expired by the year 1769", explanation: "It was still in force, and the Charter kept its toll." }
+    - { id: C, text: "The councils had lost their six springs", explanation: "Owners still held the springs." }
+    - { id: D, text: "Voters in every town wanted the same rules", explanation: "The Compact served councils, which wanted only an open river." }
+  answer: D
+  skill: Causation
+  terms: [river-compact]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0030
+  topic: 1-4-union-of-veldra
+  kind: mcq
+  prompt: "Someone says the Charter replaced everything the Compact had done. What is the best reply?"
+  choices:
+    - { id: A, text: "It did, because the towns became one country", explanation: "Joining the towns did not undo the toll." }
+    - { id: B, text: "It did not, because it kept the single toll", explanation: "The toll carried over while the Assembly was new." }
+    - { id: C, text: "It did, because workers signed the Charter", explanation: "Who signed does not show what was replaced." }
+    - { id: D, text: "It did not, because the councils still ruled alone", explanation: "Workers had voted since 1769." }
+  answer: B
+  skill: Argument
+  terms: [union-charter, river-compact]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0031
+  topic: 1-4-union-of-veldra
+  kind: mcq
+  prompt: "Which town would gain most from equal say in the Assembly?"
+  choices:
+    - { id: A, text: "The one with the most voters", explanation: "Equal say gives a large town no extra weight." }
+    - { id: B, text: "The one nearest the coast", explanation: "Location did not affect its say." }
+    - { id: C, text: "The one with the fewest people", explanation: "It would count as much as the largest town." }
+    - { id: D, text: "The one that built the Assembly", explanation: "The six towns created it together." }
+  answer: C
+  terms: [assembly]
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u1.q0032
+  topic: 1-4-union-of-veldra
+  kind: mcq
+  prompt: "What did the Compact and the Charter have in common?"
+  choices:
+    - { id: A, text: "Both settled a rule for all six towns", explanation: "One set a toll and the other set a government, but each covered every town." }
+    - { id: B, text: "Both were signed by spring workers", explanation: "Only councils signed the Compact." }
+    - { id: C, text: "Both followed a strike at the springs", explanation: "The Compact followed the Toll War." }
+    - { id: D, text: "Both created a body to write new laws", explanation: "Only the Charter did that." }
+  answer: A
+  skill: Comparison
+  terms: [river-compact, union-charter]
+  difficulty: 2
   status: verified
   sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
