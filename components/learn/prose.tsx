@@ -25,8 +25,18 @@ export function Reveal({ question, children }: { question: ReactNode; children: 
   );
 }
 
-const Labeled = ({ label, title, children }: { label: string; title?: string; children: ReactNode }) => (
-  <section className="my-8">
+const Labeled = ({
+  kind,
+  label,
+  title,
+  children,
+}: {
+  kind: string;
+  label: string;
+  title?: string;
+  children: ReactNode;
+}) => (
+  <section className={`my-8 ${kind}`}>
     <h3 className="!mt-0">
       {label}
       {title && `: ${title}`}
@@ -95,16 +105,20 @@ export function Prose({ nodes, terms }: { nodes: Node[]; terms: Term[] }) {
           </aside>
         );
       case "mistakes":
-        return <Labeled label="Common mistakes">{draw(n.c)}</Labeled>;
+        return (
+          <Labeled kind={n.t} label="Common mistakes">
+            {draw(n.c)}
+          </Labeled>
+        );
       case "example":
         return (
-          <Labeled label="Worked example" title={n.title}>
+          <Labeled kind={n.t} label="Worked example" title={n.title}>
             {draw(n.c)}
           </Labeled>
         );
       case "difference":
         return (
-          <Labeled label="Know the difference" title={n.title}>
+          <Labeled kind={n.t} label="Know the difference" title={n.title}>
             {draw(n.c)}
           </Labeled>
         );
