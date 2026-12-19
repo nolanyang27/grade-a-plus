@@ -128,6 +128,10 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+  /* Keeps the focused control out from under the top bar and the phone tabs. */
+  :where(a, button, input, select, textarea, summary, [tabindex]) {
+    scroll-margin-block: 72px;
+  }
   ::selection {
     background: var(--text);
     color: var(--bg);
@@ -170,9 +174,9 @@
     color: var(--on-accent);
   }
   .btn-primary:hover:not(:disabled) {
-    border-color: var(--accent);
-    background: var(--accent);
-    opacity: 0.9;
+    /* Toward the text color, so the label gets easier to read, not harder. */
+    border-color: color-mix(in srgb, var(--accent) 90%, var(--text));
+    background: color-mix(in srgb, var(--accent) 90%, var(--text));
   }
   .btn-danger {
     border-color: var(--danger);
@@ -210,6 +214,10 @@
     font-family: var(--font-geist-mono), ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
   }
+  /* Fills the screen on signed-in pages, so the footer starts below it and doesn't jump when a page finishes loading. */
+  main:has(+ .no-print) {
+    min-height: calc(100dvh - 57px);
+  }
   .page {
     margin-inline: auto;
     width: 100%;
@@ -224,7 +232,8 @@
 
   /* Learn pages: serif, printed-textbook feel. */
   .reading {
-    max-width: 68ch;
+    /* About 68 characters. The ch unit would change the width, and every line break, when the font loads. */
+    max-width: 36em;
     font-family: var(--font-source-serif), ui-serif, Georgia, serif;
     font-size: 1.125rem;
     line-height: 1.65;
@@ -334,6 +343,27 @@
 :root[data-motion="reduce"] *::before {
   animation: none !important;
   transition: none !important;
+}
+
+/* High-contrast mode replaces our colors but keeps system ones, so progress, dots, and chosen answers still show. */
+@media (forced-colors: active) {
+  :root:root {
+    --bg: Canvas;
+    --surface: Canvas;
+    --border: GrayText;
+    --control: ButtonBorder;
+    --text: CanvasText;
+    --muted: CanvasText;
+    --accent: Highlight;
+    --accent-soft: Canvas;
+    --on-accent: HighlightText;
+    --danger: CanvasText;
+  }
+  /* A clear border would turn solid, and every tab would look like the current one. */
+  .btn-quiet,
+  .border-transparent:not([aria-current]) {
+    border-color: Canvas;
+  }
 }
 
 @media print {
