@@ -460,6 +460,40 @@ async function xpTwoTabs() {
   return s;
 }
 
+async function xpMixed() {
+  const s = await student();
+  // Ten questions between them, so every set holds the same ten.
+  await rows(
+    admin.from("topic_mastery").insert(
+      ["1-1-salt-towns", "1-2-river-compact"].map((topic) => ({
+        user_id: s.id,
+        topic_id: `${U1}.${topic}`,
+        unit_id: U1,
+        course_id: COURSE,
+        level: "familiar",
+      })),
+    ),
+  );
+  const run = async () => {
+    const quiz = await startQuiz(s, { kind: "mixed", course: COURSE });
+    await Promise.all(quiz.questions.map((q) => patiently(() => answer(s, quiz, q))));
+    await Promise.all(times(3, () => finishQuiz(s, quiz)));
+    return quiz.questions.length;
+  };
+  const sizes = [...(await Promise.all(times(3, run))), await run(), await run()];
+  const levels = await rows<{ level: string }[]>(
+    admin.from("topic_mastery").select("level").eq("user_id", s.id) as never,
+  );
+  const xp = await xpOf(s);
+  result(
+    "XP",
+    "Repeating mixed review pays once and moves no level",
+    "5 sets of the same 10 questions, 3 at once",
+    `${xp} XP`,
+    xp === 100 && sizes.every((n) => n === 10) && levels.every((l) => l.level === "familiar"),
+  );
+}
+
 async function gameCaps() {
   const s = await student();
   const rounds = await Promise.all(times(6, () => startGame(s, "order")));
@@ -1194,6 +1228,7 @@ try {
     xpTwoTabs(),
     dailyCap(),
     xpOnce(),
+    xpMixed(),
     gameCaps(),
     studyTime(),
     posting(),
