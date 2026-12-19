@@ -338,9 +338,7 @@ try {
     (await Promise.all(Array.from({ length: 8 }, (_, i) => send(i)))).filter((r) => r === "ok").length;
   /** Stands in for waiting out the 20 seconds. */
   const wait = (table: string) =>
-    sql(
-      `update public.${table} set created_at = now() - interval '21 seconds' where user_id = '${a.id}'`,
-    );
+    sql(`update public.${table} set created_at = now() - interval '21 seconds' where user_id = '${a.id}'`);
 
   check("B can ask for a class", (await ask(b, `Latin ${word}`, "Bob's note")) === "ok");
   check("8 requests at once: one gets in", (await atOnce((i) => ask(a, `Greek ${i} ${word}`))) === 1);
@@ -427,7 +425,7 @@ try {
   );
   check("a student can ask for a class no one else did", (await ask(leaver, `Only mine ${word}`)) === "ok");
   await removeUser(leaver);
-  const left = JSON.stringify(
+  const remaining = JSON.stringify(
     (
       await admin
         .from("class_requests")
@@ -437,8 +435,10 @@ try {
   );
   check(
     "deleting an account deletes its requests, and a class only it asked for",
-    !left.includes("Leaving soon") && !left.includes("only mine") && left.includes(`latin ${word}`),
-    left,
+    !remaining.includes("Leaving soon") &&
+      !remaining.includes("only mine") &&
+      remaining.includes(`latin ${word}`),
+    remaining,
   );
 
   check("8 messages at once: one gets in", (await atOnce((i) => tell(`Note ${i}`))) === 1);
