@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
+import { checkBank } from "./bank";
 import { imageSize } from "./image-size";
 import { mathml, parseMdx, rich } from "./mdx";
 import { CardFile, CourseFile, ExamDatesFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
@@ -194,7 +195,8 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           if (!q.id.startsWith(`${unitId}.`)) errors.push(`${q.id}: must start with ${unitId}.`);
           needsProof(q, where, q.status);
           if (q.stimulus?.type === "image" && !figureSize(q.stimulus.content)) errors.push(`${where}: image must exist under public/content/`);
-          const { topic, prompt, choices, explanation, ...rest } = q;
+          for (const id of q.terms ?? []) if (!termIds.has(id)) errors.push(`${where}: terms: "${id}" isn't in terms.yaml`);
+          const { topic, prompt, choices, explanation, terms: _terms, ...rest } = q;
           return {
             ...rest,
             topicId: knownTopic(topic, where),
@@ -204,19 +206,15 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           };
         });
 
-        // Answer patterns students could exploit.
-        const mcqs = questions.filter((q) => q.kind === "mcq" && q.answer && q.choices?.length === 4);
-        if (mcqs.length >= 5) {
-          for (const letter of ["A", "B", "C", "D"]) {
-            const share = mcqs.filter((q) => q.answer === letter).length / mcqs.length;
-            if (share > 0.4) warnings.push(`${name}: ${letter} is the answer ${Math.round(share * 100)}% of the time`);
-          }
-          const longest = mcqs.filter((q) => {
-            const right = q.choices!.find((x) => x.id === q.answer)!.text.length;
-            return q.choices!.every((x) => x.id === q.answer || x.text.length < right);
-          }).length;
-          if (longest / mcqs.length > 0.4) warnings.push(`${name}: the right answer is the longest choice ${Math.round((longest / mcqs.length) * 100)}% of the time`);
-        }
+        // Verified AP and Honors units must meet the bar. Everything else gets the same news as warnings.
+        const strict = c.level !== "CP" && u.status === "verified";
+        const bank = checkBank(
+          strict ? questions.filter((q) => q.status === "verified") : questions,
+          strict ? terms.filter((t) => topicStatus.get(t.topic) === "verified") : questions.length ? terms : [],
+          cards.length,
+        );
+        (strict ? errors : warnings).push(...bank.problems.map((m) => `${name}: ${m}`));
+        warnings.push(...bank.hints.map((m) => `${name}: ${m}`));
 
         if (u.timeline?.length && !u.years) errors.push(`${name}/unit.yaml: a timeline needs "years: [first, last]"`);
         const timeline = (u.timeline ?? []).map((e) => {

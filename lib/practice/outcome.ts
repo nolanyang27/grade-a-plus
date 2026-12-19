@@ -25,7 +25,7 @@ export function levelsAfter(kind: QuizKind, outcomes: Outcome[], mastery: Master
       to =
         kind === "topic_quiz"
           ? afterTopicQuiz(from, right, auto.length)
-          : afterUnitTest(from, right === auto.length);
+          : afterUnitTest(from, right, auto.length);
     for (const { points } of mine)
       if (points) to = afterSelfScored(to, points.filter(Boolean).length, points.length);
     // The database refuses to write Mastered from a topic quiz, even when nothing changed.

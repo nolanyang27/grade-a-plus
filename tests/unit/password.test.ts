@@ -11,6 +11,8 @@ describe("passwords students can use", () => {
     "purple-lamp-44-cactus",
     "Tr0mbone&Waffle",
     "x7$kQ2mV9z",
+    "lamp moss",
+    "x7$kQ2mV",
     "tortuga montaña lluvia",
     "dragonfly cabinet moss",
     "a".repeat(3) + " quick brown foxes jumped over my lazy homework at noon",
@@ -27,9 +29,7 @@ describe("passwords students can use", () => {
 });
 
 describe("passwords that are refused", () => {
-  it.each(["", "short", "nine char", "🦦🦦🦦"])("too short: %j", (p) =>
-    expect(why(p)).toMatch(/at least 10/),
-  );
+  it.each(["", "short", "7 chars", "🦦🦦🦦"])("too short: %j", (p) => expect(why(p)).toMatch(/at least 8/));
   it("too long for bcrypt, counted in bytes", () => {
     const long = "river otter piano lamp cactus waffle trombone moss cabinet window kettle";
     expect(Buffer.byteLength(long)).toBe(72);
@@ -38,6 +38,10 @@ describe("passwords that are refused", () => {
     expect(why("ñ river otter" + "é".repeat(35))).toMatch(/72 characters/);
   });
   it.each([
+    "password",
+    "12345678",
+    "gobells1",
+    "bells2027",
     "password123",
     "Password2027!",
     "P@ssw0rd1234",
@@ -58,7 +62,7 @@ describe("passwords that are refused", () => {
     "abcdefghijkl",
     "welcome12345",
     "september2026",
-  ])("too common: %s", (p) => expect(why(p)).toMatch(/too easy to guess/));
+  ])("too common: %s", (p) => expect(why(p)).toMatch(/Too easy to guess/));
   it.each(["maya is my name", "xRIVERAx99zk", "m.a.y.a-rivera27", "Rivera-otter-piano"])(
     "their name: %s",
     (p) => expect(why(p)).toMatch(/Leave your name out/),

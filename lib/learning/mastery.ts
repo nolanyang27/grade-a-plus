@@ -25,9 +25,17 @@ export function afterTopicQuiz(level: Level, correct: number, total: number): Le
   return isProficient(level) ? step(level, -1, 0, 4) : level;
 }
 
-/** Unit test or course challenge: all correct on the topic moves it up, any miss moves it down one. */
-export function afterUnitTest(level: Level, allCorrect: boolean): Level {
-  if (allCorrect) return isProficient(level) ? "mastered" : level === "familiar" ? "proficient" : "familiar";
+/** A topic with this many questions or more can have one wrong and still count as cleared. */
+const MISS_FROM = 4;
+/** How the start cards explain the rule below. */
+export const TEST_EFFECT =
+  "Get every question on a topic right and it moves up a level, as high as Mastered. You can miss one question on a topic with four or more. Miss more than that and the topic drops a level.";
+
+/** Unit test or course challenge: clearing the topic moves it up, and anything less moves it down one. */
+export function afterUnitTest(level: Level, correct: number, total: number): Level {
+  if (total <= 0) return level;
+  if (total - correct <= (total >= MISS_FROM ? 1 : 0))
+    return isProficient(level) ? "mastered" : level === "familiar" ? "proficient" : "familiar";
   return step(level, -1, rank("attempted"), 4);
 }
 

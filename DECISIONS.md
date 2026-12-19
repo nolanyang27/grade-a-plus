@@ -103,3 +103,20 @@ One line each: date, decision, why.
 - 2026-12-19: Reading time is the page's real word count at 200 words a minute.
 - 2026-12-19: The study guide prints smaller than topic pages, in one column. Two columns saved 2 pages of 7 on a 12-topic unit, but Chrome
   left the first page nearly blank on a short one.
+- 2026-12-19: A student's first unit test has 30 questions and every one after they finish one has 25. The spec says 15. The first takes
+  the hardest questions in the unit: every difficulty 3, then 2, and 1 only to fill up or to cover a topic that has nothing else.
+  Later ones start with questions they missed and questions they haven't seen, taking turns so neither crowds out the other, then hard
+  ones they know, then easy ones. Weaker topics get more in both. A test that closes partway doesn't count as finished.
+- 2026-12-19: In a unit test or course challenge, a topic with four or more questions can have one wrong and still move up. The spec
+  wants every question right, but longer tests ask more per topic, which made that much harder. Nolan chose this. Topics with three or
+  fewer still need all of them, two wrong still drops a level, and every miss still goes to the mistakes bank. Topic quizzes don't change.
+- 2026-12-19: A topic quiz picks new questions, then missed ones, then known ones, as before. Difficulty only orders questions inside
+  new and missed. Known ones stay oldest first so they rotate, with easy ones last.
+- 2026-12-19: The course challenge picks inside each unit the way a later unit test does. It shared the old unit test's rules, and "missed
+  and new first" is closest to what it did before.
+- 2026-12-19: In verified AP and Honors units, `content:check` fails on answer patterns, too many easy questions, and untested key terms.
+  Patterns fail only past what luck would do 1 time in 1,000, because four choices split unevenly all the time in a small unit. The
+  40% warning stays for the rest. CP courses and unverified units get warnings only.
+- 2026-12-19: The terms a question tests are dropped when the content is built. One of them is often the answer.
+- 2026-12-19: Nolan asked for passwords of 8 characters or more, down from 10, and for far fewer words on the account forms. That makes a
+  password easier to guess than before. Common passwords and the student's own name are still refused, and the limits on tries stay the same.

@@ -30,7 +30,7 @@ export type Term = {
   aliases: string[];
 };
 export type Card = { id: string; front: Rich; back: Rich; topicId: string; mustKnow: boolean; isTerm: boolean };
-export type Question = Omit<QuestionInput, "topic" | "prompt" | "choices" | "explanation"> & {
+export type Question = Omit<QuestionInput, "topic" | "prompt" | "choices" | "explanation" | "terms"> & {
   topicId: string;
   prompt: Rich;
   choices?: { id: "A" | "B" | "C" | "D"; text: Rich; explanation: Rich }[];

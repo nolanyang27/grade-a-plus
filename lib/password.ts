@@ -62,13 +62,12 @@ export const MAX_BYTES = 72;
 
 /** Why this password can't be used, or null. */
 export function passwordProblem(password: string, email: string): string | null {
-  if ([...password].length < 10) return "Use at least 10 characters.";
+  if ([...password].length < 8) return "Use at least 8 characters.";
   if (Buffer.byteLength(password) > MAX_BYTES)
-    return "That's too long. Use 72 characters or fewer. Accents and emoji count as more than one.";
+    return "Use 72 characters or fewer. Accents and emoji count as more than one.";
   if (namesIn(email).some((part) => plain(password).includes(part)))
-    return "Leave your name out of your password. Classmates would try it first.";
-  if (surprise(password) < 4)
-    return "That password is too easy to guess. Try three or four words that don't go together.";
+    return "Leave your name out of your password.";
+  if (surprise(password) < 4) return "Too easy to guess. Try a few random words.";
   return null;
 }
 

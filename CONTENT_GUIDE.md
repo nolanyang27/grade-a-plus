@@ -342,6 +342,8 @@ Flashcards beyond the key terms, such as formulas and dates. Don't repeat a term
   sources: [{ label: "The Veldran Almanac (invented)", kind: reference, locator: "p. 12" }]
 ```
 
+Most of the deck should be key terms. The check warns you when more than a quarter of it comes from this file.
+
 `front` is up to 300 characters and `back` up to 500. `mustKnow` is optional here and means no if you leave it out.
 
 ## questions.yaml
@@ -366,6 +368,7 @@ Flashcards beyond the key terms, such as formulas and dates. Don't repeat a term
     - { id: D, text: "Tolls had no effect", explanation: "Shipments fell from 900 barrels to 40." }
   answer: C
   skill: "Data analysis"
+  terms: [osk-river]
   difficulty: 2
   status: verified
   sources: [{ label: "The Veldran Almanac (invented)", kind: reference }]
@@ -386,6 +389,7 @@ Flashcards beyond the key terms, such as formulas and dates. Don't repeat a term
 | `prompt` | Up to 1,500 characters |
 | `difficulty` | `1` recall, `2` apply it, `3` takes a few steps |
 | `skill` | Optional: `"Causation"`, `"Sourcing"`, `"Data analysis"`, `"Close reading"` |
+| `terms` | Ids from `terms.yaml` that the question tests. See below |
 | `choices`, `answer` | `mcq` only. Exactly A, B, C, and D in that order, one answer, and **an explanation on every choice**. Text up to 400 characters, explanation up to 800 |
 | `numeric` | `numeric` only. `value`, `tolerance` (how far off still counts, `0` for exact), and an optional `unit` |
 | `explanation` | The worked solution. Required for `numeric`. For `frq` it's a model answer. Up to 2,000 characters |
@@ -397,6 +401,42 @@ A **stimulus** is what the student reads or looks at first. It always needs a `t
 - `text`: an excerpt, up to 4,000 characters. Quote it exactly.
 - `table`: one row per line, with ` | ` between cells. The first row is the headings.
 - `image`: `content` is the image path. It also needs `alt`, `credit`, and `license`. `caption` is optional.
+
+**Every key term needs a question.** Under `terms`, list a term only if a student has to know it to get the question right.
+Naming it in a wrong choice doesn't count. Students never see this list. The check prints each term that no question tests.
+
+### Writing hard questions
+Aim for the hardest questions a fair test at that level would ask. Students come back to them until they get them all.
+
+- **Ask what a term does, not what it means.** Flashcards already cover definitions. "What did the River Compact do?" is recall.
+  "Salt shipments recovered after 1734. Which change best explains it?" needs the same fact and a reason.
+- **Give them something new to work with:** a table, a short excerpt, a case that isn't in the notes, or numbers they haven't
+  seen. If the notes answer the question word for word, it's difficulty 1.
+- **Make them connect two things:** a cause and its effect, two laws that look alike, what changed and what didn't, or which
+  claim goes further than the evidence.
+- **Hard means more thinking, not trickier wording.** No double negatives, no trivia, nothing past the level of the course. The
+  question should make sense before they read the choices.
+- `1` is one fact from memory. `2` uses a fact in a new place. `3` takes two or more steps, or weighs two answers that both
+  sound right. **At most a quarter of a unit can be `1`.**
+- A student's first unit test has 30 questions, hardest first, and later ones have 25. Write at least 30 per unit at difficulty
+  2 or 3, plus more so the second test has something new. The sample course is smaller, because it's only there to show the format
+  and test the site. Copy how its questions are written, not how many there are.
+
+### Writing wrong choices that tempt
+A student who half knows it should have to stop and think. Start from what that student would believe:
+
+- **True, but not the answer.** "Only councils signed it" is true of the Compact. It doesn't explain why trade came back.
+- **The neighbor.** The right idea for a different term, year, or step: the Charter when the question is about the Compact.
+- **Backwards.** Cause and effect swapped, or the right trend in the wrong direction.
+- **One step short.** What you'd get by forgetting the last step, or by using the right formula with the wrong number.
+- **Too strong.** A fair claim pushed to "all," "only," or "never." Use those words in some right answers too, so they aren't
+  a clue.
+
+Then read it as a student who never studied. If you can rule out a choice because it's silly, off topic, or a different shape
+from the rest, rewrite it. Every wrong choice still has to be clearly wrong to someone who knows the material, and its
+explanation says which mistake it is.
+
+When the right answer comes out longest, trim it or give a wrong choice the same amount of detail. Don't pad.
 
 ### Writing good questions
 - **Write your own.** Match the format of the real exam, and never copy a question from the College Board, a textbook, a
@@ -424,6 +464,7 @@ against the rubric, so each point has to be something they can check with a yes 
   rubric:
     - point: "Says that six separate tolls had stopped trade"
     - point: "Says that the Compact set one shared toll"
+  terms: [river-compact]
   difficulty: 3
   status: verified
   sources: [{ label: "The Veldran Almanac (invented)", kind: reference }]
@@ -497,8 +538,15 @@ Run `pnpm content:check`. It **fails** on:
 - A missing image, or one without alt text, credit, and a license
 - Any mention of the class materials folder
 
-It **warns** when one letter is the answer more than 40% of the time, or the right answer is the longest choice more than 40%
-of the time. Warnings don't stop the build, so read them and fix the questions.
+In a verified unit of an AP or Honors course, it also **fails** on:
+- A key term that no verified question tests
+- More than a quarter of the questions at difficulty 1 (two are always fine)
+- A right answer at least 1.5 times as long as every wrong one and 15 characters longer
+- The right answer being the longest choice too often, or one letter being right too often or too rarely. "Too" means luck
+  would do it less than 1 time in 1,000: 12 of 20 questions, 27 of 60, or a letter that's never right in 25.
+
+It **warns** about the same things in every other unit. It also warns when one letter is the answer, or the right answer is the
+longest choice, more than 40% of the time. Warnings don't stop the build, so read them and fix the questions.
 
 Then look at the unit yourself with `pnpm dev`. `/add-unit` does all of this from start to finish.
 

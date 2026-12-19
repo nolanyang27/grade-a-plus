@@ -57,7 +57,7 @@ test("a student changes their password with the keyboard, and every other device
   await expect(alert(page)).toHaveText("Pick a password you haven't used here.");
   await passwordField(page, "New password").fill("bellarmine2027");
   await change(page).click();
-  await expect(alert(page)).toHaveText(/too easy to guess/);
+  await expect(alert(page)).toHaveText(/Too easy to guess/);
 
   await passwordField(page, "New password").fill(NEW);
   await page.keyboard.press("Enter");

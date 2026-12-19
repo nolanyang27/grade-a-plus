@@ -471,17 +471,128 @@ test("mistakes leave the list only after a later quiz gets them right", async ({
   expect(data).toEqual([]);
 });
 
+/** Unit 1's questions, without the written one. */
+const graded = sample.units[0]!.questions.filter((q) => q.kind === "mcq").map((q) => q.id);
+
+test("a 15-question test from before still opens, finishes, and makes the next one 25", async ({
+  page,
+  student,
+}) => {
+  const old = graded.slice(0, 15);
+  const session = await addQuiz(student, old, {
+    kind: "unit_test",
+    ref: "sample-course.u1",
+    course_id: "sample-course",
+    unit_id: "sample-course.u1",
+    choice_orders: Object.fromEntries(old.map((id) => [id, "ABCD"])),
+  });
+  const { error } = await admin.from("attempts").insert(
+    old.slice(0, 14).map((id) => ({
+      user_id: student.id,
+      session_id: session,
+      question_id: id,
+      topic_id: questions.get(id)!.topicId,
+      correct: true,
+      response: { choice: questions.get(id)!.answer },
+    })),
+  );
+  expect(error).toBeNull();
+  // Started isn't finished.
+  await page.goto(U1);
+  await expect(page.getByText("30 questions, about 40 minutes.")).toBeVisible();
+
+  await page.goto(`${U1}?session=${session}`);
+  await expect(page.getByText("15 of 15")).toBeVisible();
+  await answerByKey(page, await rowOf(session), true);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "15 of 15" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Back to unit" }).click();
+  await expect(page.getByText("25 questions, about 33 minutes.")).toBeVisible();
+  const next = await rowOf(await begin(page, `${U1}?start=test`));
+  await expect(page.getByText("1 of 25")).toBeVisible();
+  expect(new Set(next.item_ids).size).toBe(25);
+  for (const id of graded.slice(15).filter((id) => questions.get(id)!.difficulty > 1))
+    expect(next.item_ids).toContain(id);
+});
+
+test("one miss on a topic of four still masters it, and the miss goes to the mistakes bank", async ({
+  page,
+  student,
+}) => {
+  const of = (topic: string, n: number) =>
+    graded.filter((id) => questions.get(id)!.topicId.endsWith(topic)).slice(0, n);
+  const [three, four] = [of("1-1-salt-towns", 3), of("1-2-river-compact", 4)];
+  const ids = [...three, ...four];
+  const add = () =>
+    addQuiz(student, ids, {
+      kind: "unit_test",
+      ref: "sample-course.u1",
+      choice_orders: Object.fromEntries(ids.map((id) => [id, "ABCD"])),
+    });
+  await admin.from("topic_mastery").insert(
+    [three, four].map(([id]) => ({
+      user_id: student.id,
+      topic_id: questions.get(id!)!.topicId,
+      unit_id: "sample-course.u1",
+      course_id: "sample-course",
+      level: "proficient",
+    })),
+  );
+  const levelOf = async () => {
+    const { data } = await admin.from("topic_mastery").select("topic_id, level").eq("user_id", student.id);
+    return Object.fromEntries(data!.map((m) => [m.topic_id.split(".")[2], m.level]));
+  };
+
+  await page.goto(`${U1}?start=test`);
+  await expect(page.getByText(/You can miss one question on a topic with four or more\./)).toBeVisible();
+  const session = await add();
+  await page.goto(`${U1}?session=${session}`);
+  const row = await rowOf(session);
+  const missed = [three[0]!, four[0]!];
+  for (const [i, id] of ids.entries()) {
+    await expect(page.getByText(`${i + 1} of 7`)).toBeVisible();
+    await answerByKey(page, row, !missed.includes(id));
+    if (i < 6) await page.keyboard.press("ArrowRight");
+  }
+  const finish = page.waitForRequest((r) => !!r.headers()["next-action"]);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "5 of 7" })).toBeVisible();
+  await expect(page.getByText("Up to Mastered")).toBeVisible();
+  await expect(page.getByText("Down to Familiar")).toBeVisible();
+  const after = { "1-1-salt-towns": "familiar", "1-2-river-compact": "mastered" };
+  expect(await levelOf()).toEqual(after);
+  const { data } = await admin.from("mistakes").select("question_id").eq("user_id", student.id);
+  expect(data!.map((m) => m.question_id).sort()).toEqual([...missed].sort());
+
+  // A test with unanswered questions can't be finished, so skipping never counts as a miss that's allowed.
+  const unfinished = await add();
+  const sent = await finish;
+  const { cookie: _, "content-length": __, ...headers } = sent.headers();
+  const reply = await page.request.post(sent.url(), { headers, data: JSON.stringify([unfinished]) });
+  expect(await reply.text()).toContain("Answer every question first.");
+  expect((await rowOf(unfinished)).finished_at).toBeNull();
+  expect(await levelOf()).toEqual(after);
+});
+
 test("the unit test and course challenge cover their topics", async ({ page, student }) => {
   await page.goto(U1);
   await expectAccessible(page);
+  await expect(page.getByText("30 questions, about 40 minutes.")).toBeVisible();
   await page.getByRole("link", { name: "Take the test" }).click();
+  await expect(page.getByText(/^30 questions, about 40 minutes$/)).toBeVisible();
   await page.getByLabel("Show a timer").check();
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByRole("timer")).toHaveText(/^\d+:\d\d$/);
   const test = await rowOf(new URL(page.url()).searchParams.get("session")!);
-  expect(test.item_ids).toHaveLength(15);
+  expect(new Set(test.item_ids).size).toBe(30);
   expect(new Set(test.item_ids.map((id) => questions.get(id)!.topicId)).size).toBe(4);
+  // Easy questions only fill the gap, so every harder one is there.
+  for (const id of graded.filter((id) => questions.get(id)!.difficulty > 1))
+    expect(test.item_ids).toContain(id);
 
+  await page.goto("/c/sample-course");
+  await expect(page.getByText("30 questions across every unit. About 35 minutes.")).toBeVisible();
   const challenge = await rowOf(await begin(page, "/c/sample-course/challenge"));
   expect(challenge.item_ids).toHaveLength(30);
   expect(new Set(challenge.item_ids.map((id) => id.split(".")[1]))).toEqual(new Set(["u1", "u2"]));

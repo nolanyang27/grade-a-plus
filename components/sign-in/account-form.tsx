@@ -36,14 +36,9 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
         defaultValue={state.email}
         placeholder="you@bcp.org"
         aria-invalid={state.field === "email"}
-        aria-describedby="email-hint email-error"
+        aria-describedby="email-error"
         className="field"
       />
-      {create && (
-        <p id="email-hint" className="text-muted mt-1.5">
-          Use your own. It&apos;s never shown on the site.
-        </p>
-      )}
       <FieldError name="email" error={errorOn("email")} />
       {create && (
         <div className="mt-5">
@@ -66,7 +61,7 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
             className="field"
           />
           <p id="nickname-hint" className="text-muted mt-1.5">
-            Your public nickname. Other people see it, so don&apos;t use your full name.
+            Other people see it.
           </p>
           <FieldError name="nickname" error={errorOn("nickname")} />
         </div>
@@ -76,11 +71,7 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
         label="Password"
         autoComplete={create ? "new-password" : "current-password"}
         isNew={!!create}
-        hint={
-          create
-            ? "At least 10 characters. Three or four random words work well. Save it somewhere, because we can't email you a new one."
-            : undefined
-        }
+        hint={create ? "At least 8 characters." : undefined}
         error={errorOn("password")}
       />
       {create === "code" && (
@@ -100,7 +91,7 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
             className="field"
           />
           <p id="code-hint" className="text-muted mt-1.5">
-            The Grade A+ team gives this out at school.
+            Ask a Grade A+ admin.
           </p>
           <FieldError name="code" error={errorOn("code")} />
         </div>
