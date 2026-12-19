@@ -73,6 +73,17 @@ export function EmailCode({ next }: { next: string }) {
           Send a new code
         </button>
       )}
+      {state.step === "code" && (
+        <button
+          name="change"
+          value="1"
+          formNoValidate
+          disabled={pending}
+          className="btn btn-quiet text-muted mt-1 w-full"
+        >
+          Change email
+        </button>
+      )}
     </form>
   );
 }

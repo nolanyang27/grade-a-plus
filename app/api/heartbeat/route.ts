@@ -23,9 +23,13 @@ export async function POST(request: NextRequest) {
   if (Number(request.headers.get("content-length") ?? 0) > 500) return new Response(null, { status: 413 });
   const body = Beat.safeParse(await request.json().catch(() => null));
   const user = await getUser();
-  if (!body.success || !user?.onboarded || !(await allow("any", user.id))) return done;
+  // The proxy's answer too. A deleted student's token still passes there until it runs out.
+  const signedOut = Response.json({ error: "signed_out" }, { status: 401 });
+  if (!user) return signedOut;
+  if (!body.success || !user.onboarded || !(await allow("any", user.id))) return done;
   const found = await findUnit(body.data.unit, user.isAdmin);
-  if (found)
+  if (!found) return done;
+  try {
     await rpc("heartbeat", {
       p_user: user.id,
       p_course: found.course.id,
@@ -33,5 +37,10 @@ export async function POST(request: NextRequest) {
       p_place: body.data.tab,
       p_active: body.data.beat && body.data.tab !== "community",
     });
+  } catch (error) {
+    // The account was deleted after the check above, so there's no student to save time for.
+    if (((error as Error).cause as { code?: string } | undefined)?.code === "23503") return signedOut;
+    throw error;
+  }
   return done;
 }

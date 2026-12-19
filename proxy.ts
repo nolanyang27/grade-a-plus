@@ -43,6 +43,7 @@ export async function proxy(request: NextRequest) {
     const headers = new Headers(request.headers);
     headers.set("x-nonce", nonce);
     headers.set("x-path", request.nextUrl.pathname);
+    headers.set("x-address", request.nextUrl.pathname + request.nextUrl.search);
     headers.set("content-security-policy", csp);
     return NextResponse.next({ request: { headers } });
   };
@@ -65,7 +66,14 @@ export async function proxy(request: NextRequest) {
   const signedIn = isAllowedEmail(data?.claims.email, process.env.ALLOWED_EMAIL_DOMAIN ?? "bcp.org");
 
   const { pathname, search } = request.nextUrl;
-  if (!signedIn && !PUBLIC.has(pathname)) {
+  // A redirect would reach the browser as a failed save. Every action checks the session itself, so let it answer
+  // "you're signed out". Anything that only claims to be an action still meets the page's own check.
+  const isAction =
+    request.method === "POST" && request.headers.has("next-action") && !pathname.startsWith("/api/");
+  // Clearing the ended session's cookies here would make Next redraw the page, which leaves for sign-in and loses
+  // what the student typed. The action doesn't get them, and the next page they open clears them.
+  if (!signedIn && isAction) response = pass();
+  if (!signedIn && !PUBLIC.has(pathname) && !isAction) {
     if (pathname.startsWith("/api/")) response = NextResponse.json({ error: "signed_out" }, { status: 401 });
     else {
       const url = new URL("/sign-in", request.url);

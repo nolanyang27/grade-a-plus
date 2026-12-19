@@ -1,28 +1,19 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { actor, BAD_INPUT, NOT_SAVED, SLOW_DOWN, type Failure } from "@/lib/action";
+import { actor, BAD_INPUT, NOT_SAVED, SIGNED_OUT, SLOW_DOWN, type Failure } from "@/lib/action";
 import { getUser } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourse } from "@/lib/content";
 import { emailCodeEnabled, env } from "@/lib/env";
 import { pacificToday } from "@/lib/format";
+import { PAST_DATE } from "@/lib/messages";
+import { restorePreferences, setPreferenceCookies } from "@/lib/preferences";
 import { allow, clientIp } from "@/lib/rate-limit";
 import { isAllowedEmail, safeNext } from "@/lib/safe-next";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
-
-const PREF = { path: "/", maxAge: 400 * 86400, sameSite: "lax", httpOnly: true } as const;
-
-async function setPreferenceCookies(theme: string, reduceMotion: boolean | null) {
-  const jar = await cookies();
-  if (theme === "system") jar.delete("theme");
-  else jar.set("theme", theme, PREF);
-  if (reduceMotion === null) jar.delete("motion");
-  else jar.set("motion", reduceMotion ? "reduce" : "full", PREF);
-}
 
 export type CodeState = { step: "email" | "code"; email: string; error?: string };
 
@@ -33,13 +24,18 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
   const ip = await clientIp();
   const supabase = await userClient();
 
+  if (form.get("change")) return { step: "email", email: previous.email };
   if (previous.step === "email" || form.get("again")) {
     const email = String(form.get("email") ?? previous.email)
       .trim()
       .toLowerCase();
-    const back = { step: "email", email } as const;
+    // If a new code can't be sent, the one they already have may still work, so stay on that step.
+    const back = { step: form.get("again") ? "code" : "email", email } as const;
     if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !z.email().safeParse(email).success)
-      return { ...back, error: "Use your @bcp.org email address." };
+      return {
+        ...back,
+        error: "Grade A+ is only for @bcp.org accounts. Try again with your school account.",
+      };
     if (
       !(await allow("codeIp", ip)) ||
       !(await allow("codeEmail", email)) ||
@@ -57,18 +53,23 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
     return { step: "code", email, error: "The code is 6 digits." };
   if (!(await allow("verifyIp", ip)) || !(await allow("verifyEmail", email)))
     return { step: "code", email, error: "Too many tries. Wait 10 minutes, then ask for a new code." };
-  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
-  if (error) return { step: "code", email, error: "That code didn't work. Check it, or ask for a new one." };
+  const { data, error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error || !data.user)
+    return { step: "code", email, error: "That code didn't work. Check it, or ask for a new one." };
+  await restorePreferences(data.user.id);
   redirect(safeNext(form.get("next")));
 }
 
+/** If the session had already ended, no cookie changes, so without the refresh the signed-in header would stay. */
 export async function signOut() {
   await (await userClient()).auth.signOut({ scope: "local" });
+  revalidatePath("/", "layout");
   redirect("/");
 }
 
 export async function signOutEverywhere() {
   await (await userClient()).auth.signOut({ scope: "global" });
+  revalidatePath("/", "layout");
   redirect("/");
 }
 
@@ -78,14 +79,29 @@ const Onboarding = z.object({
   courses: z.array(z.object({ id: z.string().max(60), testDate: z.iso.date().nullable() })).max(20),
 });
 
+/** Lets setup stop at the nickname instead of sending a student back to it at the end. */
+export async function checkNickname(nickname: string): Promise<Failure | void> {
+  const user = await getUser();
+  if (!user) return { error: SIGNED_OUT };
+  if (!(await allow("any", user.id))) return { error: SLOW_DOWN };
+  const parsed = z.string().max(100).safeParse(nickname);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const problem = nicknameProblem(parsed.data);
+  if (problem) return { error: problem };
+}
+
 export async function finishOnboarding(input: z.input<typeof Onboarding>): Promise<Failure | void> {
   const user = await getUser();
-  if (!user || !(await allow("any", user.id))) return { error: SLOW_DOWN };
+  if (!user) return { error: SIGNED_OUT };
+  if (!(await allow("any", user.id))) return { error: SLOW_DOWN };
   const parsed = Onboarding.safeParse(input);
   if (!parsed.success) return { error: BAD_INPUT };
   const problem = nicknameProblem(parsed.data.nickname);
   if (problem) return { error: problem };
-  for (const c of parsed.data.courses) if (!(await getCourse(c.id))) return { error: BAD_INPUT };
+  for (const c of parsed.data.courses) {
+    if (!(await getCourse(c.id))) return { error: BAD_INPUT };
+    if (c.testDate && c.testDate < pacificToday()) return { error: PAST_DATE };
+  }
   const supabase = await userClient();
   if (parsed.data.courses.length) {
     const rows = parsed.data.courses.map((c) => ({
@@ -162,7 +178,7 @@ export async function setCourse(input: {
   if (!parsed.success) return { error: BAD_INPUT };
   const { course, on, testDate } = parsed.data;
   if (on && !(await getCourse(course, user.isAdmin))) return { error: BAD_INPUT };
-  if (testDate && testDate < pacificToday()) return { error: "Pick a date that hasn't passed." };
+  if (testDate && testDate < pacificToday()) return { error: PAST_DATE };
   const table = (await userClient()).from("enrollments");
   const { error } = on
     ? await table.upsert({
@@ -200,7 +216,11 @@ export async function deleteAccount(confirmation: string): Promise<Failure | voi
   if (confirmation !== "DELETE") return { error: "Type DELETE to confirm." };
   await rpc("prepare_account_deletion", { p_user: user.id });
   const { error } = await adminClient().auth.admin.deleteUser(user.id);
-  if (error) return { error: "That didn't work, and your account is still here. Try again in a minute." };
+  if (error)
+    return {
+      error:
+        "Your groups, feedback, and reports are deleted, but your account is still here. Try again in a minute to finish.",
+    };
   await (await userClient()).auth.signOut({ scope: "local" });
   redirect("/");
 }

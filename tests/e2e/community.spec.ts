@@ -577,7 +577,7 @@ test("a draft survives a refresh and an expired session, and is gone once posted
 
   await page.context().clearCookies();
   await page.getByRole("button", { name: "Post", exact: true }).click();
-  await alert(page, "That didn't save");
+  await alert(page, "You're signed out");
   await page.reload();
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   await signInAs(page, student);

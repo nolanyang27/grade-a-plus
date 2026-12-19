@@ -3,3 +3,4 @@ export const NOT_SAVED = "That didn't save. Check your connection and try again.
 export const BAD_INPUT = "Something in that didn't look right. Refresh and try again.";
 export const SLOW_DOWN = "Slow down a little and try again in a minute.";
 export const DAY_LIMIT = "You've reached today's limit for this. Try again tomorrow.";
+export const PAST_DATE = "Pick a date that hasn't passed.";

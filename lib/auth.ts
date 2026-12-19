@@ -1,4 +1,6 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { env } from "@/lib/env";
@@ -51,9 +53,14 @@ export const getUser = cache(async (): Promise<User | null> => {
 export async function requireUser(): Promise<User> {
   const user = await getUser();
   if (!user) redirect("/sign-in");
-  if (!user.onboarded) redirect("/onboarding");
+  if (!user.onboarded)
+    redirect(`/onboarding?next=${encodeURIComponent((await headers()).get("x-address") ?? "/")}`);
   return user;
 }
+
+/** Tells students on a shared computer apart without sending the browser a user id. Nicknames can repeat. */
+export const draftOwner = (user: User) =>
+  createHash("sha256").update(`drafts:${user.id}`).digest("base64url").slice(0, 16);
 
 /** Everyone who isn't an admin gets the same 404 as a page that doesn't exist. */
 export async function requireAdmin(): Promise<User> {

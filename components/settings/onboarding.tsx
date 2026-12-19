@@ -1,11 +1,18 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
-import { finishOnboarding } from "@/app/actions/account";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { checkNickname, finishOnboarding } from "@/app/actions/account";
+import { NOT_SAVED } from "@/lib/messages";
 
-type Props = { nickname: string; courses: { id: string; title: string; level: string }[]; today: string };
+type Props = {
+  nickname: string;
+  courses: { id: string; title: string; level: string }[];
+  today: string;
+  /** The page they asked for before setup. */
+  next: string;
+};
 
-export function Onboarding({ nickname: initial, courses, today }: Props) {
+export function Onboarding({ nickname: initial, courses, today, next }: Props) {
   const [step, setStep] = useState(1);
   const [nickname, setNickname] = useState(initial);
   const [visible, setVisible] = useState(true);
@@ -13,34 +20,53 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  const nicknameField = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const chosen = courses.filter((c) => c.id in picked);
   const last = step === 3 || (step === 2 && !chosen.length);
 
+  useEffect(() => {
+    if (moved.current) heading.current?.focus();
+  }, [step]);
+  // After the one above, so a refused nickname ends with focus on its field.
+  useEffect(() => {
+    if (error && step === 1) nicknameField.current?.focus();
+  }, [error, step]);
+
   const go = (to: number) => {
+    moved.current = true;
     setError("");
     setStep(to);
-    requestAnimationFrame(() => heading.current?.focus());
   };
+  const leaveNickname = () =>
+    start(async () => {
+      const result = await checkNickname(nickname).catch(() => ({ error: NOT_SAVED }));
+      if (result?.error) setError(result.error);
+      else go(2);
+    });
   const finish = () =>
     start(async () => {
       const result = await finishOnboarding({
         nickname,
         visible,
         courses: chosen.map((c) => ({ id: c.id, testDate: picked[c.id] || null })),
-      });
+      }).catch(() => ({ error: NOT_SAVED }));
       if (result?.error) {
         setError(result.error);
-        if (/nickname|name|letters/i.test(result.error)) setStep(1);
-      } else router.replace("/");
+        if (/name|letters/i.test(result.error)) setStep(1);
+      } else router.replace(next);
     });
 
   return (
     <form
       className="mt-12"
+      // Pressed before the page is ready, "get" would drop the page they asked for from the address.
+      method="post"
       onSubmit={(e) => {
         e.preventDefault();
-        if (last) finish();
+        if (step === 1) leaveNickname();
+        else if (last) finish();
         else go(step + 1);
       }}
     >
@@ -53,14 +79,19 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
           <label className="mt-6 block">
             <span className="mb-1.5 block font-semibold">Nickname</span>
             <input
+              ref={nicknameField}
               className="field"
               value={nickname}
-              onChange={(e) => setNickname(e.target.value)}
+              onChange={(e) => {
+                setNickname(e.target.value);
+                setError("");
+              }}
               minLength={2}
               maxLength={24}
               required
               autoComplete="off"
-              aria-describedby="nickname-help"
+              aria-invalid={!!error}
+              aria-describedby="nickname-help setup-error"
             />
             <span id="nickname-help" className="text-muted mt-2 block">
               This is the only name other students see.
@@ -129,7 +160,7 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
         </div>
       )}
       {error && (
-        <p role="alert" className="text-danger mt-4">
+        <p id="setup-error" role="alert" className="text-danger mt-4">
           {error}
         </p>
       )}
@@ -140,7 +171,15 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
           </button>
         )}
         <button className="btn btn-primary flex-1" disabled={pending}>
-          {pending ? "Saving" : !last ? "Next" : step === 2 ? "Skip for now" : "Start studying"}
+          {pending
+            ? step === 1
+              ? "One moment"
+              : "Saving"
+            : !last
+              ? "Next"
+              : step === 2
+                ? "Skip for now"
+                : "Start studying"}
         </button>
       </div>
     </form>

@@ -338,8 +338,8 @@ test("a student who replays every admin action is refused, and each real one is 
       expect(refused.status(), `${name} as a student`).toBe(404);
       expect(await refused.text()).not.toContain(nickname);
       const away = await replay(outside.request);
-      expect(away.status(), `${name} signed out`).toBe(307);
-      expect(away.headers().location).toContain("/sign-in");
+      expect(away.status(), `${name} signed out`).toBe(404);
+      expect(await away.text()).not.toContain(nickname);
       expect(await everything(), `${name} changed nothing`).toBe(before);
 
       const rowsBefore = await logOf(boss);
