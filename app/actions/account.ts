@@ -29,7 +29,7 @@ export type CodeState = { step: "email" | "code"; email: string; error?: string 
 /** Email-code sign-in, for students whose school account blocks outside apps. Off until email sending is set up. */
 export async function emailCode(previous: CodeState, form: FormData): Promise<CodeState> {
   if (!emailCodeEnabled())
-    return { step: "email", email: "", error: "Email codes aren't available right now. Use Google." };
+    return { step: "email", email: "", error: "Email codes aren't available right now. Use Microsoft." };
   const ip = await clientIp();
   const supabase = await userClient();
 
@@ -40,7 +40,11 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
     const back = { step: "email", email } as const;
     if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !z.email().safeParse(email).success)
       return { ...back, error: "Use your @bcp.org email address." };
-    if (!(await allow("codeIp", ip)) || !(await allow("codeEmail", email)))
+    if (
+      !(await allow("codeIp", ip)) ||
+      !(await allow("codeEmail", email)) ||
+      !(await allow("codeEmailDay", email))
+    )
       return { ...back, error: SLOW_DOWN };
     const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
     if (error) return { ...back, error: "We couldn't send a code. Wait a minute and try again." };

@@ -3,7 +3,7 @@
 # Grade A+
 
 A study site for Bellarmine College Preparatory students in honors and AP classes: study guides, practice,
-flashcards, games, and a moderated discussion for each unit. Students sign in with their @bcp.org Google
+flashcards, games, and a moderated discussion for each unit. Students sign in with their @bcp.org Microsoft
 account. Nearly all of them are minors, so privacy and safety come first. This repo is **public**.
 
 ## Never

@@ -48,7 +48,9 @@ $$;
 create function public.create_profile() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
-  full_name text := regexp_replace(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', ''), '[^A-Za-z -]', '', 'g');
+  given text := coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', '');
+  -- School directories often store "Last, First". Put it in order first, so a last name never shows in full.
+  full_name text := regexp_replace(regexp_replace(given, '^([^,]+),\s*(.+)$', '\2 \1'), '[^A-Za-z -]', '', 'g');
   parts text[] := regexp_split_to_array(btrim(full_name), '\s+');
   nick text;
 begin

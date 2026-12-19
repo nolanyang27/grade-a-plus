@@ -57,7 +57,7 @@ export function Shell({ user, children }: { user: User; children: ReactNode }) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <div className="no-print hidden border-t md:block">
+      <div className="no-print border-t">
         <Footer />
       </div>
       <div className="h-16 md:hidden" aria-hidden />

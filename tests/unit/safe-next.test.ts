@@ -19,7 +19,7 @@ describe("safeNext", () => {
     "/\t/evil.com",
     "/\n/evil.com",
     "/a\\..\\b",
-    "/auth/google",
+    "/auth/microsoft",
     "/sign-in?next=/x",
     "/" + "a".repeat(600),
   ])("sends %j home", (p) => expect(safeNext(p)).toBe("/"));

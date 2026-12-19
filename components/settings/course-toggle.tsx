@@ -12,7 +12,7 @@ export function CourseToggle({ course, title, on }: { course: string; title: str
     <button
       type="button"
       className="btn"
-      aria-label={shown ? `Remove ${title} from my courses` : `Add ${title} to my courses`}
+      aria-label={shown ? `Remove: ${title}` : `Add to my courses: ${title}`}
       onClick={() =>
         start(async () => {
           setShown(!shown);

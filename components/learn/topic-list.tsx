@@ -33,7 +33,9 @@ export function TopicList({ base, topics }: { base: string; topics: Item[] }) {
             <span className="min-w-0 flex-1">
               {t.number} {t.title}
             </span>
-            {t.reviewed && <Check size={16} strokeWidth={1.5} aria-label="Reviewed" className="shrink-0" />}
+            {t.reviewed && (
+              <Check size={16} strokeWidth={1.5} role="img" aria-label="Reviewed" className="shrink-0" />
+            )}
           </Link>
         </li>
       ))}

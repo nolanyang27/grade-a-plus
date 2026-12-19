@@ -13,7 +13,7 @@
     "build": "pnpm content:check && pnpm content:build && next build",
     "start": "next start -p ${PORT:-$(sh scripts/port.sh)}",
     "worktree:setup": "./scripts/worktree-setup.sh",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "pnpm content:build && next typegen && tsc --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",

@@ -27,11 +27,37 @@ test("a student can go from courses to a topic and mark it reviewed", async ({ p
   await page.getByRole("link", { name: /^Start with/ }).click();
   await expect(page).toHaveURL(/\/learn\/[^/]+$/);
   await expectAccessible(page);
+  const saved = page.waitForResponse(
+    (r) => r.request().method() === "POST" && !!r.request().headers()["next-action"],
+  );
   await page.getByRole("button", { name: "Mark as reviewed" }).click();
+  await (await saved).finished();
   await expect(page.getByRole("button", { name: "Reviewed", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "Reviewed", exact: true })).toBeVisible();
   const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   expect(width[0]).toBeLessThanOrEqual(width[1]!);
   expect(problems).toEqual([]);
+});
+
+test("every page renders for a student, and admin doesn't exist for them", async ({ page, student }) => {
+  expect(student.id).toBeTruthy();
+  const paths = [
+    "/review",
+    "/leaderboard",
+    "/groups",
+    "/privacy",
+    "/terms",
+    "/about",
+    "/community-guidelines",
+    "/c/sample-course/challenge",
+  ];
+  for (const path of paths) {
+    expect((await page.goto(path))?.status(), path).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+  for (const path of ["/admin", "/c/not-a-course", "/nope"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: "That page doesn't exist" }), path).toBeVisible();
+  }
 });

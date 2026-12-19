@@ -4,7 +4,7 @@ import { allow, clientIp } from "@/lib/rate-limit";
 import { safeNext } from "@/lib/safe-next";
 import { userClient } from "@/lib/supabase/server";
 
-/** Starts Google sign-in. The PKCE check value goes into an HttpOnly cookie. */
+/** Starts Microsoft sign-in (Supabase calls the provider "azure"). The PKCE check value goes into an HttpOnly cookie. */
 export async function GET(request: NextRequest) {
   const origin = request.nextUrl.origin;
   const params = request.nextUrl.searchParams;
@@ -13,13 +13,13 @@ export async function GET(request: NextRequest) {
 
   const callback = new URL("/auth/callback", origin);
   callback.searchParams.set("next", safeNext(params.get("next")));
-  const queryParams: Record<string, string> = { hd: env().ALLOWED_EMAIL_DOMAIN };
+  const queryParams: Record<string, string> = { domain_hint: env().ALLOWED_EMAIL_DOMAIN };
   if (params.get("switch") === "1") queryParams.prompt = "select_account";
   const supabase = await userClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: callback.toString(), queryParams, skipBrowserRedirect: true },
+    provider: "azure",
+    options: { scopes: "email", redirectTo: callback.toString(), queryParams, skipBrowserRedirect: true },
   });
-  if (error || !data.url) return fail("google");
+  if (error || !data.url) return fail("microsoft");
   return NextResponse.redirect(data.url);
 }
