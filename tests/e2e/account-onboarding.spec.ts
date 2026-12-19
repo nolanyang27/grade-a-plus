@@ -217,10 +217,29 @@ test("saving needs setup to be finished, even from a page that's already open", 
 newcomerTest("setup ends on the page they first asked for", async ({ page, newcomer, baseURL }) => {
   expect(newcomer.id).toBeTruthy();
   await page.goto("/c/sample-course?from=link");
+  await page.waitForLoadState("networkidle");
   await button(page, "Next").click();
   await button(page, "Skip for now").click();
   await expect(page).toHaveURL(`${baseURL}/c/sample-course?from=link`);
 });
+
+newcomerTest(
+  "pressing Next before the page is ready keeps the page they asked for",
+  async ({ page, newcomer, browser, baseURL }) => {
+    expect(newcomer.id).toBeTruthy();
+    const slow = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    try {
+      await slow.addCookies(await page.context().cookies());
+      const early = await slow.newPage();
+      await early.goto("/c/sample-course?from=link");
+      await button(early, "Next").click();
+      await expect(early).toHaveURL(`${baseURL}/onboarding?next=%2Fc%2Fsample-course%3Ffrom%3Dlink`);
+      await expect(heading(early, "Pick a nickname")).toBeVisible();
+    } finally {
+      await slow.close();
+    }
+  },
+);
 
 for (const next of ["//evil.example", "https://evil.example", "/\\evil.example", "/onboarding"])
   newcomerTest(`setup never sends a student to ${next}`, async ({ page, newcomer, baseURL }) => {

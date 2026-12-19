@@ -61,6 +61,8 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
   return (
     <form
       className="mt-12"
+      // Pressed before the page is ready, "get" would drop the page they asked for from the address.
+      method="post"
       onSubmit={(e) => {
         e.preventDefault();
         if (step === 1) leaveNickname();

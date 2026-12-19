@@ -95,6 +95,7 @@ test("a revoked session goes to sign-in, then back to the same page", async ({ p
   await expectAccessible(page);
   await page.getByRole("button", { name: "Use an email code instead" }).click();
   await page.getByLabel("School email").fill(visitor.email);
+  await page.waitForTimeout(1100); // Supabase sends one email a second to an address.
   await page.getByRole("button", { name: "Send code" }).click();
   await enterCode(page, await codeFrom(visitor.email, 2));
   await expect(page).toHaveURL(/\/c\/sample-course\/u1\/learn\?from=link$/);
