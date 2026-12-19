@@ -3,7 +3,7 @@ export const GAME_IDS = ["match", "recall", "order", "sort"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export const isGame = (id: unknown): id is GameId => GAME_IDS.includes(id as GameId);
 
-export const GAMES: Record<GameId, { title: string; rule: string; seconds: number }> = {
+export const GAMES: Record<GameId, { title: string; rule: string; scoring?: string; seconds: number }> = {
   match: {
     title: "Match",
     rule: "Pair 6 terms with their definitions. Faster with fewer misses scores higher.",
@@ -17,6 +17,8 @@ export const GAMES: Record<GameId, { title: string; rule: string; seconds: numbe
   order: {
     title: "Order it",
     rule: "Put 6 things in the order they happen, then see the real order.",
+    scoring:
+      "10 points for each one that's in order with the others, and 40 more if all 6 are. One out of place only costs you that one.",
     seconds: 600,
   },
   sort: {
@@ -39,6 +41,8 @@ export type Result = {
   worth: number;
   /** What was actually added. */
   xp: number;
+  /** Which cap held the XP back: 100 a round, 300 a day for this game, or 1,500 a day for everything. */
+  limit: "round" | "game" | "day" | null;
   best: number;
   previousBest: number | null;
   correct: number;
@@ -48,6 +52,6 @@ export type Result = {
   missed: { text: string; answer: string }[];
   /** Flashcards for what was missed. */
   cards: string[];
-  /** Order it only: the real order, and where the student put each one if it was somewhere else. */
+  /** Order it only: the real order, and where the student put each one that was out of order. */
   order?: { text: string; date?: string; placed?: number }[];
 };

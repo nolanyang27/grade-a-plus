@@ -3,15 +3,18 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { actor, BAD_INPUT, NOT_SAVED, type Failure } from "@/lib/action";
 import { findUnit } from "@/lib/content";
+import { pacificToday } from "@/lib/format";
 import { GAME_IDS, type Result, type RoundView } from "@/lib/play/games";
 import { deal, finish, limitMs, move, view, type Refusal, type Round } from "@/lib/play/round";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 
-const REFUSED: Record<Refusal["error"], string> = {
-  bad: BAD_INPUT,
-  fast: "That was too fast to count. Take a second and try again.",
-  late: "Time ran out before that reached us, so this round doesn't count. Start another one.",
+/** `over` means no retry can save this round. */
+type Refused = Failure & { over?: true };
+const REFUSED: Record<Refusal["error"], Refused> = {
+  bad: { error: BAD_INPUT },
+  fast: { error: "That was too fast to count. Take a second and try again." },
+  late: { error: "Time ran out before that reached us, so this round doesn't count.", over: true },
 };
 
 const Start = z.strictObject({ unit: z.string().max(120), game: z.enum(GAME_IDS) });
@@ -63,7 +66,7 @@ const Move = z.strictObject({ session: z.uuid(), a: z.int().min(0), b: z.int().m
 /** One Match pair or one Speed recall answer. The server checks it, times it, and keeps it. */
 export async function playMove(
   input: z.input<typeof Move>,
-): Promise<Failure | { correct: boolean; answer?: number }> {
+): Promise<Refused | { correct: boolean; answer?: number }> {
   const user = await actor("answer");
   if ("error" in user) return user;
   const parsed = Move.safeParse(input);
@@ -72,7 +75,7 @@ export async function playMove(
   const played = await ownRound(user.id, session);
   if (!played || played.finished_at) return { error: BAD_INPUT };
   const result = move(played.round, a, b, played.ms);
-  if ("error" in result) return { error: REFUSED[result.error] };
+  if ("error" in result) return REFUSED[result.error];
   const { round, ...reply } = result;
   if (round !== played.round) {
     // Only saves if no other move got in since we read the round, so moves sent at once can't hide a miss.
@@ -88,10 +91,24 @@ export async function playMove(
   return reply;
 }
 
+/** The same cap `award_xp` enforces in the database. */
+const DAILY_XP = 1500;
 const Finish = z.strictObject({ session: z.uuid(), answer: z.array(z.int().min(-1).max(9)).max(10) });
 
+/** When a daily cap held the XP back, finds out which one, so the page can say so. */
+async function withLimit(userId: string, result: Result): Promise<Result> {
+  if (result.xp >= result.worth) return result;
+  const { data } = await adminClient()
+    .from("daily_activity")
+    .select("xp")
+    .eq("user_id", userId)
+    .eq("day", pacificToday())
+    .maybeSingle();
+  return { ...result, limit: (data?.xp ?? 0) >= DAILY_XP ? "day" : "game" };
+}
+
 /** Grades the stored round and pays once. A retry gets the same result back. */
-export async function finishGame(input: z.input<typeof Finish>): Promise<Failure | { result: Result }> {
+export async function finishGame(input: z.input<typeof Finish>): Promise<Refused | { result: Result }> {
   const user = await actor("game");
   if ("error" in user) return user;
   const parsed = Finish.safeParse(input);
@@ -99,9 +116,9 @@ export async function finishGame(input: z.input<typeof Finish>): Promise<Failure
   const { session, answer } = parsed.data;
   const played = await ownRound(user.id, session);
   if (!played) return { error: BAD_INPUT };
-  if (played.finished_at) return { result: played.result as Result };
+  if (played.finished_at) return { result: await withLimit(user.id, played.result as Result) };
   const graded = finish(played.round, answer, played.ms);
-  if ("error" in graded) return { error: REFUSED[graded.error] };
+  if ("error" in graded) return REFUSED[graded.error];
   const saved = await rpc<{ error?: string; result: Result }>("finish_game", {
     p_user: user.id,
     p_session: session,
@@ -109,9 +126,9 @@ export async function finishGame(input: z.input<typeof Finish>): Promise<Failure
     p_xp: graded.worth,
     p_result: graded,
   });
-  if (saved.error) return { error: saved.error === "expired" ? REFUSED.late : BAD_INPUT };
+  if (saved.error) return saved.error === "expired" ? REFUSED.late : REFUSED.bad;
   revalidatePath("/", "layout");
-  return { result: saved.result };
+  return { result: await withLimit(user.id, saved.result) };
 }
 
 /** Makes the flashcards for what was missed due now. Which cards those are comes from the saved result. */

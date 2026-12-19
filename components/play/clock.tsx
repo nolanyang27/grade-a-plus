@@ -10,8 +10,11 @@ export function Clock({ seconds, quiet, onEnd }: { seconds: number; quiet: boole
   const end = useEffectEvent(onEnd);
   useEffect(() => {
     const started = performance.now();
+    const startedOn = Date.now();
     const timer = setInterval(() => {
-      const now = Math.max(0, Math.ceil(seconds - (performance.now() - started) / 1000));
+      // Some devices stop performance.now() while they sleep. The server's clock doesn't stop, so use whichever is further.
+      const passed = Math.max(performance.now() - started, Date.now() - startedOn);
+      const now = Math.max(0, Math.ceil(seconds - passed / 1000));
       setLeft(now);
       if (now > 0) return;
       clearInterval(timer);

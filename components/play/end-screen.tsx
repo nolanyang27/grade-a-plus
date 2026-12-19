@@ -11,7 +11,13 @@ import { useFocusOnMount } from "./use-focus";
 function headline(game: GameId, r: Result) {
   if (game === "match") return `${r.correct} of ${r.total} matched, ${plural(r.misses, "miss", "misses")}`;
   if (game === "recall") return r.total ? `${r.correct} of ${r.total} right` : "You didn't answer any";
-  return `${r.correct} of ${r.total} in the right place`;
+  return `${r.correct} of ${r.total} in the right ${game === "order" ? "order" : "place"}`;
+}
+
+function limitNote(limit: NonNullable<Result["limit"]>, title: string) {
+  if (limit === "round") return "A round can give up to 100 XP, and you got all of it.";
+  const all = limit === "game" ? `${title} gives in a day` : "you can earn on Grade A+ today";
+  return `That's all the XP ${all}. You can keep playing, and your best still counts.`;
 }
 
 /** "1734-05-02" → "May 2, 1734". Anything else is already how people write it. */
@@ -75,11 +81,7 @@ export function EndScreen({
       {r.previousBest !== null && r.score > r.previousBest && (
         <p className="text-accent mt-3 font-semibold">That beats your old best of {r.previousBest}.</p>
       )}
-      {r.xp < r.worth && (
-        <p className="text-muted mt-3">
-          That&apos;s all the XP you can earn here today. You can keep playing, and your best still counts.
-        </p>
-      )}
+      {r.limit && <p className="text-muted mt-3">{limitNote(r.limit, GAMES[game].title)}</p>}
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" className="btn btn-primary" onClick={again} disabled={busy}>
           {busy ? "Starting" : "Play again"}
@@ -108,9 +110,21 @@ export function EndScreen({
                   </span>
                 </span>
                 {step.placed ? (
-                  <X size={18} strokeWidth={1.5} className="text-danger shrink-0" aria-label="Wrong" />
+                  <X
+                    size={18}
+                    strokeWidth={1.5}
+                    className="text-danger shrink-0"
+                    role="img"
+                    aria-label="Wrong"
+                  />
                 ) : (
-                  <Check size={18} strokeWidth={1.5} className="text-accent shrink-0" aria-label="Right" />
+                  <Check
+                    size={18}
+                    strokeWidth={1.5}
+                    className="text-accent shrink-0"
+                    role="img"
+                    aria-label="Right"
+                  />
                 )}
               </li>
             ))}

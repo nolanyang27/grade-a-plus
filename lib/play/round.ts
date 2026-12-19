@@ -240,6 +240,14 @@ export function move(
 const floor = (score: number) => Math.max(0, score);
 const unique = (cards: string[]) => [...new Set(cards)];
 
+/** The most items that are already in the right order with each other. `places` lists each item's right place. */
+function longestRun(places: number[]): number[] {
+  const longest = (runs: number[][]) => runs.reduce((a, b) => (b.length > a.length ? b : a), []);
+  const runs: number[][] = [];
+  for (const place of places) runs.push([...longest(runs.filter((run) => run.at(-1)! < place)), place]);
+  return longest(runs);
+}
+
 /** Grades a round. Match and Speed recall use the moves the server recorded; the other two use `given`. */
 export function finish(round: Round, given: number[], ms: number): Refusal | Graded {
   const limit = GAMES[round.game].seconds * 1000;
@@ -255,6 +263,7 @@ export function finish(round: Round, given: number[], ms: number): Refusal | Gra
     return {
       score,
       worth: score,
+      limit: null,
       correct: right.length,
       total: PAIRS,
       misses: wrong.length,
@@ -275,6 +284,7 @@ export function finish(round: Round, given: number[], ms: number): Refusal | Gra
     return {
       score,
       worth: Math.min(MAX_XP, Math.round(score / 2)),
+      limit: score / 2 > MAX_XP ? "round" : null,
       correct: round.moves.length - wrong.length,
       total: round.moves.length,
       misses: wrong.length,
@@ -286,12 +296,15 @@ export function finish(round: Round, given: number[], ms: number): Refusal | Gra
   if (round.game === "order") {
     if (new Set(given).size !== STEPS || !given.every((i) => i in round.items)) return { error: "bad" };
     if (ms < MIN_MS * STEPS) return { error: "fast" };
-    const wrong = range(STEPS).filter((place) => given[place] !== round.answer[place]);
+    // Not exact places: pulling one item to the front shifts the other five, and they're still in order.
+    const inOrder = longestRun(given.map((item) => round.answer.indexOf(item)));
+    const wrong = range(STEPS).filter((place) => !inOrder.includes(place));
     const correct = STEPS - wrong.length;
     const score = correct * 10 + (wrong.length ? 0 : 40);
     return {
       score,
       worth: score,
+      limit: null,
       correct,
       total: STEPS,
       misses: wrong.length,
@@ -300,7 +313,7 @@ export function finish(round: Round, given: number[], ms: number): Refusal | Gra
       order: round.answer.map((item, place) => ({
         text: round.items[item]!,
         ...(round.dates[item] && { date: round.dates[item] }),
-        ...(given[place] !== item && { placed: given.indexOf(item) + 1 }),
+        ...(wrong.includes(place) && { placed: given.indexOf(item) + 1 }),
       })),
     };
   }
@@ -312,6 +325,7 @@ export function finish(round: Round, given: number[], ms: number): Refusal | Gra
   return {
     score,
     worth: score,
+    limit: null,
     correct: SORTED - wrong.length,
     total: SORTED,
     misses,

@@ -28,10 +28,10 @@ export function Piece({
     >
       <span className="min-w-0 flex-1 break-words">{children}</span>
       {mark === "right" && (
-        <Check size={18} strokeWidth={1.5} className="text-accent shrink-0" aria-label="Right" />
+        <Check size={18} strokeWidth={1.5} className="text-accent shrink-0" role="img" aria-label="Right" />
       )}
       {mark === "wrong" && (
-        <X size={18} strokeWidth={1.5} className="text-danger shrink-0" aria-label="Wrong" />
+        <X size={18} strokeWidth={1.5} className="text-danger shrink-0" role="img" aria-label="Wrong" />
       )}
     </button>
   );

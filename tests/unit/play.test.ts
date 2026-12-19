@@ -259,7 +259,8 @@ describe("grading", () => {
       missed: [{ text: q.definition, answer: q.options[q.answer] }],
       cards: { length: 1 },
     });
-    expect(finish(play(r, right(40)), [], 60_000)).toMatchObject({ score: 590, worth: 100 });
+    expect(finish(play(r, right(40)), [], 60_000)).toMatchObject({ score: 590, worth: 100, limit: "round" });
+    expect(finish(play(r, right(5)), [], 60_000)).toMatchObject({ limit: null });
   });
   it("Speed recall: always guessing the same spot earns next to nothing", () => {
     const average =
@@ -277,20 +278,34 @@ describe("grading", () => {
       }, 0) / seeds.length;
     expect(average).toBeLessThan(15);
   });
-  it("Order it: 10 for each in place, 40 more for all six, and shows the real order with dates", () => {
+  it("Order it: 10 for each one in order with the others, 40 more for all six, and shows the real order", () => {
     const r = dealt(history, "order");
-    const perfect = finish(r, r.answer, 20_000);
-    expect(perfect).toMatchObject({ score: 100, worth: 100, correct: 6, missed: [] });
+    expect(finish(r, r.answer, 20_000)).toMatchObject({ score: 100, worth: 100, correct: 6, missed: [] });
     const [a, b, ...rest] = r.answer as [number, number, ...number[]];
     const swapped = finish(r, [b, a, ...rest], 20_000);
-    expect(swapped).toMatchObject({ score: 40, correct: 4, misses: 2 });
+    expect(swapped).toMatchObject({ score: 50, correct: 5, misses: 1 });
     if ("error" in swapped) throw new Error();
-    expect(swapped.order!.filter((o) => o.placed)).toHaveLength(2);
+    expect(swapped.order!.filter((o) => o.placed)).toHaveLength(1);
     expect(swapped.order!.map((o) => o.text)).toEqual(r.answer.map((i) => r.items[i]));
-    expect(swapped.order![0]).toMatchObject({
-      date: history.timeline.find((e) => e.label === r.items[a])!.date,
-      placed: 2,
-    });
+    expect(swapped.order![0]!.date).toBe(history.timeline.find((e) => e.label === r.items[a])!.date);
+  });
+  it("Order it: one item in the wrong place costs one item, however far off it is", () => {
+    const r = dealt(history, "order");
+    for (let from = 0; from < 6; from++)
+      for (let to = 0; to < 6; to++) {
+        if (from === to) continue;
+        const given = r.answer.filter((_, i) => i !== from);
+        given.splice(to, 0, r.answer[from]!);
+        const result = finish(r, given, 20_000);
+        expect(result).toMatchObject({ score: 50, correct: 5, misses: 1 });
+        // Moved more than one place, there's no doubt which one it was.
+        if ("error" in result || Math.abs(from - to) === 1) continue;
+        expect(result.order!.map((o) => o.placed)).toEqual(
+          [0, 1, 2, 3, 4, 5].map((i) => (i === from ? to + 1 : undefined)),
+        );
+        expect(result.cards.toSorted()).toEqual(r.cards[r.answer[from]!]!.toSorted());
+      }
+    expect(finish(r, [...r.answer].reverse(), 20_000)).toMatchObject({ score: 10, correct: 1, misses: 5 });
   });
   it("Sort it: 10 for each right, minus 5 for each wrong, nothing for one left out", () => {
     const r = dealt(history, "sort");
