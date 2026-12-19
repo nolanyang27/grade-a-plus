@@ -318,6 +318,28 @@ try {
   check("the owner can remove A", (await remove(b.id, key)).data === true);
   check("the old code stops working", (await join(first)).data?.error === "not_found");
   check("the new code is a fresh 8 characters", /^[A-HJKMNP-Z2-9]{8}$/.test((await view()).code));
+  // Two admins press Hide at the same moment
+  const contested = await admin
+    .from("comments")
+    .insert({ user_id: b.id, course_id: "c", unit_id: "c.admins", kind: "tip", body: "x" })
+    .select("id")
+    .single();
+  const act = (p_action: string) =>
+    admin.rpc("admin_comment", { p_admin: boss.id, p_comment: contested.data!.id, p_action, p_note: null });
+  const both = await Promise.all([act("hide"), act("hide"), act("hide"), act("hide")]);
+  const logged = await admin
+    .from("moderation_log")
+    .select("action")
+    .eq("target", `comment:${contested.data!.id}`);
+  check(
+    "only one of several admins at once hides a comment",
+    both.filter((r) => !r.data?.error).length === 1,
+    both,
+  );
+  check("only that one is logged", logged.data?.length === 1, logged);
+  check("a comment that isn't reported can't be dismissed", (await act("dismiss")).data?.error === "handled");
+  check("a hidden comment can be shown again", !(await act("unhide")).data?.error);
+  await admin.from("comments").delete().eq("id", contested.data!.id);
 
   // Default nicknames never show a full last name, whichever way round the school stores it
   for (const [given, expected] of [
