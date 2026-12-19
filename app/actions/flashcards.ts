@@ -15,16 +15,20 @@ const Rating = z.object({
 
 /**
  * Schedules a card. `reps` is how many reviews the browser thinks the card has had. If it's behind, this rating was
- * already saved (a retry) or the card was reviewed on another device, so the saved schedule stands.
+ * already saved (a retry) or the card was reviewed on another device, so the saved schedule stands. `gone` means the
+ * card was taken off the site, so the browser skips it.
  */
-export async function rateFlashcard(input: z.input<typeof Rating>): Promise<Failure | { ok: true }> {
+export async function rateFlashcard(
+  input: z.input<typeof Rating>,
+): Promise<(Failure & { gone?: true }) | { ok: true }> {
   const user = await actor();
   if ("error" in user) return user;
   const parsed = Rating.safeParse(input);
   if (!parsed.success) return { error: BAD_INPUT };
   const { card, grade, reps } = parsed.data;
   const found = await findUnit(card, user.isAdmin);
-  if (!found?.unit.cards.some((c) => c.id === card)) return { error: BAD_INPUT };
+  if (!found?.unit.cards.some((c) => c.id === card))
+    return { error: "That card isn't on the site anymore.", gone: true };
 
   const table = () => supabase.from("card_state");
   const supabase = await userClient();

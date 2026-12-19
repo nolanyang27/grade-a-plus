@@ -32,7 +32,11 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
     );
 
   if (param(search, "start") === "cards") {
-    const cards = await dueDeck(user);
+    const { enrollments } = await homeState();
+    const cards = await dueDeck(
+      user,
+      enrollments.map((e) => e.course),
+    );
     return (
       <div className="page">
         {cards.length ? (
@@ -75,9 +79,12 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
       </div>
     );
 
-  // Cards removed from the site since they were last studied don't count.
+  // Cards from a course the student took off their list don't count, or ones removed from the site since.
+  const mine = new Set(home.enrollments.map((e) => e.course));
   const due = await Promise.all(
-    home.cards.map(async ({ id }) => (await findUnit(id, user.isAdmin))?.unit.cards.some((c) => c.id === id)),
+    home.cards
+      .filter((c) => mine.has(c.course))
+      .map(async ({ id }) => (await findUnit(id, user.isAdmin))?.unit.cards.some((c) => c.id === id)),
   );
   const dueCount = due.filter(Boolean).length;
   const groups = [...new Map(all.map((m) => [m.course.id, m.course])).values()].map((c) => ({
@@ -132,7 +139,11 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
           <div className="mt-4">
             <Empty
               action={
-                all.length ? undefined : (
+                all.length ? (
+                  <Link href="/review" className="btn">
+                    Show all mistakes
+                  </Link>
+                ) : (
                   <Link href="/courses" className="btn">
                     Pick a course to practice
                   </Link>
@@ -152,7 +163,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
           <p className="text-muted mt-1">
             {dueCount
               ? `${plural(dueCount, "card")} across your courses`
-              : "None right now. Cards you study come back here when it's time."}
+              : "None right now. Cards from your courses come back here when it's time."}
           </p>
         </div>
         {dueCount > 0 && (

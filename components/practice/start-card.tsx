@@ -5,7 +5,8 @@ import { useState, useTransition } from "react";
 import { startQuiz } from "@/app/actions/practice";
 import { plural } from "@/lib/format";
 import type { StartInput } from "@/lib/practice/types";
-import { send } from "./send";
+import { send, type Problem } from "./send";
+import { SignInLink } from "./sign-in-link";
 
 /** Shown before every quiz: how long it is, what it does, and one button. */
 export function StartCard({
@@ -25,7 +26,7 @@ export function StartCard({
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [error, setError] = useState("");
+  const [problem, setProblem] = useState<Problem | null>(null);
   const [timer, setTimer] = useState(false);
   return (
     <div className="rounded-card mx-auto max-w-lg border p-6">
@@ -45,10 +46,11 @@ export function StartCard({
           Show a timer
         </label>
       )}
-      {error && (
-        <p role="alert" className="text-danger mt-4">
-          {error}
-        </p>
+      {problem && (
+        <div role="alert" className="mt-4 space-y-3">
+          <p className="text-danger">{problem.error}</p>
+          {problem.signedOut && <SignInLink />}
+        </div>
       )}
       <div className="mt-5 flex flex-wrap gap-3">
         <button
@@ -57,11 +59,11 @@ export function StartCard({
           className="btn btn-primary min-w-28"
           onClick={() =>
             start(async () => {
-              setError("");
+              setProblem(null);
               const result = await send(() =>
                 startQuiz(input.kind === "unit_test" ? { ...input, timer } : input),
               );
-              if ("error" in result) setError(result.error);
+              if ("error" in result) setProblem(result);
               else router.push(result.href);
             })
           }

@@ -6,11 +6,15 @@ import { RichText } from "@/components/learn/prose";
 import { StudyTimer } from "@/components/learn/study-timer";
 import { Progress } from "@/components/ui/progress";
 import { useToast } from "@/components/ui/toast";
-import { LEVEL_LABEL, rank } from "@/lib/learning/mastery";
+import { plural } from "@/lib/format";
+import { LEVEL_LABEL } from "@/lib/learning/mastery";
+import { levelChange } from "@/lib/practice/summary";
 import type { Answer, Feedback, PublicQuestion, QuizView, Results } from "@/lib/practice/types";
+import { forgetDrafts, useDraft } from "./draft";
 import { Answered, letter, ModelAnswer, Stimulus, WrittenAnswer } from "./question";
 import { ResultsScreen } from "./results";
-import { isControl, isTyping, send } from "./send";
+import { isControl, isTyping, send, type Problem } from "./send";
+import { SignInLink } from "./sign-in-link";
 
 type Props = {
   view: QuizView;
@@ -37,7 +41,7 @@ function Clock({ from }: { from: number }) {
 
 function verdict(f: Feedback): string {
   if (f.kind === "frq")
-    return `You gave yourself ${f.points.filter(Boolean).length} of ${f.points.length} points.`;
+    return `You gave yourself ${f.points.filter(Boolean).length} of ${plural(f.points.length, "point")}.`;
   if (!f.correct)
     return f.kind === "mcq"
       ? `Not quite. The answer is ${letter(f.answer)}.`
@@ -63,9 +67,8 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
     return next < 0 ? loaded.items.length - 1 : next;
   });
   const [choice, setChoice] = useState<number | null>(null);
-  const [typed, setTyped] = useState("");
   const [points, setPoints] = useState<boolean[]>([]);
-  const [problem, setProblem] = useState<{ error: string; over?: true } | null>(null);
+  const [problem, setProblem] = useState<(Problem & { over?: true; closed?: true }) | null>(null);
   const [waiting, setWaiting] = useState(false);
   // Not a transition: that would stay pending until the refreshed page arrives, and swallow a quick next key.
   const [pending, setPending] = useState(false);
@@ -74,6 +77,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
   const status = useRef<HTMLParagraphElement>(null);
 
   const q = view.items[index]!;
+  const [typed, setTyped] = useDraft(view.id, q.id);
   const f = view.answers[q.id];
   const guide = view.guides[q.id];
   const last = index === view.items.length - 1;
@@ -83,7 +87,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
       ? "See results"
       : "Next"
     : guide
-      ? "Save my score"
+      ? `Save ${guide.rubric.filter((_, i) => points[i]).length} of ${plural(guide.rubric.length, "point")}`
       : q.kind === "frq"
         ? "See the scoring guide"
         : "Submit";
@@ -101,16 +105,18 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
     moved.current = true;
   }, [answered, guided]);
 
+  const over = !!results || !!problem?.over;
+  useEffect(() => forgetDrafts(view, over), [view, over]);
+
   const next = () => {
     moved.current = false;
     setChoice(null);
-    setTyped("");
     setPoints([]);
     setProblem(null);
     setIndex(index + 1);
   };
   const go = async () => {
-    if (pending || !ready) return;
+    if (pending || !ready || problem?.over) return;
     if (f && !last) return next();
     setPending(true);
     await save();
@@ -125,7 +131,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
       if ("error" in done) return setProblem(done);
       setResults({ value: done.results, fresh: true });
       scrollTo({ top: 0 });
-      const up = done.results.levels.filter((l) => rank(l.to) > rank(l.from));
+      const up = done.results.levels.filter((l) => levelChange(l.from, l.to).up);
       if (up.length === 1) toast(`${up[0]!.topic.replace(/^\S+ /, "")} is now ${LEVEL_LABEL[up[0]!.to]}.`);
       else if (up.length) toast(`${up.length} topics moved up a level.`);
       return;
@@ -148,8 +154,9 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (results || e.repeat || isTyping(e)) return;
     const picked = /^[1-4]$/.test(e.key) ? Number(e.key) - 1 : "abcd".indexOf(e.key.toLowerCase());
-    if (e.key === "Enter" && !isControl(e)) void go();
-    else if (e.key === "ArrowRight" && f) void go();
+    // A self-score can't be changed later, so only the button saves it. Arrow keys move on but never finish.
+    if (e.key === "Enter" && !isControl(e) && !(guide && !f)) void go();
+    else if (e.key === "ArrowRight" && f && !last && !pending) next();
     else if (q.kind === "mcq" && !f && !pending && e.key.length === 1 && picked >= 0) setChoice(picked);
     else return;
     e.preventDefault();
@@ -217,6 +224,8 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
                     type="checkbox"
                     checked={!!points[i]}
                     onChange={(e) => setPoints(Object.assign([...points], { [i]: e.target.checked }))}
+                    // Enter on a checkbox would submit the form.
+                    onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
                     className="accent-accent size-5 shrink-0"
                   />
                   {point}
@@ -242,16 +251,26 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
         {problem && (
           <div role="alert" className="mt-4">
             <p className="text-danger">{problem.error}</p>
-            {problem.over && (
-              <Link href={again} className="btn mt-3">
-                Start a new quiz
-              </Link>
-            )}
+            <div className="mt-3 flex flex-wrap gap-3 empty:hidden">
+              {problem.signedOut && <SignInLink />}
+              {problem.closed && Object.keys(view.answers).length > 0 && (
+                <button type="button" className="btn" onClick={() => location.reload()}>
+                  See what you answered
+                </button>
+              )}
+              {problem.over && (
+                <Link href={again} className="btn btn-primary">
+                  Start a new quiz
+                </Link>
+              )}
+            </div>
           </div>
         )}
-        <button disabled={pending || !ready} className="btn btn-primary mt-6 w-full sm:w-auto sm:min-w-36">
-          {waiting ? "Waiting for a connection" : pending ? (f ? "Adding it up" : "Checking") : action}
-        </button>
+        {!problem?.over && (
+          <button disabled={pending || !ready} className="btn btn-primary mt-6 w-full sm:w-auto sm:min-w-36">
+            {waiting ? "Waiting for a connection" : pending ? (f ? "Adding it up" : "Checking") : action}
+          </button>
+        )}
       </form>
     </section>
   );

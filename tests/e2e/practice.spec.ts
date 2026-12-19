@@ -57,6 +57,8 @@ async function answerByKey(page: Page, row: Awaited<ReturnType<typeof rowOf>>, r
     await expect(page.getByText("Check off each point")).toBeVisible();
     await page.keyboard.press("Tab");
     await page.keyboard.press("Space");
+    while (!(await page.getByRole("button", { name: /^Save 1 of/ }).evaluate((b) => b.matches(":focus"))))
+      await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
   }
   await expect(page.getByText(/^(Correct|Not quite|You gave yourself)/)).toBeVisible();
@@ -132,7 +134,7 @@ test("a whole quiz with only the keyboard, through a refresh, to results", async
 
   for (let i = 2; i < 6; i++) {
     await answerByKey(page, row, true);
-    await page.keyboard.press(i % 2 ? "ArrowRight" : "Enter");
+    await page.keyboard.press(i % 2 ? "Enter" : "ArrowRight");
   }
   // The written answer isn't part of the score: 4 of 5 graded questions.
   await expect(page.getByRole("heading", { name: "4 of 5" })).toBeVisible();
@@ -254,28 +256,177 @@ test("an expired quiz and a removed question explain themselves", async ({ page,
     await page.keyboard.press(key);
     await page.keyboard.press("Enter");
     await expect(page.getByText(/^Correct/)).toBeVisible();
-    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
   }
   await expect(page.getByRole("heading", { name: "2 of 2" })).toBeVisible();
 
   await page.goto(`${U1}?session=${await add({ item_ids: ["sample-course.u1.gone"] })}`);
-  await expect(page.getByText(/updated the questions/)).toBeVisible();
+  await expect(page.getByText(/updated the questions.*Start a new quiz/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Start a new quiz" })).toBeVisible();
 
-  await page.goto(`${U1}?session=${await add({ expires_at: new Date(Date.now() - 1000).toISOString() })}`);
-  await expect(page.getByText(/open for more than a day/)).toBeVisible();
+  const past = new Date(Date.now() - 1000).toISOString();
+  await page.goto(`${U1}?session=${await add({ expires_at: past })}`);
+  await expect(page.getByText(/closed after a day, before you answered anything/)).toBeVisible();
   await page.getByRole("link", { name: "Start a new quiz" }).click();
   await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+});
 
-  // It closes while the tab is open.
-  const session = await begin(page, `${U1}?topic=1-1-salt-towns`);
+test("a quiz that closes partway shows what was answered and changes no levels", async ({
+  page,
+  student,
+}) => {
+  const session = await begin(page, `${U1}?topic=1-3-lantern-strike`);
+  const row = await rowOf(session);
+  const missed = await answerByKey(page, row, false);
+  await page.keyboard.press("ArrowRight");
+  await answerByKey(page, row, true);
+  await page.keyboard.press("ArrowRight");
   await admin
     .from("activity_sessions")
     .update({ expires_at: new Date(0).toISOString() })
     .eq("id", session);
-  await page.keyboard.press("1");
+
+  // It closes while the tab is open.
+  const q = await current(page, row);
+  if (q.kind === "mcq") await page.keyboard.press("1");
+  else await page.getByRole("textbox").fill("2");
   await page.keyboard.press("Enter");
-  await expect(page.getByText(/open for more than a day/)).toBeVisible();
+  await expect(page.getByText("This quiz closed after a day.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Start a new quiz" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit" })).toHaveCount(0);
+  await page.getByRole("button", { name: "See what you answered" }).click();
+
+  await expect(
+    page.getByText(
+      "This quiz closed after a day. You answered 2 of 6. Your level changes only when you finish every question.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("1 of 2 graded answers were right.")).toBeVisible();
+  await expectAccessible(page);
+  await page.getByText(plain(missed.prompt)).click();
+  await expect(page.getByText(/Why not|Your answer/).first()).toBeVisible();
+  const { data } = await admin.from("topic_mastery").select("level").eq("user_id", student.id);
+  expect(data).toEqual([]);
+  expect((await rowOf(session)).finished_at).toBeNull();
+  await page.getByRole("link", { name: "Start a new quiz" }).click();
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+});
+
+const FRQ = ["sample-course.u1.qf1", "sample-course.u2.qf1"];
+async function addQuiz(student: { id: string }, item_ids: string[], fields: object = {}) {
+  const { data, error } = await admin
+    .from("activity_sessions")
+    .insert({
+      user_id: student.id,
+      kind: "course_challenge",
+      ref: "sample-course",
+      item_ids,
+      expires_at: new Date(Date.now() + 3_600_000).toISOString(),
+      ...fields,
+    })
+    .select("id")
+    .single();
+  expect(error).toBeNull();
+  return data!.id as string;
+}
+const stored = (page: Page) => page.evaluate(() => JSON.stringify({ ...localStorage }));
+
+test("scoring a written answer takes the button, and the last arrow key doesn't finish", async ({
+  page,
+  student,
+}) => {
+  const session = await addQuiz(student, [FRQ[0]!]);
+  await page.goto(`/c/sample-course/challenge?session=${session}`);
+  await page.getByRole("textbox").fill("They bargained together.");
+  await page.getByRole("button", { name: "See the scoring guide" }).click();
+  const save = page.getByRole("button", { name: /^Save/ });
+  await expect(save).toHaveText("Save 0 of 3 points");
+  // Focus lands on the instructions first. Enter there must not save a zero either.
+  await page.keyboard.press("Enter");
+  const box = page.getByRole("checkbox").first();
+  await box.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await expect(box).toBeChecked();
+  await expect(save).toHaveText("Save 1 of 3 points");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(500);
+  const attempts = () => admin.from("attempts").select("id").eq("session_id", session);
+  expect((await attempts()).data).toEqual([]);
+  await save.click();
+  await expect(page.getByText("You gave yourself 1 of 3 points.")).toBeVisible();
+  expect((await attempts()).data).toHaveLength(1);
+
+  await expect(page.getByRole("button", { name: "See results" })).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(500);
+  expect((await rowOf(session)).finished_at).toBeNull();
+  await expect(page.getByRole("img", { name: "Point earned" })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Done" })).toBeVisible();
+});
+
+test("a written answer survives a refresh and a closed tab, then leaves the browser", async ({
+  page,
+  context,
+  student,
+}) => {
+  const session = await addQuiz(student, FRQ);
+  const address = `/c/sample-course/challenge?session=${session}`;
+  await page.goto(address);
+  const text = "Crews stopped lighting the lanterns, so ships couldn't land.";
+  await page.getByRole("textbox").fill(text);
+  await page.reload();
+  await expect(page.getByRole("textbox")).toHaveValue(text);
+  await page.close();
+  const again = await context.newPage();
+  await again.goto(address);
+  await expect(again.getByRole("textbox")).toHaveValue(text);
+  expect(await stored(again)).toContain(text);
+
+  await again.getByRole("button", { name: "See the scoring guide" }).click();
+  await expect(again.getByText("Check off each point")).toBeVisible();
+  expect(await stored(again)).not.toContain(text);
+  await again.getByRole("button", { name: /^Save/ }).click();
+  await expect(again.getByText("You gave yourself 0 of 3 points.")).toBeVisible();
+  await again.keyboard.press("ArrowRight");
+  await expect(again.getByText("2 of 2")).toBeVisible();
+  await expect(again.getByRole("textbox")).toHaveValue("");
+
+  // Nothing stays behind once the quiz is closed.
+  await again.getByRole("textbox").fill("Grind it into powder.");
+  expect(await stored(again)).toContain("powder");
+  await admin
+    .from("activity_sessions")
+    .update({ expires_at: new Date(0).toISOString() })
+    .eq("id", session);
+  await again.reload();
+  await expect(again.getByText(/You answered 1 of 2/)).toBeVisible();
+  await expect.poll(() => stored(again)).not.toContain("powder");
+});
+
+test("two written answers handed in at once are both kept", async ({ page, student }) => {
+  await page.goto(`/c/sample-course/challenge?session=${await addQuiz(student, FRQ)}`);
+  const request = page.waitForRequest((r) => !!r.headers()["next-action"]);
+  await page.getByRole("textbox").fill("First");
+  await page.getByRole("button", { name: "See the scoring guide" }).click();
+  const sent = await request;
+  const { cookie: _, "content-length": __, ...headers } = sent.headers();
+  const sessions = await Promise.all(Array.from({ length: 6 }, () => addQuiz(student, FRQ)));
+  await Promise.all(
+    sessions.flatMap((session) =>
+      FRQ.map((question) =>
+        page.request.post(sent.url(), {
+          headers,
+          data: JSON.stringify([{ session, question, answer: { text: `Answer to ${question}` } }]),
+        }),
+      ),
+    ),
+  );
+  for (const session of sessions) {
+    const { drafts } = (await rowOf(session)).result as { drafts: Record<string, string> };
+    expect(drafts).toEqual(Object.fromEntries(FRQ.map((q) => [q, `Answer to ${q}`])));
+  }
 });
 
 test("an answer given offline saves when the connection returns", async ({ page, context, student }) => {
@@ -300,6 +451,10 @@ test("mistakes leave the list only after a later quiz gets them right", async ({
   await expect(page.getByText("1 question to fix")).toBeVisible();
   await expect(page.getByText(plain(missed.prompt))).toBeVisible();
   await expectAccessible(page);
+  await page.goto("/review?unit=sample-course.u2");
+  await expect(page.getByText("No mistakes left here.")).toBeVisible();
+  await page.getByRole("link", { name: "Show all mistakes" }).click();
+  await expect(page.getByText("1 question to fix")).toBeVisible();
   await page.getByLabel("Show mistakes from").selectOption("unit:sample-course.u1");
   await expect(page).toHaveURL(/unit=sample-course\.u1/);
   await page.getByRole("link", { name: "Fix 1" }).click();
@@ -308,7 +463,7 @@ test("mistakes leave the list only after a later quiz gets them right", async ({
   const fix = await rowOf(new URL(page.url()).searchParams.get("session")!);
   expect(fix.item_ids).toEqual([missed.id]);
   await answerByKey(page, fix, true);
-  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
   await expect(page.getByText("All of them are off your review list.")).toBeVisible();
   await page.getByRole("link", { name: "Back to review" }).click();
   await expect(page.getByText("No mistakes yet.")).toBeVisible();
@@ -364,11 +519,16 @@ test("a card rated in one browser is scheduled in another", async ({ page, brows
   await there.goto(`${U1}/flashcards`);
   await expect(there.getByText(`0 due and ${total - 1} new.`)).toBeVisible();
 
-  // Once it's due, it shows up on Review.
+  // Once it's due, it shows up on Review, as long as the course is still on the student's list.
   await admin
     .from("card_state")
     .update({ due: new Date(Date.now() - 60_000).toISOString() })
     .eq("user_id", student.id);
+  await there.goto("/review");
+  await expect(there.getByText("None right now.")).toBeVisible();
+  await there.goto("/review?start=cards");
+  await expect(there.getByText("No flashcards are due right now.")).toBeVisible();
+  await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });
   await there.goto("/review");
   await there.getByRole("link", { name: "Study" }).click();
   await there.getByRole("button", { name: "Start" }).click();
@@ -399,4 +559,84 @@ test("flashcard filters narrow the deck", async ({ page, student }) => {
   const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
   expect(width[0]).toBeLessThanOrEqual(width[1]!);
   expect(student.id).toBeTruthy();
+});
+
+/** Rates every card left in the sitting, and stops early if the screen changes. */
+async function rateAll(page: Page, most: number) {
+  let rated = 0;
+  while (rated < most && (await page.getByRole("button", { name: "Show the other side" }).isVisible())) {
+    await page.keyboard.press("Space");
+    await page.keyboard.press("3");
+    rated++;
+  }
+  return rated;
+}
+
+test("a removed card is skipped, a lost request is retried, and nothing loops", async ({ page, student }) => {
+  await page.goto(`${U1}/flashcards`);
+  await page.getByRole("button", { name: "Start" }).click();
+  const total = Number((await page.getByText(/^1 of \d+$/).textContent())!.split(" ")[2]);
+  expect(total).toBeGreaterThan(3);
+  const order: string[] = [];
+  let dropped = 0;
+  await page.route("**/flashcards*", async (route) => {
+    const body = route.request().postData();
+    if (!route.request().headers()["next-action"] || !body) return route.continue();
+    const [input] = JSON.parse(body) as [{ card: string }];
+    if (!order.includes(input.card)) order.push(input.card);
+    const place = order.indexOf(input.card);
+    // The first card was removed from the site during the sitting.
+    if (place === 0)
+      return route.continue({ postData: JSON.stringify([{ ...input, card: "sample-course.u1.gone" }]) });
+    // The second one's request is lost once. The third one always fails on the server.
+    if (place === 1 && !dropped++) return route.abort();
+    if (place === 2) return route.fulfill({ status: 500, body: "" });
+    return route.continue();
+  });
+  expect(await rateAll(page, total * 2)).toBe(total);
+  await expect(page.getByText("1 card didn't save, so you'll see it again next time.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: `${total - 2} cards scheduled for later` })).toBeVisible();
+  expect(dropped).toBeGreaterThan(1);
+  const { data } = await admin.from("card_state").select("card_id, reps").eq("user_id", student.id);
+  expect(data!.map((c) => c.card_id).sort()).toEqual(order.filter((_, i) => i !== 0 && i !== 2).sort());
+  expect(data!.every((c) => c.reps === 1)).toBe(true);
+});
+
+test("signing out in another tab stops the cards and the quiz, and offers sign-in", async ({
+  page,
+  context,
+  student,
+}) => {
+  await page.goto(`${U1}/flashcards`);
+  await page.getByRole("button", { name: "Start" }).click();
+  const saved = page.waitForResponse(isAction);
+  await rateAll(page, 1);
+  await saved;
+  const cookies = await context.cookies();
+  await context.clearCookies();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("3");
+  await expect(page.getByRole("heading", { name: "You're signed out" })).toBeVisible();
+  await expect(page.getByText(/1 card saved/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+    "href",
+    `/sign-in?next=${encodeURIComponent(`${U1}/flashcards`)}`,
+  );
+  const { data } = await admin.from("card_state").select("reps").eq("user_id", student.id);
+  expect(data).toEqual([{ reps: 1 }]);
+
+  // The same thing in a quiz keeps the written answer for when they're back.
+  await context.addCookies(cookies);
+  const address = `/c/sample-course/challenge?session=${await addQuiz(student, FRQ)}`;
+  await page.goto(address);
+  await page.getByRole("textbox").fill("Lanterns went dark.");
+  await context.clearCookies();
+  await page.getByRole("button", { name: "See the scoring guide" }).click();
+  await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+    "href",
+    `/sign-in?next=${encodeURIComponent(address)}`,
+  );
+  await context.addCookies(cookies);
+  await page.goto(address);
+  await expect(page.getByRole("textbox")).toHaveValue("Lanterns went dark.");
 });

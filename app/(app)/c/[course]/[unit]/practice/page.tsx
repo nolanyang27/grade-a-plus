@@ -68,7 +68,7 @@ export default async function Practice({ params, searchParams }: Props) {
         title={`Unit ${unit.number} test`}
         questions={testSize}
         minutes={minutesFor("unit_test", testSize)}
-        effect="This is how a topic reaches Mastered. Topics you get fully right move up a level. A miss moves that topic down one."
+        effect="Topics you get fully right move up one level at a time, and a Proficient topic becomes Mastered. A miss moves that topic down one."
         input={{ kind: "unit_test", unit: unit.id }}
         back={back}
       />

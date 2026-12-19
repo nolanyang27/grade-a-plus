@@ -2,28 +2,9 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { RichText } from "@/components/learn/prose";
 import { MasteryIcon } from "@/components/ui/mastery";
-import { LEVEL_LABEL, rank } from "@/lib/learning/mastery";
+import { levelChange, summary } from "@/lib/practice/summary";
 import type { QuizView, Results } from "@/lib/practice/types";
 import { Answered } from "./question";
-
-/** "You missed one on The River Compact, so it's in your review list." */
-function summary(view: QuizView, results: Results): string {
-  const { correct, total } = results;
-  const written = view.items.filter((q) => q.kind === "frq").length;
-  if (!total) return "You scored this one yourself, so there's no grade.";
-  const missed = view.items.filter(
-    (q) => q.kind !== "frq" && view.answers[q.id] && !view.answers[q.id]!.correct,
-  );
-  const note = written ? " Written answers aren't counted in the score." : "";
-  if (view.kind === "mistakes")
-    return correct === total
-      ? "All of them are off your review list."
-      : `${correct ? `${correct === 1 ? "One is" : `${correct} are`} off your review list. ` : ""}${total - correct === 1 ? "One stays" : `${total - correct} stay`} on it for next time.`;
-  if (!missed.length) return `Nothing missed.${note}`;
-  const topics = [...new Set(missed.map((q) => view.answers[q.id]!.topic.label.replace(/^\S+ /, "")))];
-  const on = topics.length === 1 ? ` on ${topics[0]}` : "";
-  return `You missed ${missed.length === 1 ? "one" : missed.length}${on}, so ${missed.length === 1 ? "it's" : "they're"} in your review list.${note}`;
-}
 
 export function ResultsScreen({
   view,
@@ -47,7 +28,9 @@ export function ResultsScreen({
     <>
       <h1 className="text-muted">{view.title}</h1>
       <h2 ref={heading} tabIndex={-1} className="text-40 mt-2 scroll-mt-24 outline-none">
-        {results.total ? (
+        {view.closed ? (
+          "Quiz closed"
+        ) : results.total ? (
           <>
             <span className="num">{results.correct}</span> of <span className="num">{results.total}</span>
           </>
@@ -56,6 +39,13 @@ export function ResultsScreen({
         )}
       </h2>
       <p className="text-17 mt-2">{summary(view, results)}</p>
+      {view.closed && results.total > 0 && (
+        <p className="text-muted mt-1">
+          <span className="num text-text">{results.correct}</span> of{" "}
+          <span className="num text-text">{results.total}</span> graded{" "}
+          {results.total === 1 ? "answer was" : "answers were"} right.
+        </p>
+      )}
       {results.xp > 0 && (
         <p className="text-muted mt-1">
           <span className="num text-text">+{results.xp}</span> XP
@@ -66,19 +56,18 @@ export function ResultsScreen({
         <section className="mt-8">
           <h3 className="text-17">Topics</h3>
           <ul className="mt-2 divide-y border-y">
-            {results.levels.map(({ topic, from, to }) => (
-              <li key={topic} className="flex flex-wrap items-center gap-x-3 py-3">
-                <span className={`flex ${fresh && from !== to ? "rise" : ""}`}>
-                  <MasteryIcon level={to} />
-                </span>
-                <span className="min-w-0 flex-1">{topic}</span>
-                <span className={rank(to) > rank(from) ? "font-semibold" : "text-muted"}>
-                  {from === to
-                    ? `Still ${LEVEL_LABEL[to]}`
-                    : `${rank(to) > rank(from) ? "Up" : "Down"} to ${LEVEL_LABEL[to]}`}
-                </span>
-              </li>
-            ))}
+            {results.levels.map(({ topic, from, to }) => {
+              const { text, up } = levelChange(from, to);
+              return (
+                <li key={topic} className="flex flex-wrap items-center gap-x-3 py-3">
+                  <span className={`flex ${fresh && from !== to ? "rise" : ""}`}>
+                    <MasteryIcon level={to} />
+                  </span>
+                  <span className="min-w-0 flex-1">{topic}</span>
+                  <span className={up ? "font-semibold" : "text-muted"}>{text}</span>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
@@ -105,7 +94,7 @@ export function ResultsScreen({
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href={again} className="btn btn-primary">
-          Practice again
+          {view.closed ? "Start a new quiz" : "Practice again"}
         </Link>
         <Link href={back.href} className="btn">
           {back.label}

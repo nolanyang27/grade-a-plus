@@ -96,9 +96,17 @@ function GradedChoices({ q, f }: { q: PublicQuestion; f: Extract<Feedback, { kin
               </Explain>
             </div>
             {right && (
-              <Check size={20} strokeWidth={1.5} className="text-accent" aria-label="Correct answer" />
+              <Check
+                size={20}
+                strokeWidth={1.5}
+                className="text-accent"
+                role="img"
+                aria-label="Correct answer"
+              />
             )}
-            {wrong && <X size={20} strokeWidth={1.5} className="text-danger" aria-label="Your answer" />}
+            {wrong && (
+              <X size={20} strokeWidth={1.5} className="text-danger" role="img" aria-label="Your answer" />
+            )}
           </li>
         );
       })}
@@ -121,9 +129,9 @@ export function Answered({ q, f }: { q: PublicQuestion; f: Feedback }) {
               <dd className="num">{f.given}</dd>
             </div>
             {f.correct ? (
-              <Check size={20} strokeWidth={1.5} className="text-accent" aria-label="Correct" />
+              <Check size={20} strokeWidth={1.5} className="text-accent" role="img" aria-label="Correct" />
             ) : (
-              <X size={20} strokeWidth={1.5} className="text-danger" aria-label="Wrong" />
+              <X size={20} strokeWidth={1.5} className="text-danger" role="img" aria-label="Wrong" />
             )}
           </div>
           <div className="px-4 pt-2">
@@ -148,10 +156,17 @@ export function Answered({ q, f }: { q: PublicQuestion; f: Feedback }) {
                     size={20}
                     strokeWidth={1.5}
                     className="text-accent shrink-0"
+                    role="img"
                     aria-label="Point earned"
                   />
                 ) : (
-                  <X size={20} strokeWidth={1.5} className="text-muted shrink-0" aria-label="Point missed" />
+                  <X
+                    size={20}
+                    strokeWidth={1.5}
+                    className="text-muted shrink-0"
+                    role="img"
+                    aria-label="Point missed"
+                  />
                 )}
                 {point}
               </li>

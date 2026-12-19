@@ -40,18 +40,18 @@ export async function QuizPage({
         We couldn&apos;t find that quiz.
       </Message>
     );
-  const { ref, closed, ...view } = quiz;
+  const { ref, ...view } = quiz;
   const { again, back } = links(view.kind, ref, place === "review");
-  if (closed)
-    return (
-      <Message href={again} action="Start a new quiz">
-        This quiz closed because it was open for more than a day. Your answers were saved.
-      </Message>
-    );
   if (!view.items.length)
     return (
-      <Message href={back.href} action={back.label}>
-        We&apos;ve updated the questions in this quiz, so it can&apos;t be finished. Start a new one.
+      <Message href={again} action="Start a new quiz">
+        We&apos;ve updated the questions in this quiz, so it can&apos;t be finished. Start a new quiz instead.
+      </Message>
+    );
+  if (view.closed && !Object.keys(view.answers).length)
+    return (
+      <Message href={again} action="Start a new quiz">
+        This quiz closed after a day, before you answered anything.
       </Message>
     );
   return (

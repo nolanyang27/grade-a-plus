@@ -11,6 +11,7 @@ import type { Rich } from "@/lib/content/types";
 import { plural } from "@/lib/format";
 import type { StudyCard } from "@/lib/practice/deck";
 import { isControl, isTyping, send } from "./send";
+import { SignInLink } from "./sign-in-link";
 
 const GRADES = ["Again", "Hard", "Good", "Easy"];
 
@@ -128,21 +129,24 @@ function Session({
   back: Props["back"];
   countTime: boolean;
 }) {
-  const [queue, setQueue] = useState(cards);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [saving, setSaving] = useState(0);
+  const [saved, setSaved] = useState(0);
+  const [unsaved, setUnsaved] = useState(0);
+  const [signedOut, setSignedOut] = useState(false);
   const toast = useToast();
   const face = useRef<HTMLButtonElement>(null);
   const done = useRef<HTMLHeadingElement>(null);
-  const card = queue[index];
+  const card = signedOut ? undefined : cards[index];
 
   useEffect(() => {
     if (card) face.current?.focus({ preventScroll: true });
     else done.current?.focus();
   }, [card]);
 
-  // Moves on right away and saves behind the scenes. A card that fails to save goes to the back of the pile.
+  // Moves on right away and saves behind the scenes. `send` retries a lost connection. A card that still doesn't save
+  // keeps its old due date, so it comes up again next time instead of looping here.
   const rate = (grade: number) => {
     if (!card || !flipped) return;
     setFlipped(false);
@@ -150,9 +154,10 @@ function Session({
     setSaving((n) => n + 1);
     void send(() => rateFlashcard({ card: card.id, grade, reps: card.reps })).then((result) => {
       setSaving((n) => n - 1);
-      if (!("error" in result)) return;
+      if (!("error" in result)) return setSaved((n) => n + 1);
+      if ("signedOut" in result) return setSignedOut(true);
       toast(result.error);
-      setQueue((q) => [...q, card]);
+      if (!("gone" in result)) setUnsaved((n) => n + 1);
     });
   };
 
@@ -169,14 +174,30 @@ function Session({
     return () => removeEventListener("keydown", listen);
   }, []);
 
+  if (signedOut)
+    return (
+      <div className="mx-auto max-w-lg py-8 text-center">
+        <h1 ref={done} tabIndex={-1} className="text-28 outline-none">
+          You&apos;re signed out
+        </h1>
+        <p role="status" className="text-muted mt-2 mb-6">
+          {saved ? `${plural(saved, "card")} saved. ` : ""}Sign in to study the rest.
+        </p>
+        <SignInLink />
+      </div>
+    );
   if (!card)
     return (
       <div className="mx-auto max-w-lg py-8 text-center">
         <h1 ref={done} tabIndex={-1} className="text-28 outline-none">
-          {plural(queue.length, "card")} scheduled for later
+          {plural(saved + saving, "card")} scheduled for later
         </h1>
         <p role="status" className="text-muted mt-2">
-          {saving ? "Saving" : "We'll show you each one again right before you'd forget it."}
+          {saving
+            ? "Saving"
+            : unsaved
+              ? `${plural(unsaved, "card")} didn't save, so you'll see ${unsaved === 1 ? "it" : "them"} again next time.`
+              : "We'll show you each one again right before you'd forget it."}
         </p>
         <Link href={back.href} className="btn btn-primary mt-6">
           {back.label}
@@ -194,11 +215,11 @@ function Session({
         <h1 className="text-15 text-muted font-normal">{title}</h1>
         <p className="text-muted">
           <span className="num text-text">{index + 1}</span> of{" "}
-          <span className="num text-text">{queue.length}</span>
+          <span className="num text-text">{cards.length}</span>
         </p>
       </div>
       <div className="mt-2">
-        <Progress value={(index / queue.length) * 100} label="Cards done" />
+        <Progress value={(index / cards.length) * 100} label="Cards done" />
       </div>
       {/* Keyed by card, so the next one starts face up instead of turning back and showing its answer. */}
       <button

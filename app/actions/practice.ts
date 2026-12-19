@@ -31,12 +31,13 @@ import type { Feedback, Guide, LevelChange, QuizKind, Results } from "@/lib/prac
 import { courseState, unitState } from "@/lib/state";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 
-/** `over` means this quiz can't go on, so the screen offers a new one. */
-type Problem = Failure & { over?: true };
-const MISSING: Problem = { error: "We couldn't find that quiz. Start a new one.", over: true };
+/** `over` means this quiz can't go on, so the screen offers a new one. `closed` means it ran out of time. */
+type Problem = Failure & { over?: true; closed?: true };
+const MISSING: Problem = { error: "We couldn't find that quiz.", over: true };
 const EXPIRED: Problem = {
-  error: "This quiz closed because it was open for more than a day. Your answers were saved.",
+  error: "This quiz closed after a day. The answers you handed in before that were saved.",
   over: true,
+  closed: true,
 };
 const FINISHED: Problem = {
   error: "This quiz is already finished. Refresh to see your results.",
@@ -217,7 +218,8 @@ export async function answerQuestion(
     if (Date.parse(row.expires_at) < Date.now()) return EXPIRED;
     const text = "text" in answer ? normalize(answer.text) : "";
     if (!text) return { error: "Write your answer first." };
-    return { guide: guide(q, await saveDraft(user, row, q.id, text)) };
+    const saved = await saveDraft(user, row, q.id, text);
+    return saved ? { guide: guide(q, saved) } : FINISHED;
   }
   const graded = grade(q, orderOf(row, q), answer);
   if (!graded) return { error: q.kind === "numeric" ? "Enter a number, like 3.5." : BAD_INPUT };

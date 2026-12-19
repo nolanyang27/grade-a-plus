@@ -1,17 +1,42 @@
-import { NOT_SAVED } from "@/lib/messages";
+import { NOT_SAVED, SIGNED_OUT } from "@/lib/messages";
+
+export type Problem = { error: string; signedOut?: true };
+const signedOut: Problem = {
+  error: "You're signed out. Sign in to pick up where you left off.",
+  signedOut: true,
+};
+const RETRY_AFTER = [1000, 3000];
+
+/** A signed-out request is redirected before it reaches the action, so a failed call can't say so itself. */
+const sessionEnded = () =>
+  fetch("/api/heartbeat", { method: "POST", body: "{}" }).then(
+    (r) => r.status === 401,
+    () => false,
+  );
 
 /**
- * Calls the server. With no connection, waits and tries again once it's back. Safe because the server saves each
- * answer and each card rating only once.
+ * Calls the server. With no connection, waits and tries again once it's back, and gives a shaky one two more tries.
+ * Safe because the server saves each answer and each card rating only once.
  */
-export async function send<T>(call: () => Promise<T>, onWait?: () => void): Promise<T | { error: string }> {
-  for (;;) {
+export async function send<T extends object>(
+  call: () => Promise<T>,
+  onWait?: () => void,
+): Promise<T | Problem> {
+  for (let tries = 0; ;) {
     try {
-      return await call();
-    } catch {
-      if (navigator.onLine) return { error: NOT_SAVED };
-      onWait?.();
-      await new Promise((back) => addEventListener("online", back, { once: true }));
+      const result = await call();
+      return "error" in result && result.error === SIGNED_OUT ? signedOut : result;
+    } catch (problem) {
+      if (!navigator.onLine) {
+        onWait?.();
+        await new Promise((back) => addEventListener("online", back, { once: true }));
+        continue;
+      }
+      if (await sessionEnded()) return signedOut;
+      // The browser throws a TypeError when a request never got through. Anything else came from the server.
+      const wait = problem instanceof TypeError ? RETRY_AFTER[tries++] : undefined;
+      if (wait === undefined) return { error: NOT_SAVED };
+      await new Promise((done) => setTimeout(done, wait));
     }
   }
 }
@@ -25,7 +50,7 @@ export function isTyping(e: KeyboardEvent): boolean {
     e.metaKey ||
     e.altKey ||
     !!document.querySelector("dialog[open]") ||
-    !!el?.matches("textarea, select, input:not([type=radio], [type=checkbox])")
+    !!el?.matches("textarea, select, input:not([type=radio])")
   );
 }
 export const isControl = (e: KeyboardEvent) =>

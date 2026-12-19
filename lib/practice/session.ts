@@ -22,8 +22,8 @@ type Row = {
   started_at: string;
   expires_at: string;
   finished_at: string | null;
-  /** Written answers waiting to be scored, then the final levels once the quiz is finished. */
-  result: { drafts?: Record<string, string>; levels?: LevelChange[]; bonus?: number } | null;
+  /** Written answers waiting to be scored and how many, then the final levels once the quiz is finished. */
+  result: { drafts?: Record<string, string>; count?: number; levels?: LevelChange[]; bonus?: number } | null;
 };
 type Found = NonNullable<Awaited<ReturnType<typeof findQuestion>>>;
 type Saved = Attempt & { question_id: string };
@@ -132,10 +132,7 @@ async function titleOf(row: Row, admin: boolean): Promise<string> {
 }
 
 /** A quiz as this student should see it right now. Answers come along only for questions they've answered. */
-export async function loadQuiz(
-  user: User,
-  id: string,
-): Promise<(QuizView & { ref: string; closed: boolean }) | null> {
+export async function loadQuiz(user: User, id: string): Promise<(QuizView & { ref: string }) | null> {
   const [row, saved] = await Promise.all([findSession(user, id), attemptsIn(id)]);
   if (!row) return null;
   const found = await questions(user, row.item_ids);
@@ -147,6 +144,7 @@ export async function loadQuiz(
     answers: {},
     guides: {},
     elapsed: Math.round((Date.now() - Date.parse(row.started_at)) / 1000),
+    closed: false,
     results: row.finished_at ? resultsOf(found, saved, row.result ?? {}) : null,
   };
   for (const f of found) {
@@ -157,11 +155,11 @@ export async function loadQuiz(
     else if (draft && f.question.kind === "frq") view.guides[f.question.id] = guide(f.question, draft);
   }
   const unanswered = view.items.some((q) => !view.answers[q.id]);
-  return {
-    ...view,
-    ref: row.ref,
-    closed: !row.finished_at && unanswered && Date.parse(row.expires_at) < Date.now(),
-  };
+  if (!row.finished_at && unanswered && Date.parse(row.expires_at) < Date.now()) {
+    view.closed = true;
+    view.results = resultsOf(found, saved, {});
+  }
+  return { ...view, ref: row.ref };
 }
 
 /** What finishing needs. `left` is how many questions still need an answer. */
@@ -185,18 +183,32 @@ export async function readyToFinish(user: User, row: Row) {
   };
 }
 
-/** Keeps a written answer before it's scored, so a refresh doesn't lose it. The first version stands. */
-export async function saveDraft(user: User, row: Row, question: string, text: string): Promise<string> {
-  const existing = row.result?.drafts?.[question];
-  if (existing) return existing;
-  const { error } = await adminClient()
-    .from("activity_sessions")
-    .update({ result: { drafts: { ...row.result?.drafts, [question]: text } } })
-    .eq("id", row.id)
-    .eq("user_id", user.id)
-    .is("finished_at", null);
-  if (error) fail("draft", error);
-  return text;
+/**
+ * Keeps a written answer before it's scored, so a refresh doesn't lose it. The first version stands. Writes only if
+ * no other answer was saved since the row was read, and reads it again if one was. Null once the quiz is finished.
+ */
+export async function saveDraft(
+  user: User,
+  row: Row,
+  question: string,
+  text: string,
+): Promise<string | null> {
+  for (let now: Row | null = row; now && !now.finished_at; now = await findSession(user, row.id)) {
+    const { drafts = {}, count = 0 } = now.result ?? {};
+    if (drafts[question]) return drafts[question];
+    const update = adminClient()
+      .from("activity_sessions")
+      .update({ result: { drafts: { ...drafts, [question]: text }, count: count + 1 } })
+      .eq("id", row.id)
+      .eq("user_id", user.id)
+      .is("finished_at", null);
+    const { data, error } = await (
+      now.result ? update.eq("result->>count", String(count)) : update.is("result", null)
+    ).select("id");
+    if (error) fail("draft", error);
+    if (data!.length) return text;
+  }
+  return null;
 }
 
 export type { Row as SessionRow, Response };

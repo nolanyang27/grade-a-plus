@@ -53,6 +53,8 @@ export type QuizView = {
   answers: Record<string, Feedback>;
   guides: Record<string, Guide>;
   elapsed: number;
+  /** It ran out of time with questions left. Results cover what was answered, and no levels change. */
+  closed: boolean;
   results: Results | null;
 };
 export type StartInput =

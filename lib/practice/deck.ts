@@ -44,14 +44,15 @@ export async function unitDeck(unit: Unit) {
   return { cards: await Promise.all(cards), nextDue: deck.nextDue };
 }
 
-/** Due cards from every course, most overdue first, then grouped by unit so each sitting stays on one subject. */
-export async function dueDeck(user: User): Promise<StudyCard[]> {
+/** Due cards from the student's own courses, most overdue first, then grouped by unit so each sitting stays on one subject. */
+export async function dueDeck(user: User, courses: string[]): Promise<StudyCard[]> {
   const now = new Date();
   const { data, error } = await (
     await userClient()
   )
     .from("card_state")
     .select(`card_id, ${CARD_COLUMNS}`)
+    .in("course_id", courses)
     .lte("due", now.toISOString())
     .order("due")
     .returns<Saved[]>();

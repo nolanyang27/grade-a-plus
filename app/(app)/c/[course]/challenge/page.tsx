@@ -31,7 +31,7 @@ export default async function Challenge({ params, searchParams }: Props) {
           title={`${course.shortTitle} course challenge`}
           questions={size}
           minutes={minutesFor("course_challenge", size)}
-          effect="Questions from every unit. Topics you get fully right move up a level, all the way to Mastered. A miss moves that topic down one."
+          effect="Questions from every unit. Topics you get fully right move up one level at a time, and a Proficient topic becomes Mastered. A miss moves that topic down one."
           input={{ kind: "course_challenge", course: course.id }}
           back={{ href: `/c/${course.id}`, label: "Back" }}
         />
