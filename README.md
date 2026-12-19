@@ -221,7 +221,7 @@ seconds. Nobody has timed the dashboard steps yet, and they'll take most of the 
 - Anything that happened after the backup was made: new accounts, answers, XP, comments, reports, and mutes.
 - Deletions made after the backup. Those accounts and comments return, so step 8 matters.
 - Sign-in settings and the site's Supabase keys. Steps 5 and 6 set them again.
-- Everyone's sign-in. Students have to sign in again, and their progress is there when they do.
+- Everyone's sign-in. Students have to sign in again with the same password, and their progress is there when they do.
 - The history of past nightly clean-ups. The jobs themselves do come back.
 
 **Steps**
@@ -267,18 +267,15 @@ seconds. Nobody has timed the dashboard steps yet, and they'll take most of the 
       pnpm exec supabase link --project-ref $new
       cat supabase/.temp/project-ref    # shows which project is connected. It should be the new one.
       ```
-   3. Run `./scripts/push-auth-config.sh --diff` to see the changes, then `./scripts/push-auth-config.sh` to make them. Use
-      the Mac that has the Microsoft keys. **If either one prints "No Microsoft keys in the Keychain yet," Microsoft sign-in
-      is off and students can't sign in.** Run `./scripts/save-microsoft-oauth.sh`, then run both again.
-   4. Add the new project's callback address to the same Microsoft app (`FOUNDER_TODO.md` shows the format). Don't make a new
-      Microsoft app, because returning students might not match their old accounts.
-   5. In the new project's dashboard, open Authentication and check that the Azure (Microsoft) provider is on.
+   3. Run `./scripts/push-auth-config.sh --diff` to see the changes, then `./scripts/push-auth-config.sh --yes` to make them.
+   4. In the new project's dashboard, open Authentication and check that email sign-in is on and that new users can't sign up
+      on their own. Only the site creates accounts, after its own checks.
 
    If you give up on the new project, undo both: run `git restore supabase/config.jsonc`, then `supabase link` with the old
    id, and check with the same `cat` command. Other computers and worktrees each have their own connection, so run `link`
    there too before using `push-auth-config.sh`.
 6. In Vercel, change `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`, then redeploy.
-7. Check the site itself. Sign out, then sign in with your school Microsoft account. If that fails, go back to step 5. Then
+7. Check the site itself. Sign out, then sign in with your usual email and password. If that fails, go back to step 5. Then
    look for your old progress, answer one question, and open a discussion. Merge the `config.jsonc` change, and make a fresh
    backup before you delete the old project.
 8. Delete the accounts of anyone who deleted theirs after the backup was made. If the old project still opens, run this in
