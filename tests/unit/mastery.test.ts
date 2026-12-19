@@ -40,22 +40,29 @@ describe("topic quiz", () => {
     expect(table((l) => afterTopicQuiz(l, 0, 0))).toEqual([...LEVELS]));
 });
 describe("unit test and course challenge", () => {
-  it("every question right", () =>
-    expect(table((l) => afterUnitTest(l, true))).toEqual([
-      "familiar",
-      "familiar",
-      "proficient",
-      "mastered",
-      "mastered",
-    ]));
-  it("any question wrong", () =>
-    expect(table((l) => afterUnitTest(l, false))).toEqual([
-      "attempted",
-      "attempted",
-      "attempted",
-      "familiar",
-      "proficient",
-    ]));
+  const UP = ["familiar", "familiar", "proficient", "mastered", "mastered"];
+  const DOWN = ["attempted", "attempted", "attempted", "familiar", "proficient"];
+  it.each([
+    [1, 1],
+    [3, 3],
+    [4, 4],
+    [3, 4],
+    [4, 5],
+    [11, 12],
+  ])("%i of %i moves every level up, and Mastered stays", (correct, total) =>
+    expect(table((l) => afterUnitTest(l, correct, total))).toEqual(UP),
+  );
+  it.each([
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [2, 4],
+    [0, 4],
+    [10, 12],
+  ])("%i of %i moves every level down, never below Attempted", (correct, total) =>
+    expect(table((l) => afterUnitTest(l, correct, total))).toEqual(DOWN),
+  );
+  it("no questions changes nothing", () => expect(table((l) => afterUnitTest(l, 0, 0))).toEqual([...LEVELS]));
 });
 describe("self-scored", () => {
   it("70% or more", () =>

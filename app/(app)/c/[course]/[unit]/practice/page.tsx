@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { plural } from "@/lib/format";
 import { sortDeck } from "@/lib/learning/cards";
+import { TEST_EFFECT } from "@/lib/learning/mastery";
 import { FIX, pickTopicQuiz, pickUnitTest } from "@/lib/practice/choose";
 import { minutesFor } from "@/lib/practice/outcome";
 import { param } from "@/lib/practice/params";
@@ -69,7 +70,7 @@ export default async function Practice({ params, searchParams }: Props) {
         title={`Unit ${unit.number} test`}
         questions={testSize}
         minutes={minutesFor("unit_test", testSize)}
-        effect="Topics you get fully right move up one level at a time, and a Proficient topic becomes Mastered. A miss moves that topic down one."
+        effect={TEST_EFFECT}
         input={{ kind: "unit_test", unit: unit.id }}
         back={back}
       />

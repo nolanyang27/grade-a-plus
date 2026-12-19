@@ -393,7 +393,8 @@ Aim for the hardest questions a fair test at that level would ask. Students come
 - `1` is one fact from memory. `2` uses a fact in a new place. `3` takes two or more steps, or weighs two answers that both
   sound right. **At most a quarter of a unit can be `1`.**
 - A student's first unit test has 30 questions, hardest first, and later ones have 25. Write at least 30 per unit at difficulty
-  2 or 3, plus more so the second test has something new.
+  2 or 3, plus more so the second test has something new. The sample course is smaller, because it's only there to show the format
+  and test the site. Copy how its questions are written, not how many there are.
 
 ### Writing wrong choices that tempt
 A student who half knows it should have to stop and think. Start from what that student would believe:

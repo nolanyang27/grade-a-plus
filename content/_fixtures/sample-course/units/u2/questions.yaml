@@ -194,7 +194,7 @@
   choices:
     - { id: A, text: "Into the dissolving, from the water", explanation: "The process is endothermic, so it takes heat from around it." }
     - { id: B, text: "Out to the air, from the veldrite", explanation: "Heat given off would make the beaker feel warm." }
-    - { id: C, text: "Into your hand, from the beaker", explanation: "Your hand feels cold because it is losing heat." }
+    - { id: C, text: "Into your hand, from the beaker", explanation: "Heat leaves your hand and goes into the beaker, which is why your hand feels cold." }
     - { id: D, text: "Nowhere, since no heat is moving", explanation: "The change in temperature shows that heat moved." }
   answer: A
   terms: [endothermic]

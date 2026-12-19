@@ -57,8 +57,9 @@ One line each: date, decision, why.
   the hardest questions in the unit: every difficulty 3, then 2, and 1 only to fill up or to cover a topic that has nothing else.
   Later ones start with questions they missed and questions they haven't seen, taking turns so neither crowds out the other, then hard
   ones they know, then easy ones. Weaker topics get more in both. A test that closes partway doesn't count as finished.
-- 2026-12-19: The mastery rules stay as written, so a topic still needs every one of its questions right. With twice as many questions
-  that's harder to do. The founder decides whether to loosen it.
+- 2026-12-19: In a unit test or course challenge, a topic with four or more questions can have one wrong and still move up. The spec
+  wants every question right, but longer tests ask more per topic, which made that much harder. Nolan chose this. Topics with three or
+  fewer still need all of them, two wrong still drops a level, and every miss still goes to the mistakes bank. Topic quizzes don't change.
 - 2026-12-19: A topic quiz picks new questions, then missed ones, then known ones, as before. Difficulty only orders questions inside
   new and missed. Known ones stay oldest first so they rotate, with easy ones last.
 - 2026-12-19: The course challenge picks inside each unit the way a later unit test does. It shared the old unit test's rules, and "missed

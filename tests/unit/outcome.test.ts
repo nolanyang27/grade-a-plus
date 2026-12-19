@@ -43,6 +43,26 @@ describe("levels after a quiz", () => {
       { topic: "b", from: "proficient", to: "familiar" },
       { topic: "c", from: "not_started", to: "familiar" },
     ]));
+  it.each(["unit_test", "course_challenge"] as const)(
+    "%s: one miss is fine on a topic with four or more",
+    (kind) =>
+      expect(
+        levelsAfter(
+          kind,
+          [...answers("three", 2, 1), ...answers("four", 3, 1), ...answers("two-wrong", 2, 2)],
+          { three: "mastered", four: "mastered", "two-wrong": "proficient" },
+        ),
+      ).toEqual([
+        { topic: "three", from: "mastered", to: "proficient" },
+        { topic: "four", from: "mastered", to: "mastered" },
+        { topic: "two-wrong", from: "proficient", to: "familiar" },
+      ]),
+  );
+  it("a question that was never answered doesn't count toward the four", () =>
+    // Dealt four, but one left the site, so only three can be scored.
+    expect(levelsAfter("unit_test", answers("t", 2, 1), { t: "proficient" })[0]!.to).toBe("familiar"));
+  it("a topic quiz still needs every question right to move up", () =>
+    expect(levelsAfter("topic_quiz", answers("t", 5, 1), { t: "familiar" })[0]!.to).toBe("familiar"));
   it("never sends Mastered from a topic quiz", () => {
     expect(levelsAfter("topic_quiz", answers("t", 6, 0), { t: "mastered" })).toEqual([]);
     expect(levelsAfter("topic_quiz", answers("t", 0, 6), { t: "mastered" })[0]!.to).toBe("proficient");

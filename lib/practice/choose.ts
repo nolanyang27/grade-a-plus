@@ -32,7 +32,8 @@ export function byPreference<T extends Item>(questions: T[], seen: Seen, random?
 /**
  * Splits `count` questions between groups: one each first (heaviest groups first if there isn't room),
  * then the rest in proportion to weight. Never gives a group more than it has. `tier` rates a group's next question
- * once it has `given`: a lower tier is used up in every group before a higher one is touched.
+ * once it has `given`. It doesn't affect the first one each group gets. After that, a lower tier is used up in every
+ * group before a higher one is touched.
  */
 export function allocate(
   groups: { size: number; weight: number; tier?: (given: number) => number }[],
@@ -100,8 +101,8 @@ function forTest<T extends Leveled>(questions: T[], seen: Seen, next: boolean, r
 
 /**
  * Every topic gets a question and weaker topics get more. Written answers can't prove mastery, so they're left out.
- * A first test takes the hardest questions in the unit. Once they've finished one, `next` is true: missed and new
- * questions come first, then hard ones they know, then easy ones.
+ * After that, a first test takes the hardest questions left in the unit. Once they've finished one, `next` is true:
+ * missed and new questions come first, then hard ones they know, then easy ones.
  */
 export function pickUnitTest<T extends Leveled>(
   questions: T[],

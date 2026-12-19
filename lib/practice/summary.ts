@@ -1,5 +1,11 @@
 import { LEVEL_LABEL, rank, type Level } from "@/lib/learning/mastery";
+import { plural } from "@/lib/format";
+import { minutesFor } from "./outcome";
 import type { QuizView, Results } from "./types";
+
+/** "30 questions across every unit. About 35 minutes." A course can open with one unit. */
+export const challengeText = (questions: number, units: number) =>
+  `${plural(questions, "question")}${units > 1 ? " across every unit" : ""}. About ${plural(minutesFor("course_challenge", questions), "minute")}.`;
 
 /** "You missed one on The River Compact, so it's in your review list." */
 export function summary(view: QuizView, results: Results): string {
