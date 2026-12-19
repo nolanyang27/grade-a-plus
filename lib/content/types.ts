@@ -6,6 +6,22 @@ import type { CourseFile, QuestionInput, Source, Status, TopicFile, UnitFile } f
 /** Text with math: plain strings mixed with ready-made MathML from the build. */
 export type Rich = string | (string | { math: string })[];
 
+/** A title, step, or line in a graphic: text and source numbers, nothing else. */
+export type Line = ({ t: "text"; v: string } | { t: "cite"; n: number })[];
+export type Chart = {
+  t: "chart";
+  kind: "bar" | "line";
+  title: Line;
+  unit?: string;
+  alt: string;
+  /** What the rows are, then the name of each column of numbers. */
+  columns: string[];
+  /** `text` is the number as it was written, with its commas and signs. */
+  rows: { label: string; values: { text: string; n: number }[] }[];
+  note?: Line;
+};
+export type Flow = { t: "flow"; title: Line; steps: Line[]; note?: Line };
+
 export type Node =
   | { t: "text"; v: string }
   | { t: "p" | "h2" | "h3" | "ul" | "ol" | "li" | "strong" | "em" | "table" | "tr" | "th" | "td" | "code"; c: Node[] }
@@ -14,6 +30,8 @@ export type Node =
   | { t: "check"; q: Rich; a: Rich }
   | { t: "term"; id: string; c: Node[] }
   | { t: "figure"; src: string; alt: string; caption?: string; credit: string; license: string; width: number; height: number }
+  | Chart
+  | Flow
   | { t: "math"; html: string }
   | { t: "cite"; n: number };
 
