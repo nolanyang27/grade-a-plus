@@ -16,9 +16,6 @@ Nothing here blocks the build.
 - [ ] Put the client secret's expiry date in your calendar. Sign-in stops working the day it expires.
 
 ## Before you tell people about the site
-- [ ] **Turn on the firewall rule.** It's drafted: 20 requests a minute per network address on sign-in. Vercel requires a person to
-      approve it. Look it over with `vercel firewall diff`, then run `vercel firewall publish`. Until then the database enforces
-      the same sign-in limit on its own.
 - [ ] Ask a parent or adviser to read `/privacy`, `/terms`, and `/community-guidelines`.
 - [ ] Replace the placeholder contact address on `/privacy`.
 - [ ] Turn on two-factor sign-in for GitHub, Vercel, Supabase, and Microsoft.

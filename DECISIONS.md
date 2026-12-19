@@ -33,4 +33,4 @@ One line each: date, decision, why.
 - 2026-12-19: Only the live address may receive a sign-in. Preview links can't sign in, because a wildcard could match someone else's Vercel site.
 - 2026-12-19: Merging to `main` doesn't deploy until launch (`vercel.json`). Remove that setting when the launch checklist passes.
 - 2026-12-19: All unit tabs share one loading layout.
-- 2026-12-19: Vercel's free plan allows one rate-limit rule, so it covers sign-in (drafted, waiting for Nolan to publish it; `/auth/`, 20 requests a minute per IP, which is 10 sign-ins). Every other limit is enforced per student in the database.
+- 2026-12-19: Vercel's free plan allows one rate-limit rule, so it covers sign-in (`/auth/`, 20 requests a minute per IP, which is 10 sign-ins). Every other limit is enforced per student in the database.
