@@ -2,12 +2,12 @@
 
 /**
  * Cleans text for saving. Removes what a reader can't see and tidies spaces, but keeps "mc²" and "H₂O", because
- * flattening those would change what they say.
+ * flattening those would change what they say. \p{Cs} is half of an emoji, which the database refuses to store.
  */
 export const normalize = (text: string) =>
   text
     .normalize("NFC")
-    .replace(/[\p{Cf}\p{Co}\p{Cn}\u034f\u115f\u1160\u2800\u3164\uffa0]/gu, "")
+    .replace(/[\p{Cf}\p{Co}\p{Cn}\p{Cs}\u034f\u115f\u1160\u2800\u3164\uffa0]/gu, "")
     .replace(/(\p{Mn}{2})\p{Mn}+/gu, "$1")
     .replace(/[^\S\n]+/g, " ")
     .replace(/\p{Cc}/gu, (c) => (c === "\n" ? c : ""))
