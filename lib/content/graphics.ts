@@ -56,10 +56,10 @@ function readParts(tag: string, children: Block[], is: (node: Block) => boolean,
 
 const NUMBER = /^(\$?)((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(%?)$/;
 
-/** "1870", "c. 1870", and "1870s" become a year, so a line chart can space them by time. */
-export const yearOf = (label: string) => {
-  const year = /^(?:c\. )?(\d{4})s?$/.exec(label)?.[1];
-  return year ? Number(year) : null;
+/** Where a row sits on a line chart: "1870", "c. 1870", "1870s", and "10" have a place. "Spring" doesn't. */
+export const placeOf = (label: string) => {
+  const number = /^(?:c\. )?(\d[\d,]*(?:\.\d+)?)s?$/.exec(label)?.[1];
+  return number ? Number(number.replaceAll(",", "")) : null;
 };
 
 export function readChart(a: Attributes, children: Block[], tools: Tools): Chart | null {
@@ -103,8 +103,8 @@ export function readChart(a: Attributes, children: Block[], tools: Tools): Chart
   });
   if (signs.size > 1) fail(`${tag} mixes kinds of numbers. Every number shares one scale, so use $ or % on all of them or none`);
   if (signs.size && rows.every((row) => row.values.every((v) => v.n === 0))) fail(`${tag} needs a number above zero`);
-  const years = rows.map((row) => yearOf(row.label));
-  if (kind === "line" && years.every((y) => y !== null) && years.some((y, i) => i > 0 && y! <= years[i - 1]!)) fail(`${tag} the years must go in order, with no repeats`);
+  const places = rows.map((row) => placeOf(row.label));
+  if (kind === "line" && places.every((p) => p !== null) && places.some((p, i) => i > 0 && p! <= places[i - 1]!)) fail(`${tag} the first column must go from low to high, with no repeats`);
 
   // Links can't go inside the picture, so sources from the table move up to the title.
   const inTitle = cites.filter((c, i) => ![...title, ...cites.slice(0, i)].some((x) => x.t === "cite" && c.t === "cite" && x.n === c.n));

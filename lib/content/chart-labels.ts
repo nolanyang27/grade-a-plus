@@ -1,6 +1,6 @@
 // Decides where the labels on a line chart go. Positions are percentages, so the server can draw a chart that fits any
 // screen. They're tested against a 320px phone, the narrowest case: a label that fits there fits everywhere.
-import { yearOf } from "./graphics";
+import { placeOf } from "./graphics";
 import type { Chart } from "./types";
 
 export const PLOT_HEIGHT = 180;
@@ -27,11 +27,11 @@ export function plotLine(rows: Chart["rows"]): Plot {
   const px = (p: Point): Point => ({ x: (p.x / 100) * width, y: (p.y / 100) * PLOT_HEIGHT });
   const max = Math.max(...rows.flatMap((row) => row.values.map((v) => v.n)));
 
-  // Years are spaced by time. Anything else is spaced evenly.
-  const years = rows.map((row) => yearOf(row.label));
-  const [first, last] = [years[0], years.at(-1)];
-  const timed = years.every((y) => y !== null) && last! > first!;
-  const xs = rows.map((_, i) => (timed ? ((years[i]! - first!) / (last! - first!)) * 100 : (i / (rows.length - 1)) * 100));
+  // Years and other numbers are spaced by how far apart they are. Words are spaced evenly.
+  const places = rows.map((row) => placeOf(row.label));
+  const [first, last] = [places[0], places.at(-1)];
+  const numbered = places.every((p) => p !== null) && last! > first!;
+  const xs = rows.map((_, i) => (numbered ? ((places[i]! - first!) / (last! - first!)) * 100 : (i / (rows.length - 1)) * 100));
   const lines: PlotPoint[][] = rows[0]!.values.map((_, s) => rows.map((row, i) => ({ x: xs[i]!, y: 100 - (row.values[s]!.n / max) * 100, text: row.values[s]!.text })));
 
   // The ends matter most, so they get the first pick of the space.
@@ -49,7 +49,8 @@ export function plotLine(rows: Chart["rows"]): Plot {
       return sum + steps.filter((p) => p.x > box.left && p.x < box.right && p.y > box.top && p.y < box.bottom).length;
     }, 0);
 
-  const taken: Box[] = [];
+  // The 0 sits to the left of the bottom line.
+  const taken: Box[] = [around(-14, PLOT_HEIGHT, 1)];
   for (const i of order) {
     const here = lines.map((line) => line[i]!).sort((a, b) => a.y - b.y);
     here.forEach((point, rank) => {

@@ -110,7 +110,7 @@ describe("charts", () => {
     [
       "years out of order",
       chart("| Y | A |\n|---|---|\n| 1900 | 2 |\n| 1860 | 3 |", 'type="line" title="x" alt="x"'),
-      "years must go in order",
+      "must go from low to high",
     ],
     [
       "a long label on a line chart",
@@ -153,7 +153,8 @@ describe("line charts", () => {
   const rows = (...all: [string, ...number[]][]) =>
     all.map(([label, ...ns]) => ({ label, values: ns.map((n) => ({ text: n.toLocaleString("en-US"), n })) }));
 
-  test("years are spaced by time, and other labels evenly", () => {
+  test("years and numbers are spaced by distance, and words evenly", () => {
+    expect(plotLine(rows(["0", 1], ["5", 2], ["20", 3])).ticks.map((t) => t.x)).toEqual([0, 25, 100]);
     expect(plotLine(rows(["1860", 1], ["1870", 2], ["1900", 3])).ticks.map((t) => t.x)).toEqual([0, 25, 100]);
     expect(plotLine(rows(["Spring", 1], ["Summer", 2], ["Fall", 3])).ticks.map((t) => t.x)).toEqual([
       0, 50, 100,

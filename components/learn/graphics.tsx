@@ -24,7 +24,7 @@ function Figure({
     <figure className="text-15 @container relative my-8 font-sans">
       <figcaption>
         <span className="block font-semibold">{draw(title)}</span>
-        {unit && <span className="text-13 text-muted block first-letter:uppercase">{unit}</span>}
+        {unit && <span className="text-13 text-muted block">{unit[0]!.toUpperCase() + unit.slice(1)}</span>}
       </figcaption>
       {children}
       {note && <p className="text-13 text-muted !mt-3 !mb-0">{draw(note)}</p>}
@@ -42,9 +42,9 @@ function Key({ names, kind }: { names: string[]; kind: Chart["kind"] }) {
     <div className="text-13 mt-3 flex flex-wrap gap-x-5 gap-y-1">
       {names.map((name, s) => (
         <span key={s} className="flex items-center gap-2">
-          <svg width="24" height="12" className="shrink-0">
+          <svg width={kind === "bar" ? 12 : 24} height="12" className="shrink-0">
             {kind === "bar" ? (
-              <rect x="6.5" y="0.5" width="11" height="11" className={BARS[s]} />
+              <rect x="0.5" y="0.5" width="11" height="11" className={BARS[s]} />
             ) : (
               <>
                 <line x1="0" x2="24" y1="6" y2="6" strokeWidth="2" className={LINES[s]} />
@@ -95,7 +95,7 @@ function Bars({ rows }: { rows: Chart["rows"] }) {
 
 function Lines({ plot }: { plot: ReturnType<typeof plotLine> }) {
   return (
-    <div className="num text-13 mt-8 mb-7" style={{ paddingInline: `calc(${plot.pad}ch + 4px)` }}>
+    <div className="num text-13 mt-8 pb-7" style={{ paddingInline: `calc(${plot.pad}ch + 4px)` }}>
       <svg width="100%" height={PLOT_HEIGHT} className="block overflow-visible">
         <line x1="0" x2="100%" y1="100%" y2="100%" className="stroke-control" />
         <text x="0" y="100%" dx="-10" dy="0.35em" textAnchor="end" className="fill-muted">
@@ -210,16 +210,26 @@ export function FlowFigure({ flow, draw }: { flow: Flow; draw: Draw }) {
   const across = flow.steps.length === 3 && longest <= 90;
   return (
     <Figure title={flow.title} note={flow.note} draw={draw}>
-      <ol role="list" className={`!mt-3 !mb-0 flex !list-none flex-col !p-0 ${across ? "@xl:flex-row" : ""}`}>
+      <ol
+        role="list"
+        className={`!mt-3 !mb-0 flex !list-none flex-col gap-8 !p-0 ${across ? "@xl:flex-row" : ""}`}
+      >
         {flow.steps.map((step, i) => (
-          <li key={i} className={`!m-0 flex flex-col ${across ? "@xl:min-w-0 @xl:flex-1 @xl:flex-row" : ""}`}>
+          <li
+            key={i}
+            className={`rounded-card border-control relative !m-0 border px-4 py-3 ${across ? "@xl:min-w-0 @xl:flex-1" : ""}`}
+          >
+            {/* In the middle of the gap before this step. */}
             {i > 0 && (
-              <span aria-hidden className={`text-muted self-center p-1 ${across ? "@xl:px-1.5" : ""}`}>
+              <span
+                aria-hidden
+                className={`text-muted absolute -top-[26px] left-1/2 -translate-x-1/2 ${across ? "@xl:top-1/2 @xl:-left-[26px] @xl:translate-x-0 @xl:-translate-y-1/2" : ""}`}
+              >
                 <ArrowDown size={18} strokeWidth={1.5} className={across ? "@xl:hidden" : ""} />
                 {across && <ArrowRight size={18} strokeWidth={1.5} className="hidden @xl:block" />}
               </span>
             )}
-            <span className="rounded-card border-control block flex-1 border px-4 py-3">{draw(step)}</span>
+            {draw(step)}
           </li>
         ))}
       </ol>

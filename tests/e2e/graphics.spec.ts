@@ -1,0 +1,69 @@
+// Charts and flows on Learn pages, in the sample course.
+import type { Page } from "@playwright/test";
+import { expect, expectAccessible, test } from "../support/e2e";
+
+const BARS = "/c/sample-course/u1/learn/1-2-river-compact";
+const FLOW = "/c/sample-course/u1/learn/1-3-lantern-strike";
+const LINES = "/c/sample-course/u2/learn/2-2-reaction-rates";
+
+const css = (page: Page, selector: string, property: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el, name) => getComputedStyle(el).getPropertyValue(name), property);
+
+for (const colorScheme of ["light", "dark"] as const)
+  test(`charts and flows are accessible and fit the screen in ${colorScheme}`, async ({ page, student }) => {
+    expect(student.id).toBeTruthy();
+    await page.emulateMedia({ colorScheme });
+    for (const path of [BARS, FLOW, LINES]) {
+      await page.goto(path);
+      await expect(page.locator(".reading figure")).toHaveCount(1);
+      await expectAccessible(page);
+      for (const width of [page.viewportSize()!.width, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        const extra = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(extra, `${path} at ${width}px`).toBe(0);
+      }
+      await page.setViewportSize({ width: test.info().project.name === "phone" ? 375 : 1280, height: 800 });
+    }
+  });
+
+test("a screen reader gets the description and the numbers", async ({ page, student }) => {
+  expect(student.id).toBeTruthy();
+  await page.goto(BARS);
+  const chart = page.getByRole("figure", { name: "Salt shipped on the Osk" });
+  await expect(chart.getByRole("img", { name: /from 900 barrels in 1725/ })).toBeVisible();
+  await expect(chart.getByRole("row", { name: "1728 610" })).toHaveCount(1);
+  await expect(chart.locator("svg text")).toHaveText(["900", "610", "40"]);
+  await chart.getByRole("link", { name: "Source 1" }).click();
+  await expect(page).toHaveURL(/#source-1$/);
+});
+
+test("steps go across on a wide screen and down on a phone", async ({ page, student }) => {
+  expect(student.id).toBeTruthy();
+  await page.goto(FLOW);
+  const steps = page.getByRole("figure", { name: "Why the councils gave in" }).getByRole("listitem");
+  await expect(steps).toHaveCount(3);
+  const [first, second] = [(await steps.nth(0).boundingBox())!, (await steps.nth(1).boundingBox())!];
+  if (test.info().project.name === "phone") expect(second.y).toBeGreaterThan(first.y + first.height);
+  else expect(second.x).toBeGreaterThan(first.x + first.width);
+});
+
+test("bars show in high contrast, and dark mode prints dark on white with the table", async ({
+  page,
+  student,
+}) => {
+  expect(student.id).toBeTruthy();
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ forcedColors: "active", colorScheme });
+    await page.goto(BARS);
+    expect(await css(page, "figure rect", "fill")).not.toBe(await css(page, "body", "background-color"));
+  }
+  await page.emulateMedia({ forcedColors: "none", colorScheme: "dark", media: "print" });
+  expect(await css(page, "figure rect", "fill")).toBe("rgb(0, 0, 0)");
+  expect(await css(page, ".reading", "color")).toBe("rgb(0, 0, 0)");
+  expect((await page.locator("figure table").boundingBox())!.width).toBeGreaterThan(200);
+});

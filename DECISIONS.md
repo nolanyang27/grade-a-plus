@@ -53,3 +53,12 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Notes can use `<Chart>` and `<Flow>`, which the spec's list of components doesn't have, because Nolan wants graphics
+  instead of a wall of text. The server draws both as SVG and HTML with no script, and they take only plain text and `<Cite>`.
+- 2026-12-19: A chart's second column is an outline or a dashed line, not a color, because green means progress. It also works in
+  print and high contrast.
+- 2026-12-19: Every chart starts at zero and has one scale, so it can't make a small change look big. Numbers below zero are an error.
+- 2026-12-19: A chart prints its numbers on the bars and dots. If they don't all fit at 320px wide, the table shows under the chart at
+  every size, so nothing depends on hovering.
+- 2026-12-19: A chart with no `<Cite>` is a warning, not an error, because the citation may be in the sentence next to it.
+- 2026-12-19: Printing always uses the light colors. In dark mode, text printed pale gray and chart bars printed white.
