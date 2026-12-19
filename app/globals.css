@@ -365,7 +365,6 @@
     --danger: CanvasText;
   }
   /* A clear border would turn solid, and every tab would look like the current one. */
-  .btn-quiet,
   .border-transparent:not([aria-current]) {
     border-color: Canvas;
   }
@@ -382,6 +381,10 @@
     border-color: Highlight;
     background: Highlight;
     color: HighlightText;
+  }
+  /* Without color, the outline is all that shows this is a button. */
+  .btn-quiet {
+    border-color: ButtonBorder;
   }
   .btn:disabled {
     border-color: GrayText;

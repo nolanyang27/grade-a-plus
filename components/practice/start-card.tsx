@@ -30,7 +30,7 @@ export function StartCard({
   const [timer, setTimer] = useState(false);
   // The room below keeps the footer from jumping up when this replaces a longer page.
   return (
-    <div className="min-h-[80dvh]">
+    <div className="min-h-[80dvh] md:min-h-[50dvh]">
       <div className="rounded-card mx-auto max-w-lg border p-6">
         <h1 className="text-20">{title}</h1>
         <p className="mt-2">
