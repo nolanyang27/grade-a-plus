@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: found && t ? `${t.number} ${t.title} · ${found.course.shortTitle}` : "Learn" };
 }
 
-const BREAK = "mt-10 border-t pt-8";
+const BREAK = "mt-10 border-t pt-8 print:mt-5 print:pt-4";
 
 export default async function TopicPage({ params }: Props) {
   const [user, { course, unit: unitSlug, topic: slug }] = await Promise.all([requireUser(), params]);
