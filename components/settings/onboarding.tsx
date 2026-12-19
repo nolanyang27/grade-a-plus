@@ -1,7 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { finishOnboarding } from "@/app/actions/account";
+import { whyFailed } from "@/lib/why-failed";
 
 type Props = { nickname: string; courses: { id: string; title: string; level: string }[]; today: string };
 
@@ -13,9 +14,14 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const heading = useRef<HTMLHeadingElement>(null);
+  const nicknameField = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const chosen = courses.filter((c) => c.id in picked);
   const last = step === 3 || (step === 2 && !chosen.length);
+
+  useEffect(() => {
+    if (error && step === 1) nicknameField.current?.focus();
+  }, [error, step]);
 
   const go = (to: number) => {
     setError("");
@@ -28,10 +34,10 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
         nickname,
         visible,
         courses: chosen.map((c) => ({ id: c.id, testDate: picked[c.id] || null })),
-      });
+      }).catch(whyFailed);
       if (result?.error) {
         setError(result.error);
-        if (/nickname|name|letters/i.test(result.error)) setStep(1);
+        if (/name|letters/i.test(result.error)) setStep(1);
       } else router.replace("/");
     });
 
@@ -53,6 +59,7 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
           <label className="mt-6 block">
             <span className="mb-1.5 block font-semibold">Nickname</span>
             <input
+              ref={nicknameField}
               className="field"
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}

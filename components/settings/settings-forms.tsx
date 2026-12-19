@@ -13,7 +13,8 @@ import {
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { applyAppearance } from "@/lib/appearance";
-import { NOT_SAVED } from "@/lib/messages";
+import { PAST_DATE } from "@/lib/messages";
+import { whyFailed } from "@/lib/why-failed";
 
 type Theme = "system" | "light" | "dark";
 type Props = {
@@ -47,7 +48,7 @@ export function SettingsForms(props: Props) {
 
   const run = (work: () => Promise<{ error: string } | { ok: true }>, done: string, after?: () => void) =>
     start(async () => {
-      const result = await work().catch(() => ({ error: NOT_SAVED }));
+      const result = await work().catch(whyFailed);
       if ("error" in result) return toast(result.error);
       toast(done);
       after?.();
@@ -64,7 +65,12 @@ export function SettingsForms(props: Props) {
     <div className="mt-6">
       <Section id="profile" title="Profile">
         <form
-          action={(form) =>
+          // Not a form action: React would reset the form, and a refused nickname would vanish. "post" keeps the
+          // nickname out of the address if someone saves before the page is ready.
+          method="post"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = new FormData(e.currentTarget);
             run(
               () =>
                 saveProfile({
@@ -72,8 +78,8 @@ export function SettingsForms(props: Props) {
                   visible: form.get("visible") === "on",
                 }),
               "Saved.",
-            )
-          }
+            );
+          }}
         >
           <label className="block max-w-sm">
             <span className="mb-1.5 block font-semibold">Nickname</span>
@@ -128,12 +134,13 @@ export function SettingsForms(props: Props) {
                     min={props.today}
                     defaultValue={c.testDate ?? ""}
                     className="field text-text w-auto"
-                    onChange={(e) =>
-                      run(
-                        () => setCourse({ course: c.id, on: true, testDate: e.target.value || null }),
-                        "Test date saved.",
-                      )
-                    }
+                    // Typing a year passes through 0002, 0020, and 0202, so a past date waits until they leave the field.
+                    onChange={({ target }) => {
+                      if (target.validity.rangeUnderflow) return;
+                      const testDate = target.value || null;
+                      run(() => setCourse({ course: c.id, on: true, testDate }), "Test date saved.");
+                    }}
+                    onBlur={({ target }) => target.validity.rangeUnderflow && toast(PAST_DATE)}
                   />
                 </label>
                 <button
@@ -231,7 +238,14 @@ export function SettingsForms(props: Props) {
           <a href="/api/export" download className="btn">
             Download my data
           </a>
-          <button type="button" className="btn btn-danger" onClick={() => setDeleting(true)}>
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={() => {
+              setDeleteError("");
+              setDeleting(true);
+            }}
+          >
             Delete my account
           </button>
         </div>
@@ -239,9 +253,7 @@ export function SettingsForms(props: Props) {
           <form
             action={(form) =>
               start(async () => {
-                const result = await deleteAccount(String(form.get("confirm"))).catch(() => ({
-                  error: NOT_SAVED,
-                }));
+                const result = await deleteAccount(String(form.get("confirm"))).catch(whyFailed);
                 if (result?.error) setDeleteError(result.error);
               })
             }

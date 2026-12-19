@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { env } from "@/lib/env";
+import { restorePreferences } from "@/lib/preferences";
 import { isAllowedEmail, safeNext } from "@/lib/safe-next";
 import { userClient } from "@/lib/supabase/server";
 
@@ -20,5 +21,6 @@ export async function GET(request: NextRequest) {
     await supabase.auth.signOut();
     return go("/sign-in?error=domain");
   }
+  await restorePreferences(user.id);
   return go(safeNext(searchParams.get("next")));
 }
