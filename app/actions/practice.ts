@@ -18,6 +18,7 @@ import { feedback, grade, guide, selfScorePassed, type Response } from "@/lib/pr
 import { levelsAfter, scoreOf, XP } from "@/lib/practice/outcome";
 import {
   findSession,
+  finishedTest,
   mistakesIn,
   OPEN_FOR,
   orderOf,
@@ -80,8 +81,12 @@ async function plan(user: User, input: z.infer<typeof Start>): Promise<Plan | nu
     const found = await findUnit(input.unit, user.isAdmin);
     if (!found) return null;
     const { course, unit } = found;
-    const [state, seen] = await Promise.all([unitState(unit.id), seenIn("question_id", unit.id)]);
-    const items = pickUnitTest(unit.questions, state.mastery, seen);
+    const [state, seen, next] = await Promise.all([
+      unitState(unit.id),
+      seenIn("question_id", unit.id),
+      finishedTest(unit.id),
+    ]);
+    const items = pickUnitTest(unit.questions, state.mastery, seen, next);
     return {
       ref: unit.id,
       course: course.id,

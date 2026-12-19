@@ -55,6 +55,8 @@ it("the score leaves out written answers", () =>
   expect(scoreOf([...answers("t", 4, 1), written("t", 3, 3)])).toEqual({ correct: 4, total: 5 }));
 it("time estimates match the ones in the spec", () => {
   expect(minutesFor("unit_test", 15)).toBe(20);
+  expect(minutesFor("unit_test", 25)).toBe(33);
+  expect(minutesFor("unit_test", 30)).toBe(40);
   expect(minutesFor("course_challenge", 30)).toBe(35);
   expect(minutesFor("mistakes", 5)).toBe(8);
 });

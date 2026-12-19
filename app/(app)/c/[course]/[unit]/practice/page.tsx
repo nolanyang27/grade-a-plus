@@ -12,6 +12,7 @@ import { sortDeck } from "@/lib/learning/cards";
 import { FIX, pickTopicQuiz, pickUnitTest } from "@/lib/practice/choose";
 import { minutesFor } from "@/lib/practice/outcome";
 import { param } from "@/lib/practice/params";
+import { finishedTest } from "@/lib/practice/session";
 import { unitState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]/[unit]/practice">;
@@ -41,14 +42,14 @@ export default async function Practice({ params, searchParams }: Props) {
       </div>
     );
 
-  const state = await unitState(unit.id);
+  const [state, next] = await Promise.all([unitState(unit.id), finishedTest(unit.id)]);
   const mistakes = state.mistakes.filter((id) => unit.questions.some((q) => q.id === id)).length;
   const quizSize = (topicId: string) =>
     pickTopicQuiz(
       unit.questions.filter((q) => q.topicId === topicId),
       {},
     ).length;
-  const testSize = pickUnitTest(unit.questions, {}, {}).length;
+  const testSize = pickUnitTest(unit.questions, {}, {}, next).length;
   const back = { href: base, label: "Back" };
 
   const topic = unit.topics.find((t) => t.slug === param(search, "topic"));

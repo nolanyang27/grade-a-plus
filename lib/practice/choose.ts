@@ -2,7 +2,9 @@ import type { Question } from "@/lib/content/types";
 import { rank, type MasteryMap } from "@/lib/learning/mastery";
 
 export const TOPIC_QUIZ = 6;
-export const UNIT_TEST = 15;
+/** A student's first test on a unit, then every one after they've finished one. Both use less when the bank is small. */
+export const UNIT_TEST = 30;
+export const NEXT_UNIT_TEST = 25;
 export const COURSE_CHALLENGE = 30;
 export const FIX = 5;
 
@@ -29,13 +31,20 @@ export function byPreference<T extends Item>(questions: T[], seen: Seen, random?
 
 /**
  * Splits `count` questions between groups: one each first (heaviest groups first if there isn't room),
- * then the rest in proportion to weight. Never gives a group more than it has.
+ * then the rest in proportion to weight. Never gives a group more than it has. `tier` rates a group's next question
+ * once it has `given`: a lower tier is used up in every group before a higher one is touched.
  */
-export function allocate(groups: { size: number; weight: number }[], count: number): number[] {
+export function allocate(
+  groups: { size: number; weight: number; tier?: (given: number) => number }[],
+  count: number,
+): number[] {
   const given = groups.map(() => 0);
   for (let n = 0; n < count; n++) {
     let best = -1;
-    const worth = (i: number) => (given[i] ? 0 : 1000) + groups[i]!.weight / (given[i]! + 1);
+    const worth = (i: number) => {
+      const { weight, tier } = groups[i]!;
+      return given[i] ? weight / (given[i]! + 1) - 100 * (tier?.(given[i]!) ?? 0) : 1000 + weight;
+    };
     for (let i = 0; i < groups.length; i++)
       if (given[i]! < groups[i]!.size && (best < 0 || worth(i) > worth(best))) best = i;
     if (best < 0) break;
@@ -45,11 +54,22 @@ export function allocate(groups: { size: number; weight: number }[], count: numb
 }
 
 const graded = (q: Item) => q.kind !== "frq";
+type Leveled = Item & Pick<Question, "difficulty">;
+
+/**
+ * The preference above comes first, so a hard question they know never pushes out a new one. Inside new and missed, the
+ * hardest come first. Known ones stay oldest first, so they rotate, but easy ones wait until the rest run out.
+ */
+function forQuiz<T extends Leveled>(questions: T[], seen: Seen, random?: Random): T[] {
+  const place = (q: T) =>
+    !seen[q.id] ? 3 - q.difficulty : !seen[q.id]!.correct ? 13 - q.difficulty : q.difficulty > 1 ? 20 : 21;
+  return byPreference(questions, seen, random).sort((a, b) => place(a) - place(b));
+}
 
 /** Adds one written question, last, if there's one they haven't done. More only when the topic has little else. */
-export function pickTopicQuiz<T extends Item>(questions: T[], seen: Seen, random?: Random): T[] {
-  const auto = byPreference(questions.filter(graded), seen, random);
-  const written = byPreference(
+export function pickTopicQuiz<T extends Leveled>(questions: T[], seen: Seen, random?: Random): T[] {
+  const auto = forQuiz(questions.filter(graded), seen, random);
+  const written = forQuiz(
     questions.filter((q) => !graded(q)),
     seen,
     random,
@@ -59,34 +79,63 @@ export function pickTopicQuiz<T extends Item>(questions: T[], seen: Seen, random
   return [...shuffle(auto.slice(0, TOPIC_QUIZ - essays.length), random), ...essays];
 }
 
-/** Every topic gets a question and weaker topics get more. Written answers can't prove mastery, so they're left out. */
-export function pickUnitTest<T extends Item>(
+/** One topic's questions in the order a test uses them, each with its tier. */
+function forTest<T extends Leveled>(questions: T[], seen: Seen, next: boolean, random?: Random) {
+  const list = byPreference(questions, seen, random);
+  const hardest = (qs: T[]) => [...qs].sort((a, b) => b.difficulty - a.difficulty);
+  const tiered = (tier: number, qs: T[]) => qs.map((q) => ({ q, tier }));
+  if (!next) return hardest(list).map((q) => ({ q, tier: 3 - q.difficulty }));
+
+  const missed = hardest(list.filter((q) => seen[q.id]?.correct === false));
+  const fresh = hardest(list.filter((q) => !seen[q.id] && q.difficulty > 1));
+  // Takes turns, so a long list of misses can't keep every new question out.
+  const turns = Array.from({ length: Math.max(missed.length, fresh.length) }, (_, i) => [
+    ...missed.slice(i, i + 1),
+    ...fresh.slice(i, i + 1),
+  ]);
+  const known = list.filter((q) => seen[q.id]?.correct && q.difficulty > 1);
+  const easy = list.filter((q) => seen[q.id]?.correct !== false && q.difficulty === 1);
+  return [...tiered(0, turns.flat()), ...tiered(1, known), ...tiered(2, easy)];
+}
+
+/**
+ * Every topic gets a question and weaker topics get more. Written answers can't prove mastery, so they're left out.
+ * A first test takes the hardest questions in the unit. Once they've finished one, `next` is true: missed and new
+ * questions come first, then hard ones they know, then easy ones.
+ */
+export function pickUnitTest<T extends Leveled>(
   questions: T[],
   mastery: MasteryMap,
   seen: Seen,
-  count = UNIT_TEST,
+  next = false,
+  count = next ? NEXT_UNIT_TEST : UNIT_TEST,
   random?: Random,
 ): T[] {
   const topics = shuffle([...new Set(questions.filter(graded).map((q) => q.topicId))], random);
   const pools = topics.map((id) =>
-    byPreference(
+    forTest(
       questions.filter((q) => graded(q) && q.topicId === id),
       seen,
+      next,
       random,
     ),
   );
   const shares = allocate(
-    pools.map((pool, i) => ({ size: pool.length, weight: 5 - rank(mastery[topics[i]!] ?? "not_started") })),
+    pools.map((pool, i) => ({
+      size: pool.length,
+      weight: 5 - rank(mastery[topics[i]!] ?? "not_started"),
+      tier: (given) => pool[given]!.tier,
+    })),
     count,
   );
   return shuffle(
-    pools.flatMap((pool, i) => pool.slice(0, shares[i])),
+    pools.flatMap((pool, i) => pool.slice(0, shares[i]).map(({ q }) => q)),
     random,
   );
 }
 
-/** Splits evenly across units, then picks inside each unit like a unit test. Questions stay grouped by unit. */
-export function pickChallenge<T extends Item>(
+/** Splits evenly across units, then picks inside each unit like a later unit test. Questions stay grouped by unit. */
+export function pickChallenge<T extends Leveled>(
   units: { questions: T[] }[],
   mastery: MasteryMap,
   seen: Seen,
@@ -96,7 +145,7 @@ export function pickChallenge<T extends Item>(
     units.map((u) => ({ size: u.questions.filter(graded).length, weight: 1 })),
     COURSE_CHALLENGE,
   );
-  return units.flatMap((u, i) => pickUnitTest(u.questions, mastery, seen, shares[i], random));
+  return units.flatMap((u, i) => pickUnitTest(u.questions, mastery, seen, true, shares[i], random));
 }
 
 /** The order each student sees choices in, as original letters: "CADB" puts choice C first. */
