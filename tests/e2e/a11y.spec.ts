@@ -2,6 +2,7 @@
 // tests/support/pages.ts.
 import type { Page } from "@playwright/test";
 import { expect, expectAccessible, test } from "../support/e2e";
+import { focusProblem, LOST } from "../support/focus";
 import type { TestUser } from "../support/local";
 import { PAGES, pathOf, startedQuiz } from "../support/pages";
 
@@ -65,30 +66,8 @@ async function tabThrough(page: Page): Promise<string[]> {
   for (let i = 0; i < count + 20; i++) {
     if ((await page.locator("[data-waiting]").count()) === 0) break;
     await page.keyboard.press("Tab");
-    const problem = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement;
-      if (el === document.body) return null;
-      const name = `${el.tagName.toLowerCase()} "${(el.ariaLabel ?? el.textContent ?? "").trim().slice(0, 40)}"`;
-      delete el.dataset.waiting;
-      if (el.tabIndex > 0) return `${name} jumps the order`;
-      // Answer choices hide the radio button and outline the whole row.
-      const shown = el.matches(".sr-only") ? (el.closest("label") ?? el) : el;
-      const style = getComputedStyle(shown);
-      if (style.outlineStyle === "none" || parseFloat(style.outlineWidth) < 2)
-        return `${name} has no focus ring`;
-      const box = shown.getBoundingClientRect();
-      const [left, right] = [Math.max(box.left, 0), Math.min(box.right, innerWidth)];
-      const [top, bottom] = [Math.max(box.top, 0), Math.min(box.bottom, innerHeight)];
-      if (right <= left || bottom <= top) return `${name} is off the screen`;
-      const uncovered = [0.1, 0.5, 0.9].some((y) =>
-        [0.1, 0.5, 0.9].some((x) => {
-          const hit = document.elementFromPoint(left + (right - left) * x, top + (bottom - top) * y);
-          return shown.contains(hit) || hit?.contains(shown);
-        }),
-      );
-      return uncovered ? null : `${name} is covered`;
-    });
-    if (problem) problems.push(problem);
+    const problem = await focusProblem(page);
+    if (problem && problem !== LOST) problems.push(problem);
   }
   const missed = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("[data-waiting]")].map(
