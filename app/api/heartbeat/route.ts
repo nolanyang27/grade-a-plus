@@ -7,7 +7,7 @@ import { rpc } from "@/lib/supabase/admin";
 
 const Beat = z.object({
   unit: z.string().max(120),
-  tab: z.enum(["learn", "practice", "play", "community"]),
+  tab: z.enum(["learn", "practice", "play", "community"]).nullable(),
   beat: z.boolean(),
 });
 

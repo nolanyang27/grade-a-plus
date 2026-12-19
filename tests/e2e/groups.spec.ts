@@ -88,7 +88,7 @@ test("two students share a group until one is removed", async ({ page, student, 
 
     await page.getByRole("button", { name: "Remove Leo T." }).click();
     await page.getByRole("button", { name: "Remove from group" }).click();
-    await expect(page.getByText("Leo T. was removed.")).toBeVisible();
+    await expect(page.getByText("Leo T. was removed. The invite code changed too.")).toBeVisible();
     await expect(page.getByRole("button", { name: "Remove Leo T." })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: /^Members/ })).toBeFocused();
     await expect(rows).toHaveCount(2);
@@ -186,5 +186,5 @@ test("a student can create five groups a day", async ({ page, student }) => {
   await page.goto("/groups");
   await page.getByLabel("Group name").fill("Group 6");
   await page.getByRole("button", { name: "Create group" }).click();
-  await expect(page.getByText("Slow down a little and try again in a minute.")).toBeVisible();
+  await expect(page.getByText("You've reached today's limit for this. Try again tomorrow.")).toBeVisible();
 });

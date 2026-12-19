@@ -58,7 +58,7 @@ function GroupForm({
         {error}
       </p>
       <button className="btn mt-4" disabled={pending}>
-        {button}
+        {pending ? "One moment…" : button}
       </button>
     </form>
   );

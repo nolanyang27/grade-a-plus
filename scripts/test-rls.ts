@@ -283,6 +283,25 @@ try {
     !!(await a.client.from("reports").select("resolved_by")).error,
   );
   check("a student can read their own reports", !(await a.client.from("reports").select("status")).error);
+  // Review counts study time without changing where Continue goes
+  const beat = (place: string | null) =>
+    admin.rpc("heartbeat", {
+      p_user: a.id,
+      p_course: "c",
+      p_unit: "c.timed",
+      p_place: place,
+      p_active: true,
+    });
+  const lastTab = async () =>
+    (await admin.from("profiles").select("last_place").eq("id", a.id).single()).data?.last_place?.tab;
+  sql(`delete from public.study_time where user_id = '${a.id}'`);
+  await beat("practice");
+  sql(`update public.study_time set last_beat_at = now() - interval '30 seconds' where user_id = '${a.id}'`);
+  check("a beat with no place is accepted", !(await beat(null)).error);
+  const timed = await admin.from("study_time").select("seconds").eq("user_id", a.id).eq("unit_id", "c.timed");
+  check("its time counts", timed.data?.[0]?.seconds === 60, timed);
+  check("Continue still points at the last real page", (await lastTab()) === "practice");
+
   // Someone removed from a group can't use the old code to come back
   type Group = { code: string; members: { key: string; nickname: string; isMe: boolean }[] };
   const view = async (): Promise<Group> =>

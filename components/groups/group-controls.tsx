@@ -52,7 +52,9 @@ export function Members({
     setRemoving(null);
     start(async () => {
       const result = await attempt(removeMember(group, member.key));
-      toast("error" in result ? result.error : `${member.nickname} was removed.`);
+      toast(
+        "error" in result ? result.error : `${member.nickname} was removed. The invite code changed too.`,
+      );
     });
   };
   return (
@@ -91,7 +93,10 @@ export function Members({
         onClose={() => setRemoving(null)}
         title={`Remove ${removing?.nickname ?? "member"}?`}
       >
-        <p>They won&apos;t see this group or its leaderboard anymore.</p>
+        <p>
+          They won&apos;t see this group or its leaderboard anymore. The invite code changes, so share the new
+          one with anyone who still needs to join.
+        </p>
         <button className="btn btn-danger mt-5 w-full" onClick={() => removing && remove(removing)}>
           Remove from group
         </button>

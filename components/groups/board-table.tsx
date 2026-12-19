@@ -8,7 +8,11 @@ function Row({ row, pinned }: { row: Omit<BoardRow, "rank"> & { rank: number | n
       <td
         className={`num text-muted w-16 border-l-2 py-3 pl-3 ${row.is_me ? "border-l-accent" : "border-l-transparent"}`}
       >
-        {row.rank ?? <span aria-label="No rank yet">–</span>}
+        {row.rank ?? (
+          <span role="img" aria-label="No rank yet">
+            –
+          </span>
+        )}
       </td>
       <th scope="row" className="py-3 pr-4 text-left font-normal wrap-anywhere">
         <span className={row.is_me ? "font-semibold" : undefined}>{row.nickname}</span>

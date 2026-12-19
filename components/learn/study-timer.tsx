@@ -9,7 +9,9 @@ const INPUT = ["keydown", "pointerdown", "scroll", "touchstart"] as const;
 
 /** Counts time only while the tab is visible and the student did something in the last minute. */
 export function StudyTimer({ unit }: { unit: string }) {
-  const tab = usePathname().split("/")[4] ?? "learn";
+  const [, , course, name, page = "learn"] = usePathname().split("/");
+  // Review and the challenge mix units. Their time counts, but they aren't a place in the unit to come back to.
+  const tab = `${course}.${name}` === unit ? page : null;
   const clock = useRef<StudyClock>(null);
   useEffect(() => {
     const studying = tab !== "community";
