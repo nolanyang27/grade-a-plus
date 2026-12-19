@@ -68,7 +68,7 @@ export const JoinGroup = () => (
   <GroupForm
     title="Join a group"
     label="Invite code"
-    hint="8 letters and numbers. Someone in the group can show you."
+    hint="8 characters. Ask someone in the group."
     button="Join group"
     send={joinGroup}
     maxLength={12}

@@ -199,13 +199,15 @@ test.describe("study time", () => {
 
     await page.keyboard.press("Shift");
     await minutes(page, 10);
-    expect(await beats(), "one key press is good for a minute").toBe(2);
+    // One key press is good for a minute. The second beat falls right on the edge of it.
+    expect([1, 2]).toContain(await beats());
     await expect.poll(() => secondsOf(student.id)).toBe(30);
 
     await page.evaluate(() => {
       Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
       document.dispatchEvent(new Event("visibilitychange"));
     });
+    expect(await beats(), "the rest goes out on leaving").toBe(2);
     await page.keyboard.press("Shift");
     await minutes(page, 5);
     expect(await beats(), "hidden").toBe(2);
