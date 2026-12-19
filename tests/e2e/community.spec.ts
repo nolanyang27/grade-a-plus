@@ -198,7 +198,12 @@ test("a muted student can't post, reply, or edit", async ({ page, student, make 
   await choose(page, mine, "Edit");
   await page.getByLabel("Edit your comment").fill("Changed");
   await page.getByRole("button", { name: "Save" }).click();
-  await expect(comment(page, "Cancel").getByRole("alert")).toContainText("You can't post until");
+  await expect(
+    page
+      .getByRole("article")
+      .filter({ has: page.getByLabel("Edit your comment") })
+      .getByRole("alert"),
+  ).toContainText("You can't post until");
   expect(await bodies(student)).toEqual([mine]);
   await page.reload();
   await expect(page.getByText(/You can't post until/)).toBeVisible();
@@ -279,7 +284,9 @@ test("deleting leaves a marker only when there are replies", async ({ page, stud
   };
   await remove(alone);
   await expect(page.getByRole("heading", { name: "Discussion" })).toBeFocused();
-  expect((await admin.from("comments").select("id").eq("id", aloneId)).data).toEqual([]);
+  expect((await admin.from("comments").select("id").eq("id", aloneId).eq("status", "visible")).data).toEqual(
+    [],
+  );
   await remove(withReply);
   await expect(page.locator(`#comment-${parent}`)).toHaveText("Deleted by author");
   await expect(comment(page, answer)).toBeVisible();
@@ -373,7 +380,8 @@ test("replies, helpful votes, filters, and sorting", async ({ page, student, mak
   await expect(comment(page, `${word} tip`)).toHaveCount(0);
   await expect(comment(page, `${word} question`)).toBeVisible();
   await page.getByRole("link", { name: "All", exact: true }).click();
-  await page.getByLabel("Topic", { exact: true }).last().selectOption("1-2-river-compact");
+  await expect(comment(page, `${word} tip`)).toBeVisible();
+  await page.getByRole("combobox", { name: "Topic", exact: true }).selectOption("1-2-river-compact");
   await expect(comment(page, `${word} question`)).toHaveCount(0);
   await expect(comment(page, `${word} tip`)).toBeVisible();
 

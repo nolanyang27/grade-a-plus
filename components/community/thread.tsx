@@ -87,8 +87,18 @@ function CommentBody({
   const menu = useRef<HTMLElement>(null);
   const replyButton = useRef<HTMLButtonElement>(null);
   const toast = useToast();
+  const deleting = useRef(false);
+  const gone = comment.status === "deleted";
+  // When your comment disappears, focus moves to the heading above the feed instead of getting lost.
+  useEffect(
+    () => () => {
+      if (deleting.current) document.getElementById("discussion")?.focus();
+      deleting.current = false;
+    },
+    [gone],
+  );
 
-  if (comment.status === "deleted")
+  if (gone)
     return (
       <p id={`comment-${comment.id}`} className="text-muted">
         Deleted by author
@@ -215,7 +225,13 @@ function CommentBody({
         <ReportForm id={comment.id} onDone={() => setDialog(null)} />
       </Dialog>
       <Dialog open={dialog === "delete"} onClose={() => setDialog(null)} title="Delete this comment?">
-        <DeleteForm id={comment.id} onDone={() => setDialog(null)} />
+        <DeleteForm
+          id={comment.id}
+          onDone={() => {
+            deleting.current = true;
+            setDialog(null);
+          }}
+        />
       </Dialog>
     </article>
   );
@@ -330,8 +346,6 @@ function DeleteForm({ id, onDone }: { id: number; onDone: () => void }) {
             if ("error" in result) return setError(result.error);
             onDone();
             toast("Deleted.");
-            // The comment is gone, so focus goes to the heading above the feed.
-            setTimeout(() => document.getElementById("discussion")?.focus());
           })
         }
       >

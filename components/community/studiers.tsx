@@ -14,23 +14,23 @@ export function Studiers({ rows, topics }: { rows: Studier[]; topics: number }) 
         {shown.map((r) => (
           <li
             key={r.rank}
-            className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 gap-y-0.5 py-3 sm:grid-cols-[2rem_1fr_5rem_8rem_9rem_5.5rem]"
+            className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 gap-y-0.5 py-3 md:grid-cols-[2rem_1fr_5rem_10.5rem_9rem_5.5rem]"
           >
             <span className="num text-muted">{r.rank}</span>
             <span className="min-w-0 font-semibold break-words">
               {r.nickname}
               {r.isMe && <span className="text-muted font-normal"> (you)</span>}
             </span>
-            <span className="num sm:text-right">{r.time}</span>
-            <span className="text-13 sm:text-15 text-muted col-start-2 col-end-4 flex flex-wrap gap-x-3 sm:contents">
-              <span className="sm:text-right">
+            <span className="num md:text-right">{r.time}</span>
+            <span className="text-13 md:text-15 text-muted col-start-2 col-end-4 flex flex-wrap gap-x-3 md:contents">
+              <span className="md:text-right">
                 <span className="num">+{r.week}</span> this week
               </span>
-              <span className="sm:text-right">
+              <span className="md:text-right">
                 <span className="num">{r.proficient}</span> of <span className="num">{topics}</span>{" "}
                 Proficient
               </span>
-              <span className="sm:text-right">{r.lastActive}</span>
+              <span className="md:text-right">{r.lastActive}</span>
             </span>
           </li>
         ))}
