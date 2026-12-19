@@ -266,3 +266,23 @@ test("high-contrast mode keeps progress, choices, and dots visible", async ({ pa
     expect(await color(`${tabs}:not([aria-current])`, "border-bottom-color")).toBe(background);
   }
 });
+
+test("search engines may list only the pages anyone can open", async ({ page, student }) => {
+  const robots = () => page.locator('meta[name="robots"]').getAttribute("content");
+  for (const path of ["/privacy", "/terms", "/about", "/community-guidelines"]) {
+    await page.goto(path);
+    expect(await robots(), path).toBe("index, follow");
+  }
+  for (const path of ["/", "/courses", "/settings"]) {
+    await page.goto(path);
+    expect(await robots(), `${path} for ${student.id}`).toBe("noindex, nofollow");
+  }
+  await page.context().clearCookies();
+  for (const [path, content] of [
+    ["/", "index, follow"],
+    ["/sign-in", "noindex, nofollow"],
+  ]) {
+    await page.goto(path!);
+    expect(await robots(), path).toBe(content);
+  }
+});

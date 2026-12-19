@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlainPage } from "../about/plain-page";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = { title: "Privacy", robots: { index: true, follow: true } };
 
 export default function Privacy() {
   return (

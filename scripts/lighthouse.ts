@@ -11,6 +11,8 @@ import { busy, ORIGIN, percentile, startSite } from "../tests/support/site";
 const SCORE = 95;
 const LCP = 1800;
 const CLS = 0.05;
+/** Every other page asks search engines not to list it, which Lighthouse counts against SEO. */
+const LISTED = ["landing", "privacy", "terms", "about", "community guidelines"];
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"] as const;
 
 const runs = Number(process.argv[2] ?? 3);
@@ -69,12 +71,13 @@ try {
     ];
     console.log(visit.name.padEnd(28) + cells.map((c) => c.padStart(8)).join(""));
     const misses = [
-      ...CATEGORIES.filter((_, i) => scores[i]! < SCORE).map((c) => {
+      ...CATEGORIES.filter((_, i) => scores[i]! < SCORE).flatMap((c) => {
         const last = results.at(-1)!;
         const why = last.categories[c]!.auditRefs.filter(
           ({ id, weight }) => weight > 0 && (last.audits[id]!.score ?? 1) < 0.9,
-        );
-        return `${c} is under ${SCORE} (${why.map((a) => a.id).join(", ")})`;
+        ).map((a) => a.id);
+        if (!LISTED.includes(visit.name) && why.join() === "is-crawlable") return [];
+        return `${c} is under ${SCORE} (${why.join(", ")})`;
       }),
       ...(lcp >= LCP ? [`LCP isn't under ${LCP / 1000}s`] : []),
       ...(cls >= CLS ? [`CLS isn't under ${CLS}`] : []),

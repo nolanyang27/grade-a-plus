@@ -39,3 +39,8 @@ One line each: date, decision, why.
 - 2026-12-19: Due flashcards come only from courses a student has added, so dropping a course stops its cards. Mistakes come from every course, because the spec says "across all courses" and results promise that a miss is in Review.
 - 2026-12-19: Today offers up to 5 mistakes. The spec gives two numbers: up to 8 in the Today plan, and "Fix 5" on Review. Today links to Review, so it promises what Review deals.
 - 2026-12-19: `proxy.ts` no longer redirects a signed-out Server Action to sign-in, because the browser showed the redirect as "check your connection". The action answers "You're signed out" instead. It's safe because every action checks the student itself, pages still call `requireUser()`, and API routes still get a 401. The ended cookies stay until the next page load clears them, because clearing them in the answer makes Next redraw the page and lose what was typed. `account-signed-out.spec.ts` calls every action in the build while signed out.
+- 2026-12-19: Search engines may list the landing page, About, and the three policy pages. Every page behind sign-in asks not to be
+  listed, so Lighthouse's SEO score stays near 60 there on purpose. `check:lighthouse` still holds the listed pages to 95.
+- 2026-12-19: A topic page needs 148.6 KB of JavaScript, over the spec's 120 KB. React and Next.js are 130.7 KB of it, so 120 can't be met
+  on this version. The limit stays 120 in `check:js`, which reports the miss and isn't part of CI. The page still shows its main content
+  in under 1.8 s on a simulated slow phone, which is what the limit is for.
