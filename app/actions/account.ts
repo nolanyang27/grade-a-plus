@@ -6,59 +6,13 @@ import { actor, BAD_INPUT, NOT_SAVED, SIGNED_OUT, SLOW_DOWN, type Failure } from
 import { getUser } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourse } from "@/lib/content";
-import { emailCodeEnabled, env } from "@/lib/env";
 import { pacificToday } from "@/lib/format";
 import { PAST_DATE } from "@/lib/messages";
-import { restorePreferences, setPreferenceCookies } from "@/lib/preferences";
-import { allow, clientIp } from "@/lib/rate-limit";
-import { isAllowedEmail, safeNext } from "@/lib/safe-next";
+import { setPreferenceCookies } from "@/lib/preferences";
+import { forgetDevice } from "@/lib/known-device";
+import { allow } from "@/lib/rate-limit";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
-
-export type CodeState = { step: "email" | "code"; email: string; error?: string };
-
-/** Email-code sign-in, for students whose school account blocks outside apps. Off until email sending is set up. */
-export async function emailCode(previous: CodeState, form: FormData): Promise<CodeState> {
-  if (!emailCodeEnabled())
-    return { step: "email", email: "", error: "Email codes aren't available right now. Use Microsoft." };
-  const ip = await clientIp();
-  const supabase = await userClient();
-
-  if (form.get("change")) return { step: "email", email: previous.email };
-  if (previous.step === "email" || form.get("again")) {
-    const email = String(form.get("email") ?? previous.email)
-      .trim()
-      .toLowerCase();
-    // If a new code can't be sent, the one they already have may still work, so stay on that step.
-    const back = { step: form.get("again") ? "code" : "email", email } as const;
-    if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !z.email().safeParse(email).success)
-      return {
-        ...back,
-        error: "Grade A+ is only for @bcp.org accounts. Try again with your school account.",
-      };
-    if (
-      !(await allow("codeIp", ip)) ||
-      !(await allow("codeEmail", email)) ||
-      !(await allow("codeEmailDay", email))
-    )
-      return { ...back, error: SLOW_DOWN };
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-    if (error) return { ...back, error: "We couldn't send a code. Wait a minute and try again." };
-    return { step: "code", email };
-  }
-
-  const { email } = previous;
-  const token = String(form.get("code") ?? "").replace(/\s/g, "");
-  if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !/^\d{6}$/.test(token))
-    return { step: "code", email, error: "The code is 6 digits." };
-  if (!(await allow("verifyIp", ip)) || !(await allow("verifyEmail", email)))
-    return { step: "code", email, error: "Too many tries. Wait 10 minutes, then ask for a new code." };
-  const { data, error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
-  if (error || !data.user)
-    return { step: "code", email, error: "That code didn't work. Check it, or ask for a new one." };
-  await restorePreferences(data.user.id);
-  redirect(safeNext(form.get("next")));
-}
 
 /** If the session had already ended, no cookie changes, so without the refresh the signed-in header would stay. */
 export async function signOut() {
@@ -221,6 +175,7 @@ export async function deleteAccount(confirmation: string): Promise<Failure | voi
       error:
         "Your groups, feedback, and reports are deleted, but your account is still here. Try again in a minute to finish.",
     };
+  await forgetDevice();
   await (await userClient()).auth.signOut({ scope: "local" });
   redirect("/");
 }

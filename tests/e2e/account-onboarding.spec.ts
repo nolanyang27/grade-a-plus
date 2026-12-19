@@ -26,7 +26,7 @@ newcomerTest("every step with only the keyboard, including going back", async ({
   await page.goto("/");
   await expect(page).toHaveURL(/\/onboarding$/);
   await expect(heading(page, "Pick a nickname")).toBeVisible();
-  await expect(page.getByText("This is the only name other students see.")).toBeVisible();
+  await expect(page.getByText("This is the only name other people see.")).toBeVisible();
   await expect(page.getByLabel("Nickname")).toHaveValue("Newcomer T.");
   await expect(page.getByRole("checkbox")).toBeChecked();
   await expectAccessible(page);

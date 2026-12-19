@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { codeFrom, enterCode, expireAccess, readSession, test } from "../support/account";
+import { expireAccess, fillSignIn, makeAccount, readSession, signIn, test } from "../support/account";
 import { admin, expect, expectAccessible, signInAs } from "../support/e2e";
 import { makeUser, removeUser } from "../support/local";
 
@@ -77,14 +77,8 @@ test("many requests at once with an expired token all work, and the session last
 });
 
 test("a revoked session goes to sign-in, then back to the same page", async ({ page, visitor }) => {
-  const made = await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
-  const id = made.data.user!.id;
-  await admin.from("profiles").update({ onboarded_at: new Date().toISOString() }).eq("id", id);
-  await page.goto("/sign-in");
-  await page.getByRole("button", { name: "Use an email code instead" }).click();
-  await page.getByLabel("School email").fill(visitor.email);
-  await page.getByRole("button", { name: "Send code" }).click();
-  await enterCode(page, await codeFrom(visitor.email));
+  await makeAccount(visitor.email);
+  await signIn(page, visitor.email);
   await expect(page).toHaveURL(/:\d+\/$/);
 
   await revoke(page);
@@ -93,11 +87,7 @@ test("a revoked session goes to sign-in, then back to the same page", async ({ p
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fc%2Fsample-course%2Fu1%2Flearn%3Ffrom%3Dlink$/);
   expect(await readSession(page.context())).toBeNull();
   await expectAccessible(page);
-  await page.getByRole("button", { name: "Use an email code instead" }).click();
-  await page.getByLabel("School email").fill(visitor.email);
-  await page.waitForTimeout(1100); // Supabase sends one email a second to an address.
-  await page.getByRole("button", { name: "Send code" }).click();
-  await enterCode(page, await codeFrom(visitor.email, 2));
+  await fillSignIn(page, visitor.email);
   await expect(page).toHaveURL(/\/c\/sample-course\/u1\/learn\?from=link$/);
 });
 

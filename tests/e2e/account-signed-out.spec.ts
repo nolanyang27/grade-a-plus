@@ -14,10 +14,20 @@ const actions = Object.entries(built.node).map(([id, { exportedName, workers }])
   path: pathOf(Object.keys(workers)[0]!),
 }));
 /** These have to work for someone who is signed out, and they give nothing away. */
-const PUBLIC = ["emailCode", "signOut", "signOutEverywhere"];
+const PUBLIC = ["signIn", "createAccount", "signOut", "signOutEverywhere"];
 const unit = sample.units[0]!;
 const PAGES = [
-  ...["/", "/courses", "/settings", "/review", "/leaderboard", "/groups", "/onboarding", "/admin"],
+  ...[
+    "/",
+    "/courses",
+    "/settings",
+    "/review",
+    "/leaderboard",
+    "/groups",
+    "/onboarding",
+    "/new-password",
+    "/admin",
+  ],
   ...["", "/challenge", "/u1", "/u1/learn", "/u1/practice", "/u1/practice/flashcards", "/u1/play"].map(
     (p) => `/c/${sample.id}${p}`,
   ),

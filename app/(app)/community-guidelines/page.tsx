@@ -8,8 +8,12 @@ export default function Guidelines() {
   return (
     <PlainPage title="Community guidelines">
       <p>
-        Each unit has a Community page where you can ask questions, share tips, and point out mistakes.
-        Everyone who signs in can read it. Other students see your nickname.
+        Each unit has a Community page where you can ask questions, share tips, and point out mistakes. Anyone
+        with an account can read it and post, and they see your nickname.
+      </p>
+      <p>
+        We don&apos;t check who people are. An account only means that someone typed an @bcp.org address, so
+        the person you&apos;re talking to may not be a student, or who they say they are.
       </p>
 
       <h2>The rules</h2>
@@ -42,7 +46,7 @@ export default function Guidelines() {
 
       <h2>Reporting a comment</h2>
       <p>
-        If a comment breaks a rule, report it. When three different students report the same comment,
+        If a comment breaks a rule, report it. When three different accounts report the same comment,
         it&apos;s hidden until an admin looks at it. We don&apos;t tell the person who reported them.
       </p>
       <p>

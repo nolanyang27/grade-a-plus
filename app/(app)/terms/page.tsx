@@ -11,7 +11,9 @@ export default function Terms() {
 
       <h2>Who can use it</h2>
       <p>
-        You need an @bcp.org account to sign in. Use your own account, and don&apos;t let anyone else use it.
+        Grade A+ is for Bellarmine students. You make an account with your own @bcp.org email. Don&apos;t use
+        anyone else&apos;s email, and don&apos;t let anyone else use your account. We don&apos;t check that an
+        address belongs to the person who typed it.
       </p>
 
       <h2>It&apos;s for studying</h2>

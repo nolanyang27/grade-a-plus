@@ -258,6 +258,15 @@ test("a student who replays every admin action is refused, and each real one is 
       },
     ],
     [
+      "setTemporaryPassword",
+      "reset_password",
+      async () => {
+        await findStudent(page, `${nickname}x`);
+        await page.getByRole("button", { name: "Set a temporary password" }).click();
+        return () => dialog.getByRole("button", { name: "Set a temporary password" }).click();
+      },
+    ],
+    [
       "findStudents",
       null,
       async () => {

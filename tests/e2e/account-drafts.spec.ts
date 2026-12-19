@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { findUser, signInWithCode, test } from "../support/account";
+import { findUser, makeAccount, signIn, test } from "../support/account";
 import { admin, expect, signInAs } from "../support/e2e";
 import { makeUser, removeUser } from "../support/local";
 
@@ -44,16 +44,14 @@ for (const [name, place] of [
     if (place === "main") await page.goto("/settings");
     else await page.getByLabel(/^Account menu/).click();
     await page.getByRole(place).getByRole("button", { name, exact: true }).click();
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await stored(page)).toBe("[{},{}]");
     await expect.poll(() => stored(tab)).not.toContain("In another tab");
   });
 
 test("deleting the account leaves nothing typed behind", async ({ page, visitor }) => {
-  const made = await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
-  const id = made.data.user!.id;
-  await admin.from("profiles").update({ onboarded_at: new Date().toISOString() }).eq("id", id);
-  await signInWithCode(page, visitor.email, "/settings");
+  const id = await makeAccount(visitor.email);
+  await signIn(page, visitor.email, "/settings");
   await expect(page).toHaveURL(/\/settings$/);
   await typeDrafts(page, id);
   await page.goto("/settings");
@@ -65,7 +63,7 @@ test("deleting the account leaves nothing typed behind", async ({ page, visitor 
   expect(await stored(page), "kept while the account is still here").toContain("Half an answer");
   await confirm.fill("DELETE");
   await confirm.press("Enter");
-  await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
   expect(await findUser(visitor.email)).toBeUndefined();
   expect(await stored(page)).toBe("[{},{}]");
 });
