@@ -45,12 +45,13 @@ const student = (over: Partial<HomeState>): HomeState => ({
   enrollments: [{ course: "history", testDate: null }],
   ...over,
 });
-const cards = (n: number, from = "history", unit = "u1") =>
+const NOW = "2026-12-19T20:00:00Z";
+const cards = (n: number, due = "2026-12-18T20:00:00Z", from = "history", unit = "u1") =>
   Array.from({ length: n }, (_, i) => ({
     id: `${from}.${unit}.card.${i}`,
     course: from,
     unit: `${from}.${unit}`,
-    due: "2026-12-19T08:00:00Z",
+    due,
   }));
 const mistakes = (n: number, from = "history") =>
   Array.from({ length: n }, (_, i) => ({ id: `${from}.u1.q${i}`, course: from, unit: `${from}.u1` }));
@@ -68,7 +69,7 @@ describe("scripted students", () => {
       minutes: 10,
       items: [
         {
-          key: "learn:history.u1.t1",
+          key: "learn",
           label: "Learn 1.1 Topic",
           detail: "History",
           minutes: 10,
@@ -141,18 +142,62 @@ describe("scripted students", () => {
     expect(labels(state)).toEqual(["done: Fix questions from your mistakes"]);
   });
 
-  it("learning a topic checks it off instead of swapping in the next one", () => {
+  it("reading a topic checks Learn off, and it stays through whatever comes next", () => {
     const read = student({ reviewed: ["history.u1.t1"], reviewedToday: ["history.u1.t1"] });
-    expect(labels(read)).toEqual(["done: Learn 1.1 Topic"]);
+    const done = "done: Learn 1.1 Topic";
+    expect(labels(read)).toEqual([done]);
+    const quizzed = {
+      mastery: { "history.u1.t1": "familiar" as const },
+      practicedAt: { "history.u1.t1": NOW },
+      doneToday: [{ kind: "topic_quiz", ref: "history.u1.t1" }],
+    };
+    expect(labels({ ...read, ...quizzed })).toEqual([done]);
+    expect(labels(read, "history.u2")).toEqual([done]);
+    expect(labels({ ...read, cardReviewsToday: 10 })).toEqual(["done: Review 10 flashcards", done]);
+    // New cards rated Again come due the same day, and a quiz adds mistakes. Both lines are newer than Learn.
+    const later = { ...read, ...quizzed, cards: cards(20, NOW), cardReviewsToday: 10, mistakes: mistakes(8) };
+    expect(labels(later)).toContain(done);
+    const two = ["history.u1.t1", "history.u1.t2"];
+    expect(labels({ ...read, reviewed: two, reviewedToday: two })).toEqual(["done: Learn 2 topics"]);
+  });
+
+  it("a quiz alone never counts as learning the topic", () => {
     const quizzed = student({
       mastery: { "history.u1.t1": "familiar" },
+      practicedAt: { "history.u1.t1": NOW },
       doneToday: [{ kind: "topic_quiz", ref: "history.u1.t1" }],
     });
-    expect(labels(quizzed)).toEqual(["done: Learn 1.1 Topic"]);
-    expect(labels({ ...read, cardReviewsToday: 10 })).toEqual([
-      "done: Review 10 flashcards",
-      "done: Learn 1.1 Topic",
-    ]);
+    expect(labels(quizzed)).toEqual(["Learn 1.2 Topic"]);
+  });
+
+  it("Learn stays off the list when there was already something to do", () => {
+    const read = { reviewed: ["history.u1.t1"], reviewedToday: ["history.u1.t1"] };
+    expect(labels(student({ ...read, cards: cards(5) }))).toEqual(["Review 5 flashcards"]);
+    const test = student({ ...read, enrollments: [{ course: "history", testDate: "2026-12-22" }] });
+    expect(labels(test)).toEqual(["Practice 1.1 Topic"]);
+  });
+
+  it("rereading a topic from before today doesn't check off the new one", () => {
+    const state = student({
+      mastery: { "history.u1.t1": "familiar" },
+      practicedAt: { "history.u1.t1": "2026-12-10T20:00:00Z" },
+      reviewed: ["history.u1.t1"],
+      reviewedToday: ["history.u1.t1"],
+    });
+    expect(labels(state)).toEqual(["Learn 1.2 Topic"]);
+  });
+
+  it("finished practice survives a second quiz, a new unit, and a pile of new cards", () => {
+    const state = student({
+      enrollments: [{ course: "history", testDate: "2026-12-22" }],
+      doneToday: [{ kind: "topic_quiz", ref: "history.u1.t3" }],
+    });
+    expect(labels(state)).toEqual(["done: Practice 1.3 Topic"]);
+    expect(labels(state, "history.u2")).toEqual(["done: Practice 1.3 Topic"]);
+    const busy = { ...state, cards: cards(40), mistakes: mistakes(9) };
+    expect(labels(busy)).toContain("done: Practice 1.3 Topic");
+    const twice = [...state.doneToday, { kind: "topic_quiz", ref: "history.u1.t1" }];
+    expect(labels({ ...state, doneToday: twice })).toEqual(["done: Practice 2 topics"]);
   });
 });
 
@@ -182,7 +227,7 @@ describe("limits", () => {
     const many = ["a", "b", "c", "d", "e"].map((id) => course(id, id));
     const state = student({
       enrollments: many.map((c) => ({ course: c.id, testDate: "2026-12-20" })),
-      cards: cards(2, "a"),
+      cards: cards(2, undefined, "a"),
       doneToday: many.map((c) => ({ kind: "topic_quiz", ref: `${c.id}.u1.t1` })),
     });
     expect(planToday(state, many, DAY).items.length).toBeLessThanOrEqual(4);
@@ -239,7 +284,7 @@ describe("missing content", () => {
   it("an enrolled course that was removed is ignored everywhere", () => {
     const state = student({
       enrollments: [{ course: "gone", testDate: "2026-12-20" }],
-      cards: cards(5, "gone"),
+      cards: cards(5, undefined, "gone"),
       mistakes: mistakes(5, "gone"),
       units: { gone: "gone.u1" },
       reviewedToday: ["gone.u1.t1"],
@@ -249,14 +294,16 @@ describe("missing content", () => {
   });
   it("a removed card, question, or unit is ignored", () => {
     const state = student({
-      cards: [{ id: "history.u1.card.gone", course: "history", unit: "history.u1", due: "" }],
+      cards: [
+        { id: "history.u1.card.gone", course: "history", unit: "history.u1", due: "2026-12-18T20:00:00Z" },
+      ],
       mistakes: mistakes(3).map((m) => ({ ...m, id: `${m.id}-gone` })),
       units: { history: "history.u9" },
     });
     expect(labels(state)).toEqual(["Learn 1.1 Topic"]);
   });
   it("cards from a course they left don't count", () =>
-    expect(labels(student({ cards: cards(5, "bio") }))).toEqual(["Learn 1.1 Topic"]));
+    expect(labels(student({ cards: cards(5, undefined, "bio") }))).toEqual(["Learn 1.1 Topic"]));
 });
 
 it("Learn follows the unit they used last, across courses", () => {
@@ -268,7 +315,11 @@ it("Learn follows the unit they used last, across courses", () => {
     units: { history: "history.u1", bio: "bio.u2" },
   });
   expect(planToday(state, outline, DAY, "bio.u2").items[0]!.href).toBe("/c/bio/u2/learn/t1");
-  expect(currentUnit(history, state)!.id).toBe("history.u1");
+  // Practice follows it too, so Today and Continue never name two units of one course.
+  const test = { ...state, enrollments: [{ course: "history", testDate: "2026-12-22" }] };
+  expect(planToday(test, outline, DAY, "history.u2").items[0]!.href).toBe("/c/history/u2/practice?topic=t1");
+  expect(currentUnit(history, state, "history.u2")!.id).toBe("history.u2");
+  expect(currentUnit(history, state, "bio.u2")!.id).toBe("history.u1");
   expect(currentUnit(history, empty)!.id).toBe("history.u1");
 });
 

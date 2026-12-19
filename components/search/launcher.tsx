@@ -17,8 +17,7 @@ export function SearchLauncher({ courses }: { courses: string[] }) {
     loading.current = true;
     try {
       const { SearchPalette } = await import("./palette");
-      setPalette(() => SearchPalette);
-      setOpen(true);
+      setPalette(() => SearchPalette); // `open` already says whether it's still wanted.
     } catch {
       setOpen(false);
       toast("Search didn't load. Check your connection and try again.");

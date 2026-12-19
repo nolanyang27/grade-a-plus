@@ -58,8 +58,14 @@ function Today({ plan, hasCourses }: { plan: TodayPlan; hasCourses: boolean }) {
       )}
       {minutes === 0 && (
         <p className="text-muted border-t px-5 py-4">
-          {!hasCourses && items.length === 0 ? (
-            "Your plan shows up here once you have a course."
+          {!hasCourses ? (
+            <>
+              Your plan shows up here once you{" "}
+              <Link href="/courses" className="link">
+                add a course
+              </Link>
+              .
+            </>
           ) : (
             <>
               {items.length > 0 ? "That's everything for today." : "You're caught up."}{" "}
@@ -97,10 +103,12 @@ function MyCourses({
   courses,
   state,
   anyCourses,
+  lastUnit,
 }: {
   courses: Course[];
   state: HomeState;
   anyCourses: boolean;
+  lastUnit?: string;
 }) {
   const today = pacificToday();
   return (
@@ -125,7 +133,7 @@ function MyCourses({
       ) : (
         <ul className="mt-3 divide-y border-y">
           {courses.map((c) => {
-            const unit = currentUnit(c, state);
+            const unit = currentUnit(c, state, lastUnit);
             const { percent } = progressOf(
               c.units.flatMap((u) => u.topics.map((t) => t.id)),
               state.mastery,
@@ -154,9 +162,20 @@ function MyCourses({
                   <Progress value={percent} label={`${c.title} progress`} />
                   <span className="num text-13 text-muted">{percent}%</span>
                 </div>
-                <p className="text-13 text-muted ml-auto w-28 text-right">
-                  {test && test >= today ? `Test ${shortDate(test)}` : "No test date"}
-                </p>
+                <div className="text-13 text-muted ml-auto w-36 text-right">
+                  {!test ? (
+                    "No test date"
+                  ) : test >= today ? (
+                    `Test ${shortDate(test)}`
+                  ) : (
+                    <>
+                      Last test {shortDate(test)}
+                      <Link href="/settings#courses" className="link flex min-h-11 items-center justify-end">
+                        Set the next one
+                      </Link>
+                    </>
+                  )}
+                </div>
               </li>
             );
           })}
@@ -186,14 +205,27 @@ export async function Home({ user }: { user: User }) {
       {state.announcement && <Announcement key={state.announcement.id} {...state.announcement} />}
       <Today plan={plan} hasCourses={mine.length > 0} />
       <Continue place={user.lastPlace} courses={courses} />
-      <MyCourses courses={mine} state={state} anyCourses={courses.length > 0} />
+      <MyCourses
+        courses={mine}
+        state={state}
+        anyCourses={courses.length > 0}
+        lastUnit={user.lastPlace?.unit}
+      />
       <section aria-labelledby="week" className="mt-10">
         <h2 id="week" className="text-17">
           This week
         </h2>
         <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
           <Stat name="XP">{state.weekXp.toLocaleString("en-US")}</Stat>
-          <Stat name="Rank">{place ? `#${place.toLocaleString("en-US")}` : "–"}</Stat>
+          <Stat name="Rank">
+            {!user.visible ? (
+              <span className="font-sans">Hidden in Settings</span>
+            ) : place ? (
+              `#${place.toLocaleString("en-US")}`
+            ) : (
+              "–"
+            )}
+          </Stat>
           <Stat name="Streak">{plural(state.streak, "day")}</Stat>
           <Stat name="Time studied">{duration(state.weekSeconds)}</Stat>
         </dl>

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { Page } from "@playwright/test";
 import { parse } from "yaml";
-import { pacificToday } from "../../lib/format";
+import { pacificToday, shortDate } from "../../lib/format";
 import { admin, expect, expectAccessible, test } from "../support/e2e";
 import type { TestUser } from "../support/local";
 
@@ -131,6 +131,33 @@ test.describe("home", () => {
     expect(width[0]).toBeLessThanOrEqual(width[1]!);
   });
 
+  test("says why there's no rank, and when the last test was", async ({ page, student }) => {
+    await busyStudent(student);
+    await admin.from("profiles").update({ visible: false }).eq("id", student.id);
+    await admin
+      .from("enrollments")
+      .update({ test_date: day(-3) })
+      .eq("user_id", student.id);
+    await page.goto("/");
+    await expect(page.getByRole("region", { name: "This week" })).toContainText("RankHidden in Settings");
+    const courses = page.getByRole("region", { name: "My courses" });
+    await expect(courses).toContainText(`Last test ${shortDate(day(-3))}`);
+    await expectAccessible(page);
+    await courses.getByRole("link", { name: "Set the next one" }).click();
+    await expect(page).toHaveURL("/settings#courses");
+  });
+
+  test("Today, Continue, and My courses agree on the unit", async ({ page, student }) => {
+    await busyStudent(student);
+    // They studied unit 1, then only opened unit 2.
+    const last = { course: COURSE, unit: `${COURSE}.u2`, tab: "community" };
+    await admin.from("profiles").update({ last_place: last }).eq("id", student.id);
+    await page.goto("/");
+    await expect(page.getByText("Sample · Unit 2 · Community")).toBeVisible();
+    await expect(today(page).getByRole("link", { name: /^Practice 2\.1/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: "My courses" })).toContainText("Unit 2:");
+  });
+
   test("an announcement shows until it's dismissed", async ({ page, student }, info) => {
     // Only one announcement can be live at a time, and other tests share this database.
     const title = `Test note ${student.id.slice(0, 8)} ${info.project.name}`;
@@ -161,7 +188,9 @@ test.describe("home", () => {
     await admin.from("profiles").update({ last_place: last }).eq("id", student.id);
     await page.goto("/");
     await expect(page.getByText("No courses yet.")).toBeVisible();
-    await expect(page.getByText("Your plan shows up here once you have a course.")).toBeVisible();
+    await expect(today(page)).toContainText("Your plan shows up here once you add a course.");
+    await today(page).getByRole("link", { name: "add a course" }).click();
+    await expect(page).toHaveURL("/courses");
   });
 });
 
@@ -203,6 +232,9 @@ test.describe("search", () => {
     await expect(row).toBeFocused();
     await expect(row).toHaveAttribute("data-found", "on");
     await expect(row).toHaveAttribute("data-found", "off", { timeout: 4000 });
+    await expect(row).toBeFocused();
+    await expect(row).toHaveCSS("outline-style", "solid");
+    await expect(row).toHaveCSS("outline-width", "2px");
 
     await page.keyboard.press("ControlOrMeta+k");
     await expect(box(page)).toBeFocused();
@@ -256,6 +288,63 @@ test.describe("search", () => {
     expect(scripts.length).toBeGreaterThan(before);
     await page.keyboard.press("Escape");
     await expect(button).toBeFocused();
+  });
+
+  test("a tapped result gets the ring too", async ({ page, student }) => {
+    expect(student.id).toBeTruthy();
+    await page.goto("/settings");
+    await page.getByRole("button", { name: "Search", exact: true }).click();
+    await box(page).fill("molarity");
+    await page.getByRole("option", { name: /^Molarity/ }).click();
+    const row = page.locator("#molarity");
+    await expect(row).toBeFocused();
+    await expect(row).toHaveCSS("outline-style", "solid");
+  });
+
+  test("shows every result from the keyboard, and announces the real total", async ({ page, student }) => {
+    expect(student.id).toBeTruthy();
+    const terms = Array.from({ length: 12 }, (_, i) => ({
+      id: `treaty${i}`,
+      type: "term",
+      title: `Treaty ${i}`,
+      context: "Sample · Unit 1",
+      href: "/about",
+    }));
+    await page.route(`**/api/search/${COURSE}`, (r) => r.fulfill({ json: terms }));
+    await page.goto("/settings");
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(box(page)).toBeFocused();
+    await page.keyboard.type("treaty");
+    const options = page.getByRole("option");
+    await expect(options).toHaveCount(6);
+    await expect(page.getByRole("dialog").getByRole("status")).toContainText("12 results");
+    await page.keyboard.press("ArrowUp");
+    await expect(selected(page)).toHaveText("Show all 12");
+    await expectAccessible(page);
+    await page.keyboard.press("Enter");
+    await expect(options).toHaveCount(12);
+    await expect(selected(page)).toContainText("Treaty 5");
+    await expect(box(page)).toBeFocused();
+    await expect(selected(page)).toBeInViewport();
+  });
+
+  test("pressing the shortcut twice while it loads leaves it closed", async ({ page, student }) => {
+    expect(student.id).toBeTruthy();
+    await page.goto("/settings");
+    await page.waitForLoadState("networkidle");
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    await page.route("**/_next/static/**", async (r) => (await held, r.continue()));
+    const chunk = page.waitForRequest((r) => r.resourceType() === "script");
+    await page.keyboard.press("ControlOrMeta+k");
+    await chunk;
+    await page.keyboard.press("ControlOrMeta+k");
+    release();
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator('dialog[aria-label="Search"]')).toHaveCount(1);
+    await expect(box(page)).toHaveCount(0);
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(box(page)).toBeFocused();
   });
 
   test("says so when a course didn't load, and tries again", async ({ page, student }) => {

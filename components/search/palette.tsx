@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { createSearch, type Group } from "@/lib/search/engine";
+import { plural } from "@/lib/format";
 import type { DocType, SearchDoc } from "@/lib/search/docs";
 import { revealTerm } from "./reveal";
 
@@ -18,6 +19,12 @@ const GROUP_NAMES: Record<DocType, string> = {
   event: "Events",
   page: "Pages",
 };
+
+const OPTION =
+  "rounded-btn aria-selected:bg-surface aria-selected:outline-control flex min-h-11 cursor-pointer items-center justify-between gap-4 px-2 py-2 aria-selected:outline";
+const SHORT_LIST = 5;
+/** One line in the list: a result, or the row that shows the rest of its group. */
+type Row = { type: DocType; doc?: SearchDoc };
 
 // Kept for the life of the tab, so the index downloads once and then works offline.
 const search = createSearch();
@@ -62,6 +69,7 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [groups, setGroups] = useState<Group[]>(() => search.search(""));
+  const [expanded, setExpanded] = useState<DocType[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const latest = useRef("");
 
@@ -76,8 +84,15 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
   );
   useEffect(() => void loadAll(), [loadAll]);
 
-  const docs = groups.flatMap((g) => g.docs);
-  const current = docs[active];
+  const asked = query.trim() !== "";
+  const total = groups.reduce((sum, g) => sum + g.docs.length, 0);
+  const rows: Row[] = groups.flatMap(({ type, docs }) => {
+    // One extra result takes no more room than a row saying so.
+    const all = !asked || expanded.includes(type) || docs.length <= SHORT_LIST + 1;
+    const shown: Row[] = (all ? docs : docs.slice(0, SHORT_LIST)).map((doc) => ({ type, doc }));
+    return all ? shown : [...shown, { type }];
+  });
+  const current = rows[active];
   const optionId = (index: number) => `${id}-option-${index}`;
 
   function change(next: string) {
@@ -85,13 +100,19 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
     setQuery(next);
     setGroups(search.search(next));
     setActive(0);
+    setExpanded([]);
     list.current?.scrollTo(0, 0);
   }
   function move(to: number) {
-    if (!docs.length) return;
-    const next = (to + docs.length) % docs.length;
+    if (!rows.length) return;
+    const next = (to + rows.length) % rows.length;
     setActive(next);
     document.getElementById(optionId(next))?.scrollIntoView({ block: "nearest" });
+  }
+  /** The first new result takes the row's place, so it ends up selected. */
+  function showAll(type: DocType, at: number) {
+    setExpanded([...expanded, type]);
+    setActive(at);
   }
   function opened(doc: SearchDoc) {
     onClose();
@@ -102,8 +123,10 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
     if (e.key === "ArrowDown") move(active + 1);
     else if (e.key === "ArrowUp") move(active - 1);
     else if (e.key === "Enter" && current) {
-      opened(current);
-      router.push(current.href);
+      if (current.doc) {
+        opened(current.doc);
+        router.push(current.doc.href);
+      } else showAll(current.type, active);
     } else return;
     e.preventDefault();
   }
@@ -117,7 +140,7 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
           type="text"
           role="combobox"
           aria-label="Search courses, topics, and terms"
-          aria-expanded={docs.length > 0}
+          aria-expanded={rows.length > 0}
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
           aria-activedescendant={current && optionId(active)}
@@ -153,22 +176,31 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
             <p id={`${id}-${g.type}`} className="text-13 text-muted px-2 pb-1">
               {GROUP_NAMES[g.type]}
             </p>
-            {g.docs.map((doc) => {
-              const at = docs.indexOf(doc);
+            {rows.map(({ type, doc }, at) => {
+              if (type !== g.type) return null;
+              const option = {
+                id: optionId(at),
+                role: "option",
+                "aria-selected": at === active,
+                onMouseMove: () => at !== active && setActive(at),
+                className: OPTION,
+              };
+              if (!doc)
+                return (
+                  <div key="more" {...option} onClick={() => showAll(type, at)}>
+                    <span className="text-muted">Show all {g.docs.length}</span>
+                  </div>
+                );
               return (
                 <Link
                   key={doc.id}
-                  id={optionId(at)}
+                  {...option}
                   href={doc.href}
                   prefetch={false}
-                  role="option"
-                  aria-selected={at === active}
                   tabIndex={-1}
-                  onMouseMove={() => at !== active && setActive(at)}
                   onClick={(e) => {
                     if (!(e.metaKey || e.ctrlKey || e.shiftKey)) opened(doc);
                   }}
-                  className="rounded-btn aria-selected:bg-surface aria-selected:outline-control flex min-h-11 items-center justify-between gap-4 px-2 py-2 aria-selected:outline"
                 >
                   <span className="min-w-0">{doc.title}</span>
                   {doc.context && <span className="text-13 text-muted shrink-0">{doc.context}</span>}
@@ -179,12 +211,8 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
         ))}
       </div>
       <div role="status" className="text-muted">
-        {docs.length > 0 && query.trim() && (
-          <span className="sr-only">
-            {docs.length} {docs.length === 1 ? "result" : "results"}
-          </span>
-        )}
-        {docs.length === 0 && status !== "loading" && (
+        {total > 0 && asked && <span className="sr-only">{plural(total, "result")}</span>}
+        {total === 0 && status !== "loading" && (
           <p className="px-4 py-6">Nothing matches &ldquo;{query.trim()}&rdquo;. Try a shorter word.</p>
         )}
         {status === "loading" && courses.length > 0 && <p className="text-13 px-4 py-3">Loading courses…</p>}

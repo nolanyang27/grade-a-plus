@@ -15,10 +15,19 @@ export const PAGES: SearchDoc[] = (
 ).map(([href, title, also]) => ({ id: `page:${href}`, type: "page", title, also, href }));
 
 export type Group = { type: DocType; docs: SearchDoc[] };
-const PER_GROUP = 5;
 
 /** Lowercase, without accents, so "Asuncion" finds "Asunción". */
 const processTerm = (term: string) => term.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+/** Dropped from what a student types, not from the index. */
+const ORDINARY = new Set(
+  "a an and are as at by did do does for from how in is it of on or that the to was were what when where which who why with".split(
+    " ",
+  ),
+);
+const meaningful = (term: string) => {
+  const word = processTerm(term);
+  return ORDINARY.has(word) ? null : word;
+};
 
 export function createSearch() {
   const index = new MiniSearch<SearchDoc>({
@@ -40,13 +49,25 @@ export function createSearch() {
       index.addAll(fresh);
       courses.push(...fresh.filter((d) => d.type === "course"));
     },
-    /** Grouped by type, with the group holding the best match first. No text yet: courses and pages. */
+    /**
+     * Every match, grouped by type, with the group holding the best match first. Results with all the words win. If
+     * there are none, any word will do. With no text yet: courses and pages.
+     */
     search(query: string): Group[] {
-      const asked = query.trim() !== "";
-      const hits = asked ? (index.search(query) as unknown as SearchDoc[]) : [...courses, ...PAGES];
+      const tries = [
+        { processTerm: meaningful },
+        { processTerm: meaningful, combineWith: "OR" as const },
+        {}, // Nothing but ordinary words so far, like "the".
+      ];
+      let hits: SearchDoc[] = query.trim() ? [] : [...courses, ...PAGES];
+      if (query.trim())
+        for (const options of tries) {
+          hits = index.search(query, options) as unknown as SearchDoc[];
+          if (hits.length) break;
+        }
       return [...new Set(hits.map((h) => h.type))].map((type) => ({
         type,
-        docs: hits.filter((h) => h.type === type).slice(0, asked ? PER_GROUP : undefined),
+        docs: hits.filter((h) => h.type === type),
       }));
     },
   };

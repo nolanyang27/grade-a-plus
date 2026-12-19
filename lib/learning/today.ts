@@ -1,4 +1,5 @@
 import type { Course } from "@/lib/content/types";
+import { pacificToday } from "@/lib/format";
 import type { HomeState } from "@/lib/state";
 import { LEVEL_LABEL, rank } from "./mastery";
 
@@ -59,11 +60,31 @@ const daysBetween = (from: string, to: string) =>
 const countdown = (days: number) =>
   days === 0 ? "Test today." : days === 1 ? "Test tomorrow." : `Test in ${days} days.`;
 
-/** The unit a student used last in a course. The first one if they haven't started, or if that unit is gone. */
+/**
+ * The unit a student is on in a course: the one they opened last anywhere, if it's in this course, then the one they
+ * last studied here, then the first. Today, Continue, and My courses all use this, so they name the same unit.
+ */
 export const currentUnit = <U extends { id: string }>(
   course: { id: string; units: U[] },
   state: Pick<HomeState, "units">,
-): U | undefined => course.units.find((u) => u.id === state.units[course.id]) ?? course.units[0];
+  lastUnit?: string | null,
+): U | undefined =>
+  course.units.find((u) => u.id === lastUnit) ??
+  course.units.find((u) => u.id === state.units[course.id]) ??
+  course.units[0];
+
+/** Finished items always stay. Unfinished ones fill the room that's left, in order. */
+function choose(items: TodayItem[]): TodayItem[] {
+  const kept = new Set(items.filter((i) => i.done).slice(0, MAX_ITEMS));
+  let total = [...kept].reduce((sum, i) => sum + i.minutes, 0);
+  for (const item of items) {
+    if (item.done) continue;
+    if (kept.size >= MAX_ITEMS || (kept.size > 0 && total + item.minutes > MAX_MINUTES)) break;
+    kept.add(item);
+    total += item.minutes;
+  }
+  return items.filter((i) => kept.has(i));
+}
 
 /**
  * What to study today, in order, at most 4 things and about 25 minutes. Nothing is stored: finished items are
@@ -81,24 +102,17 @@ export function planToday(
     return course ? [{ course, testDate: e.testDate }] : [];
   });
   const quizzed = new Set(state.doneToday.flatMap((d) => (d.kind === "topic_quiz" ? [d.ref] : [])));
+  const levelOf = (topic: OutlineTopic) => state.mastery[topic.id] ?? "not_started";
   const items: TodayItem[] = [];
-  let total = 0;
-  let full = false;
-  const add = (item: TodayItem) => {
-    full ||= items.length >= MAX_ITEMS || (items.length > 0 && total + item.minutes > MAX_MINUTES);
-    if (full) return;
-    items.push(item);
-    total += item.minutes;
-  };
 
   // 1. Flashcards due in their courses.
   const deck = new Set(enrolled.flatMap(({ course }) => course.units.flatMap((u) => [...u.cards])));
-  const due = state.cards.filter((c) => deck.has(c.id)).length;
-  const goal = Math.min(CARDS.cap, due + state.cardReviewsToday);
+  const cards = state.cards.filter((c) => deck.has(c.id));
+  const goal = Math.min(CARDS.cap, cards.length + state.cardReviewsToday);
   if (goal > 0) {
-    const left = Math.min(due, Math.max(0, goal - state.cardReviewsToday));
+    const left = Math.min(cards.length, Math.max(0, goal - state.cardReviewsToday));
     const shown = left || goal;
-    add({
+    items.push({
       key: "cards",
       label: `Review ${shown} flashcard${shown === 1 ? "" : "s"}`,
       minutes: minutesFor(shown, CARDS.minutes),
@@ -113,7 +127,7 @@ export function planToday(
   const fixed = state.doneToday.some((d) => d.kind === "mistakes");
   if (fixed || missed >= MISTAKES.min) {
     const count = Math.min(MISTAKES.cap, Math.max(MISTAKES.min, missed));
-    add({
+    items.push({
       key: "mistakes",
       label: fixed ? "Fix questions from your mistakes" : `Fix ${count} questions from your mistakes`,
       minutes: minutesFor(count, MISTAKES.minutes),
@@ -122,66 +136,76 @@ export function planToday(
     });
   }
 
-  // 3. The weakest topic for each test coming up, soonest first.
+  // 3. The weakest topic for each test coming up, soonest first. Any topic quiz in the course checks it off.
   const tests = enrolled
     .flatMap(({ course, testDate }) => {
       const days = testDate ? daysBetween(today, testDate) : -1;
       return days >= 0 && days <= TEST_WINDOW_DAYS ? [{ course, days }] : [];
     })
     .sort((a, b) => a.days - b.days);
-  const levelOf = (topic: OutlineTopic) => state.mastery[topic.id] ?? "not_started";
+  let testComing = false;
   for (const { course, days } of tests) {
-    const current = currentUnit(course, state);
-    // A quiz finished today in this course checks the line off, even if they've moved to another unit since.
-    const finished = [current, ...course.units].flatMap((u) =>
-      (u?.topics ?? []).filter((t) => quizzed.has(t.id)).map((topic) => ({ unit: u!, topic })),
-    )[0];
-    const weakest = (current?.topics ?? [])
+    const unit = currentUnit(course, state, lastUnit);
+    const finished = course.units.flatMap((u) =>
+      u.topics.filter((t) => quizzed.has(t.id)).map((topic) => ({ unit: u, topic })),
+    );
+    const weakest = (unit?.topics ?? [])
       .filter((t) => t.quiz)
       .sort(
         (a, b) =>
           rank(levelOf(a)) - rank(levelOf(b)) ||
           (state.practicedAt[a.id] ?? "").localeCompare(state.practicedAt[b.id] ?? ""),
       )[0];
-    const pick = finished ?? (current && weakest && { unit: current, topic: weakest });
+    const pick = finished[0] ?? (unit && weakest && { unit, topic: weakest });
     if (!pick) continue;
+    testComing = true;
     const level = levelOf(pick.topic);
-    add({
-      key: `practice:${pick.topic.id}`,
-      label: `Practice ${pick.topic.title}`,
+    const several = finished.length > 1;
+    items.push({
+      key: `practice:${course.id}`,
+      label: several ? `Practice ${finished.length} topics` : `Practice ${pick.topic.title}`,
       detail: `${level === "not_started" ? "Not started yet." : `You're at ${LEVEL_LABEL[level]}.`} ${countdown(days)}`,
       minutes: QUIZ_MINUTES,
-      href: `/c/${course.id}/${pick.unit.slug}/practice?topic=${pick.topic.slug}`,
-      done: !!finished,
+      href: several
+        ? `/c/${course.id}/${pick.unit.slug}/practice`
+        : `/c/${course.id}/${pick.unit.slug}/practice?topic=${pick.topic.slug}`,
+      done: finished.length > 0,
     });
   }
 
-  // 4. Something new, only when nothing above applies. A topic learned today stays on the list either way.
-  const practicing = items.some((i) => i.key.startsWith("practice:"));
-  const learned = (t: OutlineTopic) =>
-    state.reviewedToday.includes(t.id) || (!practicing && quizzed.has(t.id));
-  const recent =
-    enrolled.map((e) => e.course).find((c) => c.units.some((u) => u.id === lastUnit)) ?? enrolled[0]?.course;
-  const unit = recent && (recent.units.find((u) => u.id === lastUnit) ?? currentUnit(recent, state));
-  const places = enrolled.flatMap(({ course }) => course.units.map((u) => ({ course, unit: u })));
-  const here = recent && unit ? [{ course: recent, unit }] : [];
-  const all = [...here, ...places].flatMap((p) => p.unit.topics.map((topic) => ({ ...p, topic })));
-  const done = all.find((x) => learned(x.topic));
-  const next = all
-    .slice(0, unit?.topics.length ?? 0)
-    .find((x) => levelOf(x.topic) === "not_started" && !state.reviewed.includes(x.topic.id));
-  const learn = done ?? (items.length === 0 ? next : undefined);
-  if (learn)
-    add({
-      key: `learn:${learn.topic.id}`,
-      label: `Learn ${learn.topic.title}`,
+  // 4. Something new, only if nothing above. Once it's finished it stays, whatever today's studying adds above it.
+  // Cards due before today and tests can't have come from today's studying. Other lines might have.
+  const busyAlready = testComing || cards.some((c) => pacificToday(new Date(c.due)) < today);
+  const changedToday = (t: OutlineTopic) =>
+    !!state.practicedAt[t.id] && pacificToday(new Date(state.practicedAt[t.id]!)) === today;
+  const learned = enrolled.flatMap(({ course }) =>
+    course.units.flatMap((unit) =>
+      unit.topics
+        .filter(
+          (t) => state.reviewedToday.includes(t.id) && (levelOf(t) === "not_started" || changedToday(t)),
+        )
+        .map((topic) => ({ course, unit, topic })),
+    ),
+  );
+  const recent = (enrolled.find((e) => e.course.units.some((u) => u.id === lastUnit)) ?? enrolled[0])?.course;
+  const unit = recent && currentUnit(recent, state, lastUnit);
+  const next = unit?.topics.find((t) => levelOf(t) === "not_started" && !state.reviewed.includes(t.id));
+  const learn = learned[0] ?? (recent && unit && next && { course: recent, unit, topic: next });
+  if (learn && (learned.length > 0 ? !busyAlready : items.length === 0)) {
+    const several = learned.length > 1;
+    const base = `/c/${learn.course.id}/${learn.unit.slug}/learn`;
+    items.push({
+      key: "learn",
+      label: several ? `Learn ${learned.length} topics` : `Learn ${learn.topic.title}`,
       detail: learn.course.title,
       minutes: LEARN_MINUTES,
-      href: `/c/${learn.course.id}/${learn.unit.slug}/learn/${learn.topic.slug}`,
-      done: !!done,
+      href: several ? base : `${base}/${learn.topic.slug}`,
+      done: learned.length > 0,
     });
+  }
 
-  return { items, minutes: items.reduce((sum, i) => sum + (i.done ? 0 : i.minutes), 0) };
+  const chosen = choose(items);
+  return { items: chosen, minutes: chosen.reduce((sum, i) => sum + (i.done ? 0 : i.minutes), 0) };
 }
 
 /** Before 5 am still counts as the evening. */

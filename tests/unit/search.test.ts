@@ -62,7 +62,24 @@ describe("finding things", () => {
     accents.add([{ id: "x", type: "person", title: "José Martí", href: "/x" }]);
     expect(accents.search("jose marti")[0]!.docs[0]!.id).toBe("x");
   });
-  it("needs every word to match", () => expect(search.search("toll zebra")).toEqual([]));
+  it("ignores ordinary words", () => {
+    expect(top("what is the molarity")?.title).toBe("Molarity");
+    expect(search.search("the molarity")).toEqual(search.search("molarity"));
+    expect(search.search("the").length).toBeGreaterThan(0);
+  });
+  it("prefers results with every word, and settles for any when there are none", () => {
+    const titles = (q: string) => search.search(q).flatMap((g) => g.docs.map((d) => d.title));
+    expect(titles("toll war")).not.toContain("The River Compact sets one toll");
+    expect(titles("toll zebra")).toContain("Toll War");
+    expect(titles("zebra quokka")).toEqual([]);
+  });
+  it("returns every match, not just the first few", () => {
+    const big = createSearch();
+    big.add(
+      Array.from({ length: 12 }, (_, i) => ({ id: `t${i}`, type: "term", title: `Treaty ${i}`, href: "/x" })),
+    );
+    expect(big.search("treaty")[0]!.docs).toHaveLength(12);
+  });
   it("starts with courses and pages", () =>
     expect(search.search(" ").map((g) => [g.type, g.docs.length])).toEqual([
       ["course", 1],
