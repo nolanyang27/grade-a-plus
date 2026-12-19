@@ -1,0 +1,537 @@
+import { randomBytes } from "node:crypto";
+import type { Page } from "@playwright/test";
+import { makeUser, removeUser, type TestUser } from "../support/local";
+import { admin, expect, expectAccessible, test as base } from "../support/e2e";
+
+const COURSE = "sample-course";
+const UNIT = `${COURSE}.u1`;
+const TOPIC = `${UNIT}.1-2-river-compact`;
+const URL = `/c/${COURSE}/u1/community`;
+const tag = () =>
+  randomBytes(3)
+    .toString("hex")
+    .replace(/\d/g, (d) => "ghijklmnop"[Number(d)]!);
+
+type Make = (name: string, profile?: Record<string, unknown>) => Promise<TestUser>;
+/** `make` adds another student for this test. Everything anyone here posted is removed afterwards. */
+const test = base.extend<{ make: Make }>({
+  make: async ({ student }, run) => {
+    const made: TestUser[] = [];
+    await run(async (name, profile) => {
+      const user = await makeUser(name, profile);
+      made.push(user);
+      return user;
+    });
+    const ids = [student, ...made].map((u) => u.id);
+    await admin.from("comments").delete().in("user_id", ids);
+    await admin.from("reports").delete().in("user_id", ids);
+    for (const user of made) await removeUser(user);
+  },
+});
+
+const ago = (seconds: number) => new Date(Date.now() - seconds * 1000).toISOString();
+async function seed(user: TestUser, body: string, extra: Record<string, unknown> = {}): Promise<number> {
+  const row = { user_id: user.id, course_id: COURSE, unit_id: UNIT, kind: "tip", body, created_at: ago(60) };
+  const { data, error } = await admin
+    .from("comments")
+    .insert({ ...row, ...extra })
+    .select("id")
+    .single();
+  if (error) throw error;
+  return data.id;
+}
+const bodies = async (user: TestUser) =>
+  (await admin.from("comments").select("body").eq("user_id", user.id)).data!.map((r) => r.body);
+const comment = (page: Page, text: string) => page.getByRole("article").filter({ hasText: text });
+const composer = (page: Page) => page.getByLabel("Write a comment");
+async function post(page: Page, text: string) {
+  await composer(page).fill(text);
+  await page.getByRole("button", { name: "Post", exact: true }).click();
+}
+const alert = (page: Page, text: string | RegExp) =>
+  expect(page.getByRole("alert").filter({ hasText: text })).toBeVisible();
+/** Moves this student's comments back in time, past the 20-second and 10-minute limits. */
+const wait = (user: TestUser, seconds: number) =>
+  admin
+    .from("comments")
+    .update({ created_at: ago(seconds) })
+    .eq("user_id", user.id);
+async function choose(page: Page, text: string, item: string) {
+  await comment(page, text)
+    .getByLabel(/^More for this/)
+    .click();
+  await comment(page, text).getByRole("button", { name: item, exact: true }).click();
+}
+
+test("text only: HTML shows as the characters that were typed", async ({ page, student, make }) => {
+  expect(make).toBeTruthy();
+  const word = tag();
+  const text = `${word} <b>bold</b> <img src=x onerror=alert(1)>\nsecond line`;
+  let dialogs = 0;
+  page.on("dialog", (d) => (dialogs++, d.dismiss()));
+  await page.goto(URL);
+  await post(page, text);
+  const mine = comment(page, word);
+  await expect(mine.getByText("<b>bold</b> <img src=x onerror=alert(1)>")).toBeVisible();
+  await page.reload();
+  await expect(mine.getByText("<b>bold</b> <img src=x onerror=alert(1)>")).toBeVisible();
+  expect(await mine.locator("b, img").count()).toBe(0);
+  expect(dialogs).toBe(0);
+  expect(await bodies(student)).toEqual([text]);
+});
+
+test("links, contact info, and profanity are refused on a new comment, a reply, and an edit", async ({
+  page,
+  student,
+  make,
+}) => {
+  const other = await make("other");
+  const theirs = `Their tip ${tag()}`;
+  const mine = `My tip ${tag()}`;
+  await seed(other, theirs);
+  await seed(student, mine);
+  await page.goto(URL);
+  const LINKS = /Links and contact info aren't allowed/;
+  for (const [text, reason] of [
+    ["see example.com", LINKS],
+    ["I'm at 408-555-1234", LINKS],
+    ["it's @maya_r27", LINKS],
+    ["this is sh1t", /language isn't allowed/],
+  ] as const) {
+    await post(page, text);
+    await alert(page, reason);
+    await expect(composer(page)).toHaveValue(text);
+  }
+  const thread = page.getByRole("listitem").filter({ has: comment(page, theirs) });
+  await thread.getByRole("button", { name: "Reply" }).click();
+  await thread.getByRole("textbox").fill("text me at 555-1234");
+  await thread.getByRole("button", { name: "Post reply" }).click();
+  await expect(thread.getByRole("alert")).toContainText("contact info");
+  await choose(page, mine, "Edit");
+  const editing = page.getByLabel("Edit your comment");
+  for (const [text, reason] of [
+    ["discord.gg/abc", "contact info"],
+    ["f u c k", "language"],
+  ] as const) {
+    await editing.fill(text);
+    await page.getByRole("button", { name: "Save" }).click();
+    await alert(page, new RegExp(reason));
+  }
+  expect(await bodies(student)).toEqual([mine]);
+});
+
+test("20 seconds between posts, and the same text is refused for 10 minutes", async ({
+  page,
+  student,
+  make,
+}) => {
+  expect(make).toBeTruthy();
+  const text = `Tolls closed the river ${tag()}`;
+  await page.goto(URL);
+  await post(page, text);
+  await expect(comment(page, text)).toBeVisible();
+  await expect(composer(page)).toHaveValue("");
+  await post(page, "A second thought right away");
+  await alert(page, "Wait 20 seconds");
+  await wait(student, 30);
+  await post(page, text.toUpperCase());
+  await alert(page, "You just posted that");
+  await wait(student, 11 * 60);
+  await post(page, text);
+  await expect(comment(page, text)).toHaveCount(2);
+});
+
+test("10 comments and 20 replies a day", async ({ page, student, make }) => {
+  const other = await make("other");
+  const theirs = `A thread ${tag()}`;
+  const parent = await seed(other, theirs);
+  for (let i = 0; i < 10; i++) await seed(student, `Comment ${i}`);
+  await page.goto(URL);
+  await post(page, "Number eleven");
+  await alert(page, "10 comments today");
+  const reply = (body: string) =>
+    admin.rpc("create_comment", {
+      p_user: student.id,
+      p_course: COURSE,
+      p_unit: UNIT,
+      p_topic: null,
+      p_parent: parent,
+      p_kind: "general",
+      p_body: body,
+    });
+  expect((await reply("Replies have their own limit")).data).toHaveProperty("id");
+  for (let i = 0; i < 19; i++) await seed(student, `Reply ${i}`, { parent_id: parent, kind: "general" });
+  await wait(student, 60);
+  expect((await reply("Number twenty-one")).data).toEqual({ error: "daily_limit" });
+});
+
+test("500 characters, checked on the server too", async ({ page, student, make }) => {
+  expect(make).toBeTruthy();
+  await page.goto(URL);
+  await composer(page).fill("é".repeat(500));
+  await expect(page.getByText("500/500")).toBeVisible();
+  await composer(page).evaluate((el) => el.removeAttribute("maxlength"));
+  await post(page, "é".repeat(501));
+  await alert(page, "Keep it to 500 characters");
+  expect(await bodies(student)).toEqual([]);
+});
+
+test("a muted student can't post, reply, or edit", async ({ page, student, make }) => {
+  const other = await make("other");
+  const theirs = `Their question ${tag()}`;
+  const mine = `My answer ${tag()}`;
+  await seed(other, theirs);
+  await seed(student, mine);
+  // Muted while the page is already open, so only the server can stop it.
+  await page.goto(URL);
+  await admin
+    .from("profiles")
+    .update({ muted_until: ago(-7 * 86400) })
+    .eq("id", student.id);
+  await post(page, "One more thing");
+  await alert(page, /You can't post until/);
+  const thread = page.getByRole("listitem").filter({ has: comment(page, theirs) });
+  await thread.getByRole("button", { name: "Reply" }).click();
+  await thread.getByRole("textbox").fill("A reply");
+  await thread.getByRole("button", { name: "Post reply" }).click();
+  await expect(thread.getByRole("alert")).toContainText("You can't post until");
+  await choose(page, mine, "Edit");
+  await page.getByLabel("Edit your comment").fill("Changed");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(comment(page, "Cancel").getByRole("alert")).toContainText("You can't post until");
+  expect(await bodies(student)).toEqual([mine]);
+  await page.reload();
+  await expect(page.getByText(/You can't post until/)).toBeVisible();
+  await expect(composer(page)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Reply" })).toHaveCount(0);
+});
+
+test("three different reporters hide a comment, and one student counts once", async ({
+  page,
+  student,
+  make,
+}) => {
+  const [author, second, third] = [await make("author"), await make("second"), await make("third")];
+  const text = `Something mean ${tag()}`;
+  const id = await seed(author, text);
+  await page.goto(URL);
+  for (let i = 0; i < 2; i++) {
+    await choose(page, text, "Report");
+    const dialog = page.getByRole("dialog", { name: "Report this comment" });
+    await dialog.getByLabel("Mean or harassing").check();
+    if (i === 0) await expectAccessible(page);
+    await dialog.getByRole("button", { name: "Send report" }).click();
+    await expect(dialog).toBeHidden();
+  }
+  const reports = await admin.from("comment_reports").select("user_id").eq("comment_id", id);
+  expect(reports.data).toEqual([{ user_id: student.id }]);
+  const report = (user: TestUser) =>
+    admin.rpc("report_comment", { p_user: user.id, p_comment: id, p_reason: "spam", p_note: "" });
+  await report(second);
+  await page.reload();
+  await expect(comment(page, text)).toBeVisible();
+  await report(third);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Discussion" })).toBeVisible();
+  await expect(comment(page, text)).toHaveCount(0);
+  expect((await report(author)).data).toEqual({ error: "not_found" });
+});
+
+test("editing works for 15 minutes and shows that it happened", async ({ page, student, make }) => {
+  expect(make).toBeTruthy();
+  const first = `First version ${tag()}`;
+  const second = `Second version ${tag()}`;
+  await seed(student, first);
+  await page.goto(URL);
+  await choose(page, first, "Edit");
+  await expect(page.getByLabel("Edit your comment")).toBeFocused();
+  await page.getByLabel("Edit your comment").fill(second);
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(comment(page, second).getByText("edited", { exact: true })).toBeVisible();
+  await expect(comment(page, second).getByLabel(/^More for this/)).toBeFocused();
+  // Too late with the form already open
+  await choose(page, second, "Edit");
+  await wait(student, 16 * 60);
+  await page.getByLabel("Edit your comment").fill("Third version");
+  await page.getByRole("button", { name: "Save" }).click();
+  await alert(page, "15 minutes");
+  await page.reload();
+  await comment(page, second)
+    .getByLabel(/^More for this/)
+    .click();
+  await expect(comment(page, second).getByRole("button", { name: "Delete" })).toBeVisible();
+  await expect(comment(page, second).getByRole("button", { name: "Edit" })).toHaveCount(0);
+});
+
+test("deleting leaves a marker only when there are replies", async ({ page, student, make }) => {
+  const other = await make("other");
+  const alone = `No replies here ${tag()}`;
+  const withReply = `This one has a reply ${tag()}`;
+  const answer = `The reply stays ${tag()}`;
+  const aloneId = await seed(student, alone);
+  const parent = await seed(student, withReply);
+  await seed(other, answer, { parent_id: parent, kind: "general" });
+  await page.goto(URL);
+  const remove = async (text: string) => {
+    await choose(page, text, "Delete");
+    await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+    await expect(comment(page, text)).toHaveCount(0);
+  };
+  await remove(alone);
+  await expect(page.getByRole("heading", { name: "Discussion" })).toBeFocused();
+  expect((await admin.from("comments").select("id").eq("id", aloneId)).data).toEqual([]);
+  await remove(withReply);
+  await expect(page.locator(`#comment-${parent}`)).toHaveText("Deleted by author");
+  await expect(comment(page, answer)).toBeVisible();
+});
+
+test("a possible mistake needs a topic, reaches the team, and shows what they decided", async ({
+  page,
+  student,
+  make,
+}) => {
+  const boss = await make("boss", { role: "admin", nickname: "Boss" });
+  const text = `The toll date looks off ${tag()}`;
+  await page.goto(URL);
+  await page.getByLabel("Type").selectOption("mistake");
+  const topic = page.getByRole("combobox", { name: "Topic", exact: true }).first();
+  await topic.evaluate((el) => el.removeAttribute("required"));
+  await post(page, text);
+  await alert(page, "Pick the topic");
+  await topic.selectOption(TOPIC);
+  await page.getByRole("button", { name: "Post", exact: true }).click();
+  const mine = comment(page, text);
+  await expect(mine.getByText("Sent to the Grade A+ team for review")).toBeVisible();
+  await expect(mine.getByRole("link", { name: /River/i })).toHaveAttribute(
+    "href",
+    /learn\/1-2-river-compact$/,
+  );
+
+  const row = await admin.from("comments").select("id, report_id").eq("user_id", student.id).single();
+  const report = await admin
+    .from("reports")
+    .select("id, comment_id, target_id, status")
+    .eq("user_id", student.id);
+  expect(report.data).toEqual([
+    { id: row.data!.report_id, comment_id: row.data!.id, target_id: TOPIC, status: "open" },
+  ]);
+
+  const reply = `Looking into it ${tag()}`;
+  await admin.rpc("create_comment", {
+    p_user: boss.id,
+    p_course: COURSE,
+    p_unit: UNIT,
+    p_topic: null,
+    p_parent: row.data!.id,
+    p_kind: "general",
+    p_body: reply,
+  });
+  await admin.rpc("admin_resolve_report", {
+    p_admin: boss.id,
+    p_report: row.data!.report_id,
+    p_resolution: "fixed",
+    p_note: "Changed to 1731.",
+  });
+  await page.reload();
+  await expect(mine.getByText("Fixed: Changed to 1731.")).toBeVisible();
+  await expect(page.getByText("Changed to 1731.")).toHaveCount(1);
+  await expect(comment(page, reply).getByText("Grade A+ team")).toBeVisible();
+  await expect(mine.getByText("Sent to the Grade A+ team for review")).toHaveCount(0);
+});
+
+test("replies, helpful votes, filters, and sorting", async ({ page, student, make }) => {
+  const other = await make("other");
+  const word = tag();
+  const tip = await seed(other, `${word} tip`, { topic_id: TOPIC, created_at: ago(300) });
+  await seed(other, `${word} question`, { kind: "question" });
+  for (let i = 1; i <= 4; i++)
+    await seed(other, `${word} reply ${i}`, { parent_id: tip, kind: "general", created_at: ago(200 - i) });
+  await page.goto(URL);
+  await expect(comment(page, `${word} reply 2`)).toBeVisible();
+  await expect(comment(page, `${word} reply 3`)).toHaveCount(0);
+  await page.getByRole("button", { name: "Show 2 more replies" }).first().click();
+  await expect(comment(page, `${word} reply 4`)).toBeVisible();
+
+  const helpful = comment(page, `${word} tip`).getByRole("button", { name: /^Helpful/ });
+  await helpful.click();
+  await expect(helpful).toHaveAttribute("aria-pressed", "true");
+  await expect(helpful).toHaveText("Helpful (1)");
+  await expect
+    .poll(async () => (await admin.from("comment_votes").select("user_id").eq("comment_id", tip)).data)
+    .toEqual([{ user_id: student.id }]);
+
+  await page.getByRole("link", { name: "Most helpful" }).click();
+  await expect(page).toHaveURL(/sort=helpful/);
+  const order = async () => {
+    const all = await page.getByRole("article").allInnerTexts();
+    return (
+      all.findIndex((t) => t.includes(`${word} tip`)) < all.findIndex((t) => t.includes(`${word} question`))
+    );
+  };
+  await expect.poll(order).toBe(true);
+  await page.getByRole("link", { name: "Questions", exact: true }).click();
+  await expect(comment(page, `${word} tip`)).toHaveCount(0);
+  await expect(comment(page, `${word} question`)).toBeVisible();
+  await page.getByRole("link", { name: "All", exact: true }).click();
+  await page.getByLabel("Topic", { exact: true }).last().selectOption("1-2-river-compact");
+  await expect(comment(page, `${word} question`)).toHaveCount(0);
+  await expect(comment(page, `${word} tip`)).toBeVisible();
+
+  const reply = `My reply ${tag()}`;
+  const thread = page.getByRole("listitem").filter({ has: comment(page, `${word} tip`) });
+  await thread.getByRole("button", { name: "Reply", exact: true }).click();
+  await thread.getByRole("textbox").fill(reply);
+  await thread.getByRole("button", { name: "Post reply" }).click();
+  await expect(comment(page, reply)).toBeVisible();
+  await expect(thread.getByRole("button", { name: "Reply", exact: true })).toBeFocused();
+});
+
+test("load more, and a link to one old comment", async ({ page, student, make }) => {
+  const other = await make("other");
+  const word = tag();
+  const old = await seed(other, `${word} oldest`, { created_at: ago(40 * 86400) });
+  let last = 0;
+  for (let i = 1; i <= 4; i++)
+    last = await seed(other, `${word} answer ${i}`, {
+      parent_id: old,
+      kind: "general",
+      created_at: ago(39 * 86400),
+    });
+  for (let i = 0; i < 21; i++) await seed(student, `${word} filler ${i}`, { created_at: ago(86400 + i) });
+  await page.goto(URL);
+  await expect(comment(page, `${word} oldest`)).toHaveCount(0);
+  await page.getByRole("link", { name: "Load more" }).click();
+  await expect(comment(page, `${word} filler 20`)).toBeVisible();
+  await page.goto("/");
+  await page.goto(`${URL}#comment-${last}`);
+  await expect(comment(page, `${word} answer 4`)).toBeInViewport();
+});
+
+test("who's studying: hidden students aren't listed, and your own row always is", async ({
+  page,
+  student,
+  make,
+}) => {
+  const word = tag();
+  await admin
+    .from("profiles")
+    .update({ nickname: `Me ${word}` })
+    .eq("id", student.id);
+  const ghost = await make("ghost", { nickname: `Ghost ${word}`, visible: false });
+  const top = await make("top", { nickname: `Top ${word}` });
+  const day = new Date().toISOString().slice(0, 10);
+  const rows = [
+    { user_id: ghost.id, seconds: 9_000_000 },
+    { user_id: top.id, seconds: 8_000_000 },
+    { user_id: student.id, seconds: 120 },
+  ];
+  for (let i = 0; i < 5; i++)
+    rows.push({ user_id: (await make("mid", { nickname: `Mid${i} ${word}` })).id, seconds: 7_000_000 - i });
+  const saved = await admin
+    .from("study_time")
+    .insert(rows.map((r) => ({ ...r, unit_id: UNIT, course_id: COURSE, day, last_beat_at: ago(3600) })));
+  expect(saved.error).toBeNull();
+
+  await page.goto(URL);
+  const list = page.getByRole("region", { name: "Who's studying this unit" });
+  await expect(list.getByText(`Top ${word}`)).toBeVisible();
+  await expect(list.getByText("2222h 13m").first()).toBeVisible();
+  const me = list.getByRole("listitem").filter({ hasText: `Me ${word} (you)` });
+  await expect(me).toContainText("2m");
+  await expect(me).toContainText("of 4 Proficient");
+  await expect(me).toContainText("1h ago");
+  await expect(list.getByText(`Mid4 ${word}`)).toHaveCount(0);
+  await list.getByRole("button", { name: /^Show all/ }).click();
+  await expect(list.getByText(`Mid4 ${word}`)).toBeVisible();
+  await expect(page.getByText("Ghost")).toHaveCount(0);
+
+  // Hidden from the list, but their comments still carry their nickname.
+  const text = `From a hidden student ${word}`;
+  await seed(ghost, text);
+  await page.reload();
+  await expect(comment(page, text)).toContainText(`Ghost ${word}`);
+  await expect(list.getByText("Ghost")).toHaveCount(0);
+
+  // Your own row comes back even when the limit cuts it off.
+  const cut = await admin.rpc("get_unit_studiers", {
+    p_user: student.id,
+    p_unit: UNIT,
+    p_sort: "time",
+    p_limit: 1,
+  });
+  expect(cut.data).toHaveLength(2);
+  expect(cut.data[1]).toMatchObject({ is_me: true, nickname: `Me ${word}` });
+});
+
+test("nothing the browser receives holds an email or a user id, and the page is accessible", async ({
+  page,
+  student,
+  make,
+}) => {
+  const other = await make("other", { nickname: "Quiet Reader" });
+  const text = `Is the compact on the test ${tag()}`;
+  const parent = await seed(other, text, { kind: "question", topic_id: TOPIC });
+  await seed(other, "Asking again", { parent_id: parent, kind: "general" });
+  const problems: string[] = [];
+  page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+  page.on("pageerror", (e) => problems.push(e.message));
+  const received: Promise<string>[] = [];
+  page.on("response", (r) => {
+    if (["document", "fetch", "xhr"].includes(r.request().resourceType()))
+      received.push(
+        r
+          .body()
+          .then((b) => JSON.stringify(r.headers()).replace(/"set-cookie":"[^"]*"/, "") + b.toString())
+          .catch(() => ""),
+      );
+  });
+  await page.goto(URL);
+  await expectAccessible(page);
+  await comment(page, text)
+    .getByRole("button", { name: /^Helpful/ })
+    .click();
+  await expect(comment(page, text).getByRole("button", { name: "Helpful (1)" })).toBeVisible();
+  const mine = `My own question ${tag()}`;
+  await post(page, mine);
+  await expect(comment(page, mine)).toBeVisible();
+  await comment(page, mine)
+    .getByLabel(/^More for this/)
+    .click();
+  await expectAccessible(page);
+  const all = (await Promise.all(received)).join("\n");
+  expect(all).toContain(text);
+  expect(all).toContain(mine);
+  for (const user of [student, other]) {
+    expect(all).not.toContain(user.id);
+    expect(all).not.toContain(user.email);
+  }
+  const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  expect(width[0]).toBeLessThanOrEqual(width[1]!);
+  expect(problems).toEqual([]);
+});
+
+test("signed-out visitors can't open it", async ({ page }) => {
+  await page.goto(URL);
+  await expect(page).toHaveURL(/\/sign-in\?next=/);
+});
+
+test("keyboard: open the menu, close it with Escape, and cancel a reply", async ({ page, student, make }) => {
+  expect(student.id).toBeTruthy();
+  const other = await make("other");
+  const text = `Keyboard check ${tag()}`;
+  await seed(other, text);
+  await page.goto(URL);
+  const menu = comment(page, text).getByLabel(/^More for this/);
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(comment(page, text).getByRole("button", { name: "Report" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  const reply = comment(page, text).getByRole("button", { name: "Reply", exact: true });
+  await reply.focus();
+  await page.keyboard.press("Enter");
+  await expect(comment(page, text).getByRole("textbox")).toBeFocused();
+  await comment(page, text).getByRole("button", { name: "Cancel" }).click();
+  await expect(reply).toBeFocused();
+});
