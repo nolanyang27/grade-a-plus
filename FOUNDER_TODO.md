@@ -21,7 +21,8 @@ Nothing here blocks the build.
 
 ## Before you tell people about the site
 - [ ] Ask a parent or adviser to read `/privacy`, `/terms`, and `/community-guidelines`.
-- [ ] Replace the placeholder contact address `privacy@[domain]` on `/privacy` with one that you check.
+- [ ] Put a contact address that you check under "Questions" on `/privacy` (`app/(app)/privacy/page.tsx`). Parents can't use the
+      feedback box, so right now they have no way to reach you.
 - [ ] Pick who makes the weekly backup (README, "Backups"). The free database plan doesn't make any.
 - [ ] Confirm this year's "Important Student Dates" from bcp.org. No school dates go on the site until one of you does.
 - [ ] Turn on two-factor sign-in for GitHub, Vercel, Supabase, and Microsoft.
