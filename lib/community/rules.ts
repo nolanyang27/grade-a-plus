@@ -1,15 +1,19 @@
 import { NOT_SAVED } from "@/lib/messages";
-import { MAX_LENGTH } from "./limits";
-import { hasContactInfo, isProfane, normalize } from "./text";
+import { beforeSending, isCruel } from "./harm";
+import { hasContactInfo, isAbusive, normalize } from "./text";
+
+export const CRUEL = "That could really hurt someone. Take it out and try again.";
 
 /** The text as it will be saved, or why it can't be. Runs on every new comment, reply, and edit. */
 export function checkBody(raw: string): { body: string } | { error: string } {
   const body = normalize(raw);
   if (!body) return { error: "Write something first." };
-  if ([...body].length > MAX_LENGTH) return { error: `Keep it to ${MAX_LENGTH} characters.` };
+  const early = beforeSending(body);
+  if (early) return { error: early };
+  if (isCruel(body)) return { error: CRUEL };
   if (hasContactInfo(body))
     return { error: "Links and contact info aren't allowed. Take that part out and try again." };
-  if (isProfane(body)) return { error: "That language isn't allowed here. Reword it and try again." };
+  if (isAbusive(body)) return { error: "That language isn't allowed here. Reword it and try again." };
   return { body };
 }
 
@@ -45,7 +49,7 @@ export function explain(code: string, { isReply = false, mutedUntil = null as st
     case "duplicate":
       return "You just posted that. Say something new, or wait 10 minutes.";
     case "too_late":
-      return "You can only edit a comment for 15 minutes after you post it.";
+      return "This comment can't be edited anymore.";
     case "not_found":
       return GONE;
     default:

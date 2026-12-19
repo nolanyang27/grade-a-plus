@@ -12,7 +12,7 @@ describe("checkBody", () => {
     ["", "Write something"],
     ["\u200b \u2800", "Write something"],
     ["see example.com", "Links and contact info aren't allowed"],
-    ["sh1t", "language isn't allowed"],
+    [atob("c2gxdA=="), "language isn't allowed"],
   ])("refuses %j", (raw, reason) => expect((checkBody(raw) as { error: string }).error).toContain(reason));
   it("keeps HTML as the plain characters it is", () =>
     expect(checkBody("<script>alert(1)</script>")).toEqual({ body: "<script>alert(1)</script>" }));
@@ -31,6 +31,8 @@ describe("explain", () => {
     expect(explain("daily_limit")).toContain("10 comments");
     expect(explain("daily_limit", { isReply: true })).toContain("20 replies");
   });
+  it("doesn't give a reason for a late edit that might be wrong", () =>
+    expect(explain("too_late")).toBe("This comment can't be edited anymore."));
   it("never shows an unknown code", () => expect(explain("pg_boom")).not.toContain("pg_boom"));
   it("says when a mute ends, in school time", () => {
     expect(mutedMessage("2026-12-27T02:30:00Z")).toContain("December 26");

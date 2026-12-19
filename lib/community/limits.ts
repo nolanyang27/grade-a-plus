@@ -15,3 +15,8 @@ export const REASONS = {
   other: "Other",
 } as const;
 export type Reason = keyof typeof REASONS;
+export const MAX_NOTE = 300;
+export const tooLong = (max: number) => `Keep it to ${max} characters.`;
+/** Stands for the support panel. Shown as plain text only if something can't show the panel. */
+export const SUPPORT =
+  "You don't have to handle this alone. Call or text 988 any time. It's free and confidential.";
