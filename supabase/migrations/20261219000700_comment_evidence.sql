@@ -8,6 +8,9 @@ begin
   update public.comments set status = 'deleted', body = case when exists (
       select 1 from public.comment_reports r where r.comment_id = p_comment and r.status = 'open') then body else '-' end
     where id = p_comment;
+  -- Deleting a "Possible mistake" post takes back the mistake report that came with it.
+  delete from public.reports where comment_id = p_comment and status = 'open';
+  update public.reports set message = null where comment_id = p_comment;
   return '{}';
 end $$;
 
@@ -59,3 +62,8 @@ begin
   end if;
   insert into public.moderation_log (admin_id, action, target, note) values (p_admin, 'report_' || p_resolution, 'report:' || p_report, p_note);
 end $$;
+
+-- Students can read their own reports, but not which admin handled them.
+revoke select on public.reports from authenticated;
+grant select (id, target_id, kind, message, comment_id, status, created_at, resolved_at, resolution_note)
+  on public.reports to authenticated;

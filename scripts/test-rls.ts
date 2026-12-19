@@ -278,6 +278,12 @@ try {
     (await b.client.from("groups").select("name")).data?.length === 1,
   );
 
+  check(
+    "a student can't see which admin handled a report",
+    !!(await a.client.from("reports").select("resolved_by")).error,
+  );
+  check("a student can read their own reports", !(await a.client.from("reports").select("status")).error);
+
   // Default nicknames never show a full last name, whichever way round the school stores it
   for (const [given, expected] of [
     ["Rivera, Maya", "Maya R."],
@@ -334,8 +340,14 @@ try {
   age(stuck.id);
   sql(`create function public.rls_refuse() returns trigger language plpgsql as 'begin raise exception ''no''; end';
     create trigger rls_refuse before delete on auth.users for each row when (old.id = '${stuck.id}') execute function public.rls_refuse()`);
-  const before = Number(sql("select count(*) from auth.users"));
-  const removed = Number(sql("select public.delete_inactive_accounts()"));
+  // One frozen view of the database, so other tests adding or removing accounts right now don't change the count.
+  const [before, removed, after] = sql(
+    `begin isolation level repeatable read; select count(*) from auth.users;
+      select public.delete_inactive_accounts(); select count(*) from auth.users; commit`,
+  )
+    .split("\n")
+    .filter((line) => /^\d+$/.test(line))
+    .map(Number) as [number, number, number];
   const left = (id: string) => sql(`select count(*) from auth.users where id='${id}'`) === "1";
   check("one stuck account doesn't stop the others", left(stuck.id));
   sql("drop function public.rls_refuse() cascade");
@@ -346,7 +358,11 @@ try {
     names.slice(1).every((n) => left(aged[n].id)),
     names.filter((n) => left(aged[n].id)),
   );
-  check("the clean-up deletes nothing else", Number(sql("select count(*) from auth.users")) >= before - 2);
+  check("the clean-up deletes nothing else", removed === 1 && after === before - removed, {
+    before,
+    removed,
+    after,
+  });
   for (const n of names.slice(1)) await removeUser(aged[n]);
   sql("delete from public.comments where unit_id = 'c.old'");
 
@@ -438,6 +454,8 @@ try {
     "deleting an unreported comment erases its text",
     erased?.status === "deleted" && erased.body === "-",
   );
+  const withdrawn = await admin.from("reports").select("id").eq("target_id", "c.evidence.t");
+  check("deleting a mistake post takes back its report", withdrawn.data?.length === 0, withdrawn);
   check("deleting doesn't reset the 20-second wait", (await post("second")).data.error === "too_fast");
   sql(`update public.comments set created_at = now() - interval '1 minute' where id = ${clean}`);
   const bad = (await post("something mean")).data.id as number;
