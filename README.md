@@ -85,8 +85,8 @@ first. Each script prints how busy the computer was.
    own computer.
 4. Squash and merge.
 
-**Before launch, merging to `main` doesn't update the live site.** `vercel.json` turns that off. When the launch checklist
-passes, delete its `"git"` setting, and every merge after that goes live.
+**Merging to `main` updates the live site** a few minutes later. If something breaks, open the project in Vercel, go to
+Deployments, and use Instant Rollback on the last good one.
 
 Change the database only with a new file in `supabase/migrations/`. Merging one doesn't change the live database. Make a
 backup (below), then run `pnpm exec supabase db push --remote --dry-run` to see what would happen, and the same command
