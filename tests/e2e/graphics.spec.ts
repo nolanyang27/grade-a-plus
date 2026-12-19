@@ -35,11 +35,28 @@ test("a screen reader gets the description and the numbers", async ({ page, stud
   expect(student.id).toBeTruthy();
   await page.goto(BARS);
   const chart = page.getByRole("figure", { name: "Salt shipped on the Osk" });
-  await expect(chart.getByRole("img", { name: /from 900 barrels in 1725/ })).toBeVisible();
+  await expect(chart.getByRole("img", { name: /nearly stop after the last one/ })).toBeVisible();
   await expect(chart.getByRole("row", { name: "1728 610" })).toHaveCount(1);
   await expect(chart.locator("svg text")).toHaveText(["900", "610", "40"]);
   await chart.getByRole("link", { name: "Source 1" }).click();
   await expect(page).toHaveURL(/#source-1$/);
+});
+
+test("a line chart names its bottom axis on screen and in print, once for a screen reader", async ({
+  page,
+  student,
+}) => {
+  expect(student.id).toBeTruthy();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(LINES);
+  const chart = page.getByRole("figure", { name: "Veldrite left after heating" });
+  const axis = chart.locator("[role=img] > p");
+  await expect(axis).toHaveText("Minutes");
+  await expect(axis).toBeVisible();
+  await expect(chart.getByRole("paragraph")).toHaveCount(0);
+  await expect(chart.getByRole("columnheader", { name: "Minutes" })).toHaveCount(1);
+  await page.emulateMedia({ media: "print" });
+  await expect(axis).toBeVisible();
 });
 
 test("steps go across on a wide screen and down on a phone", async ({ page, student }) => {

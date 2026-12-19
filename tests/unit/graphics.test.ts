@@ -17,6 +17,8 @@ const chart = (table = TABLE, attributes = ATTRIBUTES, under = "") =>
   `<Chart ${attributes}>\n\n${table}\n${under && `\n${under}\n`}\n</Chart>`;
 const numbers = (...cells: string[]) =>
   `| Year | Miles |\n|---|---|\n${cells.map((cell, i) => `| ${1860 + i} | ${cell} |`).join("\n")}`;
+const TWO = (a: string, b: string) =>
+  `| Y | Barrels | Dollars |\n|---|---|---|\n| 1 | ${a} | ${b} |\n| 2 | ${b} | ${a} |`;
 const flow = (list = "1. Prices fell.\n2. Farmers organized.\n3. States passed laws.") =>
   `<Flow title="Why farmers organized">\n\n${list}\n\n</Flow>`;
 const node = <T>(source: string) => read(source).body[0] as T;
@@ -82,6 +84,16 @@ describe("charts", () => {
     ["a number below zero", chart(numbers("1", "-4")), "below zero"],
     ["all zeros", chart(numbers("0", "0")), "needs a number above zero"],
     ["dollars next to percents", chart(numbers("$1", "4%")), "mixes kinds of numbers"],
+    [
+      "a number over 12 characters",
+      chart(numbers("1", "1,000,000,000")),
+      "row 3, column 2 is 13 characters. The limit is 12",
+    ],
+    [
+      "two columns with no unit",
+      chart(TWO("1", "2"), 'type="bar" title="x" alt="x"'),
+      "say what both are counted in",
+    ],
     ["one row", chart(numbers("1")), "needs 2 to 12 rows under the headings. It has 1"],
     ["too many rows", chart(numbers(...Array(13).fill("1"))), "It has 13"],
     ["a short row", chart("| Y | A | B |\n|---|---|---|\n| 1 | 2 |\n| 2 | 3 | 4 |"), "row 2 has 2 cells"],
@@ -136,6 +148,33 @@ describe("charts", () => {
         .match(/<rect[^>]*width="([\d.]+)%"/g)!
         .map((r) => /width="([\d.]+)/.exec(r)![1]),
     ).toEqual(["25", "100", "0"]);
+  });
+
+  test("two columns are fine with a unit, or with the same sign on every number", () => {
+    expect(errors(chart(TWO("1", "2")))).toBe("");
+    for (const [a, b] of [
+      ["$1", "$2"],
+      ["1%", "2%"],
+    ])
+      expect(errors(chart(TWO(a!, b!), 'type="bar" title="x" alt="x"'))).toBe("");
+  });
+
+  test.each([
+    ["Minutes", "0", "10", true],
+    ["Meters", "1000", "2000", true],
+    ["Age", "Under 10", "10–20", true],
+    ["Year", "1860", "1870", false],
+    ["Decade", "1860s", "1870s", false],
+    ["Region", "North", "South", false],
+  ])("the heading %s over %s and %s is on the chart: %s", (name, a, b, shown) => {
+    for (const type of ["bar", "line"]) {
+      const source = chart(
+        `| ${name} | A |\n|---|---|\n| ${a} | 1 |\n| ${b} | 2 |`,
+        `type="${type}" title="x" alt="x"`,
+      );
+      expect(errors(source)).toBe("");
+      expect(html(source).split("<table")[0]!.includes(`>${name}<`)).toBe(shown);
+    }
   });
 
   test("text that looks like HTML stays text", () => {

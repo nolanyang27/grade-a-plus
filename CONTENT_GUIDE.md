@@ -268,7 +268,7 @@ A picture breaks up a page of bullets. Use one when it shows something faster th
 | One or two numbers | A sentence |
 
 ```mdx
-<Chart type="bar" title="Salt shipped on the Osk" unit="barrels" alt="Shipments fell each time a toll was added, from 900 barrels in 1725 to 40 in 1731.">
+<Chart type="bar" title="Salt shipped on the Osk" unit="barrels" alt="Shipments fall each time a toll is added, and nearly stop after the last one.">
 
 | Year | Barrels |
 |---|---|
@@ -290,7 +290,7 @@ Four tolls in 1725, five in 1728, and six in 1731.<Cite n="1" />
 ```
 
 **Every chart needs a cited source.** Put `<Cite n="1" />` after the title, after a number, or on a line under the table. The
-check warns you when a chart has none. With a `<Cite>` in the title, put single quotes around the title:
+check warns you when a chart has none, and fails once the topic is verified. A `<Cite>` outside the chart doesn't count. With a `<Cite>` in the title, put single quotes around the title:
 `title='Track in use<Cite n="1" />'`.
 
 For both:
@@ -301,10 +301,14 @@ For both:
 For `<Chart>`:
 - The table has 2 to 12 rows and one or two columns of numbers. The first column names the rows, up to 40 characters, or 12 on a
   line chart.
-- Write numbers like `30,600`, `4.5`, `$12`, or `8%`. Words go in `unit` ("millions of people"). Nothing below zero.
+- Write numbers like `30,600`, `4.5`, `$12`, or `8%`, up to 12 characters. Words go in `unit` ("millions of people"). Nothing below zero.
 - Every number shares one scale that starts at zero. Two columns need the same unit, so don't put miles next to dollars.
+  Say what it is in `unit`, unless every number has a `$` or `%`.
 - On a line chart, years go from earliest to latest. They're spaced by time, so a missing decade shows as a wider gap.
-- `alt` says what the chart shows, up to 300 characters. Give the pattern, not every number. Screen readers get the table too.
+- `alt` describes the pattern in words, up to 300 characters: what rises, falls, or stands out. Leave the numbers out, because
+  screen readers get the table too.
+- The first column's heading shows on the chart when its rows are plain numbers, so name what they count ("Minutes," not "Time").
+  `Year` and `Decade` don't show, since years explain themselves.
 
 For `<Flow>`:
 - 3 to 6 steps, up to 160 characters each. Short is better: three steps of 90 characters or less sit side by side on a wide
@@ -526,12 +530,14 @@ Run `pnpm content:check`. It **fails** on:
 - A multiple-choice question without four different choices, one answer, and four explanations
 - A timeline date it can't read, or one outside `years`
 - Anything in the notes that isn't on the allowed list, or math that doesn't parse
-- A chart or flow without a title, a chart without alt text, text where a number should be, or too many rows or steps
+- A chart or flow without a title, a chart without alt text, text where a number should be, two columns
+  without a unit, or too many rows or steps
+- A chart that cites no source in a verified topic
 - A missing image, or one without alt text, credit, and a license
 - Any mention of the class materials folder
 
 It **warns** when one letter is the answer more than 40% of the time, or the right answer is the longest choice more than 40%
-of the time, or when a chart cites no source. Warnings don't stop the build, so read them and fix the questions.
+of the time, or when a chart in an unverified topic cites no source. Warnings don't stop the build, so read them and fix the questions.
 
 Then look at the unit yourself with `pnpm dev`. `/add-unit` does all of this from start to finish.
 

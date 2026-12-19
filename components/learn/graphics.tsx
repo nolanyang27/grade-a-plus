@@ -59,15 +59,24 @@ function Key({ names, kind }: { names: string[]; kind: Chart["kind"] }) {
   );
 }
 
-function Bars({ rows }: { rows: Chart["rows"] }) {
+/** Numbers need a name ("Minutes"), and so do ranges like 10–20. Years and words explain themselves. */
+const rowsName = ({ columns: [name = ""], rows }: Chart) =>
+  !/^(year|decade)s?$/i.test(name) && rows.some((row) => /^[^a-z]*$/i.test(row.label)) ? name : undefined;
+
+function Bars({ rows, name }: { rows: Chart["rows"]; name?: string }) {
   const values = rows.flatMap((row) => row.values);
   const max = Math.max(...values.map((v) => v.n));
   const longest = Math.max(...values.map((v) => v.text.length));
   return (
     <div className="mt-3 grid grid-cols-[fit-content(38%)_minmax(0,1fr)] gap-x-3">
+      {name && (
+        <div aria-hidden className="text-13 text-muted col-start-1 pb-1 break-words">
+          {name}
+        </div>
+      )}
       {rows.map((row, i) => (
         <div key={i} className="contents">
-          <div className="text-13 self-center break-words">{row.label}</div>
+          <div className="text-13 col-start-1 self-center break-words">{row.label}</div>
           {/* Room on the right for the longest number, so it never runs off a phone. */}
           <div
             className="num text-13 border-control flex flex-col gap-1 border-l py-1.5"
@@ -164,11 +173,17 @@ export function ChartFigure({ chart, draw }: { chart: Chart; draw: Draw }) {
   const { kind, title, unit, alt, columns, rows, note } = chart;
   const plot = kind === "line" ? plotLine(rows) : null;
   const names = columns.slice(1);
+  const name = rowsName(chart);
   return (
     <Figure title={title} unit={unit ?? (names.length === 1 ? names[0] : undefined)} note={note} draw={draw}>
       <div role="img" aria-label={alt}>
         {names.length > 1 && <Key names={names} kind={kind} />}
-        {plot ? <Lines plot={plot} /> : <Bars rows={rows} />}
+        {plot ? <Lines plot={plot} /> : <Bars rows={rows} name={name} />}
+        {plot && name && (
+          <p aria-hidden className="text-13 text-muted !my-0 text-center">
+            {name}
+          </p>
+        )}
       </div>
       {/* The same numbers for screen readers and paper. Everyone sees them when they don't all fit on the chart. */}
       <div className={plot && !plot.complete ? "mt-4" : "sr-only print:not-sr-only print:!mt-4"}>

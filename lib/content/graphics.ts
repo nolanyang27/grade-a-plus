@@ -6,7 +6,7 @@ export type Block = { type: string; name?: string | null; value?: string; ordere
 type Tools = { fail: (message: string) => void; cite: (n: string | undefined) => number };
 type Attributes = Record<string, string | undefined>;
 
-export const LIMITS = { title: 100, unit: 40, alt: 300, note: 200, label: 40, lineLabel: 12, rows: 12, step: 160 };
+export const LIMITS = { title: 100, unit: 40, alt: 300, note: 200, label: 40, lineLabel: 12, number: 12, rows: 12, step: 160 };
 
 const CITE = /<Cite\s+n="([^"]*)"\s*\/>/;
 const textOf = (line: Line) => line.map((part) => (part.t === "text" ? part.v : "")).join("").trim();
@@ -76,7 +76,7 @@ export function readChart(a: Attributes, children: Block[], tools: Tools): Chart
   const cites: Line = [];
   const cells = parts.main.children!.map((row, r) =>
     row.children!.map((cell, c) => {
-      const line = readLine(`${tag} row ${r + 1}, column ${c + 1}`, cell.children!, LIMITS.label, tools);
+      const line = readLine(`${tag} row ${r + 1}, column ${c + 1}`, cell.children!, r && c ? LIMITS.number : LIMITS.label, tools);
       cites.push(...line.filter((part) => part.t === "cite"));
       return textOf(line);
     }),
@@ -102,6 +102,7 @@ export function readChart(a: Attributes, children: Block[], tools: Tools): Chart
     return { label, values };
   });
   if (signs.size > 1) fail(`${tag} mixes kinds of numbers. Every number shares one scale, so use $ or % on all of them or none`);
+  if (columns.length === 3 && signs.has("") && !a.unit?.trim()) fail(`${tag} has two columns of numbers, so say what both are counted in with unit="...". If they aren't the same unit, use two charts`);
   if (signs.size && rows.every((row) => row.values.every((v) => v.n === 0))) fail(`${tag} needs a number above zero`);
   const places = rows.map((row) => placeOf(row.label));
   if (kind === "line" && places.every((p) => p !== null) && places.some((p, i) => i > 0 && p! <= places[i - 1]!)) fail(`${tag} the first column must go from low to high, with no repeats`);

@@ -60,5 +60,6 @@ One line each: date, decision, why.
 - 2026-12-19: Every chart starts at zero and has one scale, so it can't make a small change look big. Numbers below zero are an error.
 - 2026-12-19: A chart prints its numbers on the bars and dots. If they don't all fit at 320px wide, the table shows under the chart at
   every size, so nothing depends on hovering.
-- 2026-12-19: A chart with no `<Cite>` is a warning, not an error, because the citation may be in the sentence next to it.
+- 2026-12-19: A chart with no `<Cite>` inside it is a warning while the topic is being written and an error once it's verified,
+  because every claim needs a source.
 - 2026-12-19: Printing always uses the light colors. In dark mode, text printed pale gray and chart bars printed white.
