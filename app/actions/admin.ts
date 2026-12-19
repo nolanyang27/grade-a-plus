@@ -3,13 +3,13 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { actor, BAD_INPUT, NOT_SAVED, type Failure } from "@/lib/action";
 import { openId, sealId } from "@/lib/admin/ref";
+import { HANDLED, staleReason, type CommentAction, type Seen } from "@/lib/admin/stale";
 import { requireAdmin, type User } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourses } from "@/lib/content";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 
 type Result = Failure | { ok: true };
-const GONE = "That's already been handled. Refresh to see the latest.";
 
 /** First line of every action here. Anyone who isn't an admin gets a 404, as if the action didn't exist. */
 async function adminActor(): Promise<User | Failure> {
@@ -20,7 +20,8 @@ async function adminActor(): Promise<User | Failure> {
 /** The database functions below check the role again and write the moderation log in the same transaction. */
 async function save(name: string, args: Record<string, unknown>): Promise<Result> {
   try {
-    await rpc(name, args);
+    const result = await rpc<{ error?: string } | null>(name, args);
+    if (result?.error) return { error: HANDLED };
   } catch {
     return { error: NOT_SAVED };
   }
@@ -56,7 +57,8 @@ export async function resolveReport(
   if ("error" in reply) return reply;
   const { data, error } = await adminClient().from("reports").select("status").eq("id", report).maybeSingle();
   if (error) return { error: NOT_SAVED };
-  if (data?.status !== "open") return { error: GONE };
+  if (!data) return { error: "This report is gone. Its author may have deleted it. Reload the page." };
+  if (data.status !== "open") return { error: HANDLED };
   return save("admin_resolve_report", {
     p_admin: me.id,
     p_report: input.data[0],
@@ -67,17 +69,33 @@ export async function resolveReport(
 
 export async function moderateComment(
   comment: number,
-  action: "hide" | "unhide" | "dismiss" | "delete",
+  action: CommentAction,
+  seen: Seen,
   form: FormData,
 ): Promise<Result> {
   const me = await adminActor();
   if ("error" in me) return me;
-  const input = z.tuple([Id, z.enum(["hide", "unhide", "dismiss", "delete"])]).safeParse([comment, action]);
+  const input = z
+    .tuple([
+      Id,
+      z.enum(["hide", "unhide", "dismiss", "delete"]),
+      z.object({ status: z.enum(["visible", "hidden", "deleted"]), reported: z.boolean() }),
+    ])
+    .safeParse([comment, action, seen]);
   const why = text(300).safeParse(read(form, "note") ?? "");
   if (!input.success || !why.success) return { error: BAD_INPUT };
-  const { data, error } = await adminClient().from("comments").select("id").eq("id", comment).maybeSingle();
+  const { data, error } = await adminClient()
+    .from("comments")
+    .select("status, comment_reports(status)")
+    .eq("id", input.data[0])
+    .maybeSingle();
   if (error) return { error: NOT_SAVED };
-  if (!data) return { error: GONE };
+  const stale = staleReason(
+    input.data[1],
+    input.data[2],
+    data && { status: data.status, reported: data.comment_reports.some((r) => r.status === "open") },
+  );
+  if (stale) return { error: stale };
   return save("admin_comment", {
     p_admin: me.id,
     p_comment: input.data[0],

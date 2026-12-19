@@ -37,7 +37,17 @@ export default async function Announcements() {
           <p className="text-13 text-muted mt-1">Posted {ago(current.created_at)}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {write}
-            <Act label="Take it down" action={clearAnnouncement} done="Announcement taken down." />
+            <Act
+              label="Take it down"
+              action={clearAnnouncement}
+              done="Announcement taken down."
+              confirm={{
+                title: "Take this announcement down?",
+                text: `"${current.title}" disappears from every student's Home page. To bring it back, you'd have to write it again.`,
+                button: "Take it down",
+                danger: "confirm",
+              }}
+            />
           </div>
         </section>
       ) : (

@@ -6,6 +6,8 @@ export type QueueComment = {
   unit_id: string;
   topic_id: string | null;
   parent_id: number | null;
+  /** The comment a reply answers, for context. */
+  parent?: { id: number; body: string; status: QueueComment["status"]; author: { nickname: string } | null };
   created_at: string;
   author: { id: string; nickname: string; muted_until: string | null } | null;
 };
@@ -58,6 +60,14 @@ export function buildQueue(mistakes: MistakeRow[], reports: CommentReportRow[]):
   }
   return items.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 }
+
+export const KINDS = {
+  wrong: "A fact or answer is wrong",
+  typo: "Typo",
+  confusing: "It's confusing",
+  broken: "Something is broken",
+  other: "Something else",
+};
 
 const REASONS = {
   mean: "Mean or harassing",

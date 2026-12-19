@@ -23,7 +23,13 @@ export function muteConfirm(nickname: string): Confirm {
           },
         ],
       },
-      { name: "note", label: "Why? Only admins see this.", kind: "textarea", max: 300, required: true },
+      {
+        name: "note",
+        label: "Why? The student can read this in their data download, so don't name anyone else.",
+        kind: "textarea",
+        max: 300,
+        required: true,
+      },
     ],
   };
 }

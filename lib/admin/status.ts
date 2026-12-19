@@ -1,4 +1,4 @@
-import type { Course, Status, Unit } from "@/lib/content/types";
+import type { Course, Rich, Status, Unit } from "@/lib/content/types";
 
 const ORDER: Status[] = ["verified", "review", "draft"];
 const NAMES = { verified: "verified", review: "in review", draft: "draft" };
@@ -15,12 +15,10 @@ export function statusCounts(items: { status: Status }[]): string {
   );
 }
 
-export type ToRead = { id: string; label: string; href: string };
+export type ToRead = { id: string; label: Rich; href: string };
 /** Everything in a unit still marked `review`, with a page where an admin can read it. */
 export function toRead(course: Course, unit: Unit): ToRead[] {
   const learn = `/c/${course.id}/${unit.slug}/learn`;
-  const plain = (q: Unit["questions"][number]["prompt"]) =>
-    typeof q === "string" ? q : q.map((part) => (typeof part === "string" ? part : "[math]")).join("");
   return [
     ...(unit.status === "review" ? [{ id: unit.id, label: "Unit overview", href: learn }] : []),
     ...unit.topics
@@ -28,6 +26,6 @@ export function toRead(course: Course, unit: Unit): ToRead[] {
       .map((t) => ({ id: t.id, label: `${t.number} ${t.title}`, href: `${learn}/${t.slug}` })),
     ...unit.questions
       .filter((q) => q.status === "review")
-      .map((q) => ({ id: q.id, label: plain(q.prompt), href: `/admin/questions/${q.id}` })),
+      .map((q) => ({ id: q.id, label: q.prompt, href: `/admin/questions/${q.id}` })),
   ];
 }

@@ -3,6 +3,7 @@ import { actionLabel, parseTarget } from "@/lib/admin/log";
 import { muteStatus } from "@/lib/admin/mute";
 import { buildQueue, reasonSummary, type MistakeRow, type QueueComment } from "@/lib/admin/queue";
 import { openId, sealId } from "@/lib/admin/ref";
+import { HANDLED, staleReason, type CommentAction, type Seen } from "@/lib/admin/stale";
 import { statusCounts, toRead } from "@/lib/admin/status";
 import type { Course, Unit } from "@/lib/content/types";
 
@@ -73,6 +74,38 @@ describe("parseTarget", () => {
   it("falls back to the raw action name", () => expect(actionLabel("new_thing")).toBe("new_thing"));
 });
 
+describe("staleReason", () => {
+  const seen = (status: Seen["status"], reported = false): Seen => ({ status, reported });
+  const author = expect.stringContaining("Its author already deleted") as string;
+  it.each<[CommentAction, Seen, Seen | null, string | null]>([
+    ["hide", seen("visible"), seen("visible"), null],
+    ["hide", seen("visible"), seen("visible", true), null],
+    ["dismiss", seen("visible", true), seen("visible", true), null],
+    ["dismiss", seen("deleted", true), seen("deleted", true), null],
+    ["unhide", seen("hidden"), seen("hidden"), null],
+    ["delete", seen("hidden"), seen("hidden"), null],
+    ["hide", seen("visible"), seen("hidden"), HANDLED],
+    ["hide", seen("visible", true), seen("visible"), HANDLED],
+    ["unhide", seen("hidden"), seen("visible"), HANDLED],
+    ["dismiss", seen("visible", true), seen("visible"), HANDLED],
+    ["dismiss", seen("deleted", true), seen("deleted"), HANDLED],
+    ["delete", seen("visible"), null, HANDLED],
+    ["delete", seen("visible"), seen("hidden"), HANDLED],
+    ["hide", seen("hidden"), seen("hidden"), HANDLED],
+    ["hide", seen("visible"), seen("deleted"), author],
+    ["hide", seen("deleted"), seen("deleted", true), author],
+    ["dismiss", seen("visible", true), seen("deleted", true), author],
+    [
+      "delete",
+      seen("visible", true),
+      seen("hidden", true),
+      expect.stringContaining("three reports") as string,
+    ],
+  ])("%s, saw %o, now %o", (action, before, now, why) =>
+    expect(staleReason(action, before, now)).toEqual(why),
+  );
+});
+
 describe("student refs", () => {
   beforeAll(() => {
     process.env.SUPABASE_URL = "http://localhost:1";
@@ -111,6 +144,6 @@ describe("content status", () => {
     expect(toRead({ id: "c" } as Course, unit)).toEqual([
       { id: "c.u1", label: "Unit overview", href: "/c/c/u1/learn" },
       { id: "c.u1.b", label: "1-2 Two", href: "/c/c/u1/learn/b" },
-      { id: "c.u1.q1", label: "Find [math]", href: "/admin/questions/c.u1.q1" },
+      { id: "c.u1.q1", label: ["Find ", { math: "<math/>" }], href: "/admin/questions/c.u1.q1" },
     ]));
 });

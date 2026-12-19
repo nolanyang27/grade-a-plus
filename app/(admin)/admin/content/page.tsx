@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Frame } from "@/components/admin/frame";
+import { RichText } from "@/components/learn/prose";
 import { Empty } from "@/components/ui/empty";
 import { statusCounts, statusName, toRead } from "@/lib/admin/status";
 import { adminTitle } from "@/lib/admin/title";
@@ -17,7 +18,8 @@ export default async function ContentStatus() {
   return (
     <Frame path="/admin/content" title="Content status">
       <p className="text-muted mt-1">
-        What&apos;s in this build. Drafts are left out of live builds, so they aren&apos;t counted here.
+        What&apos;s in this build. The live site never includes drafts. A copy running on your own computer
+        can.
       </p>
       {courses.length === 0 && (
         <div className="mt-6">
@@ -80,7 +82,9 @@ export default async function ContentStatus() {
                   {items.map((i) => (
                     <li key={i.id}>
                       <Link href={i.href} className="link inline-flex min-h-11 items-center break-words">
-                        {i.label}
+                        <span>
+                          <RichText value={i.label} />
+                        </span>
                       </Link>
                     </li>
                   ))}

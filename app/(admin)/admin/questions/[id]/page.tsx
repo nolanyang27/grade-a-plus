@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Frame } from "@/components/admin/frame";
 import { RichText } from "@/components/learn/prose";
-import { placeOf } from "@/lib/admin/data";
+import { loadReportsOn, placeOf } from "@/lib/admin/data";
+import { KINDS } from "@/lib/admin/queue";
 import { statusName } from "@/lib/admin/status";
 import { adminTitle } from "@/lib/admin/title";
 import { requireAdmin } from "@/lib/auth";
 import { findQuestion } from "@/lib/content";
+import { ago } from "@/lib/format";
 import type { Question } from "@/lib/content/types";
 
 export const generateMetadata = () => adminTitle("Question");
@@ -18,7 +20,7 @@ export default async function QuestionPage({ params }: PageProps<"/admin/questio
   const found = await findQuestion((await params).id, true);
   if (!found) notFound();
   const { question: q, topic } = found;
-  const place = await placeOf(topic.id);
+  const [place, reports] = await Promise.all([placeOf(topic.id), loadReportsOn(q.id)]);
   return (
     <Frame path="/admin/content" title={`Question ${q.id.split(".").at(-1)}`}>
       <p className="text-muted mt-1">
@@ -29,6 +31,27 @@ export default async function QuestionPage({ params }: PageProps<"/admin/questio
         )}{" "}
         · {statusName(q.status)}
       </p>
+      {reports.length > 0 && (
+        <section className="mt-4 border-y py-4">
+          <h2 className="text-17">Open reports</h2>
+          <ul className="divide-y">
+            {reports.map((r) => (
+              <li key={r.id} className="py-3">
+                <p className="text-muted">
+                  {KINDS[r.kind]} · {r.reporter?.nickname ?? "Deleted user"} · {ago(r.created_at)}
+                </p>
+                {r.message && <p className="mt-1 break-words whitespace-pre-wrap">{r.message}</p>}
+                <Link
+                  href={`/admin#report-${r.id}`}
+                  className="link text-13 text-muted inline-flex min-h-11 items-center"
+                >
+                  Back to it in the queue
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {q.stimulus && <Stimulus stimulus={q.stimulus} />}
       <p className="text-17 mt-6 font-semibold break-words">
         <RichText value={q.prompt} />

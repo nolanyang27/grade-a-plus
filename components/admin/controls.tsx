@@ -8,7 +8,7 @@ import { ago, duration, plural } from "@/lib/format";
 import { NOT_SAVED } from "@/lib/messages";
 
 type Field = { name: string; label: string; required?: boolean } & (
-  | { kind: "input" | "textarea"; max: number; value?: string }
+  | { kind: "input" | "textarea"; max: number; hint?: string }
   | { kind: "select"; options: { value: string; label: string; help: string }[] }
 );
 export type Confirm = {
@@ -20,7 +20,7 @@ export type Confirm = {
 };
 
 /** Runs again after a change inside search results, which don't refresh on their own. */
-const Refresh = createContext<() => void>(() => {});
+const Refresh = createContext<() => Promise<void>>(async () => {});
 
 /** One button for one admin action. With `confirm`, a dialog says what will happen first. */
 export function Act({
@@ -39,16 +39,26 @@ export function Act({
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
-  const acted = useRef(false);
+  // Typed text lives here, not in the dialog, so Escape or a stray tap outside doesn't lose it.
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const button = useRef<HTMLButtonElement>(null);
+  /** Set while an action is finishing: the row the button was in. */
+  const row = useRef<HTMLElement | null>(null);
   const toast = useToast();
   const refresh = use(Refresh);
-  // The item often leaves the list once it's handled, so put focus somewhere useful.
+  // If the action removed this button, focus the row's next button, or the page title when the row went too.
   useEffect(
     () => () => {
-      if (acted.current) document.querySelector<HTMLElement>("#admin-title")?.focus();
+      if (!row.current) return;
+      const next = row.current.isConnected ? row.current.querySelector("button") : null;
+      (next ?? document.querySelector<HTMLElement>("#admin-title"))?.focus();
     },
     [],
   );
+  // The button outlived its action, so anything that removes it later is something else's doing.
+  useEffect(() => {
+    if (!pending) row.current = null;
+  }, [pending]);
   const run = (form: FormData) =>
     start(async () => {
       const result = await action(form).catch(() => ({ error: NOT_SAVED }));
@@ -57,18 +67,22 @@ export function Act({
         if (!confirm) toast(result.error);
         return;
       }
-      acted.current = true;
+      row.current = button.current?.closest("li") ?? null;
       setOpen(false);
+      setDraft({});
       toast(done);
-      refresh();
+      await refresh();
     });
   return (
     <>
       <button
+        ref={button}
         type="button"
-        disabled={pending && !confirm}
+        // Not `disabled`, which would drop keyboard focus while the action runs.
+        aria-disabled={pending}
         className={`btn ${confirm?.danger === true ? "btn-danger" : ""} ${className}`}
         onClick={() => {
+          if (pending) return;
           setError("");
           if (confirm) setOpen(true);
           else run(new FormData());
@@ -86,7 +100,12 @@ export function Act({
           >
             <p>{confirm.text}</p>
             {confirm.fields?.map((f) => (
-              <FieldRow key={f.name} field={f} />
+              <FieldRow
+                key={f.name}
+                field={f}
+                value={draft[f.name]}
+                onChange={(value) => setDraft((d) => ({ ...d, [f.name]: value }))}
+              />
             ))}
             {error && (
               <p role="alert" className="text-danger mt-3">
@@ -106,15 +125,28 @@ export function Act({
   );
 }
 
-function FieldRow({ field }: { field: Field }) {
-  const [choice, setChoice] = useState(0);
-  const shared = { name: field.name, required: field.required, className: "field" };
+function FieldRow({
+  field,
+  value = field.kind === "select" ? field.options[0]!.value : "",
+  onChange,
+}: {
+  field: Field;
+  value?: string;
+  onChange: (value: string) => void;
+}) {
+  const shared = {
+    name: field.name,
+    required: field.required,
+    className: "field",
+    value,
+    onChange: (e: { target: { value: string } }) => onChange(e.target.value),
+  };
   return (
     <label className="mt-4 block">
       <span className="mb-1.5 block font-semibold">{field.label}</span>
       {field.kind === "select" ? (
         <>
-          <select {...shared} onChange={(e) => setChoice(e.target.selectedIndex)}>
+          <select {...shared}>
             {field.options.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
@@ -122,14 +154,15 @@ function FieldRow({ field }: { field: Field }) {
             ))}
           </select>
           <span aria-live="polite" className="text-muted mt-2 block">
-            {field.options[choice]!.help}
+            {field.options.find((o) => o.value === value)?.help}
           </span>
         </>
       ) : field.kind === "input" ? (
-        <input {...shared} maxLength={field.max} defaultValue={field.value} autoComplete="off" />
+        <input {...shared} maxLength={field.max} autoComplete="off" />
       ) : (
-        <textarea {...shared} maxLength={field.max} defaultValue={field.value} rows={3} />
+        <textarea {...shared} maxLength={field.max} rows={3} />
       )}
+      {field.kind !== "select" && field.hint && <span className="text-muted mt-2 block">{field.hint}</span>}
     </label>
   );
 }
@@ -138,21 +171,25 @@ export function StudentSearch() {
   const [found, setFound] = useState<{ query: string; students: StudentRow[] } | null>(null);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
-  const search = (query: string) =>
-    start(async () => {
-      const result = await findStudents(query).catch(() => ({ error: NOT_SAVED }));
-      if ("error" in result) return setError(result.error);
-      setError("");
-      setFound({ query, students: result.students });
-    });
+  const search = async (query: string) => {
+    const result = await findStudents(query).catch(() => ({ error: NOT_SAVED }));
+    if ("error" in result) return setError(result.error);
+    setError("");
+    setFound({ query, students: result.students });
+  };
   return (
-    <Refresh value={() => found && search(found.query)}>
+    <Refresh
+      value={async () => {
+        if (found) await search(found.query);
+      }}
+    >
       <form
         role="search"
         className="mt-6 flex max-w-md items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          search(String(new FormData(e.currentTarget).get("nickname")));
+          const query = String(new FormData(e.currentTarget).get("nickname"));
+          start(() => search(query));
         }}
       >
         <label className="flex-1">
@@ -220,7 +257,7 @@ function Student({ student: s }: { student: StudentRow }) {
                 kind: "input",
                 max: 24,
                 required: true,
-                value: "Student",
+                hint: "2 to 24 characters. Letters, numbers, spaces, periods, dashes, and underscores.",
               },
             ],
           }}

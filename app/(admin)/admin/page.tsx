@@ -5,7 +5,7 @@ import { Frame } from "@/components/admin/frame";
 import { Empty } from "@/components/ui/empty";
 import { commentPlace, loadQueue, placeOf } from "@/lib/admin/data";
 import { muteConfirm, muteStatus } from "@/lib/admin/mute";
-import { reasonSummary, type QueueComment, type QueueItem } from "@/lib/admin/queue";
+import { KINDS, reasonSummary, type QueueComment, type QueueItem } from "@/lib/admin/queue";
 import { sealId } from "@/lib/admin/ref";
 import { adminTitle } from "@/lib/admin/title";
 import { requireAdmin } from "@/lib/auth";
@@ -13,16 +13,8 @@ import { ago } from "@/lib/format";
 
 export const generateMetadata = () => adminTitle("Queue");
 
-const KINDS = {
-  wrong: "A fact or answer is wrong",
-  typo: "Typo",
-  confusing: "It's confusing",
-  broken: "Something is broken",
-  other: "Something else",
-};
-
 /** A comment its author deleted keeps its text only until an admin has handled the reports on it. */
-const hasText = (c: QueueComment) => c.status !== "deleted" || c.body !== "-";
+const hasText = (c: Pick<QueueComment, "status" | "body">) => c.status !== "deleted" || c.body !== "-";
 
 export default async function Queue() {
   await requireAdmin();
@@ -40,7 +32,7 @@ export default async function Queue() {
           </p>
           <ul className="mt-4 divide-y border-y">
             {items.map((item) => (
-              <li key={item.key} className="py-6">
+              <li key={item.key} id={item.key} className="scroll-mt-20 py-6">
                 <Item item={item} />
               </li>
             ))}
@@ -79,6 +71,12 @@ async function Item({ item: { mistake, comment, reports, at } }: { item: QueueIt
       {reports.length > 0 && (
         <div className="mt-3">
           <p>Reported for: {reasonSummary(reports)}</p>
+          {comment && comment.status !== "deleted" && (
+            <p className="text-muted">
+              {comment.status === "hidden" ? "Unhiding" : "Hiding"} or deleting the comment closes these
+              reports.
+            </p>
+          )}
           <ul className="text-muted mt-1 list-disc pl-5">
             {reports.map(
               (r, i) =>
@@ -136,6 +134,7 @@ async function Comment({ comment: c }: { comment: QueueComment }) {
   const muted = muteStatus(c.author?.muted_until ?? null);
   return (
     <>
+      {c.parent && <Parent comment={c.parent} />}
       <p className="text-muted mt-1">
         {c.author?.nickname ?? "Deleted user"}
         {muted && ` · ${muted}`}
@@ -149,6 +148,22 @@ async function Comment({ comment: c }: { comment: QueueComment }) {
         </Link>
       )}
     </>
+  );
+}
+
+/** The comment a reply answers. Nothing here is being reported. */
+function Parent({ comment: c }: { comment: NonNullable<QueueComment["parent"]> }) {
+  return (
+    <div className="text-13 text-muted my-3 border-l-2 pl-3">
+      <p>
+        {c.status === "deleted"
+          ? "In reply to a deleted comment"
+          : `In reply to ${c.author?.nickname ?? "Deleted user"}${c.status === "hidden" ? ", whose comment is hidden" : ""}`}
+      </p>
+      {c.status !== "deleted" && (
+        <blockquote className="mt-1 break-words whitespace-pre-wrap">{c.body}</blockquote>
+      )}
+    </div>
   );
 }
 
@@ -189,22 +204,21 @@ function Resolve({
 
 function CommentActions({ comment: c, reported }: { comment: QueueComment; reported: boolean }) {
   const name = c.author?.nickname;
+  const hidden = c.status === "hidden";
+  const seen = { status: c.status, reported };
   return (
     <div className="mt-2 flex flex-wrap gap-2">
-      {c.status === "visible" && (
-        <Act label="Hide" action={moderateComment.bind(null, c.id, "hide")} done="Hidden from students." />
-      )}
-      {c.status === "hidden" && (
+      {c.status !== "deleted" && (
         <Act
-          label="Unhide"
-          action={moderateComment.bind(null, c.id, "unhide")}
-          done="Students can see it again."
+          label={hidden ? "Unhide" : "Hide"}
+          action={moderateComment.bind(null, c.id, hidden ? "unhide" : "hide", seen)}
+          done={`${hidden ? "Students can see it again." : "Hidden from students."}${reported ? " The reports on it are closed." : ""}`}
         />
       )}
       {reported && c.status === "visible" && (
         <Act
           label="Dismiss reports"
-          action={moderateComment.bind(null, c.id, "dismiss")}
+          action={moderateComment.bind(null, c.id, "dismiss", seen)}
           done="Reports dismissed. The comment stays up."
         />
       )}
@@ -227,7 +241,7 @@ function CommentActions({ comment: c, reported }: { comment: QueueComment; repor
         reported && (
           <Act
             label="Mark as handled"
-            action={moderateComment.bind(null, c.id, "dismiss")}
+            action={moderateComment.bind(null, c.id, "dismiss", seen)}
             done="Handled. The text is erased."
             confirm={{
               title: "Mark this as handled?",
@@ -240,7 +254,7 @@ function CommentActions({ comment: c, reported }: { comment: QueueComment; repor
       ) : (
         <Act
           label="Delete"
-          action={moderateComment.bind(null, c.id, "delete")}
+          action={moderateComment.bind(null, c.id, "delete", seen)}
           done="Comment deleted."
           confirm={{
             title: "Delete this comment?",

@@ -292,7 +292,8 @@ test("a student who replays every admin action is refused, and each real one is 
       async () => {
         await page.goto("/admin/announcements");
         await expect(page.getByText(`Test ${nickname}`)).toBeVisible();
-        return () => page.getByRole("button", { name: "Take it down" }).click();
+        await page.getByRole("button", { name: "Take it down" }).click();
+        return () => dialog.getByRole("button", { name: "Take it down" }).click();
       },
     ],
   ];
@@ -461,7 +462,9 @@ test("a founder can hide a comment in one tap, bring it back, and mute its autho
   const found = item(page, `<b>rude</b> words from ${nickname}`);
   await expect(found).toContainText("Reported for: Mean or harassing (1)");
   await expect(found).toContainText("Not kind");
+  await expect(found).toContainText("Hiding or deleting the comment closes these reports.");
   await found.getByRole("button", { name: "Hide" }).click();
+  await expect(page.getByText("Hidden from students. The reports on it are closed.")).toBeVisible();
   await expect(page.getByRole("article", { name: `Hidden comment by ${nickname}` })).toBeVisible();
   expect(await status()).toBe("hidden");
   await found.getByRole("button", { name: "Unhide" }).click();
@@ -533,6 +536,8 @@ test("a new nickname follows the same rules students have", async ({ page, scene
   await findStudent(page, scene.nickname);
   const dialog = page.getByRole("dialog");
   await page.getByRole("button", { name: "Change nickname" }).click();
+  await expect(dialog.getByRole("textbox")).toHaveValue("");
+  await expect(dialog).toContainText("2 to 24 characters.");
   for (const [bad, why] of [
     ["Grade A+ team", "Use letters, numbers"],
     ["admin", "That name is reserved"],
@@ -608,4 +613,199 @@ test("no script a student's browser loads contains admin code", async ({ page, s
   await page.goto("/admin/students", { waitUntil: "networkidle" });
   expect(adminWords(await adminScripts())).toHaveLength(4);
   await context.close();
+});
+
+test("a typed note survives Escape and a tap outside the dialog", async ({ page, scene }) => {
+  await page.goto("/admin");
+  const found = item(page, `words from ${scene.nickname}`);
+  const dialog = page.getByRole("dialog");
+  await found.getByRole("button", { name: "Mute author" }).click();
+  await expect(dialog.getByRole("textbox")).toHaveAccessibleName(
+    "Why? The student can read this in their data download, so don't name anyone else.",
+  );
+  await dialog.getByRole("combobox").selectOption("7 days");
+  await dialog.getByRole("textbox").fill("A long note");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await found.getByRole("button", { name: "Mute author" }).click();
+  await expect(dialog.getByRole("textbox")).toHaveValue("A long note");
+  await expect(dialog.getByRole("combobox")).toHaveValue("7");
+  await expect(dialog).toContainText("for 7 days.");
+  await page.mouse.click(4, 4);
+  await expect(dialog).toBeHidden();
+  await found.getByRole("button", { name: "Mute author" }).click();
+  await expect(dialog.getByRole("textbox")).toHaveValue("A long note");
+});
+
+test("taking down an announcement asks first", async ({ page, scene }, info) => {
+  test.skip(info.project.name === "phone", "The announcement is shared by the whole site.");
+  await admin.rpc("admin_announce", {
+    p_admin: scene.boss.id,
+    p_title: `Test ${scene.nickname}`,
+    p_body: "",
+  });
+  await page.goto("/admin/announcements");
+  await page.getByRole("button", { name: "Take it down" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText(`Test ${scene.nickname}`);
+  expect((await logOf(scene.boss)).map((r) => r.action)).toEqual(["announcement_set"]);
+  await dialog.getByRole("button", { name: "Take it down" }).click();
+  await expect(page.getByText("No announcement is up.")).toBeVisible();
+  expect((await logOf(scene.boss)).map((r) => r.action)).toEqual(["announcement_set", "announcement_clear"]);
+});
+
+test("focus moves only when the action removed the row", async ({ page, scene }) => {
+  const { nickname } = scene;
+  const title = page.locator("#admin-title");
+  await findStudent(page, nickname);
+  const card = page.getByRole("article", { name: nickname });
+  await card.getByRole("button", { name: "Mute", exact: true }).click();
+  await page.getByRole("dialog").getByRole("textbox").fill("Rude comments");
+  await page.getByRole("dialog").getByRole("button", { name: "Mute", exact: true }).click();
+  await expect(card.getByRole("button", { name: "Unmute" })).toBeFocused();
+  // Dropping out of a later search isn't the action's doing.
+  await page.getByRole("searchbox").fill("zzzzzz");
+  await page.getByRole("button", { name: "Search" }).click();
+  await expect(card).toHaveCount(0);
+  await expect(title).not.toBeFocused();
+  await expect(page.getByRole("button", { name: "Search" })).toBeFocused();
+
+  await page.goto("/admin");
+  // This row stays, because the mistake report is still open.
+  const mistake = item(page, `The date is off, ${nickname}`);
+  await mistake.getByRole("button", { name: "Hide" }).press("Enter");
+  await expect(mistake.getByRole("button", { name: "Unhide" })).toBeFocused();
+  await item(page, `words from ${nickname}`).getByRole("button", { name: "Hide" }).click();
+  await expect(page.getByRole("article", { name: `Hidden comment by ${nickname}` })).toBeVisible();
+  await expect(title).toBeFocused();
+});
+
+test("a page that's out of date can't repeat or undo what another admin did", async ({ page, scene }) => {
+  const { boss, author, nickname, reported, mistake } = scene;
+  const other = await makeUser("boss", { role: "admin" });
+  const asOther = async (action: string) => {
+    const { error } = await admin.rpc("admin_comment", {
+      p_admin: other.id,
+      p_comment: reported,
+      p_action: action,
+      p_note: null,
+    });
+    expect(error).toBeNull();
+  };
+  const reset = async () => {
+    await admin.from("comments").update({ status: "visible" }).eq("id", reported);
+    await admin.from("comment_reports").update({ status: "open" }).eq("comment_id", reported);
+    await page.goto("/admin");
+  };
+  const found = item(page, `words from ${nickname}`);
+  const press = (name: string) => found.getByRole("button", { name, exact: true }).click();
+  const handled = page.getByText("Another admin already handled this. Reload the page.");
+
+  for (const [mine, theirs] of [
+    ["Hide", "hide"],
+    ["Hide", "dismiss"],
+    ["Dismiss reports", "dismiss"],
+  ] as const) {
+    await reset();
+    await asOther(theirs);
+    await press(mine);
+    await expect(handled).toBeVisible();
+  }
+  await reset();
+  await admin.from("comments").update({ status: "hidden" }).eq("id", reported);
+  await page.goto("/admin");
+  await asOther("unhide");
+  await press("Unhide");
+  await expect(handled).toBeVisible();
+  await reset();
+  await asOther("hide");
+  await press("Delete");
+  await page.getByRole("dialog").getByRole("button", { name: "Delete comment" }).click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Another admin already handled this. Reload the page.",
+  );
+
+  // What a student or the site did isn't blamed on an admin.
+  await reset();
+  must(await admin.rpc("delete_comment", { p_user: author.id, p_comment: reported }));
+  await press("Hide");
+  await expect(page.getByText("Its author already deleted this comment. Reload the page.")).toBeVisible();
+
+  await page.goto("/admin");
+  await admin.from("reports").update({ status: "fixed" }).eq("comment_id", mistake);
+  const report = item(page, `The date is off, ${nickname}`);
+  await report.getByRole("button", { name: "Fixed" }).click();
+  await page.getByRole("dialog").getByRole("textbox").fill("Done");
+  await page.getByRole("dialog").getByRole("button", { name: "Mark as fixed" }).click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Another admin already handled this. Reload the page.",
+  );
+  expect(await logOf(boss)).toEqual([]);
+  await admin.from("moderation_log").delete().eq("admin_id", other.id);
+  await removeUser(other);
+});
+
+test("a reported reply shows the comment it answers", async ({ page, scene }) => {
+  const { nickname, author, mistake, reported } = scene;
+  await admin
+    .from("comments")
+    .update({ parent_id: mistake, body: `Wrong, ${nickname}` })
+    .eq("id", reported);
+  await page.goto("/admin");
+  const found = item(page, `Wrong, ${nickname}`);
+  await expect(found.getByText(`In reply to ${nickname}`)).toBeVisible();
+  await expect(found.locator("blockquote")).toHaveText(`The date is off, ${nickname}`);
+  must(await admin.rpc("delete_comment", { p_user: author.id, p_comment: mistake }));
+  await page.goto("/admin");
+  await expect(found.getByText("In reply to a deleted comment")).toBeVisible();
+});
+
+test("the question page shows its open reports and links back to the queue", async ({ page, scene }) => {
+  const { author, nickname } = scene;
+  const report = must(
+    await admin
+      .from("reports")
+      .insert({
+        user_id: author.id,
+        target_id: "sample-course.u1.q0002",
+        kind: "confusing",
+        message: `Two answers fit, ${nickname}`,
+        created_at: LONG_AGO,
+      })
+      .select("id")
+      .single(),
+  ).id as number;
+  await page.goto("/admin");
+  await item(page, `Two answers fit, ${nickname}`)
+    .getByRole("link", { name: /Question q0002/ })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Question q0002");
+  const shown = page.getByRole("listitem").filter({ hasText: `Two answers fit, ${nickname}` });
+  await expect(shown).toContainText("It's confusing");
+  await shown.getByRole("link", { name: "Back to it in the queue" }).click();
+  await expect(page).toHaveURL(new RegExp(`/admin#report-${report}$`));
+  await expect(page.locator(`#report-${report}`)).toContainText(`Two answers fit, ${nickname}`);
+  await expect(page.locator(`#report-${report}`)).toBeInViewport();
+});
+
+test("the log opens when nothing on the page has a target to look up", async ({ page, scene }) => {
+  expect((await page.goto("/admin/log?before=1"))!.status()).toBe(200);
+  await expect(page.getByText("Nothing here yet.")).toBeVisible();
+  const rows = must(
+    await admin
+      .from("moderation_log")
+      .insert(
+        Array.from({ length: 51 }, () => ({
+          admin_id: scene.boss.id,
+          action: "announcement_set",
+          target: "announcement",
+          note: scene.nickname,
+        })),
+      )
+      .select("id"),
+  ) as { id: number }[];
+  expect((await page.goto(`/admin/log?before=${Math.max(...rows.map((r) => r.id)) + 1}`))!.status()).toBe(
+    200,
+  );
+  await expect(page.getByRole("listitem").filter({ hasText: scene.nickname })).toHaveCount(50);
 });

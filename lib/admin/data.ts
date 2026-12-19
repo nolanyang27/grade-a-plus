@@ -48,6 +48,11 @@ export async function loadQueue() {
         .limit(LIMIT),
     ),
   ]);
+  await addParents([
+    ...mistakes.flatMap((m) => m.comment ?? []),
+    ...reports.map((r) => r.comment),
+    ...hidden,
+  ]);
   const items = buildQueue(mistakes, reports);
   const waiting = new Set(items.map((i) => i.comment?.id));
   return {
@@ -55,6 +60,32 @@ export async function loadQueue() {
     hidden: hidden.filter((c) => !waiting.has(c.id)),
     more: mistakes.length === LIMIT || reports.length === LIMIT,
   };
+}
+
+async function addParents(comments: QueueComment[]) {
+  const ids = [...new Set(comments.flatMap((c) => c.parent_id ?? []))];
+  if (!ids.length) return;
+  const parents = await rows<NonNullable<QueueComment["parent"]>>(
+    adminClient()
+      .from("comments")
+      .select("id, body, status, author:profiles!comments_user_id_fkey(nickname)")
+      .in("id", ids),
+  );
+  for (const c of comments) c.parent = parents.find((p) => p.id === c.parent_id);
+}
+
+export type OpenReport = Omit<MistakeRow, "target_id" | "comment">;
+/** What's still waiting in the queue about one question. */
+export function loadReportsOn(target: string) {
+  return rows<OpenReport>(
+    adminClient()
+      .from("reports")
+      .select("id, kind, message, created_at, reporter:profiles!reports_user_id_fkey(nickname)")
+      .eq("target_id", target)
+      .eq("status", "open")
+      .order("created_at")
+      .limit(LIMIT),
+  );
 }
 
 export type FeedbackRow = {
