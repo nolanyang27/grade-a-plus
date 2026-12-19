@@ -65,7 +65,7 @@ export function EndScreen({
     ["XP", `+${r.xp}`],
   ];
   return (
-    <div data-game className="max-w-2xl scroll-mt-20">
+    <div data-game className="max-w-2xl scroll-mt-(--below-header)">
       <p className="text-muted">{GAMES[game].title}</p>
       <h1 ref={heading} tabIndex={-1} className="text-28 outline-none">
         {headline(game, r)}

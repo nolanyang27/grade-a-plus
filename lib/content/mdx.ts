@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkMdx from "remark-mdx";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
+import { type Block, readChart, readFlow } from "./graphics";
 import type { Node, Rich } from "./types";
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMdx);
@@ -36,18 +37,20 @@ const ATTRIBUTES: Record<string, { required: string[]; optional?: string[] }> = 
   Check: { required: ["q", "a"] },
   Term: { required: ["id"] },
   Figure: { required: ["src", "alt", "credit", "license"], optional: ["caption"] },
+  Chart: { required: ["type", "title", "alt"], optional: ["unit"] },
+  Flow: { required: ["title"] },
   Formula: { required: ["tex"] },
   Cite: { required: ["n"] },
 };
 
-export type MdxRefs = { terms: string[]; cites: number[]; figures: string[] };
+export type MdxRefs = { terms: string[]; cites: number[]; figures: string[]; /** Titles of charts that cite nothing. */ uncited: string[] };
 
 export function parseMdx(
   source: string,
   figureSize: (src: string) => { width: number; height: number } | null,
 ): { body: Node[]; errors: string[]; refs: MdxRefs; plain: string } {
   const errors: string[] = [];
-  const refs: MdxRefs = { terms: [], cites: [], figures: [] };
+  const refs: MdxRefs = { terms: [], cites: [], figures: [], uncited: [] };
   let tree;
   try {
     tree = parser.parse(source);
@@ -92,6 +95,14 @@ export function parseMdx(
     }
   };
 
+  const cite = (value: string | undefined) => {
+    const n = Number(value);
+    if (!Number.isInteger(n) || n < 1) errors.push(`<Cite n="${value}"> isn't a source number`);
+    refs.cites.push(n);
+    return n;
+  };
+  const tools = { fail: (message: string) => void errors.push(message), cite };
+
   const jsx = (node: Jsx, block: boolean): Node[] => {
     const a = attrs(node);
     if (!a) return [];
@@ -107,11 +118,17 @@ export function parseMdx(
         return [{ t: "term", id: a.id ?? "", c: walk(node.children as RootContent[]) }];
       case "Formula":
         return [{ t: "math", html: tryMath(a.tex ?? "", block) }];
-      case "Cite": {
-        const n = Number(a.n);
-        if (!Number.isInteger(n) || n < 1) errors.push(`<Cite n="${a.n}"> isn't a source number`);
-        refs.cites.push(n);
-        return [{ t: "cite", n }];
+      case "Cite":
+        return [{ t: "cite", n: cite(a.n) }];
+      case "Chart": {
+        const before = refs.cites.length;
+        const chart = readChart(a, node.children as Block[], tools);
+        if (refs.cites.length === before) refs.uncited.push(a.title ?? "");
+        return chart ? [chart] : [];
+      }
+      case "Flow": {
+        const flow = readFlow(a, node.children as Block[], tools);
+        return flow ? [flow] : [];
       }
       default: {
         const src = a.src ?? "";
@@ -225,6 +242,13 @@ export function toPlain(nodes: Node[], depth = 0, ordered = false): string {
           return `Check yourself: ${richText(n.q)}\nAnswer: ${richText(n.a)}\n\n`;
         case "figure":
           return `[Image: ${n.alt}]\n\n`;
+        case "chart": {
+          const title = toPlain(n.title) + (n.unit ? ` (${n.unit})` : "");
+          const rows = [n.columns, ...n.rows.map((row) => [row.label, ...row.values.map((v) => v.text)])];
+          return [title, ...rows.map((row) => row.join(" | ")), ...(n.note ? [toPlain(n.note)] : [])].join("\n") + "\n\n";
+        }
+        case "flow":
+          return [toPlain(n.title), ...n.steps.map((step, i) => `${i + 1}. ${toPlain(step)}`), ...(n.note ? [toPlain(n.note)] : [])].join("\n") + "\n\n";
         case "math":
           return richText([{ math: n.html }]);
         case "cite":

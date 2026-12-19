@@ -97,7 +97,7 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
               aria-describedby="nickname-help setup-error"
             />
             <span id="nickname-help" className="text-muted mt-2 block">
-              This is the only name other people see.
+              Other people see it.
             </span>
           </label>
           <label className="mt-6 flex min-h-11 items-start gap-3">
@@ -109,9 +109,6 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
             />
             <span>
               <span className="block font-semibold">Show me on leaderboards and in Community</span>
-              <span className="text-muted block">
-                Turn this off to study privately. You can change it in Settings.
-              </span>
             </span>
           </label>
         </>
@@ -119,7 +116,7 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
       {step === 2 &&
         (courses.length ? (
           <fieldset className="mt-6 space-y-2">
-            <legend className="text-muted mb-3">Pick the ones you&apos;re taking.</legend>
+            <legend className="sr-only">Your courses</legend>
             {courses.map((c) => (
               <label
                 key={c.id}
@@ -143,13 +140,11 @@ export function Onboarding({ nickname: initial, courses, today, next }: Props) {
             ))}
           </fieldset>
         ) : (
-          <p className="text-muted mt-6">
-            No courses yet. They&apos;re on the way. Add yours on the Courses page once they&apos;re ready.
-          </p>
+          <p className="text-muted mt-6">No courses yet.</p>
         ))}
       {step === 3 && (
         <div className="mt-6 space-y-5">
-          <p className="text-muted">Optional. We use these to plan what you study each day.</p>
+          <p className="text-muted">Optional</p>
           {chosen.map((c) => (
             <label key={c.id} className="block">
               <span className="mb-1.5 block font-semibold">{c.title}</span>

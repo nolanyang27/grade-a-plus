@@ -49,7 +49,7 @@ export function TopicList({ base, topics }: { base: string; topics: Item[] }) {
       <Dialog open={open} onClose={() => setOpen(false)} title="Topics">
         {list}
       </Dialog>
-      <nav aria-label="Topics" className="sticky top-20 hidden lg:block">
+      <nav aria-label="Topics" className="sticky top-(--below-header) hidden lg:block">
         {list}
       </nav>
     </div>

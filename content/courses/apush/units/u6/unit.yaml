@@ -1,0 +1,675 @@
+id: u6
+number: 6
+title: The Gilded Age
+subtitle: Industry, the West and the New South
+years:
+- 1865
+- 1898
+objectives:
+- Explain how railroads, new technology and government support built big business
+- Explain how settlement and federal policy changed life for American Indians in the West
+- Judge how much the South changed after Reconstruction
+- Explain why people moved to American cities and how others responded
+- Compare how workers, farmers and reformers answered the power of big business
+- Judge how much industry changed the United States from 1865 to 1898
+bigPicture:
+- title: Big business takes over
+  body: After the Civil War, government support, new technology and railroads opened national markets. Output soared,
+    many prices fell, and trusts and holding companies came to control whole industries.
+- title: The West is taken
+  body: Railroads, mining, farming and ranching drew settlers west. The government broke treaties and forced American
+    Indians onto reservations, but many kept their cultures alive.
+- title: The South stays rural and unequal
+  body: Leaders promised a New South full of factories. Most of the region still lived by farming, with sharecropping
+    at its center, while segregation and new voting rules took away Black southerners' rights.
+- title: Millions move to the cities
+  body: Immigrants and people from American farms came for work. Cities, political machines and a new middle class
+    grew, and so did arguments over who belonged.
+- title: People fight over what government should do
+  body: 'Some said to leave the economy alone. Unions, farmers and reformers wanted more: fair pay, cheaper railroad
+    rates, and help for the poor. Those fights shaped the next period.'
+topics:
+- 6-2-west-economy
+- 6-3-west-society
+- 6-4-new-south
+- 6-5-technology
+- 6-6-industrial-capitalism
+- 6-7-labor
+- 6-8-immigration
+- 6-9-responses-to-immigration
+- 6-10-middle-class
+- 6-11-reform
+- 6-12-role-of-government
+- 6-13-politics
+timeline:
+- id: union-stock-yards
+  date: '1865'
+  label: Chicago's Union Stock Yards open, the base of the national meat trade
+  topic: 6-6-industrial-capitalism
+- id: atlantic-cable
+  date: '1866'
+  label: A lasting telegraph cable links North America and Europe
+  topic: 6-5-technology
+- id: fort-laramie-1868
+  date: '1868'
+  label: Fort Laramie treaty creates the Great Sioux Reservation
+  topic: 6-3-west-society
+- id: promontory
+  date: '1869'
+  label: First transcontinental railroad is finished at Promontory, Utah
+  topic: 6-2-west-economy
+- id: knights-founded
+  date: '1869'
+  label: The Knights of Labor begins as a secret society in Philadelphia
+  topic: 6-7-labor
+- id: panic-1873
+  date: '1873'
+  label: The Panic of 1873 starts a long depression
+  topic: 6-7-labor
+- id: comstock-act-1873
+  date: 1873
+  label: Congress passes the Comstock Act, which bans birth control information from the mail
+  topic: 6-11-reform
+- id: crime-of-1873-act
+  date: 1873
+  label: The Coinage Act ends the minting of silver dollars
+  topic: 6-13-politics
+- id: barbed-wire-patent
+  date: '1874'
+  label: Joseph Glidden patents his barbed wire
+  topic: 6-2-west-economy
+- id: wctu-1874
+  date: 1874
+  label: The Woman's Christian Temperance Union is founded
+  topic: 6-11-reform
+- id: page-act-1875
+  date: '1875'
+  label: The Page Act is used to keep out Chinese women
+  topic: 6-9-responses-to-immigration
+- id: little-bighorn-battle
+  date: '1876'
+  label: Lakota and Cheyenne fighters defeat Custer at Little Bighorn
+  topic: 6-3-west-society
+- id: bell-telephone
+  date: '1876'
+  label: Alexander Graham Bell patents the telephone
+  topic: 6-5-technology
+- id: national-league-1876
+  date: '1876'
+  label: Baseball's National League begins
+  topic: 6-10-middle-class
+- id: munn-ruling
+  date: '1877'
+  label: Munn v. Illinois lets states regulate grain elevators
+  topic: 6-2-west-economy
+- id: railroad-strike
+  date: '1877'
+  label: The Great Railroad Strike spreads across the country
+  topic: 6-7-labor
+- id: bland-allison-1878
+  date: 1878
+  label: 'Bland-Allison Act: the Treasury starts buying a limited amount of silver'
+  topic: 6-13-politics
+- id: exodus-year
+  date: '1879'
+  label: More than 20,000 Exodusters pass through St. Louis; Carlisle Indian School opens
+  topic: 6-3-west-society
+- id: progress-and-poverty-1879
+  date: 1879
+  label: Henry George publishes Progress and Poverty
+  topic: 6-11-reform
+- id: pogroms-1881
+  date: '1881'
+  label: The czar is killed, and attacks on Jews spread in the Russian Empire
+  topic: 6-8-immigration
+- id: garfield-shot-1881
+  date: 1881
+  label: Charles Guiteau shoots President Garfield
+  topic: 6-13-politics
+- id: pearl-street
+  date: '1882'
+  label: Edison's Pearl Street station lights part of Manhattan
+  topic: 6-5-technology
+- id: standard-oil-trust
+  date: '1882'
+  label: Standard Oil forms the first great trust
+  topic: 6-6-industrial-capitalism
+- id: chinese-exclusion-1882
+  date: '1882'
+  label: The Chinese Exclusion Act bars Chinese laborers for ten years
+  topic: 6-9-responses-to-immigration
+- id: civil-rights-cases-ruling
+  date: '1883'
+  label: Civil Rights Cases strike down the Civil Rights Act of 1875
+  topic: 6-4-new-south
+- id: pendleton-act-1883
+  date: 1883
+  label: 'Pendleton Act: exams for some federal jobs'
+  topic: 6-13-politics
+- id: railroad-time
+  date: '1883-11-18'
+  label: Railroads switch to standard time zones
+  topic: 6-5-technology
+- id: rock-springs-1885
+  date: '1885'
+  label: White miners kill at least 28 Chinese men at Rock Springs, Wyoming
+  topic: 6-9-responses-to-immigration
+- id: colored-alliance-founded
+  date: '1886'
+  label: Colored Farmers' Alliance forms in Texas
+  topic: 6-2-west-economy
+- id: grady-speech
+  date: '1886'
+  label: Henry Grady pitches the New South to New Yorkers
+  topic: 6-4-new-south
+- id: southern-gauge
+  date: '1886'
+  label: Southern railroads change their track to fit the national network
+  topic: 6-5-technology
+- id: wabash-1886
+  date: 1886
+  label: Wabash v. Illinois stops states from regulating interstate railroad rates
+  topic: 6-12-role-of-government
+- id: haymarket
+  date: '1886-05-04'
+  label: A bomb goes off at a labor rally in Haymarket Square, Chicago
+  topic: 6-7-labor
+- id: dawes-act-passes
+  date: '1887'
+  label: Dawes Act begins splitting up reservations
+  topic: 6-3-west-society
+- id: richmond-trolley-1887
+  date: '1887'
+  label: Frank Sprague designs an electric trolley system for Richmond, Virginia
+  topic: 6-8-immigration
+- id: apa-founded-1887
+  date: '1887'
+  label: The American Protective Association is founded in Iowa
+  topic: 6-9-responses-to-immigration
+- id: interstate-commerce-act-1887
+  date: 1887
+  label: Congress passes the Interstate Commerce Act
+  topic: 6-12-role-of-government
+- id: texas-seed-veto-1887
+  date: 1887
+  label: Cleveland vetoes seed aid for Texas farmers hit by drought
+  topic: 6-12-role-of-government
+- id: looking-backward-1888
+  date: 1888
+  label: Edward Bellamy publishes Looking Backward
+  topic: 6-11-reform
+- id: nj-holding-companies
+  date: '1889'
+  label: New Jersey allows holding companies
+  topic: 6-6-industrial-capitalism
+- id: hull-house-1889
+  date: '1889'
+  label: Jane Addams and Ellen Gates Starr open Hull House in Chicago
+  topic: 6-9-responses-to-immigration
+- id: gospel-of-wealth-1889
+  date: '1889'
+  label: Andrew Carnegie argues that the rich must use their fortunes for the public
+  topic: 6-10-middle-class
+- id: wounded-knee-massacre
+  date: '1890'
+  label: Soldiers kill Lakota families at Wounded Knee
+  topic: 6-3-west-society
+- id: mississippi-constitution
+  date: '1890'
+  label: Mississippi's new constitution adds a poll tax and literacy test
+  topic: 6-4-new-south
+- id: second-morrill-act-1890
+  date: '1890'
+  label: A second Morrill Act leads to more Black land-grant colleges
+  topic: 6-10-middle-class
+- id: nawsa-1890
+  date: 1890
+  label: Two rival suffrage groups unite as NAWSA
+  topic: 6-11-reform
+- id: sherman-antitrust-1890
+  date: 1890
+  label: Congress passes the Sherman Antitrust Act
+  topic: 6-12-role-of-government
+- id: mckinley-tariff-1890
+  date: 1890
+  label: The McKinley Tariff raises import taxes, and Republicans lose the House
+  topic: 6-12-role-of-government
+- id: lodge-bill-1890
+  date: 1890
+  label: The Lodge Bill to protect Black voters passes the House but fails in the Senate
+  topic: 6-13-politics
+- id: southern-horrors
+  date: '1892'
+  label: Ida B. Wells publishes Southern Horrors
+  topic: 6-4-new-south
+- id: ellis-island-1892
+  date: '1892'
+  label: Ellis Island opens as the federal immigration station in New York
+  topic: 6-8-immigration
+- id: omaha-platform-1892
+  date: 1892
+  label: Populists adopt the Omaha Platform
+  topic: 6-13-politics
+- id: homestead
+  date: '1892-07-06'
+  label: Workers fight Pinkerton guards at Homestead
+  topic: 6-7-labor
+- id: turner-speech
+  date: '1893'
+  label: Frederick Jackson Turner presents his frontier thesis
+  topic: 6-3-west-society
+- id: panic-1893
+  date: '1893'
+  label: The Panic of 1893 starts a depression that lasts for years
+  topic: 6-7-labor
+- id: columbian-exposition-1893
+  date: '1893'
+  label: Chicago hosts the World's Columbian Exposition
+  topic: 6-10-middle-class
+- id: pullman
+  date: '1894'
+  label: Federal troops and a court order break the Pullman Strike
+  topic: 6-7-labor
+- id: irl-founded-1894
+  date: '1894'
+  label: Three Harvard graduates found the Immigration Restriction League
+  topic: 6-9-responses-to-immigration
+- id: coxeys-army-1894
+  date: 1894
+  label: Coxey's Army marches to Washington to ask for public works jobs
+  topic: 6-12-role-of-government
+- id: atlanta-address
+  date: '1895'
+  label: Booker T. Washington speaks at the Atlanta exposition
+  topic: 6-4-new-south
+- id: knight-1895
+  date: 1895
+  label: United States v. E. C. Knight weakens the Sherman Antitrust Act
+  topic: 6-12-role-of-government
+- id: plessy-ruling
+  date: '1896'
+  label: Plessy v. Ferguson upholds segregated railroad cars
+  topic: 6-4-new-south
+- id: nacw-1896
+  date: 1896
+  label: Black women's clubs unite as the National Association of Colored Women
+  topic: 6-11-reform
+- id: election-1896
+  date: 1896
+  label: McKinley defeats Bryan in the fight over gold and silver
+  topic: 6-13-politics
+- id: literacy-veto-1897
+  date: '1897'
+  label: Grover Cleveland vetoes a literacy test for immigrants
+  topic: 6-9-responses-to-immigration
+- id: louisiana-grandfather-clause
+  date: '1898'
+  label: Louisiana adopts a grandfather clause; Williams v. Mississippi upholds voting tests
+  topic: 6-4-new-south
+- id: wong-kim-ark-1898
+  date: '1898'
+  label: The Supreme Court rules that Wong Kim Ark, born in San Francisco, is a citizen
+  topic: 6-9-responses-to-immigration
+processes:
+- id: open-range-ends
+  title: Rise and end of the open range
+  topic: 6-2-west-economy
+  steps:
+  - Texas ranchers start driving cattle north to Kansas railheads
+  - Hunters wipe out the bison herds, and cattle take over the grass
+  - Farmers and ranchers fence the land with barbed wire
+  - Rail lines reach Texas, and the winter of 1886–87 kills whole herds
+  - Ranchers switch to fenced land and shipping by rail
+- id: ghost-dance-to-wounded-knee
+  title: From the Ghost Dance to Wounded Knee
+  topic: 6-3-west-society
+  steps:
+  - Wovoka teaches a peaceful dance that will bring back the dead and the bison
+  - Hungry Lakota on shrinking reservations take it up
+  - Officials read the dancing as a sign of war and send troops
+  - Indian police kill Sitting Bull while arresting him
+  - Soldiers kill Spotted Elk's band at Wounded Knee
+- id: crop-lien-cycle
+  title: How debt trapped sharecroppers
+  topic: 6-4-new-south
+  steps:
+  - A family buys seed and food on credit in spring
+  - The lender takes a legal claim on the fall harvest
+  - Cotton sells for less than the family owes
+  - The family stays and pledges next year's crop
+- id: beef-to-market
+  title: How Chicago beef reached an eastern table
+  topic: 6-5-technology
+  steps:
+  - Cattle ride the rails from the Plains to Chicago
+  - Line workers each make one cut, over and over
+  - Dressed beef goes into refrigerated rail cars
+  - Branch houses sell it for less than local butchers can
+- id: road-to-combination
+  title: How rivals became one giant company
+  topic: 6-6-industrial-capitalism
+  steps:
+  - Price wars wipe out profits
+  - Rivals form pools, but members cheat
+  - Standard Oil puts many firms under one board as a trust
+  - Some states outlaw trusts
+  - New Jersey lets one company own the stock of others
+- id: pullman-broken
+  title: From pay cuts to federal troops at Pullman
+  topic: 6-7-labor
+  steps:
+  - The Panic of 1893 starts a depression
+  - Pullman lowers pay but not rents
+  - The American Railway Union boycotts Pullman cars
+  - A federal court orders the union to stop
+  - President Cleveland sends troops to Chicago
+- id: chain-migration-steps
+  title: How chain migration worked
+  topic: 6-8-immigration
+  steps:
+  - Hard times or persecution push one person to leave home
+  - That person finds work and settles near others from the same place
+  - Letters, money, and tickets go back home
+  - Relatives and neighbors follow to the same city
+  - The neighborhood adds its own shops, churches, and clubs
+- id: road-to-exclusion
+  title: The road to Chinese exclusion
+  topic: 6-9-responses-to-immigration
+  steps:
+  - A treaty in 1868 opens the way for more Chinese workers
+  - Depression in the 1870s leaves many white workers in California jobless
+  - Kearney's movement blames the Chinese, and mobs attack them
+  - Both parties chase western votes
+  - A new treaty in 1880 lets the United States limit Chinese workers
+  - Congress passes the Exclusion Act in 1882
+- id: temperance-to-suffrage
+  title: From temperance to the ballot
+  topic: 6-11-reform
+  steps:
+  - Women form the WCTU to fight alcohol in 1874
+  - Members see drink tied to abuse, poverty and crime
+  - They find that laws and officials decide whether saloons stay open
+  - Willard asks for the ballot as "Home Protection"
+  - Most state WCTUs in the North and West back suffrage by the late 1880s
+- id: states-to-federal-regulation
+  title: How railroad regulation moved to Washington
+  topic: 6-12-role-of-government
+  steps:
+  - Farmers win state laws that limit railroad rates in the 1870s
+  - Munn v. Illinois (1877) lets states regulate
+  - Wabash v. Illinois (1886) says states can't regulate trips that cross state lines
+  - Congress passes the Interstate Commerce Act in 1887
+  - Courts side with railroads in most cases and weaken the new commission
+- id: patronage-to-pendleton
+  title: From patronage to the Pendleton Act
+  topic: 6-13-politics
+  steps:
+  - Winning parties hand out federal jobs to loyal workers
+  - Stalwarts and Half-Breeds fight over who controls the jobs
+  - Garfield wins in 1880 as a compromise candidate
+  - Guiteau, who expected a job, shoots Garfield in 1881
+  - Congress passes the Pendleton Act in 1883
+- id: alliance-to-bryan
+  title: Rise and fall of the Populists
+  topic: 6-13-politics
+  steps:
+  - Crop prices fall while farm debts stay the same
+  - Farmers organize in the Farmers' Alliances
+  - The People's Party adopts the Omaha Platform in 1892
+  - Democrats take up free silver and nominate Bryan in 1896
+  - Populists back Bryan, he loses, and the party fades
+categories:
+- id: federal-or-farmers
+  title: 'Who acted: the federal government or farmers?'
+  buckets:
+  - Federal government
+  - Farm groups
+  items:
+  - text: Gave railroads land for each stretch of track
+    bucket: Federal government
+  - text: Let settlers claim 160 acres
+    bucket: Federal government
+  - text: Issued bonds to the Union Pacific and Central Pacific
+    bucket: Federal government
+  - text: Ran cooperative stores and grain elevators
+    bucket: Farm groups
+  - text: Pushed states to cap elevator rates
+    bucket: Farm groups
+  - text: Proposed crop loans through subtreasuries
+    bucket: Farm groups
+- id: separate-or-assimilate
+  title: Keep tribes apart, or break tribes up?
+  buckets:
+  - Keep tribes apart
+  - Break tribes up
+  items:
+  - text: Treaty of Fort Laramie, 1868
+    bucket: Keep tribes apart
+  - text: Great Sioux Reservation
+    bucket: Keep tribes apart
+  - text: Rations handed out by a reservation agent
+    bucket: Keep tribes apart
+  - text: Dawes Act, 1887
+    bucket: Break tribes up
+  - text: Carlisle Indian School
+    bucket: Break tribes up
+  - text: Family plots held in trust for 25 years
+    bucket: Break tribes up
+- id: economy-vote-segregation
+  title: Labor control, voting or segregation?
+  buckets:
+  - Labor control
+  - Voting
+  - Segregation
+  items:
+  - text: Crop lien
+    bucket: Labor control
+  - text: Convict leasing
+    bucket: Labor control
+  - text: Grandfather clause
+    bucket: Voting
+  - text: Williams v. Mississippi
+    bucket: Voting
+  - text: Poll tax
+    bucket: Voting
+  - text: Plessy v. Ferguson
+    bucket: Segregation
+  - text: Separate railroad cars
+    bucket: Segregation
+- id: vertical-or-horizontal
+  title: Vertical or horizontal integration?
+  buckets:
+  - Vertical
+  - Horizontal
+  items:
+  - text: A packer builds its own refrigerator cars
+    bucket: Vertical
+  - text: A refiner merges with a rival refiner
+    bucket: Horizontal
+  - text: An oil company lays its own pipelines
+    bucket: Vertical
+  - text: A packer opens branch houses to sell its meat
+    bucket: Vertical
+  - text: Several steel companies combine into one
+    bucket: Horizontal
+  - text: A sugar refiner joins other sugar refiners in a trust
+    bucket: Horizontal
+- id: knights-or-afl
+  title: Knights of Labor or AFL?
+  buckets:
+  - Knights of Labor
+  - AFL
+  - Both
+  items:
+  - text: Welcomed unskilled workers and farmers
+    bucket: Knights of Labor
+  - text: Made up mostly of skilled trade unions
+    bucket: AFL
+  - text: Wanted shops owned by their workers
+    bucket: Knights of Labor
+  - text: Led by Samuel Gompers
+    bucket: AFL
+  - text: Hired a full-time organizer for women
+    bucket: Knights of Labor
+  - text: Supported a shorter workday
+    bucket: Both
+  - text: Avoided ties to political parties
+    bucket: AFL
+  - text: Shrank quickly after Haymarket
+    bucket: Knights of Labor
+- id: push-or-pull
+  title: Push or pull?
+  buckets:
+  - Push
+  - Pull
+  items:
+  - text: Attacks on Jewish towns in the Russian Empire
+    bucket: Push
+  - text: Mill jobs that paid cash wages
+    bucket: Pull
+  - text: No land for young couples to buy in Sweden
+    bucket: Push
+  - text: Letters from a cousin who had found work in Chicago
+    bucket: Pull
+  - text: Mexican farmers losing shared village land
+    bucket: Push
+  - text: Ads for cheap farmland in the Midwest
+    bucket: Pull
+- id: limit-help-or-explain
+  title: Keep out, help, or leave alone?
+  buckets:
+  - Keep immigrants out
+  - Help immigrants adjust
+  - Leave the poor alone
+  items:
+  - text: Dennis Kearney
+    bucket: Keep immigrants out
+  - text: Immigration Restriction League
+    bucket: Keep immigrants out
+  - text: American Protective Association
+    bucket: Keep immigrants out
+  - text: Jane Addams
+    bucket: Help immigrants adjust
+  - text: Hull House kindergarten
+    bucket: Help immigrants adjust
+  - text: William Graham Sumner
+    bucket: Leave the poor alone
+  - text: Herbert Spencer
+    bucket: Leave the poor alone
+- id: middle-or-working-class
+  title: Middle class or working class?
+  buckets:
+  - Middle class
+  - Working class
+  items:
+  - text: A salaried department head at a railroad
+    bucket: Middle class
+  - text: A wife who shops downtown on store credit
+    bucket: Middle class
+  - text: A son who stays in school to train for a profession
+    bucket: Middle class
+  - text: A wife who takes in boarders and laundry
+    bucket: Working class
+  - text: A cash girl earning $1.50 a week in a big store
+    bucket: Working class
+  - text: A family that needs its children's wages
+    bucket: Working class
+- id: critics-of-industry
+  title: Who wanted what?
+  buckets:
+  - Tax or share private wealth
+  - Public ownership of industry
+  - Moral or religious reform
+  items:
+  - text: Henry George's single tax on the value of land
+    bucket: Tax or share private wealth
+  - text: Wealthy owners giving away fortunes in their lifetimes
+    bucket: Tax or share private wealth
+  - text: A graduated income tax that takes more from the rich
+    bucket: Tax or share private wealth
+  - text: Edward Bellamy's nation as the only employer
+    bucket: Public ownership of industry
+  - text: The Socialist Labor Party's goal for factories
+    bucket: Public ownership of industry
+  - text: Marxists' answer to the conflict between classes
+    bucket: Public ownership of industry
+  - text: Washington Gladden's call to Christian employers
+    bucket: Moral or religious reform
+  - text: The WCTU's campaign against saloons
+    bucket: Moral or religious reform
+  - text: The Comstock Act's ban on "obscene" mail
+    bucket: Moral or religious reform
+  - text: The Social Gospel
+    bucket: Moral or religious reform
+- id: help-or-limit-business
+  title: Did it help business and the wealthy, or try to limit them?
+  buckets:
+  - Helped business or the wealthy
+  - Tried to limit them
+  items:
+  - text: Railroad land grants
+    bucket: Helped business or the wealthy
+  - text: The McKinley Tariff
+    bucket: Helped business or the wealthy
+  - text: United States v. E. C. Knight
+    bucket: Helped business or the wealthy
+  - text: Wabash v. Illinois
+    bucket: Helped business or the wealthy
+  - text: Pollock v. Farmers' Loan & Trust
+    bucket: Helped business or the wealthy
+  - text: The Interstate Commerce Act
+    bucket: Tried to limit them
+  - text: The Sherman Antitrust Act
+    bucket: Tried to limit them
+  - text: Granger laws
+    bucket: Tried to limit them
+  - text: The income tax of 1894
+    bucket: Tried to limit them
+  - text: The Populist plan for public railroads
+    bucket: Tried to limit them
+- id: gold-or-silver
+  title: Gold side or silver side?
+  buckets:
+  - For the gold standard
+  - For more silver
+  items:
+  - text: William McKinley in 1896
+    bucket: For the gold standard
+  - text: Grover Cleveland in 1893
+    bucket: For the gold standard
+  - text: Bankers who wanted loans repaid in full value
+    bucket: For the gold standard
+  - text: Wage workers afraid of higher prices
+    bucket: For the gold standard
+  - text: The Republican platform of 1896
+    bucket: For the gold standard
+  - text: William Jennings Bryan
+    bucket: For more silver
+  - text: The Omaha Platform
+    bucket: For more silver
+  - text: Farmers with mortgages to pay
+    bucket: For more silver
+  - text: Mine owners in Nevada and Colorado
+    bucket: For more silver
+  - text: People who spoke of the "Crime of 1873"
+    bucket: For more silver
+status: review
+sources:
+- label: AP U.S. History Concept Outline (2019)
+  kind: ced
+  locator: Key Concepts 6.1, 6.2 and 6.3
+- label: The American Yawp, Chapter 15
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 16
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 17
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/17-New-Lives/
+  accessed: '2026-12-19'
+- label: America's History for the AP Course, 10th ed.
+  kind: textbook
+  locator: Chapters 15 to 19

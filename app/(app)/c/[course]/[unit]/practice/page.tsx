@@ -61,7 +61,7 @@ export default async function Practice({ params, searchParams }: Props) {
         title={`Quiz: ${topic.title}`}
         questions={quizSize(topic.id)}
         minutes={minutesFor("topic_quiz", quizSize(topic.id))}
-        effect="Score 70% to reach Familiar. Get every question right to move up a level, as high as Proficient."
+        effect="70% reaches Familiar. 100% moves you up a level."
         input={{ kind: "topic_quiz", topic: topic.id }}
         back={back}
       />
@@ -79,7 +79,7 @@ export default async function Practice({ params, searchParams }: Props) {
         title="Fix your mistakes"
         questions={Math.min(FIX, mistakes)}
         minutes={minutesFor("mistakes", Math.min(FIX, mistakes))}
-        effect="Questions you missed in this unit. Get one right and it leaves your review list. Your topic levels don't change."
+        effect="Get one right and it leaves your list."
         input={{ kind: "mistakes", from: "unit", unit: unit.id }}
         back={back}
       />
@@ -149,11 +149,7 @@ export default async function Practice({ params, searchParams }: Props) {
       {unit.questions.length > 0 && (
         <Row
           title="Mistakes in this unit"
-          text={
-            mistakes
-              ? `${plural(mistakes, "question")} to fix.`
-              : "None right now. Questions you miss will show up here."
-          }
+          text={mistakes ? `${plural(mistakes, "question")} to fix.` : "None right now"}
           href={mistakes ? `${base}?start=mistakes` : undefined}
           action="Fix them"
         />

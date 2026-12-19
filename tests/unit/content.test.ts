@@ -76,6 +76,18 @@ test("content can't mention the private source folder", () => {
   expect(errors()).toContain("mentions resources/");
 });
 
+test("a chart with no source is an error once its topic is verified, and a warning before that", () => {
+  const path = "units/u1/topics/1-2-river-compact.mdx";
+  expect(report().warnings).toEqual([]);
+  edit(path, 'six in 1731.<Cite n="1" />', 'six in 1731.<Cite n="9" />');
+  expect(errors()).toContain('<Cite n="9"> but there are 2 sources');
+  edit(path, '<Cite n="9" />', "");
+  expect(errors()).toContain("doesn't say where its numbers come from");
+  edit(path, "status: verified", "status: review");
+  expect(errors()).not.toContain("doesn't say where its numbers come from");
+  expect(report().warnings.join()).toContain("doesn't say where its numbers come from");
+});
+
 describe("exam dates", () => {
   const DATES = "../exam-dates.yaml";
 

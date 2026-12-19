@@ -26,7 +26,7 @@ newcomerTest("every step with only the keyboard, including going back", async ({
   await page.goto("/");
   await expect(page).toHaveURL(/\/onboarding$/);
   await expect(heading(page, "Pick a nickname")).toBeVisible();
-  await expect(page.getByText("This is the only name other people see.")).toBeVisible();
+  await expect(page.getByText("Other people see it.")).toBeVisible();
   await expect(page.getByLabel("Nickname")).toHaveValue("Newcomer T.");
   await expect(page.getByRole("checkbox")).toBeChecked();
   await expectAccessible(page);
@@ -42,8 +42,8 @@ newcomerTest("every step with only the keyboard, including going back", async ({
   await expect(heading(page, "Your courses")).toBeFocused();
   await expect(button(page, "Skip for now")).toBeVisible();
   await expectAccessible(page);
-  const course = page.getByRole("group").getByRole("checkbox").first();
-  await page.keyboard.press("Tab");
+  const course = page.getByRole("checkbox", { name: /^Sample Course/ });
+  await tabTo(page, /^Sample Course/, "checkbox");
   await expect(course).toBeFocused();
   await page.keyboard.press("Space");
   await tabTo(page, "Next");
@@ -92,7 +92,7 @@ newcomerTest("refreshing halfway starts setup again and saves nothing early", as
   await page.goto("/onboarding");
   await page.getByLabel("Nickname").fill("Half Way");
   await button(page, "Next").click();
-  await page.getByRole("group").getByRole("checkbox").first().check();
+  await page.getByRole("checkbox", { name: /^Sample Course/ }).check();
   await button(page, "Next").click();
   await expect(heading(page, "Next test dates")).toBeVisible();
   await page.reload();
@@ -160,7 +160,7 @@ newcomerTest("nicknames follow the rules, and a refused one can be fixed", async
 newcomerTest("a test date that has passed is refused", async ({ page, newcomer }) => {
   await page.goto("/onboarding");
   await button(page, "Next").click();
-  await page.getByRole("group").getByRole("checkbox").first().check();
+  await page.getByRole("checkbox", { name: /^Sample Course/ }).check();
   await button(page, "Next").click();
   const date = page.locator('input[type="date"]');
   await date.fill(pacific(-2));

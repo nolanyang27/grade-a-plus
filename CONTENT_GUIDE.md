@@ -245,6 +245,8 @@ Headings (`##` and `###`), bullets, numbered lists, **bold**, *italics*, `code`,
 | `<Term>…</Term>` | `id`, which must be in this unit's `terms.yaml` |
 | `<Cite />` | `n`, a number from this topic's `sources` |
 | `<Formula />` | `tex` |
+| `<Chart>…</Chart>` | `type` (`bar` or `line`), `title`, `alt`, and an optional `unit`. See [Charts and flows](#charts-and-flows) |
+| `<Flow>…</Flow>` | `title`. See [Charts and flows](#charts-and-flows) |
 | `<Figure />` | `src`, `alt`, `credit`, `license`, and an optional `caption` |
 
 Things that fail the check or go wrong:
@@ -252,6 +254,66 @@ Things that fail the check or go wrong:
 - Curly braces, and `<` right before a number or letter. Write `\{` and `\<`.
 - A straight double quote inside a `"..."` attribute. Put single quotes around the attribute: `a='She said "no"'`.
 - Attributes in curly braces. Write `n="1"`, not `n={1}`.
+
+### Charts and flows
+
+A picture breaks up a page of bullets. Use one when it shows something faster than a sentence would.
+
+| You want to show | Use |
+| --- | --- |
+| How amounts compare | `<Chart type="bar">` |
+| How an amount changed over time, with 3 or more dates | `<Chart type="line">` |
+| How one thing led to the next | `<Flow>` |
+| How two things differ in words | `<Difference>` |
+| One or two numbers | A sentence |
+
+```mdx
+<Chart type="bar" title="Salt shipped on the Osk" unit="barrels" alt="Shipments fall each time a toll is added, and nearly stop after the last one.">
+
+| Year | Barrels |
+|---|---|
+| 1725 | 900 |
+| 1728 | 610 |
+| 1731 | 40 |
+
+Four tolls in 1725, five in 1728, and six in 1731.<Cite n="1" />
+
+</Chart>
+
+<Flow title="Why the councils gave in">
+
+1. Every spring closed for nine days in November.
+2. Towns ran low on the salt that kept fish through winter.
+3. The councils let workers vote.<Cite n="1" />
+
+</Flow>
+```
+
+**Every chart needs a cited source.** Put `<Cite n="1" />` after the title, after a number, or on a line under the table. The
+check warns you when a chart has none, and fails once the topic is verified. A `<Cite>` outside the chart doesn't count. With a `<Cite>` in the title, put single quotes around the title:
+`title='Track in use<Cite n="1" />'`.
+
+For both:
+- Leave a blank line above and below the table or list.
+- Use plain text and `<Cite>` only: no bold, key terms, or math. Titles are up to 100 characters.
+- You can add one line of text above or below the table or list, up to 200 characters. Students see it under the picture.
+
+For `<Chart>`:
+- The table has 2 to 12 rows and one or two columns of numbers. The first column names the rows, up to 40 characters, or 12 on a
+  line chart.
+- Write numbers like `30,600`, `4.5`, `$12`, or `8%`, up to 12 characters. Words go in `unit` ("millions of people"). Nothing below zero.
+- Every number shares one scale that starts at zero. Two columns need the same unit, so don't put miles next to dollars.
+  Say what it is in `unit`, unless every number has a `$` or `%`.
+- On a line chart, years go from earliest to latest. They're spaced by time, so a missing decade shows as a wider gap.
+- `alt` describes the pattern in words, up to 300 characters: what rises, falls, or stands out. Leave the numbers out, because
+  screen readers get the table too.
+- The first column's heading shows on the chart when its rows are plain numbers, so name what they count ("Minutes," not "Time").
+  `Year` and `Decade` don't show, since years explain themselves.
+
+For `<Flow>`:
+- 3 to 6 steps, up to 160 characters each. Short is better: three steps of 90 characters or less sit side by side on a wide
+  screen.
+- Each step has to cause the next one. For events that only happened in order, use the unit's `timeline`.
 
 ## Math
 
@@ -410,7 +472,8 @@ Then read it as a student who never studied. If you can rule out a choice becaus
 from the rest, rewrite it. Every wrong choice still has to be clearly wrong to someone who knows the material, and its
 explanation says which mistake it is.
 
-When the right answer comes out longest, trim it or give a wrong choice the same amount of detail. Don't pad.
+Write the right answer so it's fully correct, then give the wrong choices the same amount of detail. It can be the longest choice
+or the shortest. Don't trim or pad one to hit a number, as long as length never becomes a pattern.
 
 ### Writing good questions
 - **Write your own.** Match the format of the real exam, and never copy a question from the College Board, a textbook, a
@@ -509,6 +572,9 @@ Run `pnpm content:check`. It **fails** on:
 - A multiple-choice question without four different choices, one answer, and four explanations
 - A timeline date it can't read, or one outside `years`
 - Anything in the notes that isn't on the allowed list, or math that doesn't parse
+- A chart or flow without a title, a chart without alt text, text where a number should be, two columns
+  without a unit, or too many rows or steps
+- A chart that cites no source in a verified topic
 - A missing image, or one without alt text, credit, and a license
 - Any mention of the class materials folder
 
@@ -520,7 +586,7 @@ In a verified unit of an AP or Honors course, it also **fails** on:
   would do it less than 1 time in 1,000: 12 of 20 questions, 27 of 60, or a letter that's never right in 25.
 
 It **warns** about the same things in every other unit. It also warns when one letter is the answer, or the right answer is the
-longest choice, more than 40% of the time. Warnings don't stop the build, so read them and fix the questions.
+longest choice, more than 40% of the time, and when a chart in an unverified topic cites no source. Warnings don't stop the build, so read them and fix the questions.
 
 Then look at the unit yourself with `pnpm dev`. `/add-unit` does all of this from start to finish.
 

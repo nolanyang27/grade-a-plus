@@ -1,0 +1,87 @@
+- id: robber-barons-debate
+  front: 'Robber barons or industrial statesmen: what is each side''s best evidence?'
+  back: 'Robber barons: secret rebates, predatory pricing, and a fourth of the nation''s assets held by the top
+    1 percent in 1890. Industrial statesmen: falling prices, rising average real income, and planning in place of
+    chaotic competition.'
+  topic: 6-6-industrial-capitalism
+  mustKnow: false
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1481, 1484–1489
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Rise of Inequality
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: homestead-or-pullman
+  front: 'Homestead and Pullman: who broke each strike?'
+  back: 'Homestead (1892): Pinkerton guards failed, then the governor''s state militia took over the mill. Pullman
+    (1894): a federal court order and federal troops sent by President Cleveland.'
+  topic: 6-7-labor
+  mustKnow: true
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1477–1478
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: The Labor Movement
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
+    accessed: 2026-12-19
+- id: immigrants-return-share
+  front: About what share of immigrants in this era went back home?
+  back: Around a third, by one historian's estimate. Many had planned all along to earn money and leave.
+  topic: 6-8-immigration
+  mustKnow: false
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1512
+- id: who-passed-whom-1890s
+  front: In which decade did arrivals from Italy and Russia first pass arrivals from Germany and Ireland?
+  back: The 1890s. In the 1880s Germany and Ireland still sent almost five times as many people.
+  topic: 6-8-immigration
+  mustKnow: false
+  sources:
+  - label: Department of Homeland Security, Yearbook of Immigration Statistics 2022, Table 2
+    kind: reference
+    locator: Arrivals by last country of residence and decade
+    url: https://ohss.dhs.gov/topics/immigration/yearbook/2022/table2
+    accessed: '2026-12-19'
+- id: federal-limits-order
+  front: 'Put the federal limits on immigration in order: contract labor ban, Page Act, Chinese Exclusion Act'
+  back: Page Act (1875), Chinese Exclusion Act (1882), contract labor ban (1885)
+  topic: 6-9-responses-to-immigration
+  mustKnow: false
+  sources:
+  - label: The American Yawp, Chapter 17
+    kind: textbook
+    locator: II. A Nation of Immigrants
+    url: https://www.americanyawp.com/textbook/17-New-Lives/
+- id: women-office-share
+  front: How did women's share of office jobs change from 1870 to 1900?
+  back: It went from about 3 percent to about 29 percent. Most of the jump came after 1880.
+  topic: 6-10-middle-class
+  mustKnow: false
+  sources:
+  - label: U.S. Department of Labor, Women's Bureau, Women's Occupations Through Seven Decades (1947)
+    kind: reference
+    locator: Bulletin 218, pp. 75-76
+    url: https://fraser.stlouisfed.org/files/text/publications/women/b0218_dolwb_1947.txt
+    accessed: '2026-12-19'
+- id: carnegie-vs-sumner
+  front: Carnegie and Sumner both believed in competition. Where did they split?
+  back: Carnegie said the rich had a duty to spend their extra wealth on the public. Sumner said no class owed another
+    that kind of help.
+  topic: 6-10-middle-class
+  mustKnow: true
+  sources:
+  - label: Andrew Carnegie, Wealth, North American Review (June 1889)
+    kind: primary
+    url: https://www.swarthmore.edu/SocSci/rbannis1/AIH19th/Carnegie.html
+    accessed: '2026-12-19'
+  - label: William Graham Sumner, What Social Classes Owe to Each Other (1883)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/18603
+    accessed: '2026-12-19'

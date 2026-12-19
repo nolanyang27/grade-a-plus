@@ -71,7 +71,7 @@ export function Flashcards({ title, cards, empty, topics, sitting, secondsPerCar
       <p aria-live="polite" className="mt-2">
         {chosen.length
           ? `${plural(chosen.length, "card")}, about ${plural(Math.max(1, Math.round((chosen.length * secondsPerCard) / 60)), "minute")}`
-          : "No cards match. Try a wider choice."}
+          : "No cards match."}
       </p>
       <p className="text-muted mt-2">
         {topics && chosen.length > 0 && `${due} due and ${chosen.length - due} new. `}
@@ -216,7 +216,7 @@ function Session({
             ? "Saving"
             : unsaved
               ? `${plural(unsaved, "card")} didn't save, so you'll see ${unsaved === 1 ? "it" : "them"} again next time.`
-              : "We'll show you each one again right before you'd forget it."}
+              : ""}
         </p>
         <Link href={back.href} className="btn btn-primary mt-6">
           {back.label}
@@ -228,7 +228,7 @@ function Session({
   const swap = definitionFirst && card.isTerm;
   const [front, reverse] = swap ? [card.back, card.front] : [card.front, card.back];
   return (
-    <section aria-label={title} className="mx-auto max-w-[680px]">
+    <section aria-label={title} className="mx-auto max-w-4xl">
       {countTime && <StudyTimer unit={card.unit} />}
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-15 text-muted font-normal">{title}</h1>
@@ -246,7 +246,7 @@ function Session({
         ref={face}
         type="button"
         onClick={() => setFlipped(!flipped)}
-        className="rounded-card mt-6 block w-full perspective-distant"
+        className="enter rounded-card mt-6 block w-full perspective-distant"
       >
         <span className="flip grid" data-flipped={flipped}>
           <Face hidden={flipped} value={front} />
@@ -286,7 +286,7 @@ function Session({
 const Face = ({ value, hidden }: { value: Rich; hidden: boolean }) => (
   <span
     aria-hidden={hidden}
-    className="rounded-card bg-bg text-20 col-start-1 row-start-1 grid min-h-64 place-items-center border p-8 text-center sm:min-h-80"
+    className="rounded-card bg-bg text-20 col-start-1 row-start-1 grid min-h-72 place-items-center border p-8 text-center sm:min-h-[26rem]"
   >
     <span>
       <RichText value={value} />

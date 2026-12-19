@@ -105,5 +105,27 @@ One line each: date, decision, why.
   Patterns fail only past what luck would do 1 time in 1,000, because four choices split unevenly all the time in a small unit. The
   40% warning stays for the rest. CP courses and unverified units get warnings only.
 - 2026-12-19: The terms a question tests are dropped when the content is built. One of them is often the answer.
+- 2026-12-19: Notes can use `<Chart>` and `<Flow>`, which the spec's list of components doesn't have, because Nolan wants graphics
+  instead of a wall of text. The server draws both as SVG and HTML with no script, and they take only plain text and `<Cite>`.
+- 2026-12-19: A chart's second column is an outline or a dashed line, not a color, because green means progress. It also works in
+  print and high contrast.
+- 2026-12-19: Every chart starts at zero and has one scale, so it can't make a small change look big. Numbers below zero are an error.
+- 2026-12-19: A chart prints its numbers on the bars and dots. If they don't all fit at 320px wide, the table shows under the chart at
+  every size, so nothing depends on hovering.
+- 2026-12-19: A chart with no `<Cite>` inside it is a warning while the topic is being written and an error once it's verified,
+  because every claim needs a source.
+- 2026-12-19: Printing always uses the light colors. In dark mode, text printed pale gray and chart bars printed white.
 - 2026-12-19: Nolan asked for passwords of 8 characters or more, down from 10, and for far fewer words on the account forms. That makes a
   password easier to guess than before. Common passwords and the student's own name are still refused, and the limits on tries stay the same.
+- 2026-12-19: Nolan asked for a new look: square course tiles, a much taller top bar, pages that fill the window, text about a point
+  bigger, a light and dark switch in the top bar, and a footer that starts below the screen. The top bar has Dashboard, Courses, and
+  Leaderboard. Review moved inside each course. Home is now called Dashboard.
+- 2026-12-19: Course pictures can use any color, and loading placeholders have a shimmer. Both are Nolan's exceptions to the design rules.
+- 2026-12-19: Movement uses only transform and opacity, is under half a second, and turns off with reduced motion. A placeholder waits
+  120ms before it shows, so a fast page doesn't flicker.
+- 2026-12-19: A course can have no units. It shows as "Coming soon" and students can still add it. Five courses start that way. AP US
+  History is listed the same way for students, because its first unit is still in review and only admins can open it.
+- 2026-12-19: Helper text that explains how the site works or how it was made is gone, at Nolan's request. Privacy and safety notes stay.
+- 2026-12-19: A shared link shows the logo and one sentence. The picture and icons are public; every other page still needs sign-in.
+- 2026-12-19: The GitHub check runs the browser tests on six machines at once and no longer repeats after a merge. `check` is still the
+  one branch protection needs, and it passes only if every part did.

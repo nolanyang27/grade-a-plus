@@ -70,7 +70,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
           title="Fix your mistakes"
           questions={count}
           minutes={minutesFor("mistakes", count)}
-          effect="Questions you missed. Get one right and it leaves your review list. Your topic levels don't change."
+          effect="Get one right and it leaves your list."
           input={{ kind: "mistakes", from: "review", ...filter }}
           back={{ href: "/review", label: "Back" }}
         />
@@ -148,9 +148,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
                 )
               }
             >
-              {all.length
-                ? "No mistakes left here."
-                : "No mistakes yet. Questions you miss will show up here."}
+              {all.length ? "No mistakes left here." : "No mistakes yet."}
             </Empty>
           </div>
         )}
@@ -159,9 +157,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
         <div>
           <h2 className="text-20">Flashcards due</h2>
           <p className="text-muted mt-1">
-            {dueCount
-              ? `${plural(dueCount, "card")} across your courses`
-              : "None right now. Cards from your courses come back here when it's time."}
+            {dueCount ? `${plural(dueCount, "card")} across your courses` : "None right now"}
           </p>
         </div>
         {dueCount > 0 && (

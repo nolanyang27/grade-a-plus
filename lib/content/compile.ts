@@ -79,6 +79,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
       // When the dates file itself is broken, that error is enough.
       if (c.exam && exams && !exam) errors.push(`${c.id}: exam "${c.exam}" isn't in exam-dates.yaml. Copy its name exactly, or leave "exam" out`);
       if (c.exam && c.level !== "AP") errors.push(`${c.id}: only AP courses have an exam date`);
+      if (c.image && !figureSize(`/content/${c.image}`)) errors.push(`${c.id}: image must exist under public/content/`);
       const units: Unit[] = [];
 
       // A file nobody lists would be skipped without a word, so say so.
@@ -157,6 +158,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           errors.push(...mdx.errors.map((e) => `${where}: ${e}`));
           for (const id of mdx.refs.terms) if (!termIds.has(id)) errors.push(`${where}: <Term id="${id}"> isn't in terms.yaml`);
           for (const n of mdx.refs.cites) if (n > t.sources.length) errors.push(`${where}: <Cite n="${n}"> but there are ${t.sources.length} sources`);
+          for (const title of mdx.refs.uncited) (t.status === "verified" ? errors : warnings).push(`${where}: <Chart title="${title}"> doesn't say where its numbers come from. Add <Cite n="1" /> inside it`);
           if (t.status === "verified") {
             const { pass1, pass2, pass3 } = t.checks;
             if (!pass1 || !pass2 || !pass3) errors.push(`${where}: verified needs all three checks recorded`);

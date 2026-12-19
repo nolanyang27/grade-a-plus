@@ -5,16 +5,17 @@ import { draftOwner, type User } from "@/lib/auth";
 import { AvatarMenu } from "./avatar-menu";
 import { Drafts } from "./drafts";
 import { BottomTabs, TopLinks } from "./nav";
+import { ThemeToggle } from "./theme-toggle";
 
 export const Wordmark = () => (
-  <span className="text-17 font-semibold tracking-tight">
+  <span className="text-20 md:text-28 font-semibold tracking-tight whitespace-nowrap">
     Grade A<span className="text-accent">+</span>
   </span>
 );
 
 export function Footer() {
   return (
-    <footer className="text-13 text-muted mx-auto w-full max-w-[1040px] px-5 py-8">
+    <footer className="text-13 text-muted wrap flex flex-wrap items-center justify-between gap-x-8">
       <nav aria-label="About this site" className="flex flex-wrap gap-x-5">
         {[
           ["/privacy", "Privacy"],
@@ -27,9 +28,8 @@ export function Footer() {
           </Link>
         ))}
       </nav>
-      <p className="max-w-3xl">
-        Not affiliated with Bellarmine College Preparatory or the College Board. AP® is a trademark registered
-        by the College Board, which is not affiliated with, and does not endorse, this site.
+      <p className="pb-3 lg:pb-0">
+        Not affiliated with or endorsed by Bellarmine or the College Board, which owns the AP® trademark.
       </p>
     </footer>
   );
@@ -46,17 +46,18 @@ export function Shell({ user, children }: { user: User; children: ReactNode }) {
         Skip to content
       </a>
       <header className="no-print bg-bg sticky top-0 z-20 border-b">
-        <div className="mx-auto flex h-14 max-w-[1040px] items-center gap-2 px-5">
-          <Link href="/" aria-label="Grade A+ home" className="mr-3 flex h-11 items-center">
+        <div className="wrap flex h-(--header) items-center gap-1 md:gap-2">
+          <Link href="/" aria-label="Grade A+ home" className="mr-2 flex h-11 items-center md:mr-6">
             <Wordmark />
           </Link>
           <TopLinks />
           <div className="flex-1" />
           <SearchButton />
+          <ThemeToggle />
           <AvatarMenu nickname={user.nickname} isAdmin={user.isAdmin} />
         </div>
       </header>
-      <main id="main" className="flex-1">
+      <main id="main" className="min-h-[calc(100dvh-var(--header))] flex-1">
         {children}
       </main>
       <div className="no-print border-t">
@@ -73,13 +74,13 @@ export function PlainShell({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="border-b">
-        <div className="mx-auto flex h-14 max-w-[1040px] items-center px-5">
+        <div className="wrap flex h-(--header) items-center">
           <Link href="/" aria-label="Grade A+ home" className="flex h-11 items-center">
             <Wordmark />
           </Link>
         </div>
       </header>
-      <main id="main" className="flex-1">
+      <main id="main" className="min-h-[calc(100dvh-var(--header))] flex-1">
         {children}
       </main>
       <Footer />

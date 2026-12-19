@@ -51,8 +51,8 @@ function verdict(f: Feedback): string {
 }
 
 const HINT = {
-  mcq: "Choose one answer.",
-  numeric: "Enter a number.",
+  mcq: "",
+  numeric: "",
   frq: "Write your answer, then score it with the guide.",
 };
 
@@ -173,7 +173,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
     );
 
   return (
-    <section aria-label={view.title} className="scroll-mt-20">
+    <section aria-label={view.title} className="scroll-mt-(--below-header)">
       {countTime && <StudyTimer unit={q.unit} />}
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-15 text-muted min-w-0 font-normal">{view.title}</h1>
@@ -191,7 +191,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
 
       <form
         key={q.id}
-        className="mt-8"
+        className="enter mt-8"
         onSubmit={(e) => {
           e.preventDefault();
           void go();
@@ -201,11 +201,11 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
         <h2 ref={prompt} id="prompt" tabIndex={-1} className="text-20 outline-none">
           <RichText value={q.prompt} />
         </h2>
-        <div aria-live="polite" className="mt-2 mb-5">
+        <div aria-live="polite" className="mt-2 mb-5 min-h-6">
           <p
             ref={status}
             tabIndex={-1}
-            className={`scroll-mt-24 outline-none ${f ? `font-semibold ${f.kind === "frq" ? "" : f.correct ? "text-accent" : "text-danger"}` : "text-muted"}`}
+            className={`scroll-mt-(--below-header) outline-none ${f ? `font-semibold ${f.kind === "frq" ? "" : f.correct ? "text-accent" : "text-danger"}` : "text-muted"}`}
           >
             {f ? verdict(f) : guide ? "Check off each point your answer earns." : HINT[q.kind]}
           </p>
@@ -233,9 +233,6 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
               ))}
             </fieldset>
             <ModelAnswer value={guide.explanation} />
-            <p className="text-13 text-muted">
-              Written answers can raise a topic to Familiar. They don&apos;t earn XP.
-            </p>
           </div>
         ) : (
           <AnswerInput

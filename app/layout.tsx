@@ -20,9 +20,14 @@ const sourceSerif = Source_Serif_4({
   preload: false,
 });
 
+const DESCRIPTION = "A comprehensive study tool built for Bellarmine students";
 export const metadata: Metadata = {
   title: { default: "Grade A+", template: "%s · Grade A+" },
-  description: "Study guides, practice questions, flashcards and games for Bellarmine honors and AP courses.",
+  metadataBase: new URL(process.env.SITE_URL ?? "https://grade-aplus.vercel.app"),
+  description: DESCRIPTION,
+  // What a link looks like in Messages. The picture is app/opengraph-image.png.
+  openGraph: { type: "website", siteName: "Grade A+", title: "Grade A+", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Grade A+", description: DESCRIPTION },
   // Search engines may list only the pages anyone can open: landing, about, and the policies.
   robots: { index: false, follow: false },
 };

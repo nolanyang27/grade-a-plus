@@ -176,7 +176,7 @@ export function Game({
   };
   const quit = () => leave({ at: "start" });
   return (
-    <section data-game aria-label={title} className="scroll-mt-16">
+    <section data-game aria-label={title} className="scroll-mt-(--below-header)">
       <div className="flex min-h-11 items-center justify-between gap-4">
         <h1 className="text-20">{title}</h1>
         {!stuck && (

@@ -212,10 +212,7 @@ test("courses can be added and removed, and keep their test date", async ({ page
   await page.goto("/settings");
   await expect(page.getByText("You haven't added any courses.")).toBeVisible();
   await page.getByRole("link", { name: "See courses" }).click();
-  await page
-    .getByRole("button", { name: /^Add to my courses/ })
-    .first()
-    .click();
+  await page.getByRole("button", { name: /^Add to my courses.*Sample Course/ }).click();
   await expect(toast(page)).toHaveText("Added to your courses.");
   await page.goto("/settings");
   const date = nextTest(page);

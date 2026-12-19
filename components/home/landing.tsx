@@ -13,17 +13,16 @@ export function Landing() {
     getImageProps({ src, alt, sizes: "(min-width: 1024px) 540px, 100vw" }).props;
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto flex h-16 w-full max-w-[1040px] items-center px-5">
+      <header className="wrap flex h-(--header) items-center">
         <Wordmark />
       </header>
-      <main className="mx-auto grid w-full max-w-[1040px] flex-1 items-center gap-12 px-5 py-8 lg:grid-cols-[1fr_1.1fr]">
+      <main className="wrap grid flex-1 items-center gap-12 py-8 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <h1 className="text-28 sm:text-40 max-w-lg">
             Study for your Bellarmine classes. Actually know it.
           </h1>
           <p className="text-17 text-muted mt-5 max-w-md">
-            Study guides, practice questions, flashcards and games for honors and AP courses. Every fact
-            sourced and checked.
+            Study guides, practice questions, flashcards and games for honors and AP courses.
           </p>
           <Link href="/sign-in" className="btn btn-primary text-17 mt-8 px-6">
             Sign in or create an account

@@ -70,14 +70,11 @@ export default async function Community({ params, searchParams }: Props) {
   return (
     <div className="page">
       <h1 className="sr-only">Community</h1>
-      <div className="max-w-3xl">
+      <div className="max-w-5xl">
         <section aria-labelledby="studying">
           <h2 id="studying" className="text-20">
             Who&apos;s studying this unit
           </h2>
-          <p className="text-muted mt-1">
-            Time counts while you&apos;re actively studying this unit: reading, practicing, flashcards, games.
-          </p>
           <a href="#discussion" className="link inline-flex min-h-11 items-center">
             Skip to the discussion
           </a>
@@ -121,7 +118,6 @@ export default async function Community({ params, searchParams }: Props) {
             Discussion
           </h2>
           <p className="text-muted mt-1">
-            Everyone here can read what you post. See the{" "}
             <Link href="/community-guidelines" className="link">
               Community guidelines
             </Link>
@@ -171,7 +167,7 @@ export default async function Community({ params, searchParams }: Props) {
                   No comments match these filters.
                 </Empty>
               ) : (
-                <Empty>No comments yet. Spot something off, or have a tip? Post it here.</Empty>
+                <Empty>No comments yet.</Empty>
               )}
             </div>
           ) : (

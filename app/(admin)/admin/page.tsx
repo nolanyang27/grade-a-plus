@@ -32,7 +32,7 @@ export default async function Queue() {
           </p>
           <ul className="mt-4 divide-y border-y">
             {items.map((item) => (
-              <li key={item.key} id={item.key} className="scroll-mt-20 py-6">
+              <li key={item.key} id={item.key} className="scroll-mt-(--below-header) py-6">
                 <Item item={item} />
               </li>
             ))}
