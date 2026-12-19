@@ -4,6 +4,7 @@ import type { HomeState } from "@/lib/state";
 import { FIX, TOPIC_QUIZ } from "@/lib/practice/choose";
 import { minutesFor } from "@/lib/practice/outcome";
 import { SECONDS_PER_CARD, SITTING } from "./cards";
+import { nextTest } from "./exam";
 import { LEVEL_LABEL, rank } from "./mastery";
 
 /** The parts of a course the plan needs. `quiz` is how many questions a quiz on the topic has. */
@@ -15,11 +16,12 @@ export type OutlineUnit = {
   cards: Set<string>;
   questions: Set<string>;
 };
-export type OutlineCourse = { id: string; title: string; units: OutlineUnit[] };
+export type OutlineCourse = { id: string; title: string; examDate?: string; units: OutlineUnit[] };
 
 export const outlineOf = (course: Course): OutlineCourse => ({
   id: course.id,
   title: course.title,
+  examDate: course.exam?.date,
   units: course.units.map((u) => ({
     id: u.id,
     slug: u.slug,
@@ -54,8 +56,8 @@ const TEST_WINDOW_DAYS = 14;
 const cardMinutes = (count: number) => Math.max(1, Math.round((count * SECONDS_PER_CARD) / 60));
 const daysBetween = (from: string, to: string) =>
   Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
-const countdown = (days: number) =>
-  days === 0 ? "Test today." : days === 1 ? "Test tomorrow." : `Test in ${days} days.`;
+const countdown = (name: string, days: number) =>
+  `${name} ${days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}.`;
 
 /**
  * The unit a student is on in a course: the one they opened last anywhere, if it's in this course, then the one they
@@ -133,15 +135,16 @@ export function planToday(
     });
   }
 
-  // 3. The weakest topic for each test coming up, soonest first. Any topic quiz in the course checks it off.
+  // 3. The weakest topic for each test or AP exam coming up, soonest first. Any topic quiz in the course checks it off.
   const tests = enrolled
     .flatMap(({ course, testDate }) => {
-      const days = testDate ? daysBetween(today, testDate) : -1;
-      return days >= 0 && days <= TEST_WINDOW_DAYS ? [{ course, days }] : [];
+      const test = nextTest(today, testDate, course.examDate);
+      const days = test ? daysBetween(today, test.date) : Infinity;
+      return days <= TEST_WINDOW_DAYS ? [{ course, days, name: test?.isExam ? "AP exam" : "Test" }] : [];
     })
     .sort((a, b) => a.days - b.days);
   let testComing = false;
-  for (const { course, days } of tests) {
+  for (const { course, days, name } of tests) {
     const unit = currentUnit(course, state, lastUnit);
     const finished = course.units.flatMap((u) =>
       u.topics.filter((t) => quizzed.has(t.id)).map((topic) => ({ unit: u, topic })),
@@ -161,7 +164,7 @@ export function planToday(
     items.push({
       key: `practice:${course.id}`,
       label: several ? `Practice ${finished.length} topics` : `Practice ${pick.topic.title}`,
-      detail: `${level === "not_started" ? "Not started yet." : `You're at ${LEVEL_LABEL[level]}.`} ${countdown(days)}`,
+      detail: `${level === "not_started" ? "Not started yet." : `You're at ${LEVEL_LABEL[level]}.`} ${countdown(name, days)}`,
       minutes: minutesFor("topic_quiz", pick.topic.quiz || TOPIC_QUIZ),
       href: several
         ? `/c/${course.id}/${pick.unit.slug}/practice`

@@ -1,0 +1,46 @@
+# AP exam dates, copied from College Board. A course uses one by naming its exam in course.yaml: `exam: Biology`
+# Each fall: copy in the new dates, check every one against both pages, then update `checked`.
+# Leave out any exam you can't confirm. A date stops showing the day after it passes.
+source: https://apstudents.collegeboard.org/exam-dates
+lateSource: https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates/late-testing-dates
+checked: 2026-12-19
+exams:
+  African American Studies: { date: 2027-05-06, late: 2027-05-19 }
+  Art History: { date: 2027-05-12, late: 2027-05-18 }
+  Biology: { date: 2027-05-03, late: 2027-05-19 }
+  Business with Personal Finance: { date: 2027-05-04, late: 2027-05-17 }
+  Calculus AB: { date: 2027-05-10, late: 2027-05-20 }
+  Calculus BC: { date: 2027-05-10, late: 2027-05-20 }
+  Chemistry: { date: 2027-05-06, late: 2027-05-20 }
+  Chinese Language and Culture: { date: 2027-05-13, late: 2027-05-21 }
+  Comparative Government and Politics: { date: 2027-05-14, late: 2027-05-20 }
+  Computer Science A: { date: 2027-05-12, late: 2027-05-20 }
+  Computer Science Principles: { date: 2027-05-14, late: 2027-05-21 }
+  Cybersecurity: { date: 2027-05-05, late: 2027-05-18 }
+  English Language and Composition: { date: 2027-05-12, late: 2027-05-21 }
+  English Literature and Composition: { date: 2027-05-05, late: 2027-05-17 }
+  Environmental Science: { date: 2027-05-13, late: 2027-05-20 }
+  European History: { date: 2027-05-04, late: 2027-05-17 }
+  French Language and Culture: { date: 2027-05-06, late: 2027-05-17 }
+  German Language and Culture: { date: 2027-05-07, late: 2027-05-20 }
+  Human Geography: { date: 2027-05-03, late: 2027-05-17 }
+  Italian Language and Culture: { date: 2027-05-03, late: 2027-05-18 }
+  Japanese Language and Culture: { date: 2027-05-11, late: 2027-05-18 }
+  Latin: { date: 2027-05-14, late: 2027-05-20 }
+  Macroeconomics: { date: 2027-05-07, late: 2027-05-21 }
+  Microeconomics: { date: 2027-05-04, late: 2027-05-19 }
+  Music Theory: { date: 2027-05-10, late: 2027-05-19 }
+  Networking: { date: 2027-05-07, late: 2027-05-17 } # pilot schools only
+  "Physics 1: Algebra-Based": { date: 2027-05-05, late: 2027-05-19 }
+  "Physics 2: Algebra-Based": { date: 2027-05-06, late: 2027-05-21 }
+  "Physics C: Electricity and Magnetism": { date: 2027-05-05, late: 2027-05-20 }
+  "Physics C: Mechanics": { date: 2027-05-03, late: 2027-05-20 }
+  Precalculus: { date: 2027-05-11, late: 2027-05-20 }
+  Psychology: { date: 2027-05-14, late: 2027-05-21 }
+  Seminar: { date: 2027-05-10, late: 2027-05-18 }
+  Spanish Language and Culture: { date: 2027-05-13, late: 2027-05-19 }
+  Spanish Literature and Culture: { date: 2027-05-14, late: 2027-05-19 }
+  Statistics: { date: 2027-05-11, late: 2027-05-21 }
+  United States Government and Politics: { date: 2027-05-04, late: 2027-05-18 }
+  United States History: { date: 2027-05-07, late: 2027-05-18 }
+  "World History: Modern": { date: 2027-05-06, late: 2027-05-18 }
