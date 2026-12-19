@@ -41,6 +41,10 @@ One line each: date, decision, why.
 - 2026-12-19: Due flashcards come only from courses a student has added, so dropping a course stops its cards. Mistakes come from every course, because the spec says "across all courses" and results promise that a miss is in Review.
 - 2026-12-19: Today offers up to 5 mistakes. The spec gives two numbers: up to 8 in the Today plan, and "Fix 5" on Review. Today links to Review, so it promises what Review deals.
 - 2026-12-19: `proxy.ts` no longer redirects a signed-out Server Action to sign-in, because the browser showed the redirect as "check your connection". The action answers "You're signed out" instead. It's safe because every action checks the student itself, pages still call `requireUser()`, and API routes still get a 401. The ended cookies stay until the next page load clears them, because clearing them in the answer makes Next redraw the page and lose what was typed. `account-signed-out.spec.ts` calls every action in the build while signed out.
+- 2026-12-19: AP exam dates live in `content/courses/exam-dates.yaml`, and a course opts in by naming its exam in `course.yaml`. `content:check` fails on a name that isn't in the file and on a course that isn't AP.
+- 2026-12-19: The Today plan treats an AP exam like any other test: the last 14 days, the weakest topic in the current unit. If the student also set a date, the plan counts down to whichever comes first, so each course has one countdown.
+- 2026-12-19: The course page also shows the late-testing date. Home and the Today plan use only the regular date, because few students test late. One who does can set their own date, and the plan counts down to it once the regular date passes.
+- 2026-12-19: Exam times aren't shown. College Board lists sessions, and the school tells students the time and room.
 - 2026-12-19: Search engines may list the landing page, About, and the three policy pages. Every page behind sign-in asks not to be
   listed, so Lighthouse's SEO score stays near 60 there on purpose. `check:lighthouse` still holds the listed pages to 95.
 - 2026-12-19: A topic page needs 148.6 KB of JavaScript, over the spec's 120 KB. React and Next.js are 130.7 KB of it, so 120 can't be met
@@ -49,6 +53,7 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.
 - 2026-12-19: Only admins see class requests. They're free text from students, so showing them to other students would mean
   moderating them like comments. The form gives the same answer whether or not someone already asked, and each student sees
   only their own requests, in their own words, with what we decided.

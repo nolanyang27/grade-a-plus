@@ -31,3 +31,12 @@ export const shortDate = (day: string) =>
     day: "numeric",
     timeZone: "UTC",
   });
+
+/** "Monday, May 3" */
+export const longDate = (day: string) =>
+  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });

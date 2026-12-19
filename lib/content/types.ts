@@ -1,5 +1,6 @@
 // Shapes the build produces. Types only, so client components can import this file safely.
 import type { z } from "zod";
+import type { Exam } from "@/lib/learning/exam";
 import type { CourseFile, QuestionInput, Source, Status, TopicFile, UnitFile } from "./schema";
 
 /** Text with math: plain strings mixed with ready-made MathML from the build. */
@@ -47,5 +48,5 @@ export type Unit = Omit<z.infer<typeof UnitFile>, "id" | "topics" | "timeline" |
   processes: { id: string; title: string; steps: string[]; topicId: string }[];
   formulas: { id: string; name: string; html: string; note?: string; topicId: string }[];
 };
-export type Course = Omit<z.infer<typeof CourseFile>, "units"> & { units: Unit[]; isFixture: boolean };
+export type Course = Omit<z.infer<typeof CourseFile>, "units" | "exam"> & { units: Unit[]; exam?: Exam; isFixture: boolean };
 export type { Source, Status };

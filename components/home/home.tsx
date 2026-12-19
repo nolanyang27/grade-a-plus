@@ -7,6 +7,7 @@ import type { User } from "@/lib/auth";
 import { getCourses } from "@/lib/content";
 import type { Course } from "@/lib/content/types";
 import { duration, pacificToday, plural, shortDate } from "@/lib/format";
+import { upcoming } from "@/lib/learning/exam";
 import { progressOf } from "@/lib/learning/mastery";
 import { currentUnit, greeting, outlineOf, planToday, type TodayPlan } from "@/lib/learning/today";
 import { homeState, type HomeState } from "@/lib/state";
@@ -149,6 +150,7 @@ function MyCourses({
               state.mastery,
             );
             const test = state.enrollments.find((e) => e.course === c.id)?.testDate;
+            const exam = upcoming(c.exam?.date, today);
             return (
               <li key={c.id} className="flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
                 <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
@@ -174,8 +176,8 @@ function MyCourses({
                 </div>
                 <div className="text-13 text-muted ml-auto w-36 text-right">
                   {!test ? (
-                    "No test date"
-                  ) : test >= today ? (
+                    !exam && "No test date"
+                  ) : test === exam ? null : test >= today ? (
                     `Test ${shortDate(test)}`
                   ) : (
                     <>
@@ -185,6 +187,7 @@ function MyCourses({
                       </Link>
                     </>
                   )}
+                  {exam && <p>AP exam {shortDate(exam)}</p>}
                 </div>
               </li>
             );

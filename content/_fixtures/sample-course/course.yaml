@@ -2,7 +2,8 @@
 id: sample-course
 title: Sample Course (test data)
 shortTitle: Sample
-level: Honors
+level: AP
+exam: Sample
 type: other
 description: The history and chemistry of Veldra, a country we made up for testing.
 units: [u1, u2]

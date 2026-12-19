@@ -330,3 +330,52 @@ it("greets by the time in California, not the server's", () => {
   expect(greeting(new Date("2026-12-19T09:00:00Z"))).toBe("Good evening");
   expect(greeting(new Date("2026-07-01T18:59:00Z"))).toBe("Good morning");
 });
+
+describe("AP exam dates", () => {
+  const withExam = outline.map((c) => (c.id === "history" ? { ...c, examDate: "2027-05-07" } : c));
+  const plan = (day: string, over: Partial<HomeState> = {}) =>
+    planToday(student({ mastery: started("history"), ...over }), withExam, day).items;
+  const set = (testDate: string) => ({ enrollments: [{ course: "history", testDate }] });
+
+  it("plans practice in the last two weeks, with nothing typed in", () => {
+    expect(plan("2027-04-22").some((i) => i.key === "practice:history")).toBe(false);
+    expect(plan("2027-04-23")[0]).toMatchObject({
+      key: "practice:history",
+      label: "Practice 1.3 Topic",
+      detail: "You're at Attempted. AP exam in 14 days.",
+    });
+    expect(plan("2027-05-06")[0]!.detail).toContain("AP exam tomorrow.");
+    expect(plan("2027-05-07")[0]!.detail).toContain("AP exam today.");
+  });
+
+  it("drops the exam the day after", () => {
+    expect(plan("2027-05-08").some((i) => i.key === "practice:history")).toBe(false);
+  });
+
+  it("counts down to the student's own date or the exam, whichever comes first", () => {
+    expect(plan("2027-05-01", set("2027-05-04"))[0]!.detail).toContain("Test in 3 days.");
+    expect(plan("2027-05-01", set("2027-05-10"))[0]!.detail).toContain("AP exam in 6 days.");
+    expect(plan("2027-05-01", set("2027-06-01"))[0]!.detail).toContain("AP exam in 6 days.");
+    expect(plan("2027-05-08", set("2027-05-10"))[0]!.detail).toContain("Test in 2 days.");
+  });
+
+  it("goes back to the exam once the student's date has passed", () => {
+    expect(plan("2027-05-05", set("2027-05-04"))[0]!.detail).toContain("AP exam in 2 days.");
+  });
+
+  it("gives a course one line, not one for each date", () => {
+    const items = plan("2027-05-01", set("2027-05-04"));
+    expect(items.filter((i) => i.key === "practice:history")).toHaveLength(1);
+  });
+
+  it("puts exams and tests in date order across courses", () => {
+    const both = {
+      mastery: { ...started("history"), ...started("bio") },
+      enrollments: [
+        { course: "history", testDate: null },
+        { course: "bio", testDate: "2027-05-03" },
+      ],
+    };
+    expect(plan("2027-05-01", both).map((i) => i.key)).toEqual(["practice:bio", "practice:history"]);
+  });
+});

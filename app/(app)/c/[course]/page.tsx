@@ -7,7 +7,8 @@ import { MasteryIcon } from "@/components/ui/mastery";
 import { Progress } from "@/components/ui/progress";
 import { requireUser } from "@/lib/auth";
 import { getCourse } from "@/lib/content";
-import { duration, shortDate } from "@/lib/format";
+import { duration, longDate, pacificToday, shortDate } from "@/lib/format";
+import { upcoming } from "@/lib/learning/exam";
 import { progressOf } from "@/lib/learning/mastery";
 import { courseState } from "@/lib/state";
 
@@ -26,6 +27,10 @@ export default async function CoursePage({ params }: Props) {
     course.units.flatMap((u) => u.topics.map((t) => t.id)),
     state.mastery,
   );
+  const today = pacificToday();
+  const test = upcoming(state.testDate, today);
+  const exam = upcoming(course.exam?.date, today);
+  const late = upcoming(course.exam?.late, today);
   return (
     <div className="page">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -45,8 +50,14 @@ export default async function CoursePage({ params }: Props) {
               , <span className="num text-text">{duration(state.seconds)}</span> studied
             </>
           )}
-          {state.testDate && <>, next test {shortDate(state.testDate)}</>}
+          {test && test !== exam && <>, next test {shortDate(test)}</>}
         </p>
+        {(exam || late) && (
+          <p className="text-muted mt-1">
+            {exam && `AP exam: ${longDate(exam)}. `}
+            {late && `Late testing: ${longDate(late)}.`}
+          </p>
+        )}
       </div>
       <h2 className="sr-only">Units</h2>
       <ul className="mt-10 divide-y border-y">
