@@ -50,7 +50,7 @@
 }
 
 :root {
-  --header: 72px;
+  --header: 64px;
   --below-header: calc(var(--header) + 16px);
   color-scheme: light;
   --bg: #ffffff;
@@ -295,7 +295,7 @@
     padding-inline: clamp(20px, 4vw, 80px);
   }
   .page {
-    padding-block: clamp(32px, 4vw, 56px) 96px;
+    padding-block: clamp(24px, 4vw, 56px) 96px;
   }
   .skeleton {
     position: relative;

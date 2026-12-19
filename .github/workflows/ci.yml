@@ -1,17 +1,16 @@
 name: CI
+# Changes reach main only through a pull request, so this doesn't run again after the merge.
 on:
   pull_request:
-  push:
-    branches: [main]
 permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  check:
+  code:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,12 +39,48 @@ jobs:
       - run: pnpm build
       - run: pnpm check:bundle
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
       # The site as it launches, with no courses. Makes its own build in a separate folder.
       - run: pnpm test:empty
+  # The browser tests take the longest, so six machines each run a part.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start the test database
+        # Linux can hand these ports to any outgoing connection, which then keeps the database from starting.
+        run: |
+          sudo sysctl -w net.ipv4.ip_local_reserved_ports=55320-55329
+          pnpm exec supabase start
+          ./scripts/local-env.sh
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e --shard=${{ matrix.part }}/6
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: playwright-report
           retention-days: 3
+  # The one check branch protection asks for. It passes only if every job above did.
+  check:
+    needs: [code, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$CODE" = success && test "$BROWSER" = success
+        env:
+          CODE: ${{ needs.code.result }}
+          BROWSER: ${{ needs.browser.result }}

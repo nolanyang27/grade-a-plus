@@ -127,3 +127,5 @@ One line each: date, decision, why.
   History is listed the same way for students, because its first unit is still in review and only admins can open it.
 - 2026-12-19: Helper text that explains how the site works or how it was made is gone, at Nolan's request. Privacy and safety notes stay.
 - 2026-12-19: A shared link shows the logo and one sentence. The picture and icons are public; every other page still needs sign-in.
+- 2026-12-19: The GitHub check runs the browser tests on six machines at once and no longer repeats after a merge. `check` is still the
+  one branch protection needs, and it passes only if every part did.
