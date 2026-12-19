@@ -23,10 +23,7 @@ vi.mock("@/lib/content", () => ({
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({ rpc: fake.rpc, auth: { admin: { deleteUser: fake.deleteUser } } }),
 }));
-vi.mock("@/lib/env", () => ({
-  env: () => ({ ALLOWED_EMAIL_DOMAIN: "bcp.org" }),
-  emailCodeEnabled: () => false,
-}));
+vi.mock("@/lib/env", () => ({ env: () => ({ ALLOWED_EMAIL_DOMAIN: "bcp.org" }) }));
 vi.mock("@/lib/supabase/server", () => {
   const query = { select: () => query, eq: () => query, maybeSingle: async () => fake.profile };
   const getClaims = async () => ({ data: fake.user && { claims: { sub: fake.user.id } } });

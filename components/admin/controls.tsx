@@ -1,6 +1,14 @@
 "use client";
 import { createContext, use, useEffect, useRef, useState, useTransition } from "react";
-import { findStudents, mute, rename, resetXp, unmute, type StudentRow } from "@/app/actions/admin";
+import {
+  findStudents,
+  mute,
+  rename,
+  resetXp,
+  setTemporaryPassword,
+  unmute,
+  type StudentRow,
+} from "@/app/actions/admin";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { muteConfirm, muteStatus } from "@/lib/admin/mute";
@@ -194,8 +202,15 @@ export function StudentSearch() {
         }}
       >
         <label className="flex-1">
-          <span className="mb-1.5 block font-semibold">Nickname</span>
-          <input name="nickname" type="search" required maxLength={24} autoComplete="off" className="field" />
+          <span className="mb-1.5 block font-semibold">Nickname or school email</span>
+          <input
+            name="nickname"
+            type="search"
+            required
+            maxLength={100}
+            autoComplete="off"
+            className="field"
+          />
         </label>
         <button className="btn" aria-disabled={pending}>
           Find student
@@ -210,7 +225,9 @@ export function StudentSearch() {
                 ? "Showing the first 50. Type more of the nickname to narrow it down."
                 : found.students.length
                   ? plural(found.students.length, "student")
-                  : `No nickname contains "${found.query}".`))}
+                  : found.query.includes("@")
+                    ? `No account uses "${found.query}".`
+                    : `No nickname contains "${found.query}".`))}
       </p>
       {found && found.students.length > 0 && (
         <ul className="mt-4 divide-y border-y">
@@ -293,7 +310,77 @@ function Student({ student: s }: { student: StudentRow }) {
             ],
           }}
         />
+        {!s.isAdmin && <TemporaryPassword student={s} />}
       </div>
     </article>
+  );
+}
+
+function TemporaryPassword({ student: s }: { student: StudentRow }) {
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState("");
+  const [password, setPassword] = useState("");
+  const [pending, start] = useTransition();
+  const shown = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (password) shown.current?.focus();
+  }, [password]);
+  // Closing forgets the password, so this is the only time anyone can read it.
+  const close = () => {
+    setOpen(false);
+    setPassword("");
+    setError("");
+  };
+  const set = () =>
+    start(async () => {
+      const result = await setTemporaryPassword(s.ref).catch(() => ({ error: NOT_SAVED }));
+      if ("error" in result) setError(result.error);
+      else setPassword(result.password);
+    });
+  return (
+    <>
+      <button type="button" className="btn" onClick={() => setOpen(true)}>
+        Set a temporary password
+      </button>
+      <Dialog
+        open={open}
+        onClose={close}
+        title={password ? "Temporary password" : `Set a temporary password for ${s.nickname}?`}
+      >
+        {password ? (
+          <>
+            <p ref={shown} tabIndex={-1} className="num text-20 outline-none select-all">
+              {password}
+            </p>
+            <p className="mt-4">
+              Give this to {s.nickname} in person. You won&apos;t see it again after you close this. They have
+              to pick their own password when they sign in with it.
+            </p>
+            <button type="button" className="btn btn-primary mt-5 w-full" onClick={close}>
+              Done
+            </button>
+          </>
+        ) : (
+          <>
+            <p>
+              Their old password stops working and they&apos;re signed out everywhere. The site can&apos;t
+              tell who owns an email, so check in person that this account&apos;s school email is theirs.
+              Search by that email to be sure this is the right account.
+            </p>
+            <p role="alert" className="text-danger mt-3 empty:hidden">
+              {error}
+            </p>
+            <button
+              type="button"
+              aria-disabled={pending}
+              className="btn btn-danger mt-5 w-full"
+              onClick={() => !pending && set()}
+            >
+              {pending ? "Saving" : "Set a temporary password"}
+            </button>
+          </>
+        )}
+      </Dialog>
+    </>
   );
 }

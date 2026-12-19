@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Set up" };
 
 export default async function OnboardingPage({ searchParams }: PageProps<"/onboarding">) {
   const [user, { next }] = await Promise.all([getUser(), searchParams]);
-  if (!user) redirect("/sign-in");
+  if (!user) redirect("/sign-in"); // Also sends a temporary password on to /new-password.
   const target = safeNext(next);
   if (user.onboarded) redirect(target);
   const courses = (await getCourses()).map((c) => ({ id: c.id, title: c.title, level: c.level }));

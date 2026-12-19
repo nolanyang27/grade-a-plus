@@ -1,5 +1,4 @@
-// Helpers for the account tests: email codes from the local inbox, session cookies, and rate-limit counters.
-import { execFileSync } from "node:child_process";
+// Helpers for the account tests: signing in and up, session cookies, and rate-limit counters.
 import { createHash, randomBytes } from "node:crypto";
 import type { BrowserContext, Locator, Page } from "@playwright/test";
 import { createChunks } from "@supabase/ssr";
@@ -7,27 +6,10 @@ import type { Session } from "@supabase/supabase-js";
 import { expect, test as base } from "./e2e";
 import { admin, removeUser } from "./local";
 
-const MAIL = "http://127.0.0.1:55324/api/v1";
+/** Good enough for any made-up student here. The join code is the one scripts/local-env.sh writes. */
+export const PASSWORD = "river-otter-piano-41";
+export const JOIN_CODE = process.env.JOIN_CODE!;
 const COOKIE = `sb-${new URL(process.env.SUPABASE_URL!).hostname.split(".")[0]}-auth-token`;
-
-/** Runs on the local stack only. Use it for what the admin API can't do, and only on rows this test made. */
-export const sql = (query: string) =>
-  execFileSync("pnpm", ["exec", "supabase", "db", "query", "-o", "json", query], { stdio: "pipe" });
-
-type Mail = { ID: string; Subject: string };
-export async function mailTo(email: string): Promise<Mail[]> {
-  const found = await fetch(`${MAIL}/search?query=${encodeURIComponent(`to:"${email}"`)}`);
-  return ((await found.json()) as { messages: Mail[] }).messages;
-}
-
-/** Waits for the nth email to this address and returns the code in it. Newest comes first. */
-export async function codeFrom(email: string, nth = 1): Promise<string> {
-  await expect.poll(async () => (await mailTo(email)).length, { timeout: 15_000 }).toBe(nth);
-  const [newest] = await mailTo(email);
-  expect(newest!.Subject).toBe("Your Grade A+ code");
-  const { Text } = (await (await fetch(`${MAIL}/message/${newest!.ID}`)).json()) as { Text: string };
-  return /\b\d{6}\b/.exec(Text)![0];
-}
 
 export async function findUser(email: string) {
   for (let page = 1; ; page++) {
@@ -109,20 +91,13 @@ export async function expireAccess(context: BrowserContext): Promise<Session> {
 
 export type Visitor = { email: string; ip: string };
 
-/** Removes the account, the emails, and the limit counters a made-up visitor left behind. */
+/** Removes the account and the limit counters a made-up visitor left behind. */
 export async function forget(visitor: Visitor) {
   const user = await findUser(visitor.email);
   if (user) await removeUser({ id: user.id } as Parameters<typeof removeUser>[0]);
-  const IDs = (await mailTo(visitor.email)).map((m) => m.ID);
-  if (IDs.length)
-    await fetch(`${MAIL}/messages`, {
-      method: "DELETE",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ IDs }),
-    });
   const keys = [
-    ...["codeIp", "verifyIp"].map((l) => limitKey(l, visitor.ip)),
-    ...["codeEmail", "codeEmailDay", "verifyEmail"].map((l) => limitKey(l, visitor.email)),
+    ...["signInIp", "joinIp", "createIp"].map((l) => limitKey(l, visitor.ip)),
+    ...["signInEmail", "signInKnown"].map((l) => limitKey(l, visitor.email)),
   ];
   await admin.from("rate_limits").delete().in("key", keys);
 }
@@ -141,23 +116,43 @@ export const test = base.extend<{ visitor: Visitor }>({
   },
 });
 
-/** Asks for a code on the sign-in page. */
-export async function askForCode(page: Page, email: string, next = "/") {
-  await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
-  await page.getByLabel("School email").fill(email);
-  await page.getByRole("button", { name: "Send code" }).click();
+/** Gives this email an account, as if they had signed up and finished setup on another computer. */
+export async function makeAccount(email: string, profile: Record<string, unknown> = {}): Promise<string> {
+  const { data, error } = await admin.auth.admin.createUser({
+    email,
+    password: PASSWORD,
+    email_confirm: true,
+  });
+  expect(error).toBeNull();
+  const update = { onboarded_at: new Date().toISOString(), ...profile };
+  expect((await admin.from("profiles").update(update).eq("id", data.user!.id)).error).toBeNull();
+  return data.user!.id;
 }
 
-export async function enterCode(page: Page, code: string) {
-  await page.getByLabel("6-digit code").fill(code);
+/** A password input has no role of its own, so it's found by its label. */
+export const passwordField = (page: Page, label = "Password") => page.getByLabel(label, { exact: true });
+const viewAt = (next: string, view = "") => `/sign-in?${view}next=${encodeURIComponent(next)}`;
+
+/** Fills in the sign-in form that's on the page. */
+export async function fillSignIn(page: Page, email: string, password = PASSWORD) {
+  await page.getByLabel("School email").fill(email);
+  await passwordField(page).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
 }
+export async function signIn(page: Page, email: string, next = "/", password = PASSWORD) {
+  await page.goto(viewAt(next));
+  await fillSignIn(page, email, password);
+}
 
-/** Signs in with an email code. `nth` is how many codes this address has now been sent. */
-export async function signInWithCode(page: Page, email: string, next = "/", nth = 1) {
-  await askForCode(page, email, next);
-  await expect(page.getByLabel("6-digit code")).toBeVisible();
-  await enterCode(page, await codeFrom(email, nth));
+type SignUp = { next?: string; password?: string; code?: string };
+/** Opens the "Create an account" view, fills it in, and sends it. */
+export async function signUp(page: Page, email: string, options: SignUp = {}) {
+  const { next = "/", password = PASSWORD, code = JOIN_CODE } = options;
+  await page.goto(viewAt(next, "view=create&"));
+  await page.getByLabel("School email").fill(email);
+  await passwordField(page).fill(password);
+  if (await page.getByLabel("Join code").count()) await page.getByLabel("Join code").fill(code);
+  await page.getByRole("button", { name: "Create account" }).click();
 }
 
 /** The error shows beside this field, a screen reader hears it there, and the field has focus. */
@@ -171,7 +166,7 @@ export async function expectRefused(field: Locator, why: string) {
 export async function tabTo(
   page: Page,
   name: string | RegExp,
-  role: "button" | "textbox" | "checkbox" | "radio" = "button",
+  role: "button" | "link" | "textbox" | "checkbox" | "radio" = "button",
   within: Page | Locator = page,
 ) {
   const target = within.getByRole(role, { name, exact: typeof name === "string" });

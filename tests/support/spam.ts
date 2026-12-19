@@ -163,8 +163,8 @@ export async function bystander(): Promise<string> {
   made.ids.add(data.user.id);
   return data.user.id;
 }
-export function newEmail(ending = ""): string {
-  const email = `test-${PREFIX}-${randomBytes(6).toString("hex")}${ending}@bcp.org`;
+export function newEmail(): string {
+  const email = `test-${PREFIX}-${randomBytes(6).toString("hex")}@bcp.org`;
   made.emails.add(email);
   return email;
 }
@@ -196,7 +196,7 @@ export async function cleanUp(limits: string[]): Promise<string[]> {
 }
 
 async function sweep(limits: string[]): Promise<string[]> {
-  // The sign-in form makes accounts of its own, and a run that was killed may have left some behind.
+  // The sign-up form makes accounts of its own, and a run that was killed may have left some behind.
   const found = sql(
     `select id || ' ' || email from auth.users where email in (${list(made.emails)})
       or (email like 'test-${PREFIX}-%@bcp.org' and created_at < now() - interval '1 hour')`,
@@ -223,12 +223,6 @@ async function sweep(limits: string[]): Promise<string[]> {
     delete from auth.audit_log_entries where ${logged};
     delete from public.rate_limits where key in (${keys});
     commit;`);
-  const mail = new URL(process.env.SUPABASE_URL!);
-  mail.port = "55324";
-  for (const email of made.emails)
-    await fetch(new URL(`/api/v1/search?query=${encodeURIComponent(`to:"${email}"`)}`, mail), {
-      method: "DELETE",
-    });
 
   const columns = sql(
     `select c.table_schema || '.' || c.table_name || '.' || c.column_name from information_schema.columns c

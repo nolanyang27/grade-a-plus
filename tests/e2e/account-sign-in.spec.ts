@@ -1,340 +1,427 @@
-import { spawn } from "node:child_process";
-import { createServer, type AddressInfo } from "node:net";
 import type { Page } from "@playwright/test";
 import {
-  askForCode,
-  codeFrom,
   counted,
-  enterCode,
+  fillSignIn,
   findUser,
   forget,
-  mailTo,
+  JOIN_CODE,
+  makeAccount,
+  PASSWORD,
+  passwordField,
   readSession,
-  roomInWindow,
   setCount,
-  signInWithCode,
-  spend,
-  sql,
+  signIn,
+  signUp,
   tabTo,
   test,
 } from "../support/account";
 import { admin, expect, expectAccessible } from "../support/e2e";
+import { withSettings } from "../support/second-site";
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const ONLY_BCP = "Grade A+ is only for @bcp.org accounts. Try again with your school account.";
-const SLOW = "Slow down a little and try again in a minute.";
-const WRONG = "That code didn't work. Check it, or ask for a new one.";
-const TOO_MANY = "Too many tries. Wait 10 minutes, then ask for a new code.";
-const codeField = (page: Page) => page.getByLabel("6-digit code");
-const alert = (page: Page) => page.getByRole("main").getByRole("alert");
-const wrongFor = (code: string) => String((Number(code) + 1) % 1_000_000).padStart(6, "0");
+const WRONG = "That email or password isn't right.";
+const TOO_MANY = "Too many tries. Wait 10 minutes and try again.";
+const CLOSED = "Sign-up isn't open yet. Check back soon.";
+const email = (page: Page) => page.getByLabel("School email");
+const joinCode = (page: Page) => page.getByLabel("Join code");
+/** The one message that's showing. The empty places where others would show don't count. */
+const alert = (page: Page) => page.getByRole("main").getByRole("alert").filter({ hasText: /\S/ });
+const create = (page: Page) => page.getByRole("button", { name: "Create account" });
 
-test("a new student makes an account using only the keyboard, and lands in setup", async ({
-  page,
-  visitor,
-}) => {
-  await page.goto("/sign-in");
-  await expectAccessible(page);
-  // Ready to type, with no extra click. A screen reader hears how accounts work along with the field's name.
-  const field = page.getByLabel("School email");
-  await expect(field).toBeFocused();
-  await expect(field).toHaveAccessibleDescription(/first time here.+creates your account.+no password/);
-  await page.keyboard.type(visitor.email.toUpperCase());
-  await page.keyboard.press("Enter");
-  await expect(codeField(page)).toBeFocused();
-  await expect(page.getByText(`We sent it to ${visitor.email}.`)).toBeVisible();
-  await expectAccessible(page);
-  const code = await codeFrom(visitor.email);
-
-  // Asking for a code isn't enough: there's no session, and the account isn't confirmed.
-  expect(await readSession(page.context())).toBeNull();
-  expect((await findUser(visitor.email))!.email_confirmed_at).toBeFalsy();
-
-  await page.keyboard.type(wrongFor(code));
-  await page.keyboard.press("Enter");
-  await expect(alert(page)).toHaveText(WRONG);
-  await expect(codeField(page)).toHaveValue("");
-  await expect(codeField(page)).toBeFocused();
-  await expectAccessible(page);
-
-  await page.keyboard.type(`${code.slice(0, 3)} ${code.slice(3)}`);
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/onboarding$/);
-  // We have no name for them, so nothing from their email becomes one.
-  await expect(page.getByLabel("Nickname")).toHaveValue("");
-  await expect(page.getByText(visitor.email.split("@")[0]!)).toHaveCount(0);
-  const { id } = (await findUser(visitor.email))!;
-  const saved = await admin.from("profiles").select("nickname").eq("id", id).single();
-  expect(saved.data).toEqual({ nickname: "Student" });
-  const cookies = (await page.context().cookies()).filter((c) => c.name.startsWith("sb-"));
-  expect(cookies.length).toBeGreaterThan(0);
-  for (const c of cookies) expect([c.httpOnly, c.sameSite], c.name).toEqual([true, "Lax"]);
-});
-
-test("a returning student goes back to the page they asked for", async ({ page, visitor }) => {
-  const made = await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
-  const onboarded = { onboarded_at: new Date().toISOString() };
-  await admin.from("profiles").update(onboarded).eq("id", made.data.user!.id);
-  await page.goto("/c/sample-course?from=link");
-  await expect(page).toHaveURL(/\/sign-in\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
-  await page.getByLabel("School email").fill(visitor.email);
-  await page.getByRole("button", { name: "Send code" }).click();
-  await expect(codeField(page)).toBeVisible();
-  await enterCode(page, await codeFrom(visitor.email));
-  await expect(page).toHaveURL(/\/c\/sample-course\?from=link$/);
-});
-
-test("the landing page has one way in, for new and returning students", async ({ page }) => {
+test("the landing page has one way in, and sign-in leads to creating an account", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
   await expect(main.getByRole("link")).toHaveCount(1);
   await main.getByRole("link", { name: "Sign in or create an account" }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
-  await expect(page.getByLabel("School email")).toBeFocused();
-  await expect(page.getByRole("button")).toHaveCount(1);
+  await expect(page).toHaveTitle("Sign in · Grade A+");
+  await expect(email(page)).toBeFocused();
+  await expect(page.getByText("Forgot your password? Ask a Grade A+ admin")).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account");
+  await expect(page).toHaveTitle("Create an account · Grade A+");
+  await expect(email(page)).toBeFocused();
+  await expectAccessible(page);
+  await page.getByRole("link", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in");
 });
 
-test("the site never says whether an email has an account", async ({ page, visitor }) => {
-  const steps = async () => {
-    const seen: string[] = [];
-    const look = async () => seen.push(await page.getByRole("main").innerText());
-    await askForCode(page, visitor.email);
-    await expect(codeField(page)).toBeFocused();
-    await look();
-    await enterCode(page, "000000");
-    await expect(alert(page)).toHaveText(WRONG);
-    await look();
-    return seen;
-  };
-  const without = await steps();
-  await forget(visitor);
-  await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
-  expect(await steps()).toEqual(without);
+test("a new student makes an account with only the keyboard, does setup, and gets the page they wanted", async ({
+  page,
+  visitor,
+}) => {
+  await page.goto("/c/sample-course?from=link");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
+  await (await tabTo(page, "Create an account", "link")).press("Enter");
+  await expect(email(page)).toBeFocused();
+  await expect(email(page)).toHaveAccessibleDescription("Use your own. Other students never see it.");
+  await page.keyboard.type(visitor.email.toUpperCase());
+  await page.keyboard.press("Tab");
+  await expect(passwordField(page)).toBeFocused();
+  await expect(passwordField(page)).toHaveAccessibleDescription(/At least 10 characters.+can't email you/);
+  await page.keyboard.type(PASSWORD);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Show password" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(joinCode(page)).toBeFocused();
+  await page.keyboard.type(JOIN_CODE);
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/\/onboarding\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
+  // We have no name for them, so nothing from their email becomes one.
+  const nickname = page.getByLabel("Nickname");
+  await expect(nickname).toHaveValue("");
+  await expect(page.getByText(visitor.email.split("@")[0]!)).toHaveCount(0);
+  const { id } = (await findUser(visitor.email))!;
+  const saved = await admin.from("profiles").select("nickname").eq("id", id).single();
+  expect(saved.data).toEqual({ nickname: "Student" });
+  const cookies = (await page.context().cookies()).filter((c) => /^(sb-|known)/.test(c.name));
+  expect(cookies.length).toBeGreaterThan(1);
+  for (const c of cookies) expect([c.httpOnly, c.sameSite], c.name).toEqual([true, "Lax"]);
+
+  await nickname.fill("Night Owl");
+  await nickname.press("Enter");
+  await page.getByRole("button", { name: "Skip for now" }).click();
+  await expect(page).toHaveURL(/\/c\/sample-course\?from=link$/);
 });
 
-test("a code works once, and a newer code replaces it", async ({ page, visitor, browser, baseURL }) => {
-  await askForCode(page, visitor.email);
-  await expect(codeField(page)).toBeVisible();
-  const first = await codeFrom(visitor.email);
-  await page.waitForTimeout(1100); // Supabase sends one email a second to an address.
-  await page.getByRole("button", { name: "Send a new code" }).click();
-  const second = await codeFrom(visitor.email, 2);
-  expect(second).not.toBe(first);
-  await enterCode(page, first);
-  await expect(alert(page)).toHaveText(WRONG);
+test("a returning student goes back to the page they asked for", async ({ page, visitor }) => {
+  await makeAccount(visitor.email);
+  await page.goto("/c/sample-course?from=link");
+  await expect(email(page)).toBeFocused();
+  await page.keyboard.type(` ${visitor.email.toUpperCase()} `);
+  await page.keyboard.press("Tab");
+  await page.keyboard.type(PASSWORD);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/c\/sample-course\?from=link$/);
+});
 
-  // A second browser is also waiting for a code.
-  const other = await browser.newContext({ baseURL, extraHTTPHeaders: { "x-real-ip": visitor.ip } });
-  const tab = await other.newPage();
-  await page.waitForTimeout(1100);
-  await askForCode(tab, visitor.email);
-  await expect(codeField(tab)).toBeVisible();
-  const third = await codeFrom(visitor.email, 3);
-  await enterCode(page, third);
+test("the wrong join code makes no account, and the right one can be typed loosely", async ({
+  page,
+  visitor,
+}) => {
+  for (const code of ["not-the-code", `${JOIN_CODE}x`, JOIN_CODE.slice(0, -1), "   "]) {
+    await signUp(page, visitor.email, { code });
+    await expect(alert(page), code).toHaveText("That join code isn't right.");
+    await expect(joinCode(page)).toBeFocused();
+    await expect(joinCode(page)).toHaveAttribute("aria-invalid", "true");
+    await expect(joinCode(page)).toHaveAccessibleDescription(/That join code isn't right\./);
+    expect(await findUser(visitor.email)).toBeUndefined();
+  }
+  await expectAccessible(page);
+  // Everything they typed is still there, so only the code needs fixing.
+  await expect(email(page)).toHaveValue(visitor.email);
+  await expect(passwordField(page)).toHaveValue(PASSWORD);
+  expect(await page.content()).not.toContain(JOIN_CODE);
+  await joinCode(page).fill(`  ${JOIN_CODE.toUpperCase()} `);
+  await create(page).click();
   await expect(page).toHaveURL(/\/onboarding$/);
-  await enterCode(tab, third);
-  await expect(alert(tab)).toHaveText(WRONG);
-  expect(await readSession(other)).toBeNull();
-  await other.close();
 });
 
-test("a code stops working after 10 minutes", async ({ page, visitor }) => {
-  await askForCode(page, visitor.email);
-  const code = await codeFrom(visitor.email);
-  // Make the code 10 minutes older instead of waiting.
-  const id = (await findUser(visitor.email))!.id;
-  sql(
-    `update auth.users set confirmation_sent_at = confirmation_sent_at - interval '601 seconds' where id = '${id}'`,
-  );
-  await enterCode(page, code);
-  await expect(alert(page)).toHaveText(WRONG);
-  expect(await readSession(page.context())).toBeNull();
+test("the server asks for the join code even when the form doesn't", async ({ page, visitor }) => {
+  await page.goto("/sign-in?view=create");
+  await joinCode(page).evaluate((field) => field.remove());
+  await email(page).fill(visitor.email);
+  await passwordField(page).fill(PASSWORD);
+  await create(page).click();
+  await expect(page.locator("#code-error")).toHaveText("That join code isn't right.");
+  expect(await findUser(visitor.email)).toBeUndefined();
 });
 
-test("only a plain @bcp.org address gets a code", async ({ page, visitor }) => {
+test("only a plain @bcp.org address works, in both views", async ({ page, visitor }) => {
   const name = visitor.email.split("@")[0]!;
-  const refused = [
+  for (const typed of [
     `${name}@gmail.com`,
     `${name}@sub.bcp.org`,
     `${name}@bcp.org.evil.com`,
     `${name}+1@bcp.org`,
-  ];
+  ])
+    for (const send of [signUp, signIn]) {
+      await send(page, typed);
+      await expect(alert(page), typed).toHaveText(ONLY_BCP);
+      await expect(email(page)).toBeFocused();
+      await expect(email(page)).toHaveValue(typed);
+      expect(await findUser(typed), typed).toBeUndefined();
+    }
+});
+
+test("weak passwords are refused with a reason, and a password never shows up anywhere else", async ({
+  page,
+  visitor,
+}) => {
+  const sent: string[] = [];
+  page.on("request", (r) => sent.push(r.url()));
+  const spoken: string[] = [];
+  page.on("console", (m) => spoken.push(m.text()));
+  const name = visitor.email.split("@")[0]!;
+  for (const [password, why] of [
+    ["Password2027!", "That password is too easy to guess. Try three or four words that don't go together."],
+    [`${name}-river-otter`, "Leave your name out of your password. Classmates would try it first."],
+    [
+      "river otter piano ".repeat(5),
+      "That's too long. Use 72 characters or fewer. Accents and emoji count as more than one.",
+    ],
+  ] as const) {
+    await signUp(page, visitor.email, { password });
+    await expect(alert(page)).toHaveText(why);
+    await expect(passwordField(page)).toBeFocused();
+    await expect(passwordField(page)).toHaveValue(password);
+    expect(await page.content()).not.toContain(password);
+  }
+  // The browser stops this one first. Sent anyway, the server does.
+  await passwordField(page).fill("short");
+  await page
+    .locator("form")
+    .first()
+    .evaluate((form: HTMLFormElement) => (form.noValidate = true));
+  await create(page).click();
+  await expect(alert(page)).toHaveText("Use at least 10 characters.");
+  expect(await findUser(visitor.email)).toBeUndefined();
+
+  await passwordField(page).fill(PASSWORD);
+  await create(page).click();
+  await expect(page).toHaveURL(/\/onboarding$/);
+  for (const text of [...sent, ...spoken]) {
+    expect(decodeURIComponent(text)).not.toContain(PASSWORD);
+    expect(decodeURIComponent(text)).not.toContain(visitor.email);
+  }
+});
+
+test("the forms work with password managers, pasting, and the Show button", async ({ page, visitor }) => {
   await page.goto("/sign-in");
-  for (const email of refused) {
-    await page.getByLabel("School email").fill(email);
-    await page.getByRole("button", { name: "Send code" }).click();
-    await expect(alert(page), email).toHaveText(ONLY_BCP);
-    await expect(page.getByLabel("School email")).toHaveValue(email);
-    expect(await mailTo(email), email).toEqual([]);
-    expect(await findUser(email), email).toBeUndefined();
-    await page.reload();
-  }
+  await expect(email(page)).toHaveAttribute("autocomplete", "username");
+  await expect(passwordField(page)).toHaveAttribute("autocomplete", "current-password");
+  await page.goto("/sign-in?view=create");
+  await expect(email(page)).toHaveAttribute("autocomplete", "username");
+  await expect(passwordField(page)).toHaveAttribute("autocomplete", "new-password");
+  await expect(joinCode(page)).toHaveAttribute("autocomplete", "off");
+
+  // 72 characters is the most bcrypt reads. Pasted in whole, not cut short.
+  const long = "river otter piano lamp cactus waffle trombone moss cabinet window kettle";
+  expect(long).toHaveLength(72);
+  await email(page).fill(visitor.email);
+  await passwordField(page).evaluate((field: HTMLInputElement, text) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", text);
+    const event = new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true });
+    if (!field.dispatchEvent(event)) throw new Error("This field blocks pasting");
+  }, long);
+  await passwordField(page).focus();
+  await page.keyboard.insertText(long);
+  await expect(passwordField(page)).toHaveValue(long);
+
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(passwordField(page)).toHaveAttribute("type", "text");
+  await expect(passwordField(page)).toHaveValue(long);
+  await expectAccessible(page);
+  await joinCode(page).fill(JOIN_CODE);
+  // It has to be a password input again when the form is sent, or the browser won't offer to save it.
+  const typeWhenSent = page.evaluate(
+    () =>
+      new Promise<string>((done) => {
+        new MutationObserver(() => done(document.querySelector<HTMLInputElement>("#password")!.type)).observe(
+          document.querySelector("#password")!,
+          { attributes: true, attributeFilter: ["type"] },
+        );
+      }),
+  );
+  await create(page).click();
+  expect(await typeWhenSent).toBe("password");
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await page.context().clearCookies();
+  await signIn(page, visitor.email, "/", `${long}x`);
+  await expect(alert(page)).toHaveText(WRONG);
+  await fillSignIn(page, visitor.email, long);
+  await expect(page).toHaveURL(/\/onboarding$/);
 });
 
-test("a mistyped address can be fixed from the code step", async ({ page, visitor }) => {
-  const typo = visitor.email.replace("visitor", "vistor");
+test("a wrong email and a wrong password look the same and take as long", async ({ page, visitor }) => {
+  await makeAccount(visitor.email);
+  const nobody = visitor.email.replace("visitor", "nobody");
+  const times: Record<string, number[]> = { [visitor.email]: [], [nobody]: [] };
   try {
-    await askForCode(page, typo);
-    await expect(codeField(page)).toBeFocused();
-    await codeField(page).fill("123");
-    await tabTo(page, "Change email");
-    await page.keyboard.press("Enter");
-    const field = page.getByLabel("School email");
-    await expect(field).toBeFocused();
-    await expect(field).toHaveValue(typo);
-    await expect(alert(page)).toHaveCount(0);
-    await expectAccessible(page);
-    await field.fill(visitor.email);
-    await page.getByRole("button", { name: "Send code" }).click();
-    await expect(page.getByText(`We sent it to ${visitor.email}.`)).toBeVisible();
-    await enterCode(page, await codeFrom(visitor.email));
-    await expect(page).toHaveURL(/\/onboarding$/);
+    for (let i = 0; i < 4; i++)
+      for (const who of [visitor.email, nobody]) {
+        await page.goto("/sign-in");
+        await email(page).fill(who);
+        await passwordField(page).fill("not-their-password-9");
+        const answered = page.waitForResponse((r) => r.request().method() === "POST");
+        const from = Date.now();
+        await page.getByRole("button", { name: "Sign in", exact: true }).click();
+        await (await answered).finished();
+        times[who]!.push(Date.now() - from);
+        await expect(alert(page)).toHaveText(WRONG);
+        await expect(passwordField(page)).toBeFocused();
+      }
+    for (const list of Object.values(times)) expect(Math.min(...list)).toBeGreaterThanOrEqual(600);
+    const [known, unknown] = Object.values(times).map((list) => Math.min(...list));
+    expect(Math.abs(known! - unknown!)).toBeLessThan(80);
+    expect(await readSession(page.context())).toBeNull();
   } finally {
-    await forget({ ...visitor, email: typo });
+    await forget({ ...visitor, email: nobody });
   }
 });
 
-test("an address gets 3 codes in 15 minutes, and asking again doesn't lose the last one", async ({
+test("an email that's taken says so, and its password doesn't change", async ({ page, visitor }) => {
+  await makeAccount(visitor.email);
+  await signUp(page, visitor.email, { password: "another-cactus-waffle-7" });
+  await expect(alert(page)).toHaveText(
+    "That email already has an account. Sign in instead. If you didn't make it, tell a Grade A+ admin.",
+  );
+  await expect(email(page)).toBeFocused();
+  await page.getByRole("link", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in");
+  await fillSignIn(page, visitor.email, "another-cactus-waffle-7");
+  await expect(alert(page)).toHaveText(WRONG);
+  await fillSignIn(page, visitor.email);
+  await expect(page).toHaveURL(/:\d+\/$/);
+});
+
+test("guessing a password runs out of tries, but doesn't lock the student out of their own computer", async ({
+  page,
+  visitor,
+  browser,
+  baseURL,
+}) => {
+  test.setTimeout(90_000);
+  await makeAccount(visitor.email);
+  await signIn(page, visitor.email);
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await page.getByLabel(/^Account menu/).click();
+  await page.getByRole("banner").getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
+
+  // A classmate on the same network has used up the tries for this email. Even the right password waits.
+  await setCount("signInEmail", visitor.email, 10, 10 * MINUTE);
+  const context = await browser.newContext({ baseURL, extraHTTPHeaders: { "x-real-ip": visitor.ip } });
+  const classmate = await context.newPage();
+  await signIn(classmate, visitor.email);
+  await expect(alert(classmate)).toHaveText(TOO_MANY);
+  expect(await readSession(context)).toBeNull();
+  // None of that used up the network's tries, which the rest of the class needs.
+  expect(await counted("signInIp", visitor.ip)).toBe(0);
+  // A made-up cookie doesn't make a computer one of the student's own.
+  await context.addCookies([{ name: "known", value: "x".repeat(43), domain: "localhost", path: "/" }]);
+  await signIn(classmate, visitor.email);
+  await expect(alert(classmate)).toHaveText(TOO_MANY);
+  await context.close();
+
+  // The student's own computer has its own tries, even when the whole network is out.
+  await setCount("signInIp", visitor.ip, 100, 10 * MINUTE);
+  await signIn(page, visitor.email);
+  await expect(page).toHaveURL(/:\d+\/$/);
+});
+
+test("one network can't try passwords, guess the join code, or make accounts without end", async ({
   page,
   visitor,
 }) => {
   test.setTimeout(90_000);
-  await roomInWindow(15 * MINUTE, 40);
-  await askForCode(page, visitor.email);
-  await codeFrom(visitor.email, 1);
-  for (const n of [2, 3]) {
-    await page.waitForTimeout(1100);
-    await page.getByRole("button", { name: "Send a new code" }).click();
-    await codeFrom(visitor.email, n);
-  }
-  await page.waitForTimeout(1100);
-  await page.getByRole("button", { name: "Send a new code" }).click();
-  await expect(alert(page)).toHaveText(SLOW);
-  const code = await codeFrom(visitor.email, 3);
-  await enterCode(page, code);
-  await expect(page).toHaveURL(/\/onboarding$/);
-});
-
-test("5 tries at a code, then even the right one is refused", async ({ page, visitor }) => {
-  test.setTimeout(90_000);
-  await roomInWindow(10 * MINUTE, 40);
-  await askForCode(page, visitor.email);
-  const code = await codeFrom(visitor.email);
-  for (let i = 0; i < 5; i++) {
-    const answered = page.waitForResponse((r) => r.request().method() === "POST");
-    await enterCode(page, wrongFor(code));
-    await (await answered).finished();
-    await expect(alert(page)).toHaveText(WRONG);
-    await expect(codeField(page)).toHaveValue("");
-  }
-  await enterCode(page, code);
+  await setCount("createIp", visitor.ip, 100, HOUR);
+  await signUp(page, visitor.email);
+  await expect(alert(page)).toHaveText(
+    "A lot of accounts were just made on this network. Try again in an hour.",
+  );
+  await setCount("joinIp", visitor.ip, 100, 10 * MINUTE);
+  await signUp(page, visitor.email);
   await expect(alert(page)).toHaveText(TOO_MANY);
-  expect(await readSession(page.context())).toBeNull();
-});
+  expect(await findUser(visitor.email)).toBeUndefined();
 
-test("one network address can't ask for, or guess, codes without end", async ({ page, visitor }) => {
-  test.setTimeout(90_000);
-  await setCount("verifyIp", visitor.ip, 300, HOUR);
-  await askForCode(page, visitor.email);
-  const code = await codeFrom(visitor.email);
-  await enterCode(page, code);
+  await makeAccount(visitor.email);
+  await setCount("signInIp", visitor.ip, 100, 10 * MINUTE);
+  await signIn(page, visitor.email);
   await expect(alert(page)).toHaveText(TOO_MANY);
-  // The student's own tries are still there, so another network can use the code.
-  expect(await counted("verifyEmail", visitor.email)).toBe(0);
-
-  await setCount("codeIp", visitor.ip, 100, HOUR);
-  await askForCode(page, visitor.email);
-  await expect(alert(page)).toHaveText(SLOW);
-  expect(await mailTo(visitor.email)).toHaveLength(1);
-  expect(await counted("codeEmail", visitor.email)).toBe(1);
-});
-
-test("a class on one network can all sign in, whatever one email has used up", async ({ page, visitor }) => {
-  test.setTimeout(90_000);
-  // 99 codes and 299 tries came from this address already this hour.
-  await setCount("codeIp", visitor.ip, 99, HOUR);
-  await setCount("verifyIp", visitor.ip, 299, HOUR);
-  const flooded = { ...visitor, email: visitor.email.replace("visitor", "flooded") };
-  try {
-    await spend("codeEmail", flooded.email, 3, 15 * MINUTE);
-    await askForCode(page, flooded.email);
-    await expect(alert(page)).toHaveText(SLOW);
-    expect(await counted("codeIp", visitor.ip)).toBe(99);
-    await signInWithCode(page, visitor.email);
-    await expect(page).toHaveURL(/\/onboarding$/);
-  } finally {
-    await forget(flooded);
-  }
-});
-
-test("an address gets 10 codes a day", async ({ page, visitor }) => {
-  await spend("codeEmailDay", visitor.email, 10, 24 * 60 * MINUTE);
-  await askForCode(page, visitor.email);
-  await expect(alert(page)).toHaveText(SLOW);
-  expect(await mailTo(visitor.email)).toEqual([]);
+  // A network that's out of tries can't use up this student's.
+  expect(await counted("signInEmail", visitor.email)).toBe(0);
 });
 
 for (const next of ["https://evil.example", "//evil.example", "/\\evil.example", "/..//evil.example"])
   test(`signing in never follows ${next}`, async ({ page, visitor, baseURL }) => {
     const left: string[] = [];
     page.on("request", (r) => !r.url().startsWith(baseURL!) && left.push(r.url()));
-    await signInWithCode(page, visitor.email, next);
+    await signUp(page, visitor.email, { next });
     await expect(page).toHaveURL(`${baseURL}/onboarding`);
     await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
     await expect(page).toHaveURL(`${baseURL}/onboarding`);
     expect(left).toEqual([]);
   });
 
-test("until sign-in opens, the page has no form and the server refuses", async ({ page, visitor }) => {
-  test.setTimeout(90_000);
-  // Same build, run the way the live site is: without EMAIL_CODE_ENABLED.
-  const port = await new Promise<number>((done) => {
-    const probe = createServer().listen(0, () => {
-      const { port } = probe.address() as AddressInfo;
-      probe.close(() => done(port));
-    });
+test("signing in works before the page's scripts load, with nothing in the address", async ({
+  visitor,
+  browser,
+  baseURL,
+}) => {
+  await makeAccount(visitor.email);
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    extraHTTPHeaders: { "x-real-ip": visitor.ip },
   });
-  const off = `http://localhost:${port}`;
-  const server = spawn("pnpm", ["exec", "next", "start", "-p", String(port)], {
-    env: { ...process.env, EMAIL_CODE_ENABLED: "" },
-    detached: true,
-    stdio: "ignore",
-  });
-  try {
-    await expect
-      .poll(
-        () =>
-          fetch(`${off}/sign-in`).then(
-            (r) => r.status,
-            () => 0,
-          ),
-        { timeout: 60_000 },
-      )
-      .toBe(200);
-    await page.goto(`${off}/sign-in`);
-    await expect(page.getByRole("main")).toHaveText(/^Sign-in isn't open yet\.\s*Check back soon\.$/, {
-      useInnerText: true,
-    });
-    await expect(page.locator("form, input, button")).toHaveCount(0);
-    await expectAccessible(page);
+  const page = await context.newPage();
+  await signIn(page, visitor.email, "/settings", "not-their-password-9");
+  await expect(alert(page)).toHaveText(WRONG);
+  await expect(email(page)).toHaveValue(visitor.email);
+  expect(page.url()).not.toContain("password-9");
+  expect(await page.content()).not.toContain("password-9");
+  await fillSignIn(page, visitor.email);
+  await expect(page).toHaveURL(/\/settings$/);
+  await context.close();
+});
 
-    // Send the form's requests there anyway: one with a code that's still good, and one for a new code.
-    await askForCode(page, visitor.email);
-    const code = await codeFrom(visitor.email);
-    await page.route("**/sign-in**", async (route) => {
-      const request = route.request();
-      if (request.method() !== "POST") return route.continue();
-      const headers = { ...request.headers(), origin: off, host: `localhost:${port}` };
-      await route.fulfill({ response: await route.fetch({ url: `${off}/sign-in`, headers }) });
+// Anything but a complete setting has to mean nobody gets an account.
+for (const [what, settings] of [
+  ["SIGN_UP isn't set", { SIGN_UP: "", JOIN_CODE }],
+  ["there's no join code", { SIGN_UP: "code", JOIN_CODE: "" }],
+  ["the join code is too short", { SIGN_UP: "code", JOIN_CODE: "bells27" }],
+  ["SIGN_UP is a typo", { SIGN_UP: "Open", JOIN_CODE: "" }],
+] as const)
+  test(`sign-up is closed when ${what}`, async ({ page, visitor }, info) => {
+    test.skip(info.project.name === "phone", "One pass is enough.");
+    test.setTimeout(120_000);
+    await withSettings(settings, async (site) => {
+      await page.goto(`${site}/sign-in?view=create`);
+      const main = page.getByRole("main");
+      await expect(main.getByText(CLOSED)).toBeVisible();
+      await expect(main.locator("form, input, button")).toHaveCount(0);
+      await expectAccessible(page);
+
+      // Send the form's request there anyway, with the code it has.
+      await page.goto("/sign-in?view=create");
+      await page.route("**/sign-in**", async (route) => {
+        const request = route.request();
+        if (request.method() !== "POST") return route.continue();
+        const headers = { ...request.headers(), origin: site, host: new URL(site).host };
+        await route.fulfill({ response: await route.fetch({ url: `${site}/sign-in`, headers }) });
+      });
+      await email(page).fill(visitor.email);
+      await passwordField(page).fill(PASSWORD);
+      await joinCode(page).fill(settings.JOIN_CODE || "anything");
+      await create(page).click();
+      await expect(alert(page)).toHaveText(CLOSED);
+      expect(await findUser(visitor.email)).toBeUndefined();
+      await page.unroute("**/sign-in**");
+
+      // Students who have an account still get in.
+      await makeAccount(visitor.email);
+      await page.goto(`${site}/sign-in`);
+      await fillSignIn(page, visitor.email);
+      await expect(page).toHaveURL(`${site}/`);
     });
-    await enterCode(page, code);
-    await expect(alert(page)).toHaveText("Sign-in isn't open yet. Check back soon.");
-    expect(await readSession(page.context())).toBeNull();
-    await askForCode(page, visitor.email);
-    await expect(alert(page)).toHaveText("Sign-in isn't open yet. Check back soon.");
-    expect(await mailTo(visitor.email)).toHaveLength(1);
-  } finally {
-    process.kill(-server.pid!);
-  }
+  });
+
+test("with sign-up open, no join code is asked for", async ({ page, visitor }, info) => {
+  test.skip(info.project.name === "phone", "One pass is enough.");
+  test.setTimeout(120_000);
+  await withSettings({ SIGN_UP: "open", JOIN_CODE: "" }, async (site) => {
+    await page.goto(`${site}/sign-in?view=create`);
+    await expect(email(page)).toBeFocused();
+    await expect(joinCode(page)).toHaveCount(0);
+    await email(page).fill(visitor.email);
+    await passwordField(page).fill(PASSWORD);
+    await create(page).click();
+    await expect(page).toHaveURL(`${site}/onboarding`);
+  });
 });

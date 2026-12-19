@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Page } from "@playwright/test";
-import { expectRefused, findUser, readSession, signInWithCode, tabTo, test } from "../support/account";
+import { expectRefused, findUser, readSession, signUp, tabTo, test } from "../support/account";
 import { admin, expect, expectAccessible } from "../support/e2e";
 
 const opener = (page: Page) =>
@@ -63,7 +63,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   // What the heartbeat route looks for when an account disappears in the middle of a save.
   const gone = { p_user: randomUUID(), p_course: "c", p_unit: "c.u1", p_place: "learn", p_active: true };
   expect((await admin.rpc("heartbeat", gone)).error?.code).toBe("23503");
-  await signInWithCode(page, visitor.email);
+  await signUp(page, visitor.email);
   await expect(page).toHaveURL(/\/onboarding$/);
   await page.getByLabel("Nickname").fill("Going Away");
   await page.getByRole("button", { name: "Next" }).click();
@@ -190,7 +190,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   }
 
   await page.setExtraHTTPHeaders({ "x-real-ip": visitor.ip });
-  await signInWithCode(page, visitor.email, "/", 2);
+  await signUp(page, visitor.email);
   await expect(page).toHaveURL(/\/onboarding$/);
   await expect(page.getByLabel("Nickname")).toHaveValue("");
   const again = (await findUser(visitor.email))!;

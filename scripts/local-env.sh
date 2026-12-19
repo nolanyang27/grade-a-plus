@@ -14,7 +14,8 @@ SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY
 SUPABASE_SECRET_KEY=$SECRET_KEY
 SITE_URL=http://localhost:${PORT:-3000}
 ALLOWED_EMAIL_DOMAIN=bcp.org
-EMAIL_CODE_ENABLED=true
+SIGN_UP=code
+JOIN_CODE=local-join-code
 CONTENT_FIXTURES=1
 EOF
 echo "Wrote .env.local for local development."

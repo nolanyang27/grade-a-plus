@@ -16,8 +16,8 @@ If the repo ever goes private, it needs Vercel Pro with everyone who commits on 
 ## What this is
 
 Grade A+ is a study site for Bellarmine College Preparatory students in honors and AP classes. Students create an
-account with their @bcp.org email, signing in with a 6-digit code instead of a password. They get a study guide, practice,
-flashcards, games, and a moderated discussion for each unit.
+account with their @bcp.org email and a password, and get a study guide, practice, flashcards, games, and a moderated
+discussion for each unit.
 
 It isn't affiliated with Bellarmine or the College Board.
 
@@ -40,11 +40,8 @@ pnpm exec supabase start    # the local database; the first run downloads a lot
 pnpm dev
 ```
 
-Open http://localhost:3000/sign-in and type any made-up `@bcp.org` address. The code shows up at http://127.0.0.1:55324. No
-real email is sent.
-
-Sign-in is closed wherever `EMAIL_CODE_ENABLED` isn't `true`: the page says it isn't open yet, and the server refuses to send
-or check a code. `./scripts/local-env.sh` turns it on for your computer. The live site needs an email service first.
+Open http://localhost:3000/sign-in, choose "Create an account," and use any made-up `@bcp.org` address. The join code on your
+computer is `local-join-code`.
 
 You never need production keys to work on the site. Nobody should paste a secret into a chat, an issue, or a pull request.
 
@@ -155,16 +152,56 @@ Nolan does the first four steps:
 The collaborator clones the repo, opens Claude Code in it, and runs `/setup`. He doesn't need a Vercel account, because
 Vercel deploys whatever reaches `main`.
 
-## Make someone an admin
+## Who can create an account
 
-There's no button for this on purpose. They have to sign in once first. Then, in the Supabase dashboard, open the production
-project's SQL Editor and run this with their school email:
+Two settings in Vercel (Settings → Environment Variables) decide. Redeploy after you change one.
+
+| `SIGN_UP` | Who can create an account |
+| --- | --- |
+| `code` | Anyone who types an `@bcp.org` address and the join code in `JOIN_CODE` |
+| `open` | Anyone who types an `@bcp.org` address |
+| Anything else, or no setting | Nobody. The page says "Sign-up isn't open yet" |
+
+Students who already have an account can always sign in.
+
+`JOIN_CODE` needs at least 8 characters, or sign-up stays closed. Pick something nobody would guess, like three random words
+with dashes. Capital letters don't matter. Change it if it gets out. That doesn't affect anyone who already has an account.
+
+**The site sends no email, so it can't check that someone owns the address they type.** Anyone with the join code could sign
+up as another student. Never treat the email on an account as proof of who someone is.
+
+## Forgotten passwords and taken emails
+
+Both work the same way. Check in person who the student is and that the school email is theirs. Then, in Admin → Students:
+
+1. Search for the whole email. You can't see students' emails, and part of one finds nothing.
+2. Click "Set a temporary password." The old password stops working, and everyone using the account is signed out.
+3. Give them the password you see. It's shown once. They have to pick their own when they sign in.
+
+If someone else had signed up with their email, the account now belongs to the real student. They can change the nickname in
+Settings, or delete the account there and create a new one. If the account is muted and the real student did nothing wrong,
+unmute it first, because a mute comes back when the same email signs up again.
+
+Admins can't do this to each other. If an admin forgets their password, run this in the Supabase SQL Editor, then have them
+change the password in Settings:
 
 ```sql
-update public.profiles set role = 'admin' where id = (select id from auth.users where email = lower('someone@bcp.org'));
+update auth.users set encrypted_password = extensions.crypt('TEMPORARY PASSWORD', extensions.gen_salt('bf', 10))
+where email = lower('someone@bcp.org');
 ```
 
-It should say one row changed. Zero rows means they haven't signed in yet or the email is wrong. To undo it, run the same line
+## Make someone an admin
+
+There's no button for this on purpose. They need an account first. **Check that the account is really theirs**, because someone
+else could have signed up with their email: ask them to open Settings and read you their nickname. Then, in the Supabase
+dashboard, open the production project's SQL Editor and run this with their school email and that nickname:
+
+```sql
+update public.profiles set role = 'admin'
+where nickname = 'Their Nickname' and id = (select id from auth.users where email = lower('someone@bcp.org'));
+```
+
+It should say one row changed. Zero rows means there's no account with that email and nickname. To undo it, run the same thing
 with `'student'`.
 
 ## Back up the database
@@ -213,7 +250,7 @@ A backup goes into a new, empty project. Leave the old one alone until the new o
    If anything fails, nothing is saved, so you can fix it and run it again.
 5. A backup doesn't include the sign-in settings. Put the new project's id in `project_id` under `remotes` → `production` in
    `supabase/config.jsonc`, then run `./scripts/push-auth-config.sh --diff` to see the changes and
-   `./scripts/push-auth-config.sh` to apply them. `FOUNDER_TODO.md` has the steps for email sending.
+   `./scripts/push-auth-config.sh --yes` to apply them.
 6. In Vercel, change `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`, then redeploy. Students will have
    to sign in again.
 7. Delete the accounts of anyone who deleted theirs after the backup was made.

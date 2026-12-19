@@ -7,13 +7,17 @@ const MINUTE = 60;
 const HOUR = 3600;
 const DAY = 86400;
 
-/** [max, window in seconds]. codeIp and verifyIp are high because a whole class on school Wi-Fi may share one address. */
+/**
+ * [max, window in seconds]. The ones ending in Ip are per network address. They're high because a whole class on school
+ * Wi-Fi may share one. DECISIONS.md explains the sign-in numbers.
+ */
 const LIMITS = {
-  codeEmail: [3, 15 * MINUTE],
-  codeEmailDay: [10, DAY],
-  codeIp: [100, HOUR],
-  verifyEmail: [5, 10 * MINUTE],
-  verifyIp: [300, HOUR],
+  signInEmail: [10, 10 * MINUTE],
+  signInKnown: [10, 10 * MINUTE],
+  signInIp: [100, 10 * MINUTE],
+  joinIp: [100, 10 * MINUTE],
+  createIp: [100, HOUR],
+  changePassword: [5, 10 * MINUTE],
   answer: [60, MINUTE],
   game: [20, MINUTE],
   vote: [60, MINUTE],
@@ -57,15 +61,9 @@ async function usedUp(limit: keyof typeof LIMITS, who: string): Promise<boolean>
  * For limits on one email and on the network it came from. A request refused for its email doesn't use up the network
  * that a whole class may share. A network that's out of tries can't use up other students' emails either.
  */
-export async function allowEmail(
-  email: string,
-  perEmail: readonly (keyof typeof LIMITS)[],
-  ip: string,
-  perIp: keyof typeof LIMITS,
-): Promise<boolean> {
-  if (await usedUp(perIp, ip)) return false;
-  for (const limit of perEmail) if (!(await allow(limit, email))) return false;
-  return allow(perIp, ip);
+export async function allowEmail(email: string, ip: string): Promise<boolean> {
+  if (await usedUp("signInIp", ip)) return false;
+  return (await allow("signInEmail", email)) && (await allow("signInIp", ip));
 }
 
 /** Vercel sets x-real-ip itself, so a visitor can't forge it. */

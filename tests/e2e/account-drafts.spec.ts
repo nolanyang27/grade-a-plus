@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { findUser, signInWithCode, test } from "../support/account";
+import { findUser, makeAccount, signIn, test } from "../support/account";
 import { admin, expect, signInAs } from "../support/e2e";
 import { makeUser, removeUser } from "../support/local";
 
@@ -50,10 +50,8 @@ for (const [name, place] of [
   });
 
 test("deleting the account leaves nothing typed behind", async ({ page, visitor }) => {
-  const made = await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
-  const id = made.data.user!.id;
-  await admin.from("profiles").update({ onboarded_at: new Date().toISOString() }).eq("id", id);
-  await signInWithCode(page, visitor.email, "/settings");
+  const id = await makeAccount(visitor.email);
+  await signIn(page, visitor.email, "/settings");
   await expect(page).toHaveURL(/\/settings$/);
   await typeDrafts(page, id);
   await page.goto("/settings");

@@ -28,7 +28,7 @@ export function Landing() {
           <Link href="/sign-in" className="btn btn-primary text-17 mt-8 px-6">
             Sign in or create an account
           </Link>
-          <p className="text-13 text-muted mt-3">Use your @bcp.org email. There&apos;s no password.</p>
+          <p className="text-13 text-muted mt-3">Use your @bcp.org email.</p>
         </div>
         <div className="rounded-card overflow-hidden border">
           <img

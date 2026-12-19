@@ -18,19 +18,21 @@ export default function Privacy() {
 
       <h2>Signing in</h2>
       <p>
-        You type your @bcp.org email and we send a 6-digit code to it. Entering the code proves the inbox is
-        yours. There&apos;s no password, and we don&apos;t get your name from the school. We save your email
-        when you ask for a code, even if you never enter the code.
+        You make an account with your @bcp.org email and a password, and you may need a join code that we give
+        out at school. We don&apos;t send email, so we can&apos;t check that an address belongs to the person
+        who typed it. If someone signed up with yours, tell a Grade A+ admin, and they can give the account to
+        you.
       </p>
       <p>
-        Your inbox belongs to the school, so Bellarmine&apos;s IT staff may be able to see the emails we send
-        you, including the codes.
+        We never store your password itself. Supabase keeps a scrambled version that can check a password but
+        can&apos;t be turned back into one. If you forget it, an admin can set a temporary one. They see that
+        one, so you have to pick your own the next time you sign in.
       </p>
 
       <h2>What we collect and why</h2>
       <ul>
         <li>
-          <strong>Your school email</strong>, to check that you go to Bellarmine and to sign you in.
+          <strong>Your school email and a password</strong>, to sign you in.
         </li>
         <li>
           <strong>Your nickname and settings</strong>, such as dark mode and whether other students can see
@@ -61,10 +63,11 @@ export default function Privacy() {
 
       <h2>Cookies and visit counts</h2>
       <p>
-        We use cookies to sign you in, keep you signed in, and remember your theme and motion settings. None
-        of them are for ads or tracking. Answers you&apos;re still typing are saved in your browser, on that
-        device only, until you hand them in, the quiz closes, or you sign out. Comments you&apos;re still
-        writing are kept the same way, until you post them, close the tab, or sign out.
+        We use cookies to sign you in, keep you signed in, remember your theme and motion settings, and
+        remember that you&apos;ve signed in on this device, so someone guessing your password can&apos;t lock
+        you out of it. None of them are for ads or tracking. Answers you&apos;re still typing are saved in
+        your browser, on that device only, until you hand them in, the quiz closes, or you sign out. Comments
+        you&apos;re still writing are kept the same way, until you post them, close the tab, or sign out.
       </p>
       <p>
         Vercel Web Analytics counts page visits. It records the page, the time, the site you came from, your
@@ -95,14 +98,14 @@ export default function Privacy() {
       </p>
       <p>
         <strong>Admins</strong> run the site. Their tools show your nickname, courses, XP, time studied, and
-        whether you&apos;re muted, plus the reports and feedback you send. Anyone who manages our database can
-        see everything in it, including emails and answers.
+        whether you&apos;re muted, plus the reports and feedback you send. They can look up an account by
+        typing its whole email. Anyone who manages our database can see everything in it, including emails and
+        answers.
       </p>
       <p>
         <strong>Supabase</strong> stores our data and handles sign-in. <strong>Vercel</strong> runs the
-        website. Your data passes through both, and they keep short-term logs of requests. Our{" "}
-        <strong>email sender</strong>, the service that delivers the codes, handles your school email and the
-        code, and nothing else about you. We don&apos;t give your data to anyone else.
+        website. Your data passes through both, and they keep short-term logs of requests. We don&apos;t give
+        your data to anyone else.
       </p>
 
       <h2>How long we keep it</h2>

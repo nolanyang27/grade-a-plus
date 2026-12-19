@@ -4,8 +4,8 @@
 
 A study site for Bellarmine College Preparatory students in honors and AP classes: study guides, practice,
 flashcards, games, and a moderated discussion for each unit. Students create an account with their @bcp.org
-email and a 6-digit code sent to it. There are no passwords. Nearly all of them are minors, so privacy and
-safety come first. This repo is **public**.
+email and a password. The site sends no email, so it can't prove who owns an address. Never say or assume that
+it does. Nearly all students are minors, so privacy and safety come first. This repo is **public**.
 
 ## Never
 - Commit secrets, `.env` files, student data, or anything from `resources/`.
@@ -13,13 +13,14 @@ safety come first. This repo is **public**.
 - Add course-specific code. A course is only files under `content/courses/<id>/`.
 - Edit a course folder other than the one you were asked to change.
 - Edit the database by hand. Use a new migration in `supabase/migrations/`.
-- Send the browser an answer, explanation, email, user id, or Supabase key. Files that hold answers or keys
+- Send the browser an answer, explanation, email, user id, or Supabase key. Never log or return a password or the join code. Files that hold answers or keys
   import `server-only`.
 
 ## How it fits together
 - `proxy.ts` refreshes the session, sends signed-out visitors to sign-in, and sets the CSP nonce.
 - `lib/auth.ts` has `requireUser()` and `requireAdmin()`. Every page and every Server Action calls one of them.
   The proxy alone is not enough.
+- `app/actions/sign-in.ts` is the only place accounts are made. `SIGN_UP` and `JOIN_CODE` decide who can make one.
 - Reads use the student's own session (RLS applies). Grading, XP, time, and community writes go through
   `lib/supabase/admin.ts` and database functions only the secret key can call.
 - `lib/learning/` holds pure, tested rules: mastery, XP, scheduling, the Today plan.
