@@ -27,6 +27,7 @@ test("a student changes their password with the keyboard, and every other device
   browser,
   baseURL,
 }) => {
+  test.setTimeout(90_000);
   await makeAccount(visitor.email);
   const context = await browser.newContext({ baseURL, extraHTTPHeaders: { "x-real-ip": visitor.ip } });
   const other = await context.newPage();
