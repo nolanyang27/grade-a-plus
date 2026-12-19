@@ -53,3 +53,4 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.

@@ -25,6 +25,7 @@ next-env.d.ts
 supabase/.temp/
 supabase/.branches/
 test-results/
+test-results-empty/
 playwright-report/
 playwright/.cache/
 .claude/settings.local.json
