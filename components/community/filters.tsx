@@ -35,20 +35,27 @@ export function TopicFilter({
   options: { slug: string; label: string; href: string }[];
 }) {
   const router = useRouter();
+  // A button instead of going on each change: arrow keys change a closed menu one step at a time.
   return (
-    <label className="mt-2 flex items-center gap-3">
-      <span className="text-muted">Topic</span>
-      <select
-        value={value}
-        className="field max-w-80 min-w-0"
-        onChange={(e) => router.push(options.find((o) => o.slug === e.target.value)!.href, { scroll: false })}
-      >
-        {options.map((o) => (
-          <option key={o.slug} value={o.slug}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <form
+      className="mt-2 flex items-center gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const slug = new FormData(e.currentTarget).get("topic");
+        router.push(options.find((o) => o.slug === slug)!.href, { scroll: false });
+      }}
+    >
+      <label className="flex min-w-0 flex-1 items-center gap-3 sm:max-w-96">
+        <span className="text-muted">Topic</span>
+        <select key={value} name="topic" defaultValue={value} className="field min-w-0">
+          {options.map((o) => (
+            <option key={o.slug} value={o.slug}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button className="btn">Apply</button>
+    </form>
   );
 }

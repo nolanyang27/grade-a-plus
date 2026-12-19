@@ -1,16 +1,14 @@
 import { randomBytes } from "node:crypto";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { makeUser, removeUser, type TestUser } from "../support/local";
-import { admin, expect, expectAccessible, test as base } from "../support/e2e";
+import { admin, expect, expectAccessible, signInAs, test as base } from "../support/e2e";
 
 const COURSE = "sample-course";
 const UNIT = `${COURSE}.u1`;
 const TOPIC = `${UNIT}.1-2-river-compact`;
 const URL = `/c/${COURSE}/u1/community`;
-const tag = () =>
-  randomBytes(3)
-    .toString("hex")
-    .replace(/\d/g, (d) => "ghijklmnop"[Number(d)]!);
+/** A random word the language filter can't object to: no vowels, and none of the letters in common short forms. */
+const tag = () => Array.from(randomBytes(8), (b) => "bdghjlmnqrtvwxyz"[b % 16]).join("");
 
 type Make = (name: string, profile?: Record<string, unknown>) => Promise<TestUser>;
 /** `make` adds another student for this test. Everything anyone here posted is removed afterwards. */
@@ -48,6 +46,19 @@ async function post(page: Page, text: string) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Post", exact: true }).click();
 }
+/** Changes what the browser sends, to prove the server checks for itself. */
+const tamper = (page: Page, from: string, to: string) =>
+  page.route(
+    (url) => url.pathname === URL,
+    (route) => {
+      const data = route.request().method() === "POST" ? route.request().postData() : null;
+      return data?.includes(from) ? route.continue({ postData: data.replace(from, to) }) : route.fallback();
+    },
+  );
+const drafts = (page: Page) =>
+  page.evaluate(() =>
+    Object.keys(sessionStorage).flatMap((k) => (k.startsWith("draft:") ? [sessionStorage[k]] : [])),
+  );
 const alert = (page: Page, text: string | RegExp) =>
   expect(page.getByRole("alert").filter({ hasText: text })).toBeVisible();
 /** Moves this student's comments back in time, past the 20-second and 10-minute limits. */
@@ -96,7 +107,9 @@ test("links, contact info, and profanity are refused on a new comment, a reply, 
     ["see example.com", LINKS],
     ["I'm at 408-555-1234", LINKS],
     ["it's @maya_r27", LINKS],
-    ["this is sh1t", /language isn't allowed/],
+    // Encoded for the same reason as lib/community/words.ts.
+    [atob("dGhpcyBpcyBzaDF0"), /language isn't allowed/],
+    ["go kill yourself", "That could really hurt someone. Take it out and try again."],
   ] as const) {
     await post(page, text);
     await alert(page, reason);
@@ -111,7 +124,7 @@ test("links, contact info, and profanity are refused on a new comment, a reply, 
   const editing = page.getByLabel("Edit your comment");
   for (const [text, reason] of [
     ["discord.gg/abc", "contact info"],
-    ["f u c k", "language"],
+    [atob("ZiB1IGMgaw=="), "language"],
   ] as const) {
     await editing.fill(text);
     await page.getByRole("button", { name: "Save" }).click();
@@ -168,10 +181,18 @@ test("10 comments and 20 replies a day", async ({ page, student, make }) => {
 test("500 characters, checked on the server too", async ({ page, student, make }) => {
   expect(make).toBeTruthy();
   await page.goto(URL);
+  // Past the limit, nothing is cut and nothing is sent.
+  await post(page, "é".repeat(512));
+  await expect(page.getByText("512/500")).toBeVisible();
+  await alert(page, "Keep it to 500 characters");
+  await expect(composer(page)).toHaveValue("é".repeat(512));
+  expect(await bodies(student)).toEqual([]);
+
   await composer(page).fill("é".repeat(500));
   await expect(page.getByText("500/500")).toBeVisible();
-  await composer(page).evaluate((el) => el.removeAttribute("maxlength"));
-  await post(page, "é".repeat(501));
+  await expect(page.getByText("Keep it to 500 characters")).toHaveCount(0);
+  await tamper(page, "é".repeat(500), "é".repeat(501));
+  await page.getByRole("button", { name: "Post", exact: true }).click();
   await alert(page, "Keep it to 500 characters");
   expect(await bodies(student)).toEqual([]);
 });
@@ -227,6 +248,7 @@ test("three different reporters hide a comment, and one student counts once", as
     if (i === 0) await expectAccessible(page);
     await dialog.getByRole("button", { name: "Send report" }).click();
     await expect(dialog).toBeHidden();
+    await expect(comment(page, text).getByLabel(/^More for this/)).toBeFocused();
   }
   const reports = await admin.from("comment_reports").select("user_id").eq("comment_id", id);
   expect(reports.data).toEqual([{ user_id: student.id }]);
@@ -259,7 +281,7 @@ test("editing works for 15 minutes and shows that it happened", async ({ page, s
   await wait(student, 16 * 60);
   await page.getByLabel("Edit your comment").fill("Third version");
   await page.getByRole("button", { name: "Save" }).click();
-  await alert(page, "15 minutes");
+  await alert(page, "This comment can't be edited anymore.");
   await page.reload();
   await comment(page, second)
     .getByLabel(/^More for this/)
@@ -301,7 +323,7 @@ test("a possible mistake needs a topic, reaches the team, and shows what they de
   const text = `The toll date looks off ${tag()}`;
   await page.goto(URL);
   await page.getByLabel("Type").selectOption("mistake");
-  const topic = page.getByRole("combobox", { name: "Topic", exact: true }).first();
+  const topic = page.getByRole("combobox", { name: "Topic (required)" });
   await topic.evaluate((el) => el.removeAttribute("required"));
   await post(page, text);
   await alert(page, "Pick the topic");
@@ -381,7 +403,13 @@ test("replies, helpful votes, filters, and sorting", async ({ page, student, mak
   await expect(comment(page, `${word} question`)).toBeVisible();
   await page.getByRole("link", { name: "All", exact: true }).click();
   await expect(comment(page, `${word} tip`)).toBeVisible();
-  await page.getByRole("combobox", { name: "Topic", exact: true }).selectOption("1-2-river-compact");
+  const filter = page.getByRole("combobox", { name: "Topic", exact: true });
+  await filter.focus();
+  await page.keyboard.type("1.2");
+  await expect(filter).toHaveValue("1-2-river-compact");
+  await expect(page).not.toHaveURL(/topic=/);
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page).toHaveURL(/topic=1-2-river-compact/);
   await expect(comment(page, `${word} question`)).toHaveCount(0);
   await expect(comment(page, `${word} tip`)).toBeVisible();
 
@@ -415,6 +443,207 @@ test("load more, and a link to one old comment", async ({ page, student, make })
   await expect(comment(page, `${word} answer 4`)).toBeInViewport();
 });
 
+test("past 500 comments, the page says older ones aren't shown", async ({ page, student, make }) => {
+  expect(make).toBeTruthy();
+  const row = {
+    user_id: student.id,
+    course_id: COURSE,
+    unit_id: UNIT,
+    kind: "tip",
+    created_at: ago(90 * 86400),
+  };
+  const { error } = await admin
+    .from("comments")
+    .insert(Array.from({ length: 501 }, (_, i) => ({ ...row, body: `Old ${i}` })));
+  expect(error).toBeNull();
+  await page.goto(`${URL}?pages=25`);
+  await expect(page.getByText("Older comments aren't shown.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Load more" })).toHaveCount(0);
+});
+
+const HARD = "I want to kill myself";
+const PANEL = "It sounds like you might be going through something hard.";
+const NOT_KEPT = "We didn't post this, and we didn't save it.";
+
+test("a student who may be in danger sees where to get help, and nothing is kept", async ({
+  page,
+  student,
+  make,
+}) => {
+  const other = await make("other");
+  const theirs = `Their tip ${tag()}`;
+  const mine = `My tip ${tag()}`;
+  await seed(other, theirs);
+  await seed(student, mine);
+  await page.goto(URL);
+  const sent: string[] = [];
+  page.on("request", (r) => r.method() === "POST" && sent.push(r.postData() ?? ""));
+
+  const check = async (place: Locator, text: string) => {
+    const panel = place.getByRole("alert").filter({ hasText: PANEL });
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText(NOT_KEPT);
+    await expect(panel.getByRole("link", { name: "Call 988" })).toHaveAttribute("href", "tel:988");
+    await expect(panel.getByRole("link", { name: "Text 988" })).toHaveAttribute("href", "sms:988");
+    await expect(place.getByRole("textbox").first()).toHaveValue(text);
+    await expect(page.getByText(/language isn't allowed/)).toHaveCount(0);
+  };
+  await post(page, HARD);
+  await check(page.locator("form").filter({ has: composer(page) }), HARD);
+  await expectAccessible(page);
+
+  const thread = page.getByRole("listitem").filter({ has: comment(page, theirs) });
+  await thread.getByRole("button", { name: "Reply" }).click();
+  await thread.getByRole("textbox").fill(HARD);
+  await thread.getByRole("button", { name: "Post reply" }).click();
+  await check(thread, HARD);
+
+  await choose(page, mine, "Edit");
+  await page.getByLabel("Edit your comment").fill(HARD);
+  await page.getByRole("button", { name: "Save" }).click();
+  await check(page.locator("form").filter({ has: page.getByLabel("Edit your comment") }), HARD);
+
+  expect(sent.filter((body) => body.includes("kill"))).toEqual([]);
+  expect(await drafts(page)).toEqual([]);
+  expect(await bodies(student)).toEqual([mine]);
+
+  // Schoolwork about the same thing posts.
+  await page.reload();
+  const school = `Romeo kills himself in act 5 ${tag()}`;
+  await post(page, school);
+  await expect(comment(page, school)).toBeVisible();
+});
+
+test("the server gives the same answer if the browser's own check is skipped", async ({
+  page,
+  student,
+  make,
+}) => {
+  expect(make).toBeTruthy();
+  await page.goto(URL);
+  await tamper(page, "PLACEHOLDER", HARD);
+  await post(page, "PLACEHOLDER");
+  await alert(page, PANEL);
+  expect(await bodies(student)).toEqual([]);
+});
+
+test("a report about something serious is sent, then shows where to get help", async ({
+  page,
+  student,
+  make,
+}) => {
+  const [author, second, third] = [await make("author"), await make("second"), await make("third")];
+  const text = `Something mean ${tag()}`;
+  const id = await seed(author, text);
+  for (const user of [second, third])
+    await admin.rpc("report_comment", { p_user: user.id, p_comment: id, p_reason: "mean", p_note: "" });
+  await page.goto(URL);
+  await choose(page, text, "Report");
+  const dialog = page.getByRole("dialog", { name: "Report this comment" });
+  await dialog.getByLabel("Mean or harassing").check();
+  await dialog.getByLabel("Details (optional)").fill("This makes me want to die");
+  await dialog.getByRole("button", { name: "Send report" }).click();
+  // This is the third report, which hides the comment. The panel stays until the student is done with it.
+  await expect(dialog.getByText(PANEL)).toBeVisible();
+  await expect(dialog.getByText(NOT_KEPT)).toHaveCount(0);
+  await expectAccessible(page);
+  const saved = await admin
+    .from("comment_reports")
+    .select("note")
+    .eq("comment_id", id)
+    .eq("user_id", student.id);
+  expect(saved.data).toEqual([{ note: "This makes me want to die" }]);
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await expect(comment(page, text)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Discussion" })).toBeFocused();
+});
+
+test("a draft survives a refresh and an expired session, and is gone once posted", async ({
+  page,
+  student,
+  make,
+}) => {
+  const other = await make("other");
+  const theirs = `Their tip ${tag()}`;
+  await seed(other, theirs);
+  const text = `Half a thought ${tag()}`;
+  const reply = `Half a reply ${tag()}`;
+  const thread = page.getByRole("listitem").filter({ has: comment(page, theirs) });
+  await page.goto(URL);
+  await composer(page).fill(text);
+  await page.getByLabel("Type").selectOption("tip");
+  await thread.getByRole("button", { name: "Reply", exact: true }).click();
+  await thread.getByRole("textbox").fill(reply);
+
+  await page.context().clearCookies();
+  await page.getByRole("button", { name: "Post", exact: true }).click();
+  await alert(page, "That didn't save");
+  await page.reload();
+  await expect(page).toHaveURL(/\/sign-in\?next=/);
+  await signInAs(page, student);
+  await page.goto(URL);
+  await expect(composer(page)).toHaveValue(text);
+  await expect(page.getByLabel("Type")).toHaveValue("tip");
+  await page.getByRole("button", { name: "Post", exact: true }).click();
+  await expect(comment(page, text)).toBeVisible();
+  await expect(composer(page)).toBeFocused();
+
+  await wait(student, 30);
+  await thread.getByRole("button", { name: "Reply", exact: true }).click();
+  await expect(thread.getByRole("textbox")).toHaveValue(reply);
+  await thread.getByRole("button", { name: "Post reply" }).click();
+  await expect(thread.getByRole("textbox")).toHaveCount(0);
+  await expect(comment(page, reply)).toBeVisible();
+  expect(await drafts(page)).toEqual([]);
+  await page.reload();
+  await expect(composer(page)).toHaveValue("");
+});
+
+test("comments in a unit that isn't live can't be changed", async ({ page, student, make }) => {
+  const other = await make("other");
+  const theirs = `Their tip ${tag()}`;
+  const mine = `My tip ${tag()}`;
+  const ids = [await seed(other, theirs), await seed(student, mine)];
+  /** Opens the page with the unit live, then takes it down before the student acts. */
+  const act = async (steps: () => Promise<void>) => {
+    await admin.from("comments").update({ unit_id: UNIT }).in("id", ids);
+    await page.goto(URL);
+    await expect(comment(page, mine)).toBeVisible();
+    await admin
+      .from("comments")
+      .update({ unit_id: `${COURSE}.u99` })
+      .in("id", ids);
+    await steps();
+    await expect(page.locator(`#comment-${ids[1]}`)).toHaveCount(0);
+  };
+  await act(() =>
+    comment(page, theirs)
+      .getByRole("button", { name: /^Helpful/ })
+      .click(),
+  );
+  await act(async () => {
+    await choose(page, mine, "Edit");
+    await page.getByLabel("Edit your comment").fill("Changed");
+    await page.getByRole("button", { name: "Save" }).click();
+  });
+  await act(async () => {
+    await choose(page, mine, "Delete");
+    await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  });
+  await act(async () => {
+    await choose(page, theirs, "Report");
+    await page.getByRole("dialog").getByLabel("Spam").check();
+    await page.getByRole("button", { name: "Send report" }).click();
+  });
+  const after = await admin.from("comments").select("body, status").in("id", ids).order("id");
+  expect(after.data).toEqual([
+    { body: theirs, status: "visible" },
+    { body: mine, status: "visible" },
+  ]);
+  expect((await admin.from("comment_votes").select("user_id").in("comment_id", ids)).data).toEqual([]);
+  expect((await admin.from("comment_reports").select("user_id").in("comment_id", ids)).data).toEqual([]);
+});
+
 test("who's studying: hidden students aren't listed, and your own row always is", async ({
   page,
   student,
@@ -433,8 +662,10 @@ test("who's studying: hidden students aren't listed, and your own row always is"
     { user_id: top.id, seconds: 8_000_000 },
     { user_id: student.id, seconds: 120 },
   ];
-  for (let i = 0; i < 5; i++)
-    rows.push({ user_id: (await make("mid", { nickname: `Mid${i} ${word}` })).id, seconds: 7_000_000 - i });
+  const mids = await Promise.all(
+    Array.from({ length: 25 }, (_, i) => make("mid", { nickname: `Mid${i} ${word}` })),
+  );
+  for (const [i, mid] of mids.entries()) rows.push({ user_id: mid.id, seconds: 7_000_000 - i });
   const saved = await admin
     .from("study_time")
     .insert(rows.map((r) => ({ ...r, unit_id: UNIT, course_id: COURSE, day, last_beat_at: ago(3600) })));
@@ -448,8 +679,9 @@ test("who's studying: hidden students aren't listed, and your own row always is"
   await expect(me).toContainText("2m");
   await expect(me).toContainText("of 4 Proficient");
   await expect(me).toContainText("1h ago");
-  await expect(list.getByText(`Mid4 ${word}`)).toHaveCount(0);
-  await list.getByRole("button", { name: /^Show all/ }).click();
+  // The top 25, then me.
+  await expect(list.getByRole("listitem")).toHaveCount(26);
+  await expect(list.getByRole("listitem").last()).toContainText(`Me ${word} (you)`);
   await expect(list.getByText(`Mid4 ${word}`)).toBeVisible();
   await expect(page.getByText("Ghost")).toHaveCount(0);
 

@@ -3,11 +3,12 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { actor, BAD_INPUT, type Failure } from "@/lib/action";
 import type { User } from "@/lib/auth";
-import { KINDS, REASONS, type Kind, type Reason } from "@/lib/community/limits";
+import { KINDS, MAX_NOTE, REASONS, type Kind, type Reason } from "@/lib/community/limits";
 import { checkBody, explain } from "@/lib/community/rules";
+import { needsSupport } from "@/lib/community/harm";
 import { normalize } from "@/lib/community/text";
 import { findUnit } from "@/lib/content";
-import { rpc } from "@/lib/supabase/admin";
+import { adminClient, rpc } from "@/lib/supabase/admin";
 
 type Result = Failure | { ok: true };
 const Id = z.int().positive();
@@ -19,13 +20,29 @@ async function save(
   user: User,
   name: string,
   args: Record<string, unknown>,
-  isReply = false,
+  { isReply = false, show = true } = {},
 ): Promise<Result> {
   const { error } = await rpc<{ error?: string }>(name, { p_user: user.id, ...args });
   if (error && error !== "not_found")
     return { error: explain(error, { isReply, mutedUntil: user.mutedUntil }) };
-  refresh();
+  if (show) refresh();
   return error ? { error: explain(error) } : { ok: true };
+}
+
+/** Runs one database function on one comment. Like posting, it works only while the comment's unit is live. */
+async function change(
+  user: User,
+  name: string,
+  id: number,
+  args: Record<string, unknown> = {},
+  show = true,
+): Promise<Result> {
+  const { data, error } = await adminClient().from("comments").select("unit_id").eq("id", id).maybeSingle();
+  if (error) throw new Error(`comments: ${error.code} ${error.message}`);
+  if (data && (await findUnit(data.unit_id, user.isAdmin)))
+    return save(user, name, { p_comment: id, ...args }, { show });
+  refresh();
+  return { error: explain("not_found") };
 }
 
 const NewComment = z.object({
@@ -62,7 +79,7 @@ export async function postComment(input: z.input<typeof NewComment>): Promise<Re
       p_kind: kind,
       p_body: text.body,
     },
-    parent !== null,
+    { isReply: parent !== null },
   );
 }
 
@@ -73,14 +90,14 @@ export async function editComment(id: number, body: string): Promise<Result> {
   if (!parsed.success) return { error: BAD_INPUT };
   const text = checkBody(parsed.data.body);
   if ("error" in text) return text;
-  return save(user, "edit_comment", { p_comment: parsed.data.id, p_body: text.body });
+  return change(user, "edit_comment", parsed.data.id, { p_body: text.body });
 }
 
 export async function deleteComment(id: number): Promise<Result> {
   const user = await actor();
   if ("error" in user) return user;
   const parsed = Id.safeParse(id);
-  return parsed.success ? save(user, "delete_comment", { p_comment: parsed.data }) : { error: BAD_INPUT };
+  return parsed.success ? change(user, "delete_comment", parsed.data) : { error: BAD_INPUT };
 }
 
 export async function voteHelpful(id: number, on: boolean): Promise<Result> {
@@ -88,21 +105,25 @@ export async function voteHelpful(id: number, on: boolean): Promise<Result> {
   if ("error" in user) return user;
   const parsed = z.object({ id: Id, on: z.boolean() }).safeParse({ id, on });
   if (!parsed.success) return { error: BAD_INPUT };
-  return save(user, "toggle_vote", { p_comment: parsed.data.id, p_on: parsed.data.on });
+  return change(user, "toggle_vote", parsed.data.id, { p_on: parsed.data.on });
 }
 
 const CommentReport = z.object({
   id: Id,
   reason: z.enum(Object.keys(REASONS) as [Reason, ...Reason[]]),
-  note: z.string().max(300),
+  note: z.string().max(MAX_NOTE),
 });
 
-/** The note goes only to admins, so it isn't filtered. */
+/**
+ * The note goes only to admins, so it isn't filtered. If it sounds like the student needs help, the form answers with
+ * the support panel, and the page waits to update: a third report hides the comment, and the panel would go with it.
+ */
 export async function reportComment(input: z.input<typeof CommentReport>): Promise<Result> {
   const user = await actor("report");
   if ("error" in user) return user;
   const parsed = CommentReport.safeParse(input);
   if (!parsed.success) return { error: BAD_INPUT };
   const { id, reason, note } = parsed.data;
-  return save(user, "report_comment", { p_comment: id, p_reason: reason, p_note: normalize(note) });
+  const args = { p_reason: reason, p_note: normalize(note) };
+  return change(user, "report_comment", id, args, !needsSupport(note));
 }

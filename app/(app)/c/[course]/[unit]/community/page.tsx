@@ -78,6 +78,9 @@ export default async function Community({ params, searchParams }: Props) {
           <p className="text-muted mt-1">
             Time counts while you&apos;re actively studying this unit: reading, practicing, flashcards, games.
           </p>
+          <a href="#discussion" className="link inline-flex min-h-11 items-center">
+            Skip to the discussion
+          </a>
           {!user.visible && (
             <p className="mt-3">
               You&apos;re hidden, so other students don&apos;t see you here.{" "}
@@ -127,7 +130,7 @@ export default async function Community({ params, searchParams }: Props) {
           {user.mutedUntil ? (
             <p className="mt-5 border-l-2 pl-3">{mutedMessage(user.mutedUntil)}</p>
           ) : (
-            <Composer unit={unit.id} topics={topics} />
+            <Composer unit={unit.id} topics={topics} draft={`${user.nickname}:${unit.id}`} />
           )}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6">
             <FilterLinks
@@ -180,6 +183,7 @@ export default async function Community({ params, searchParams }: Props) {
                   unit={unit.id}
                   learn={`${base}/learn`}
                   canPost={!user.mutedUntil}
+                  draft={`${user.nickname}:${thread.id}`}
                 />
               ))}
             </ul>
@@ -188,6 +192,11 @@ export default async function Community({ params, searchParams }: Props) {
             <Link href={link({ pages: String(pages + 1) })} scroll={false} replace className="btn mt-6">
               Load more
             </Link>
+          )}
+          {more && pages >= MAX_PAGES && (
+            <p className="text-muted mt-6">
+              Older comments aren&apos;t shown. Pick a type or topic above to narrow the list.
+            </p>
           )}
           <FindComment all={more && pages < MAX_PAGES ? link({ pages: String(MAX_PAGES) }) : null} />
         </section>
