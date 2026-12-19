@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlainPage } from "../about/plain-page";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = { title: "Privacy", robots: { index: true, follow: true } };
 
 export default function Privacy() {
   return (
@@ -169,8 +169,7 @@ export default function Privacy() {
 
       <h2>Questions</h2>
       <p>
-        Email <strong>privacy@[domain]</strong>. That&apos;s a placeholder, and a real address will replace it
-        before launch. Until then, use the{" "}
+        We don&apos;t have a contact address yet. Students can write to us in the{" "}
         <Link href="/settings#feedback" className="link">
           feedback box in Settings
         </Link>

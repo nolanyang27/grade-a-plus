@@ -24,10 +24,11 @@ export function Popover({
     const over = box.right - document.documentElement.clientWidth + 16;
     setShift(over > 0 ? -over : box.left < 16 ? 16 - box.left : 0);
     const close = (e: Event) => {
-      if (
-        e instanceof KeyboardEvent ? e.key === "Escape" : !root.current?.contains(e.target as globalThis.Node)
-      )
-        setOpen(false);
+      const inside = root.current?.contains(e.target as globalThis.Node);
+      if (e instanceof KeyboardEvent ? e.key !== "Escape" : inside) return;
+      // The panel is about to go away, and focus would go with it.
+      if (e instanceof KeyboardEvent && inside) root.current?.querySelector("button")?.focus();
+      setOpen(false);
     };
     document.addEventListener("keydown", close);
     document.addEventListener("pointerdown", close);

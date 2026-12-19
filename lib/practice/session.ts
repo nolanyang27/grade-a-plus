@@ -33,7 +33,7 @@ const fail = (what: string, error: { code?: string; message: string }) => {
 };
 
 /** Only this student's own quiz, found by their id from the verified token. Null for anything else. */
-export async function findSession(user: User, id: string): Promise<Row | null> {
+export async function findSession(user: Pick<User, "id">, id: string): Promise<Row | null> {
   const { data, error } = await adminClient()
     .from("activity_sessions")
     .select("id, kind, ref, item_ids, choice_orders, started_at, expires_at, finished_at, result")

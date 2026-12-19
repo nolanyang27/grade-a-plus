@@ -308,47 +308,24 @@ test("the callback explains what went wrong", async ({ page }) => {
   await expect(page.getByText("555-0100")).toHaveCount(0);
 });
 
-/** Clicks a sign-in link and catches where our server sends the browser next. Nothing outside this computer is contacted. */
-async function microsoftAddress(page: Page, name: string) {
-  let location = "";
-  await page.route("**/auth/microsoft**", async (route) => {
-    const answer = await route.fetch({ maxRedirects: 0 });
-    location = answer.headers().location!;
-    const verifier = answer
-      .headersArray()
-      .find((h) => /^set-cookie$/i.test(h.name) && /code-verifier/.test(h.value));
-    expect(verifier?.value).toMatch(/HttpOnly/i);
-    await route.fulfill({ contentType: "text/html", body: "<title>Caught</title>" });
-  });
-  await page.getByRole("link", { name }).click();
-  await expect(page).toHaveTitle("Caught");
-  await page.unroute("**/auth/microsoft**");
-  return new URL(location);
-}
-
-test("the Microsoft buttons start the right sign-in", async ({ page, visitor, baseURL }) => {
+// tests/unit/microsoft-sign-in.test.ts checks where our server sends the browser after this.
+test("the Microsoft buttons start the right sign-in", async ({ page, visitor }) => {
   expect(visitor.ip).toBeTruthy();
   const next = "/c/sample-course?from=link";
-  for (const [path, button, back, prompt] of [
+  for (const [path, button, back, pick] of [
     ["/", "Continue with Microsoft", "/", null],
     [next, "Continue with Microsoft", next, null],
-    [next, "Use a different account", next, "select_account"],
-    ["/sign-in?error=domain", "Use your school account", "/", "select_account"],
+    [next, "Use a different account", next, "1"],
+    ["/sign-in?error=domain", "Use your school account", "/", "1"],
     ["/sign-in?next=//evil.example", "Continue with Microsoft", "/", null],
   ] as const) {
     await page.goto(path);
-    const url = await microsoftAddress(page, button);
-    expect(url.origin + url.pathname).toBe(`${process.env.SUPABASE_URL}/auth/v1/authorize`);
-    const q = url.searchParams;
-    expect(q.get("provider")).toBe("azure");
-    expect(q.get("scopes")).toBe("email");
-    expect(q.get("domain_hint")).toBe("bcp.org");
-    expect(q.get("prompt")).toBe(prompt);
-    expect(q.get("code_challenge_method")).toBe("s256");
-    expect(q.get("code_challenge")).toMatch(/^[\w-]{43}$/);
-    const to = new URL(q.get("redirect_to")!);
-    expect(to.origin + to.pathname).toBe(`${baseURL}/auth/callback`);
-    expect(to.searchParams.get("next")).toBe(back);
+    const asked = page.waitForRequest((r) => new URL(r.url()).pathname === "/auth/microsoft");
+    await page.getByRole("link", { name: button }).click();
+    const query = new URL((await asked).url()).searchParams;
+    expect(query.get("next") ?? "/", `${button} on ${path}`).toBe(back);
+    expect(query.get("switch"), `${button} on ${path}`).toBe(pick);
+    await page.waitForURL(/error=closed/);
   }
 });
 
@@ -408,4 +385,12 @@ test("when email codes are off, the option is gone and the server refuses", asyn
   } finally {
     process.kill(-server.pid!);
   }
+});
+
+test("says sign-in isn't open while Microsoft is switched off", async ({ page }) => {
+  // Microsoft is off in the local database, as it is on the live site until a founder adds the keys.
+  await page.goto("/sign-in");
+  await page.getByRole("link", { name: "Continue with Microsoft" }).click();
+  await expect(page).toHaveURL(/\/sign-in\?error=closed$/);
+  await expect(alert(page)).toHaveText("Sign-in isn't open yet. Check back soon.");
 });

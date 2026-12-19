@@ -13,4 +13,4 @@ secret="$(printf %s "$secret" | tr -d '[:space:]')"
 [ "${#secret}" -ge 30 ] || { echo "That looks too short for a secret. Nothing saved. Run this again."; exit 1; }
 security add-generic-password -U -a grade-a-plus -s grade-a-plus-microsoft-client-id -w "$id"
 security add-generic-password -U -a grade-a-plus -s grade-a-plus-microsoft-client-secret -w "$secret"
-echo "Saved to your Keychain. You're done. Good night."
+echo "Saved to your Keychain. To turn sign-in on, run ./scripts/push-auth-config.sh --yes"
