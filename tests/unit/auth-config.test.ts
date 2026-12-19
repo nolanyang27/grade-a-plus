@@ -2,16 +2,21 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-type Email = { enabled: boolean };
 type Config = {
-  auth: { jwt_expiry: number; enable_refresh_token_rotation: boolean; sessions?: unknown };
+  auth: {
+    minimum_password_length: number;
+    jwt_expiry: number;
+    enable_refresh_token_rotation: boolean;
+    sessions?: unknown;
+  };
   remotes: {
     production: {
       auth: {
         site_url: string;
         additional_redirect_urls: string[];
-        email: Email;
-        external: { azure: { enabled: boolean; url: string; client_id: string; secret: string } };
+        enable_signup: boolean;
+        email: { enabled: boolean; smtp?: unknown };
+        external?: unknown;
       };
     };
   };
@@ -21,19 +26,13 @@ const config = ts.parseConfigFileTextToJson(file, readFileSync(file, "utf8")).co
 const live = config.remotes.production.auth;
 
 describe("sign-in settings for the live site", () => {
-  it("keeps email codes off", () => {
-    expect(live.email.enabled).toBe(false);
-    expect(readFileSync(".env.example", "utf8")).toMatch(/^EMAIL_CODE_ENABLED=$/m);
+  it("has one way in: an email and a password", () => {
+    expect(live.email.enabled).toBe(true);
+    expect(live.external).toBeUndefined();
+    expect(config.auth.minimum_password_length).toBe(10);
   });
-  it("sends Microsoft sign-in to Bellarmine's own tenant", () => {
-    expect(live.external.azure.enabled).toBe(true);
-    expect(live.external.azure.url).toBe(
-      "https://login.microsoftonline.com/b0e91a46-079b-4108-bd1a-e246d5d2f971",
-    );
-  });
-  it("holds no Microsoft keys", () => {
-    expect(live.external.azure.client_id).toMatch(/^env\(/);
-    expect(live.external.azure.secret).toMatch(/^env\(/);
+  it("lets only our own server create accounts", () => {
+    expect(live.enable_signup).toBe(false);
   });
   it("only returns people to the live address", () => {
     expect(live.additional_redirect_urls).toEqual([`${live.site_url}/auth/callback`]);

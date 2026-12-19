@@ -28,7 +28,7 @@
     "enable_signup": true,
     "enable_anonymous_sign_ins": false,
     "enable_manual_linking": false,
-    "minimum_password_length": 32,
+    "minimum_password_length": 10,
     "rate_limit": {
       "email_sent": 500,
       "token_refresh": 1000,
@@ -63,16 +63,9 @@
         "site_url": "https://grade-a-plus.vercel.app",
         // Exact addresses only. A wildcard for preview links could send a sign-in to someone else's site.
         "additional_redirect_urls": ["https://grade-a-plus.vercel.app/auth/callback"],
-        "email": { "enabled": false, "max_frequency": "1m0s" },
-        "external": {
-          "azure": {
-            "enabled": true,
-            "client_id": "env(MICROSOFT_CLIENT_ID)",
-            "secret": "env(MICROSOFT_CLIENT_SECRET)",
-            // Bellarmine's own directory, so no other school or personal account can even start a sign-in.
-            "url": "https://login.microsoftonline.com/b0e91a46-079b-4108-bd1a-e246d5d2f971"
-          }
-        }
+        // Only our own server creates accounts, after its checks. Turning this on would let anyone skip them.
+        "enable_signup": false,
+        "email": { "enabled": true, "max_frequency": "1m0s" }
       }
     }
   }
