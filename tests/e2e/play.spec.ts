@@ -495,6 +495,7 @@ test("going offline ends a live round, says so, and offers a new one once back",
   await page.getByRole("button", { name: round.questions[0]!.options[0]!, exact: true }).click();
   await expect(page.getByRole("heading", { name: "You're offline" })).toBeFocused();
   await expect(page.getByText("This round can't go on offline, and it won't count.")).toBeVisible();
+  await expect(page.getByText("answers will save")).toHaveCount(0);
   const again = page.getByRole("button", { name: "Start a new round" });
   await expect(again).toBeDisabled();
   await page.context().setOffline(false);
