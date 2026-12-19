@@ -139,11 +139,18 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
     await page.goto("/settings");
     await opener(page).click();
     await typed(page).fill("DELETE");
+    // No error may show, even for a moment, while it's working.
+    await dialog(page).evaluate((el) => {
+      const note = () =>
+        el.querySelector("[role=alert]") && (document.documentElement.dataset.sawError = "yes");
+      new MutationObserver(note).observe(el, { childList: true, subtree: true });
+    });
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/:\d+\/$/);
     await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
     await expect(page).toHaveTitle("Grade A+");
+    await expect(page.locator("html")).not.toHaveAttribute("data-saw-error");
     await expectAccessible(page);
 
     expect(await rows()).toEqual(Object.fromEntries(tables.map((t) => [t, 0])));

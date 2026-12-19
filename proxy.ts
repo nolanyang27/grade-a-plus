@@ -65,7 +65,11 @@ export async function proxy(request: NextRequest) {
   const signedIn = isAllowedEmail(data?.claims.email, process.env.ALLOWED_EMAIL_DOMAIN ?? "bcp.org");
 
   const { pathname, search } = request.nextUrl;
-  if (!signedIn && !PUBLIC.has(pathname)) {
+  // A redirect would reach the browser as a failed save. Every action checks the session itself, so let it answer
+  // "you're signed out". Anything that only claims to be an action still meets the page's own check.
+  const isAction =
+    request.method === "POST" && request.headers.has("next-action") && !pathname.startsWith("/api/");
+  if (!signedIn && !PUBLIC.has(pathname) && !isAction) {
     if (pathname.startsWith("/api/")) response = NextResponse.json({ error: "signed_out" }, { status: 401 });
     else {
       const url = new URL("/sign-in", request.url);

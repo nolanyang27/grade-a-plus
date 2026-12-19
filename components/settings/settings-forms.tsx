@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { useState, useTransition, type ReactNode } from "react";
 import {
   deleteAccount,
@@ -13,8 +14,7 @@ import {
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { applyAppearance } from "@/lib/appearance";
-import { PAST_DATE } from "@/lib/messages";
-import { whyFailed } from "@/lib/why-failed";
+import { NOT_SAVED, PAST_DATE } from "@/lib/messages";
 
 type Theme = "system" | "light" | "dark";
 type Props = {
@@ -48,7 +48,7 @@ export function SettingsForms(props: Props) {
 
   const run = (work: () => Promise<{ error: string } | { ok: true }>, done: string, after?: () => void) =>
     start(async () => {
-      const result = await work().catch(whyFailed);
+      const result = await work().catch(() => ({ error: NOT_SAVED }));
       if ("error" in result) return toast(result.error);
       toast(done);
       after?.();
@@ -253,7 +253,10 @@ export function SettingsForms(props: Props) {
           <form
             action={(form) =>
               start(async () => {
-                const result = await deleteAccount(String(form.get("confirm"))).catch(whyFailed);
+                const result = await deleteAccount(String(form.get("confirm"))).catch((problem) => {
+                  unstable_rethrow(problem); // Deleting ends in a redirect, which arrives here as an error.
+                  return { error: NOT_SAVED };
+                });
                 if (result?.error) setDeleteError(result.error);
               })
             }

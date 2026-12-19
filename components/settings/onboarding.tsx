@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { finishOnboarding } from "@/app/actions/account";
-import { whyFailed } from "@/lib/why-failed";
+import { NOT_SAVED } from "@/lib/messages";
 
 type Props = { nickname: string; courses: { id: string; title: string; level: string }[]; today: string };
 
@@ -34,7 +34,7 @@ export function Onboarding({ nickname: initial, courses, today }: Props) {
         nickname,
         visible,
         courses: chosen.map((c) => ({ id: c.id, testDate: picked[c.id] || null })),
-      }).catch(whyFailed);
+      }).catch(() => ({ error: NOT_SAVED }));
       if (result?.error) {
         setError(result.error);
         if (/name|letters/i.test(result.error)) setStep(1);

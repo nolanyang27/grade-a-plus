@@ -2,7 +2,7 @@
 import { useOptimistic, useTransition } from "react";
 import { setCourse } from "@/app/actions/account";
 import { useToast } from "@/components/ui/toast";
-import { whyFailed } from "@/lib/why-failed";
+import { NOT_SAVED } from "@/lib/messages";
 
 export function CourseToggle({ course, title, on }: { course: string; title: string; on: boolean }) {
   const [shown, setShown] = useOptimistic(on);
@@ -16,7 +16,7 @@ export function CourseToggle({ course, title, on }: { course: string; title: str
       onClick={() =>
         start(async () => {
           setShown(!shown);
-          const result = await setCourse({ course, on: !shown }).catch(whyFailed);
+          const result = await setCourse({ course, on: !shown }).catch(() => ({ error: NOT_SAVED }));
           toast(
             "error" in result
               ? result.error
