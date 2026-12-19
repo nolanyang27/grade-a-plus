@@ -90,3 +90,5 @@ One line each: date, decision, why.
   they did before, and can turn that off in Settings. `/onboarding` stays for an account whose username didn't get saved.
 - 2026-12-19: A student with no name on file starts setup with an empty nickname, not "Student," so a leaderboard isn't full of Students.
 - 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.
+- 2026-12-19: Nolan asked for passwords of 8 characters or more, down from 10, and for far fewer words on the account forms. That makes a
+  password easier to guess than before. Common passwords and the student's own name are still refused, and the limits on tries stay the same.
