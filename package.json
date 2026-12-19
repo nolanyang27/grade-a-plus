@@ -23,6 +23,10 @@
     "content:check": "tsx scripts/content-check.ts",
     "content:build": "tsx scripts/content-build.ts",
     "check:bundle": "tsx scripts/check-bundle.ts",
+    "check:js": "tsx scripts/check-js-size.ts",
+    "check:lighthouse": "tsx scripts/lighthouse.ts",
+    "measure:answers": "tsx scripts/measure-answers.ts",
+    "measure:taps": "tsx scripts/measure-taps.ts",
     "check:secrets": "node scripts/scan-secrets.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
@@ -58,6 +62,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "lighthouse": "^13.9.0",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "supabase": "^3.7.0",

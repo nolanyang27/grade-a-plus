@@ -31,7 +31,11 @@ jobs:
       - run: pnpm test
       - run: pnpm content:check
       - name: Start the test database
-        run: pnpm exec supabase start && ./scripts/local-env.sh
+        # Linux can hand these ports to any outgoing connection, which then keeps the database from starting.
+        run: |
+          sudo sysctl -w net.ipv4.ip_local_reserved_ports=55320-55329
+          pnpm exec supabase start
+          ./scripts/local-env.sh
       - run: pnpm test:rls
       - run: pnpm build
       - run: pnpm check:bundle

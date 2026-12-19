@@ -23,6 +23,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   title: { default: "Grade A+", template: "%s · Grade A+" },
   description: "Study guides, practice questions, flashcards and games for Bellarmine honors and AP courses.",
+  // Search engines may list only the pages anyone can open: landing, about, and the policies.
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = {

@@ -4,7 +4,7 @@ import { Home } from "@/components/home/home";
 import { getUser } from "@/lib/auth";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return (await getUser()) ? { title: "Home" } : {};
+  return (await getUser()) ? { title: "Home" } : { robots: { index: true, follow: true } };
 }
 
 export default async function HomePage() {

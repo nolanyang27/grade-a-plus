@@ -37,7 +37,7 @@ export default async function TopicPage({ params }: Props) {
       </h1>
       {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
       {topic.status !== "verified" && <p className="mt-4 border-l-2 pl-3 font-semibold">Not yet verified.</p>}
-      <p className="text-20 mt-5 max-w-[60ch] font-serif">{topic.focus}</p>
+      <p className="text-20 mt-5 max-w-[32em] font-serif">{topic.focus}</p>
       <div className="reading mt-8">
         <Prose nodes={topic.body} terms={unit.terms} />
       </div>
