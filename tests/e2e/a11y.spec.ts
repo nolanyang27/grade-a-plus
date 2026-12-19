@@ -250,9 +250,14 @@ test("high-contrast mode keeps progress, choices, and dots visible", async ({ pa
     const background = await color("body", "background-color");
     const bar = "section [role=progressbar]";
     expect(await color(`${bar} > div`, "background-color")).not.toBe(background);
-    expect(await color(`${bar} > div`, "background-color")).not.toBe(await color(bar, "background-color"));
+    expect(await color(bar, "background-color"), "an empty bar doesn't look full").toBe(background);
+    const submit = (property: string) => color(".btn-primary", property);
+    expect(await submit("color"), "a disabled button").not.toBe(await submit("background-color"));
     await page.keyboard.press("2");
-    const choice = (checked: string) => color(`[role=radiogroup] label:${checked}`, "border-top-color");
+    expect(await submit("color")).not.toBe(await submit("background-color"));
+    // Without this the browser paints over the label.
+    expect(await submit("forced-color-adjust")).toBe("none");
+    const choice = (checked: string) => color(`[role=radiogroup] label:${checked}`, "background-color");
     expect(await choice("has(:checked)")).not.toBe(await choice("not(:has(:checked))"));
     await page.goto("/c/sample-course/u1/learn/1-1-salt-towns");
     expect(await color("[aria-label='Must know']", "background-color")).not.toBe(background);

@@ -108,6 +108,13 @@ export const PAGES: Visit[] = [
     path: `${course}/${unit.slug}/practice/flashcards`,
     title: `Flashcards · ${inUnit(unit.number)}`,
   },
+  { name: "play", path: `${course}/${unit.slug}/play`, title: `Play · ${inUnit(unit.number)}` },
+  { name: "game", path: `${course}/${unit.slug}/play/match`, title: `Match · ${inUnit(unit.number)}` },
+  {
+    name: "community",
+    path: `${course}/${unit.slug}/community`,
+    title: `Community · ${inUnit(unit.number)}`,
+  },
   {
     name: "course challenge",
     path: `${course}/challenge`,
@@ -121,6 +128,8 @@ export const PAGES: Visit[] = [
     },
     title: "Review · Grade A+",
   },
+  { name: "groups", path: "/groups", title: "Groups · Grade A+" },
+  { name: "leaderboard", path: "/leaderboard", title: "Leaderboard · Grade A+" },
   { name: "settings", path: "/settings", title: "Settings · Grade A+" },
   { name: "privacy", path: "/privacy", title: "Privacy · Grade A+" },
   { name: "terms", path: "/terms", title: "Terms · Grade A+" },

@@ -1,5 +1,6 @@
 // Lists how much gzipped JavaScript each page needs and fails when one is over its limit. Run after `pnpm build`.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { gzipSync } from "node:zlib";
 
 /** KB, from section 16.1 of the build spec. A page without a limit there is listed but never fails. */
@@ -15,6 +16,23 @@ const { rootMainFiles } = JSON.parse(readFileSync(".next/build-manifest.json", "
   rootMainFiles: string[];
 };
 
+/** Next.js lists the 404 page's script on every page, but a browser only loads it on the 404 page itself. */
+const unused = new Map<string, Set<string>>();
+for (const file of globSync(".next/server/app/**/page_client-reference-manifest.js")) {
+  const scope: { __RSC_MANIFEST?: Record<string, { entryJSFiles: Record<string, string[]> }> } = {};
+  runInNewContext(readFileSync(file, "utf8"), Object.assign(scope, { globalThis: scope }));
+  const [entry, ...more] = Object.entries(scope.__RSC_MANIFEST ?? {});
+  if (!entry?.[1].entryJSFiles || more.length)
+    throw new Error(`Couldn't read ${file}. Did Next.js change it?`);
+  const [page, { entryJSFiles }] = entry;
+  const used = Object.entries(entryJSFiles).flatMap(([entry, files]) =>
+    entry.endsWith("/app/not-found") ? [] : files,
+  );
+  const only = (entryJSFiles["[project]/app/not-found"] ?? []).filter((f) => !used.includes(f));
+  const route = page.replace(/\/page$/, "").replace(/\/\([^)]+\)/g, "") || "/";
+  if (route !== "/_not-found") unused.set(route, new Set(only.map((f) => `.next/${f}`)));
+}
+
 const sizes = new Map<string, number>();
 const sizeOf = (file: string) => {
   if (!sizes.has(file)) sizes.set(file, gzipSync(readFileSync(file)).length / 1024);
@@ -24,7 +42,10 @@ const total = (files: string[]) => files.reduce((sum, file) => sum + sizeOf(file
 const framework = total(rootMainFiles.map((file) => `.next/${file}`));
 
 const rows = routes
-  .map(({ route, firstLoadChunkPaths }) => ({ route, size: total(firstLoadChunkPaths) }))
+  .map(({ route, firstLoadChunkPaths }) => ({
+    route,
+    size: total(firstLoadChunkPaths.filter((f) => !unused.get(route)?.has(f))),
+  }))
   .sort((a, b) => b.size - a.size || a.route.localeCompare(b.route));
 const missing = Object.keys(LIMITS).filter((route) => !rows.some((r) => r.route === route));
 if (missing.length) throw new Error(`No such page: ${missing.join(", ")}. Was it renamed?`);
