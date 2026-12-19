@@ -352,10 +352,11 @@ describe("AP exam dates", () => {
     expect(plan("2027-05-08").some((i) => i.key === "practice:history")).toBe(false);
   });
 
-  it("counts down to the student's own date instead, even when the exam is sooner", () => {
+  it("counts down to the student's own date or the exam, whichever comes first", () => {
     expect(plan("2027-05-01", set("2027-05-04"))[0]!.detail).toContain("Test in 3 days.");
-    expect(plan("2027-05-01", set("2027-05-10"))[0]!.detail).toContain("Test in 9 days.");
-    expect(plan("2027-05-01", set("2027-06-01")).some((i) => i.key === "practice:history")).toBe(false);
+    expect(plan("2027-05-01", set("2027-05-10"))[0]!.detail).toContain("AP exam in 6 days.");
+    expect(plan("2027-05-01", set("2027-06-01"))[0]!.detail).toContain("AP exam in 6 days.");
+    expect(plan("2027-05-08", set("2027-05-10"))[0]!.detail).toContain("Test in 2 days.");
   });
 
   it("goes back to the exam once the student's date has passed", () => {

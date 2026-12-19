@@ -18,9 +18,10 @@ test("no date is no date", () => {
   expect(nextTest("2027-05-01", null, undefined)).toBeNull();
 });
 
-test("a date the student set wins, whether it's before or after the exam", () => {
+test("counts down to the student's date or the exam, whichever comes first", () => {
   expect(nextTest("2027-04-25", "2027-04-28", EXAM)).toEqual({ date: "2027-04-28", isExam: false });
-  expect(nextTest("2027-04-25", "2027-05-28", EXAM)).toEqual({ date: "2027-05-28", isExam: false });
+  expect(nextTest(EXAM, "2027-05-28", EXAM)).toEqual({ date: EXAM, isExam: true });
+  expect(nextTest("2027-05-27", "2027-05-28", EXAM)).toEqual({ date: "2027-05-28", isExam: false });
   expect(nextTest("2027-04-25", "2027-04-25", EXAM)).toEqual({ date: "2027-04-25", isExam: false });
 });
 
