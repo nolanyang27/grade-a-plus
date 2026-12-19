@@ -409,3 +409,13 @@ test("when email codes are off, the option is gone and the server refuses", asyn
     process.kill(-server.pid!);
   }
 });
+
+test("says sign-in isn't open while Microsoft is switched off", async ({ page }) => {
+  // Microsoft is off in the local database, as it is on the live site until a founder adds the keys.
+  await page.goto("/sign-in");
+  await page.getByRole("link", { name: "Continue with Microsoft" }).click();
+  await expect(page).toHaveURL(/\/sign-in\?error=closed$/);
+  await expect(page.getByRole("alert").filter({ hasText: "Sign-in" })).toHaveText(
+    "Sign-in isn't open yet. Check back soon.",
+  );
+});
