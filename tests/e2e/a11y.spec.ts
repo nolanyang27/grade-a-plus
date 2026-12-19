@@ -254,7 +254,10 @@ test("high-contrast mode keeps progress, choices, and dots visible", async ({ pa
     const submit = (property: string) => color(".btn-primary", property);
     expect(await submit("color"), "a disabled button").not.toBe(await submit("background-color"));
     await page.keyboard.press("2");
-    expect(await submit("color")).not.toBe(await submit("background-color"));
+    // The button fades in when a choice is picked.
+    await expect(async () => expect(await submit("color")).not.toBe(await submit("background-color"))).toPass(
+      { timeout: 2000 },
+    );
     // Without this the browser paints over the label.
     expect(await submit("forced-color-adjust")).toBe("none");
     const choice = (checked: string) => color(`[role=radiogroup] label:${checked}`, "background-color");
