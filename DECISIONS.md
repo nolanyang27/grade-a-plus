@@ -54,3 +54,15 @@ One line each: date, decision, why.
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
 - 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.
+- 2026-12-19: The unit overview is now the unit's study guide, instead of a second page beside it. Every link to a unit already lands there,
+  so old addresses, search, and study time keep working. It shows must-know terms, exam tips, and common mistakes from each topic, never the
+  notes themselves.
+- 2026-12-19: A topic can have a `summary`, one or two sentences that answer its focus question. Without it, a topic with no tips or mistakes
+  would be a bare list of terms. It's optional, and the three checks on the topic cover it. `content:check` refuses markup in it.
+- 2026-12-19: "On this page" replaces the Topics list beside Learn pages. Nolan asked for this panel and its dots from a picture, so the rule
+  against colored dots has an exception here only. The current row has a border instead of the picture's shadow, and green replaces blue.
+  The unit's topics moved into the same panel, under "Topics in this unit", so there's one list and not two.
+- 2026-12-19: The reading bar is moved by the browser (a scroll-driven animation). A script sets the same position for browsers that can't,
+  and for students who turned motion off.
+- 2026-12-19: Reading time is the page's real word count at 200 words a minute.
+- 2026-12-19: The study guide prints in two columns at a smaller size, so a unit fits on fewer pages. Topic pages still print in one.
