@@ -97,8 +97,9 @@ One line each: date, decision, why.
   would be a bare list of terms. It's optional, and the three checks on the topic cover it. `content:check` refuses markup in it.
 - 2026-12-19: "On this page" replaces the Topics list beside Learn pages. Nolan asked for this panel and its dots from a picture, so the rule
   against colored dots has an exception here only. The current row has a border instead of the picture's shadow, and green replaces blue.
-  The unit's topics moved into the same panel, under "Topics in this unit", so there's one list and not two.
+  The unit's topics moved into the same panel, under "Topics", so there's one list and not two.
 - 2026-12-19: The reading bar is moved by the browser (a scroll-driven animation). A script sets the same position for browsers that can't,
   and for students who turned motion off.
 - 2026-12-19: Reading time is the page's real word count at 200 words a minute.
-- 2026-12-19: The study guide prints in two columns at a smaller size, so a unit fits on fewer pages. Topic pages still print in one.
+- 2026-12-19: The study guide prints smaller than topic pages, in one column. Two columns saved 2 pages of 7 on a 12-topic unit, but Chrome
+  left the first page nearly blank on a short one.

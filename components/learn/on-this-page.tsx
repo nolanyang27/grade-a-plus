@@ -43,7 +43,7 @@ function List({
     return () => watch.disconnect();
   }, [active]);
   return (
-    <div className="section-list relative min-h-28 flex-1 overflow-y-auto p-2">
+    <div className="section-list relative min-h-24 flex-1 overflow-y-auto p-2">
       <div className="relative">
         <span
           aria-hidden
@@ -104,7 +104,7 @@ export function OnThisPage({
       const end = box.bottom + y - innerHeight + bottom;
       for (const bar of bars) {
         bar.style.transform = `scaleX(${progressAt(y, start, end)})`;
-        // The browser's own version has no room to run when everything fits on the screen.
+        // The browser's own version needs sections taller than the screen.
         bar.style.animation = end <= start ? "none" : "";
       }
       // Near the end of the page the footer comes up. The panel gets shorter instead of sliding off the top.
@@ -165,7 +165,7 @@ export function OnThisPage({
       <List sections={sections} active={active} onPick={pick} />
       <details className="shrink-0 border-t">
         <summary className="flex min-h-11 list-none items-center justify-between px-5 -outline-offset-2 [&::-webkit-details-marker]:hidden">
-          Topics in this unit
+          Topics
           <ChevronDown size={16} strokeWidth={1.5} aria-hidden className="[[open]>summary>&]:rotate-180" />
         </summary>
         <div className="max-h-[40vh] overflow-y-auto px-2 pb-2">{topics}</div>

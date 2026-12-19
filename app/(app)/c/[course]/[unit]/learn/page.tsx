@@ -43,9 +43,6 @@ export default async function StudyGuide({ params }: Props) {
     <LearnFrame base={base} unit={unit} state={state} sections={sections} minutes={guideMinutes(unit)}>
       <div className="guide max-w-[40.5rem] print:max-w-none">
         <h1 className="text-28">Study guide</h1>
-        <p className="no-print text-muted mt-1">
-          The whole unit on one page. Open a topic for its full notes.
-        </p>
         <div data-sections>
           <section className="mt-8 print:mt-4">
             <h2 id="big_picture" className="text-20">
@@ -114,7 +111,7 @@ export default async function StudyGuide({ params }: Props) {
                   {terms.map((t) => (
                     <div
                       key={t.id}
-                      className="grid break-inside-avoid gap-x-6 sm:grid-cols-[10rem_1fr] print:grid-cols-[7rem_1fr] print:gap-x-3"
+                      className="grid break-inside-avoid gap-x-6 sm:grid-cols-[10rem_1fr] print:grid-cols-[10rem_1fr] print:gap-x-3"
                     >
                       <dt className="font-semibold">{t.term}</dt>
                       <dd>{t.definition}</dd>
@@ -128,7 +125,7 @@ export default async function StudyGuide({ params }: Props) {
                 </div>
               )}
               {mistakes.length > 0 && (
-                <div className={`mistakes mt-6 print:mt-2 ${SERIF}`}>
+                <div className={`mistakes mt-6 print:mt-3 ${SERIF}`}>
                   <h3 className="text-15 font-sans">Common mistakes</h3>
                   <Prose nodes={mistakes} terms={unit.terms} />
                 </div>

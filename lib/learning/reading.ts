@@ -1,6 +1,11 @@
-/** How far through the sections the page is, from 0 to 1. `end` is where the last one's end comes into view. */
-export const progressAt = (y: number, start: number, end: number) =>
-  end <= start ? 1 : Math.min(1, Math.max(0, (y - start) / (end - start)));
+/**
+ * How far through the sections the page is, from 0 to 1. `start` is where the first one reaches the top, and `end` is
+ * where the last one's end comes into view. Short sections can end before they start, so those count from the top.
+ */
+export function progressAt(y: number, start: number, end: number): number {
+  const from = end > start ? start : 0;
+  return end <= 0 ? 1 : Math.min(1, Math.max(0, (y - from) / (end - from)));
+}
 
 /**
  * Which section the reader is in. `starts` is how far the page scrolls to bring each heading to the top, and `max` is

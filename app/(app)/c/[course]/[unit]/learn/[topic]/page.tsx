@@ -53,7 +53,7 @@ export default async function TopicPage({ params }: Props) {
         href={`${base}/learn#${topic.slug}`}
         className="link no-print text-muted -mt-3 inline-flex min-h-11 items-center"
       >
-        Back to the study guide
+        Back to study guide
       </Link>
       <h1 className="text-28">
         {topic.number} {topic.title}
@@ -63,12 +63,14 @@ export default async function TopicPage({ params }: Props) {
       <p className="text-20 mt-5 max-w-[32em] font-serif">{topic.focus}</p>
       <div data-sections>
         {notes.map((s) => (
-          <section key={s.id} className={`reading ${BREAK}`}>
-            <h2 id={s.id}>
-              <Prose nodes={s.heading} terms={unit.terms} />
-            </h2>
-            <div className={s.kind}>
-              <Prose nodes={s.nodes} terms={unit.terms} />
+          <section key={s.id} className={BREAK}>
+            <div className="reading">
+              <h2 id={s.id}>
+                <Prose nodes={s.heading} terms={unit.terms} />
+              </h2>
+              <div className={s.kind}>
+                <Prose nodes={s.nodes} terms={unit.terms} />
+              </div>
             </div>
           </section>
         ))}

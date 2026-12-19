@@ -538,10 +538,6 @@
   html:has(.guide) {
     font-size: 12.5px;
   }
-  .guide [data-sections] {
-    columns: 2;
-    column-gap: 2rem;
-  }
   table,
   figure,
   li {

@@ -58,7 +58,7 @@ test("a student can open a topic from the guide and come back to the same place"
   await open(page, LEARN);
   await page.getByRole("link", { name: "Full notes for The Lantern Strike" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.3 The Lantern Strike");
-  await page.getByRole("link", { name: "Back to the study guide" }).click();
+  await page.getByRole("link", { name: "Back to study guide" }).click();
   await expect(page).toHaveURL(`${LEARN}#1-3-lantern-strike`);
   await expect(current(page)).toHaveText("1.3 The Lantern Strike");
   expect(await inView(page, "1-3-lantern-strike")).toBe(true);
