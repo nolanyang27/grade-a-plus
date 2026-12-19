@@ -120,6 +120,14 @@ A course is only files. Don't write code for one course.
    skipped without an error.
 4. Set the course's `status` to `verified`. Until then, students can't see anything in it.
 
+## Update the AP exam dates
+
+All of them are in `content/courses/exam-dates.yaml`, with links to the College Board pages they came from. Each fall, copy in
+the new dates, check every one against those pages, and change `checked` to that day. Leave out any exam you can't confirm. Run
+`pnpm content:check`, then open a pull request. A date stops showing the day after it passes, so nothing breaks if you're late.
+
+A course shows its exam date when its `course.yaml` names the exam, like `exam: Biology`.
+
 ## When the collaborator joins
 
 Nolan does the first four steps:

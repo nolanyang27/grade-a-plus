@@ -1,20 +1,21 @@
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { compile } from "@/lib/content/compile";
 
 let root: string;
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "content-"));
   cpSync("content/_fixtures/sample-course", join(root, "courses/sample-course"), { recursive: true });
+  cpSync("content/_fixtures/exam-dates.yaml", join(root, "courses/exam-dates.yaml"));
   cpSync("content/_fixtures/_public", join(root, "public"), { recursive: true });
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 const course = (path: string) => join(root, "courses/sample-course", path);
-const errors = () =>
-  compile([{ dir: join(root, "courses"), isFixture: false }], join(root, "public")).errors.join("\n");
+const report = () => compile([{ dir: join(root, "courses"), isFixture: false }], join(root, "public"));
+const errors = () => report().errors.join("\n");
 function edit(path: string, from: string | RegExp, to: string) {
   const text = readFileSync(course(path), "utf8");
   expect(
@@ -73,4 +74,43 @@ test("a question without an answer is an error", () => {
 test("content can't mention the private source folder", () => {
   writeFileSync(course(TOPIC), `${readFileSync(course(TOPIC), "utf8")}\n\nSee resources/notes.pdf\n`);
   expect(errors()).toContain("mentions resources/");
+});
+
+describe("exam dates", () => {
+  const DATES = "../exam-dates.yaml";
+
+  test("a course that names its exam gets the date", () => {
+    expect(report().courses[0]!.exam).toEqual({ date: "2099-05-04", late: "2099-05-19" });
+  });
+
+  test("a course that doesn't name one gets nothing", () => {
+    edit("course.yaml", /\nexam:.*/, "");
+    expect(errors()).toBe("");
+    expect(report().courses[0]!.exam).toBeUndefined();
+  });
+
+  test("an exam that isn't in the file is an error, not a missing date", () => {
+    edit("course.yaml", /\nexam:.*/, "\nexam: Sampel");
+    expect(errors()).toContain('exam "Sampel" isn\'t in exam-dates.yaml');
+  });
+
+  test("only AP courses can name an exam", () => {
+    edit("course.yaml", "level: AP", "level: Honors");
+    expect(errors()).toContain("only AP courses have an exam date");
+  });
+
+  test("dates need a source and the day they were checked", () => {
+    edit(DATES, /\nsource:.*/, "");
+    expect(errors()).toContain("exam-dates.yaml: source");
+  });
+
+  test.each(["2099-02-30", "May 4", "2099-05-20"])("a date of %s is an error", (date) => {
+    edit(DATES, "date: 2099-05-04", `date: ${date}`);
+    expect(errors()).toContain("exam-dates.yaml: exams.Sample");
+  });
+
+  test("the real file is valid", () => {
+    const real = compile([{ dir: "content/courses", isFixture: false }], "public");
+    expect(real.errors).toEqual([]);
+  });
 });

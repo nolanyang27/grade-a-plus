@@ -1,0 +1,6 @@
+# TEST DATA. No such exam. The date is far off so browser tests don't expire.
+source: https://example.com/exam-dates
+lateSource: https://example.com/late-testing-dates
+checked: 2026-12-19
+exams:
+  Sample: { date: 2099-05-04, late: 2099-05-19 }
