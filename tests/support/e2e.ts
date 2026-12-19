@@ -1,0 +1,44 @@
+import AxeBuilder from "@axe-core/playwright";
+import { test as base, expect, type Page } from "@playwright/test";
+import { createServerClient } from "@supabase/ssr";
+import { admin, makeUser, removeUser, type TestUser } from "./local";
+
+export { admin, expect };
+
+/** Signs a browser in as this student by setting the same cookies the server would. */
+export async function signInAs(page: Page, user: TestUser) {
+  const { data } = await user.client.auth.getSession();
+  const jar: { name: string; value: string }[] = [];
+  const writer = createServerClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
+    cookies: {
+      getAll: () => [],
+      setAll: (list) => void jar.push(...list.map(({ name, value }) => ({ name, value }))),
+    },
+  });
+  await writer.auth.setSession({
+    access_token: data.session!.access_token,
+    refresh_token: data.session!.refresh_token,
+  });
+  await page
+    .context()
+    .addCookies(
+      jar.map((c) => ({ ...c, domain: "localhost", path: "/", httpOnly: true, sameSite: "Lax" as const })),
+    );
+}
+
+/** `student` is a new, onboarded student whose browser is signed in. Removed after the test. */
+export const test = base.extend<{ student: TestUser }>({
+  student: async ({ page }, use) => {
+    const user = await makeUser("student");
+    await signInAs(page, user);
+    await use(user);
+    await removeUser(user);
+  },
+});
+
+export async function expectAccessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+}
