@@ -1,0 +1,138 @@
+import { z } from "zod";
+
+// The contract for every content file. `strictObject` means a misspelled field is an error, not silence.
+const short = (max: number) => z.string().trim().min(1).max(max);
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase letters, numbers, and hyphens");
+export const Status = z.enum(["draft", "review", "verified"]);
+const day = z.union([z.date().transform((d) => d.toISOString().slice(0, 10)), z.iso.date()]);
+
+export const Source = z.strictObject({
+  label: short(300),
+  kind: z.enum(["resource", "ced", "textbook", "primary", "reference", "web"]),
+  url: z.url({ protocol: /^https$/ }).optional(),
+  locator: short(200).optional(),
+  accessed: day.optional(),
+});
+
+export const CourseFile = z.strictObject({
+  id: slug,
+  title: short(80),
+  shortTitle: short(24),
+  level: z.enum(["AP", "Honors", "CP"]),
+  type: z.enum(["history", "science", "math", "english", "language", "social-science", "other"]),
+  description: short(200),
+  units: z.array(slug),
+  status: Status,
+});
+
+export const UnitFile = z.strictObject({
+  id: slug,
+  number: z.number().int().min(0),
+  title: short(100),
+  subtitle: short(140).optional(),
+  /** First and last year the unit covers. Required when there is a timeline. BCE years are negative. */
+  years: z.tuple([z.number().int(), z.number().int()]).optional(),
+  objectives: z.array(short(300)).min(1),
+  bigPicture: z.array(z.strictObject({ title: short(100), body: short(900) })).min(3).max(5),
+  topics: z.array(slug).min(1),
+  timeline: z.array(z.strictObject({ id: slug, date: z.coerce.string(), label: short(160), topic: slug })).optional(),
+  processes: z
+    .array(z.strictObject({ id: slug, title: short(120), steps: z.array(short(160)).min(3), topic: slug }))
+    .optional(),
+  categories: z
+    .array(
+      z.strictObject({
+        id: slug,
+        title: short(120),
+        buckets: z.array(short(40)).min(2).max(3),
+        items: z.array(z.strictObject({ text: short(120), bucket: short(40) })).min(4),
+      }),
+    )
+    .optional(),
+  formulas: z
+    .array(z.strictObject({ id: slug, name: short(100), tex: short(500), note: short(300).optional(), topic: slug }))
+    .optional(),
+  status: Status,
+  sources: z.array(Source),
+});
+
+const Check = z.strictObject({ by: short(80), at: day });
+export const TopicFile = z.strictObject({
+  id: slug,
+  number: z.coerce.string(),
+  title: short(120),
+  dates: short(60).optional(),
+  focus: short(300),
+  cedRef: short(120).optional(),
+  status: Status,
+  checks: z.strictObject({ pass1: Check.optional(), pass2: Check.optional(), pass3: Check.optional() }).default({}),
+  sources: z.array(Source),
+});
+
+export const TermFile = z.strictObject({
+  id: slug,
+  term: short(100),
+  definition: short(400),
+  whyItMatters: short(400),
+  topic: slug,
+  mustKnow: z.boolean(),
+  kind: z.enum(["term", "person", "event", "law", "case", "concept", "formula", "other"]),
+  aliases: z.array(short(80)).optional(),
+  sources: z.array(Source),
+});
+
+export const CardFile = z.strictObject({
+  id: slug,
+  front: short(300),
+  back: short(500),
+  topic: slug,
+  mustKnow: z.boolean().default(false),
+  sources: z.array(Source),
+});
+
+const Letter = z.enum(["A", "B", "C", "D"]);
+export const QuestionFile = z
+  .strictObject({
+    id: z.string().regex(/^[a-z0-9-]+\.[a-z0-9-]+\.q[a-z0-9-]+$/, 'looks like "apush.u5.q0042"'),
+    topic: slug,
+    kind: z.enum(["mcq", "numeric", "frq"]),
+    stimulus: z
+      .strictObject({
+        type: z.enum(["text", "image", "table"]),
+        content: short(4000),
+        alt: short(300).optional(),
+        caption: short(300).optional(),
+        credit: short(200).optional(),
+        license: short(100).optional(),
+        source: Source,
+      })
+      .optional(),
+    prompt: short(1500),
+    choices: z.array(z.strictObject({ id: Letter, text: short(400), explanation: short(800) })).optional(),
+    answer: Letter.optional(),
+    numeric: z.strictObject({ value: z.number(), tolerance: z.number().min(0), unit: short(30).optional() }).optional(),
+    /** Worked solution for numeric questions, or a model answer for free response. */
+    explanation: short(2000).optional(),
+    rubric: z.array(z.strictObject({ point: short(400) })).optional(),
+    skill: short(60).optional(),
+    difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    sources: z.array(Source),
+    status: Status,
+  })
+  .superRefine((q, ctx) => {
+    const fail = (message: string) => ctx.addIssue({ code: "custom", message });
+    if (q.kind === "mcq") {
+      if (q.choices?.map((c) => c.id).join("") !== "ABCD") fail("needs exactly four choices, A to D in order");
+      if (!q.answer) fail("needs one answer");
+      const texts = q.choices?.map((c) => c.text.toLowerCase()) ?? [];
+      if (new Set(texts).size !== texts.length) fail("has duplicate choices");
+    }
+    if (q.kind === "numeric" && (!q.numeric || !q.explanation)) fail("numeric questions need a value and an explanation");
+    if (q.kind === "frq" && !q.rubric?.length) fail("free-response questions need a rubric");
+    if (q.stimulus?.type === "image" && !(q.stimulus.alt && q.stimulus.credit && q.stimulus.license))
+      fail("image needs alt, credit, and license");
+  });
+
+export type Status = z.infer<typeof Status>;
+export type Source = z.infer<typeof Source>;
+export type QuestionInput = z.infer<typeof QuestionFile>;

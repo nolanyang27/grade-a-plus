@@ -15,3 +15,15 @@ One line each: date, decision, why.
 - 2026-12-19: Google One Tap skipped. It needs a Google script on the page, which would loosen the CSP and add a third party to the landing page.
 - 2026-12-19: Commits use a GitHub no-reply address so no personal email is published.
 - 2026-12-19: The founders' build spec stays out of the public repo (`docs/private/`, git-ignored).
+- 2026-12-19: Students can't update their nickname through the database API, only through our server, so the word filter always runs.
+- 2026-12-19: Database functions that write take the user id from our server and only the secret key can call them, instead of checking `auth.uid()`. Student-callable functions (four, all read-only) do use `auth.uid()`.
+- 2026-12-19: `get_unit_studiers` leaves out the topic total. The server adds it from content, where it's always right.
+- 2026-12-19: Units with a timeline also declare `years: [first, last]`, so the date check has a range to check against.
+- 2026-12-19: Math inside YAML text uses `\\( ... \\)`, so dollar amounts in econ questions stay dollar amounts.
+- 2026-12-19: Terms and cards have no status of their own. They go live with their topic, which holds the three recorded checks.
+- 2026-12-19: Geist loads through `next/font/google` like the other two fonts, so all three are subset and self-hosted the same way.
+- 2026-12-19: A 100% topic quiz from Not started reaches Familiar. The mastery table read literally gives Attempted, which is worse than scoring 70%.
+- 2026-12-19: `+` addresses (`name+1@bcp.org`) can't sign up. They reach one inbox, so each would be another account with its own limits.
+- 2026-12-19: A mute survives deleting the account. We keep a hash of the email until the mute ends, and nothing else.
+- 2026-12-19: Group totals leave out students who hid themselves. In a two-person group the total would reveal the other person's XP.
+- 2026-12-19: Parallel work happens in git worktrees. `pnpm worktree:setup` gives each one its own port, env file, and dependencies. They share one local database, so only one branch at a time may change migrations.

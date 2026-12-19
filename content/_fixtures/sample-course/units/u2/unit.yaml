@@ -1,0 +1,26 @@
+id: u2
+number: 2
+title: "The chemistry of salt"
+subtitle: "Veldrite, brine, and energy"
+objectives:
+  - "Describe what veldrite is made of"
+  - "Predict how temperature changes a reaction rate"
+  - "Solve for concentration and heat"
+bigPicture:
+  - title: "Veldrite dissolves"
+    body: "Veldrite is an invented salt. In water it splits into two ions, which is why brine conducts electricity."
+  - title: "Heat speeds it up"
+    body: "Warmer water means faster particles and more collisions, so veldrite dissolves sooner."
+  - title: "Brine reaches a limit"
+    body: "At some point no more veldrite dissolves. That solution is saturated."
+topics: [2-1-veldrite, 2-2-reaction-rates, 2-3-brine-balance, 2-4-salt-energy]
+processes:
+  - id: making-salt
+    title: Making salt from brine
+    topic: 2-3-brine-balance
+    steps: [Pump brine from the spring, Filter out the sand, Heat the brine in wide pans, Skim the first crystals, Drain the wet salt, Dry the salt in kilns]
+formulas:
+  - { id: molarity, name: Molarity, tex: "M = \\frac{n}{V}", note: "n in moles, V in liters", topic: 2-3-brine-balance }
+  - { id: heat, name: Heat, tex: "q = mc\\Delta T", note: "c for Veldran brine is 4.0 J/(g·°C)", topic: 2-4-salt-energy }
+status: verified
+sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

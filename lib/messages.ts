@@ -1,0 +1,4 @@
+export const SIGNED_OUT = "You're signed out. Refresh the page and sign in again.";
+export const NOT_SAVED = "That didn't save. Check your connection and try again.";
+export const BAD_INPUT = "Something in that didn't look right. Refresh and try again.";
+export const SLOW_DOWN = "Slow down a little and try again in a minute.";

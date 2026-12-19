@@ -1,0 +1,44 @@
+id: u1
+number: 1
+title: "Salt and union"
+subtitle: "How Veldra became one country"
+years: [1702, 1791]
+objectives:
+  - "Explain why towns formed around salt springs"
+  - "Compare the River Compact with the Union Charter"
+  - "Explain how the Lantern Strike changed who could vote"
+bigPicture:
+  - title: "Salt draws people inland"
+    body: "Salt springs were the only way to keep fish through winter. Families settled near them, and by 1702 six towns had grown up around the springs."
+  - title: "Towns fight over the river"
+    body: "Every town shipped salt on the same river, the Osk. Tolls rose until trade nearly stopped in 1731."
+  - title: "A compact keeps the peace, barely"
+    body: "The River Compact of 1734 set one toll. It left workers out, so the peace held only between town councils."
+  - title: "Workers force a union"
+    body: "The Lantern Strike of 1768 shut every spring for nine days. Councils gave workers the vote, and the six towns joined in 1791."
+topics: [1-1-salt-towns, 1-2-river-compact, 1-3-lantern-strike, 1-4-union-of-veldra]
+timeline:
+  - { id: first-towns, date: "1702", label: "Six salt towns are counted in the first census", topic: 1-1-salt-towns }
+  - { id: toll-war, date: "1731", label: "The Toll War closes the Osk River", topic: 1-2-river-compact }
+  - { id: compact, date: "1734-05-02", label: "The River Compact sets one toll", topic: 1-2-river-compact }
+  - { id: spring-law, date: "1752", label: "The Spring Law bans night work, but no one enforces it", topic: 1-3-lantern-strike }
+  - { id: strike, date: "1768-11-03", label: "The Lantern Strike begins", topic: 1-3-lantern-strike }
+  - { id: vote, date: "1769", label: "Spring workers vote for the first time", topic: 1-3-lantern-strike }
+  - { id: charter, date: "1791-03-15", label: "The Union Charter joins the six towns", topic: 1-4-union-of-veldra }
+categories:
+  - id: who-wanted
+    title: Who supported it before 1768?
+    buckets: [Councils, Workers, Both]
+    items:
+      - { text: One river toll, bucket: Both }
+      - { text: Council control of the springs, bucket: Councils }
+      - { text: A vote for spring workers, bucket: Workers }
+      - { text: Shorter night shifts, bucket: Workers }
+      - { text: Property rules for voting, bucket: Councils }
+      - { text: An open river, bucket: Both }
+      - { text: Fines for late salt, bucket: Councils }
+      - { text: Lanterns paid for by owners, bucket: Workers }
+      - { text: An end to the Toll War, bucket: Both }
+      - { text: Secret council meetings, bucket: Councils }
+status: verified
+sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

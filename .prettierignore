@@ -6,3 +6,4 @@ docs
 *.mdx
 supabase
 content
+.claude

@@ -1,8 +1,9 @@
 -- Accounts: @bcp.org only, enforced in the database as well as in the app.
 
+-- No "+" addresses: name+1@ and name+2@ reach the same inbox, so they would be extra accounts for one student.
 create function public.is_allowed_email(p_email text) returns boolean
 language sql immutable set search_path = '' as $$
-  select coalesce(lower(p_email) ~ '^[a-z0-9._%+''-]+@bcp\.org$', false);
+  select coalesce(lower(p_email) ~ '^[a-z0-9._''-]+@bcp\.org$', false);
 $$;
 
 -- Supabase Auth calls this before it creates a user.
@@ -28,6 +29,21 @@ end $$;
 create trigger guard_user_email before insert or update of email, phone on auth.users
   for each row execute function public.guard_user_email();
 
+-- A mute outlives the account. If a muted student deletes it and signs up again, the mute comes back.
+-- Holds only a hash of the email, and only while the mute lasts.
+create table public.carried_mutes (
+  email_hash text primary key,
+  muted_until timestamptz not null,
+  note text
+);
+alter table public.carried_mutes enable row level security;
+revoke all on public.carried_mutes from anon, authenticated, public;
+grant select, insert, update, delete on public.carried_mutes to service_role;
+
+create function public.email_hash(p_email text) returns text language sql immutable set search_path = '' as $$
+  select encode(sha256(convert_to(lower(btrim(p_email)), 'UTF8')), 'hex');
+$$;
+
 -- Every new user gets a student profile, with first name + last initial as a starting nickname.
 create function public.create_profile() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -41,7 +57,10 @@ begin
     when array_length(parts, 1) > 1 then left(parts[1], 20) || ' ' || upper(left(parts[array_length(parts, 1)], 1)) || '.'
     else left(parts[1], 24) end;
   if nick !~ '^[A-Za-z0-9](?:[A-Za-z0-9 ._-]{0,22})[A-Za-z0-9.]$' then nick := 'Student'; end if;
-  insert into public.profiles (id, nickname) values (new.id, nick);
+  insert into public.profiles (id, nickname, muted_until, mute_note)
+    select new.id, nick, m.muted_until, m.note from (select 1) x
+    left join public.carried_mutes m on m.email_hash = public.email_hash(new.email) and m.muted_until > now();
+  delete from public.carried_mutes where muted_until <= now();
   return new;
 end $$;
 create trigger create_profile after insert on auth.users for each row execute function public.create_profile();

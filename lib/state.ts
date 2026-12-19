@@ -1,0 +1,48 @@
+import "server-only";
+import { cache } from "react";
+import type { MasteryMap } from "@/lib/learning/mastery";
+import { userClient } from "@/lib/supabase/server";
+
+export type UnitState = {
+  mastery: MasteryMap;
+  reviewed: string[];
+  /** card id → when it's due */
+  cards: Record<string, string>;
+  mistakes: string[];
+  seconds: number;
+  best: Record<string, number>;
+};
+export type CourseState = {
+  mastery: MasteryMap;
+  seconds: number;
+  enrolled: boolean;
+  testDate: string | null;
+};
+export type HomeState = {
+  enrollments: { course: string; testDate: string | null }[];
+  mastery: MasteryMap;
+  practicedAt: Record<string, string>;
+  reviewed: string[];
+  reviewedToday: string[];
+  cards: { id: string; course: string; unit: string; due: string }[];
+  mistakes: { id: string; course: string; unit: string }[];
+  doneToday: { kind: string; ref: string }[];
+  cardReviewsToday: number;
+  units: Record<string, string>;
+  weekXp: number;
+  weekSeconds: number;
+  streak: number;
+  announcement: { id: number; title: string; body: string } | null;
+};
+
+async function call<T>(name: string, args?: Record<string, unknown>): Promise<T> {
+  const { data, error } = await (await userClient()).rpc(name, args);
+  if (error) throw new Error(`${name}: ${error.code} ${error.message}`);
+  return data as T;
+}
+/** One database round trip per page. Cached for the length of a request. */
+export const unitState = cache((unitId: string) => call<UnitState>("get_unit_state", { p_unit: unitId }));
+export const courseState = cache((courseId: string) =>
+  call<CourseState>("get_course_state", { p_course: courseId }),
+);
+export const homeState = cache(() => call<HomeState>("get_home_state"));

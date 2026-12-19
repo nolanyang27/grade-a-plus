@@ -1,0 +1,12 @@
+- id: sample-course.u1.qf1
+  topic: 1-3-lantern-strike
+  kind: frq
+  prompt: "In a short paragraph, explain how the Lantern Strike led to the Union Charter."
+  explanation: "The strike won workers the vote in 1769. Voters then pushed for the same rules in every town, and the Charter of 1791 gave them a shared Assembly."
+  rubric:
+    - point: "Names the vote won in 1769"
+    - point: "Links the vote to pressure for shared rules"
+    - point: "Names the Charter of 1791 or the Assembly"
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

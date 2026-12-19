@@ -1,0 +1,210 @@
+- id: sample-course.u2.q0001
+  topic: 2-1-veldrite
+  kind: mcq
+  prompt: "Why does veldrite in water conduct electricity?"
+  choices:
+    - { id: A, text: "Its atoms glow in the water", explanation: "Nothing here glows." }
+    - { id: B, text: "Water turns into metal", explanation: "Water stays water." }
+    - { id: C, text: "It gives off a warm gas", explanation: "No gas forms." }
+    - { id: D, text: "Its ions move freely", explanation: "Moving ions carry charge." }
+  answer: D
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0002
+  topic: 2-1-veldrite
+  kind: mcq
+  prompt: "What is an ion?"
+  choices:
+    - { id: A, text: "A neutral crystal of salt", explanation: "Ions have a charge." }
+    - { id: B, text: "A type of water pump", explanation: "That is equipment." }
+    - { id: C, text: "A charged atom or group", explanation: "An ion has gained or lost electrons." }
+    - { id: D, text: "A slow reaction step", explanation: "That describes a rate." }
+  answer: C
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0003
+  topic: 2-1-veldrite
+  kind: mcq
+  prompt: "Solid veldrite does not conduct. Why?"
+  choices:
+    - { id: A, text: "It contains no ions at all", explanation: "It is made of ions." }
+    - { id: B, text: "Its ions are locked in place", explanation: "Charge has to move, and ions in a crystal cannot." }
+    - { id: C, text: "It is far too cold to conduct", explanation: "Temperature is not the reason." }
+    - { id: D, text: "It reacts with the wires", explanation: "No reaction happens." }
+  answer: B
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0004
+  topic: 2-1-veldrite
+  kind: numeric
+  prompt: "One unit of Vd₂X splits into how many ions in total?"
+  numeric: { value: 3, tolerance: 0, unit: "ions" }
+  explanation: "Two positive ions and one negative ion make 3."
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0005
+  topic: 2-2-reaction-rates
+  kind: mcq
+  prompt: "Why does heat speed up a reaction?"
+  choices:
+    - { id: A, text: "Particles collide harder", explanation: "Faster particles hit more often and with more energy." }
+    - { id: B, text: "Particles grow larger", explanation: "Size does not change." }
+    - { id: C, text: "Particles lose charge", explanation: "Charge is not affected." }
+    - { id: D, text: "Particles stop moving", explanation: "Heat makes them faster." }
+  answer: A
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0006
+  topic: 2-2-reaction-rates
+  kind: mcq
+  prompt: "What does a catalyst do?"
+  choices:
+    - { id: A, text: "Raises the temperature a lot", explanation: "That is what heating does." }
+    - { id: B, text: "Adds extra reactant", explanation: "It is not a reactant." }
+    - { id: C, text: "Stops side reactions", explanation: "That is not its main effect." }
+    - { id: D, text: "Lowers activation energy", explanation: "A lower bar means more collisions succeed." }
+  answer: D
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0007
+  topic: 2-2-reaction-rates
+  kind: mcq
+  prompt: "Which change would slow veldrite dissolving?"
+  choices:
+    - { id: A, text: "Stirring the water", explanation: "Stirring speeds it up." }
+    - { id: B, text: "Crushing the solid", explanation: "More surface speeds it up." }
+    - { id: C, text: "Cooling the water", explanation: "Cooler particles collide less often." }
+    - { id: D, text: "Heating the water", explanation: "Heat speeds it up." }
+  answer: C
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0008
+  topic: 2-2-reaction-rates
+  kind: mcq
+  prompt: "What happens to a catalyst during a reaction?"
+  choices:
+    - { id: A, text: "It turns into more product", explanation: "It is not part of the product." }
+    - { id: B, text: "It is slowly used up", explanation: "It is not consumed." }
+    - { id: C, text: "It comes out unchanged", explanation: "You can recover all of it at the end." }
+    - { id: D, text: "It becomes the solute", explanation: "It has no such role." }
+  answer: C
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0009
+  topic: 2-2-reaction-rates
+  kind: numeric
+  prompt: "A reaction takes 40 s. With a catalyst it runs 4 times as fast. How long does it take?"
+  numeric: { value: 10, tolerance: 0.5, unit: "s" }
+  explanation: "\\(40 / 4 = 10\\) seconds."
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0010
+  topic: 2-3-brine-balance
+  kind: numeric
+  prompt: "You dissolve 3.0 mol in 1.5 L. What is the molarity?"
+  numeric: { value: 2, tolerance: 0.05, unit: "M" }
+  explanation: "\\(M = \\frac{3.0}{1.5} = 2.0\\)"
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0011
+  topic: 2-3-brine-balance
+  kind: numeric
+  prompt: "How many moles are in 2.0 L of 0.25 M brine?"
+  numeric: { value: 0.5, tolerance: 0.01, unit: "mol" }
+  explanation: "\\(n = MV = 0.25 \\times 2.0 = 0.50\\)"
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0012
+  topic: 2-3-brine-balance
+  kind: mcq
+  prompt: "What happens when you add veldrite to a saturated solution?"
+  choices:
+    - { id: A, text: "It dissolves slowly", explanation: "No more can dissolve." }
+    - { id: B, text: "It boils the water", explanation: "Nothing heats the water." }
+    - { id: C, text: "It floats right on the top", explanation: "Veldrite is denser than water." }
+    - { id: D, text: "It sinks undissolved", explanation: "The water already holds all it can." }
+  answer: D
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0013
+  topic: 2-3-brine-balance
+  kind: mcq
+  prompt: "You add water to brine. What happens to its molarity?"
+  choices:
+    - { id: A, text: "It goes up", explanation: "More volume means a lower ratio." }
+    - { id: B, text: "It stays put", explanation: "Volume changed, so it must change." }
+    - { id: C, text: "It goes down", explanation: "The moles stay the same while the volume grows." }
+    - { id: D, text: "It hits zero", explanation: "The solute is still there." }
+  answer: C
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0014
+  topic: 2-3-brine-balance
+  kind: mcq
+  prompt: "Which step comes right after filtering the brine?"
+  choices:
+    - { id: A, text: "Drying it in hot kilns", explanation: "Drying comes last." }
+    - { id: B, text: "Heating it in wide pans", explanation: "Clean brine is heated so water leaves." }
+    - { id: C, text: "Pumping it from below", explanation: "Pumping comes first." }
+    - { id: D, text: "Draining off wet salt", explanation: "There is no salt yet." }
+  answer: B
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0015
+  topic: 2-4-salt-energy
+  kind: numeric
+  prompt: "How much heat warms 100 g of brine by 5 °C? Use c = 4.0 J/(g·°C)."
+  numeric: { value: 2000, tolerance: 20, unit: "J" }
+  explanation: "\\(q = mc\\Delta T = 100 \\times 4.0 \\times 5 = 2000\\)"
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0016
+  topic: 2-4-salt-energy
+  kind: mcq
+  prompt: "The beaker feels cold as veldrite dissolves. What kind of process is this?"
+  choices:
+    - { id: A, text: "Endothermic", explanation: "It takes heat from the water and your hand." }
+    - { id: B, text: "Exothermic", explanation: "That would feel warm." }
+    - { id: C, text: "Catalytic", explanation: "No catalyst is involved." }
+    - { id: D, text: "Saturated", explanation: "That describes a limit." }
+  answer: A
+  difficulty: 1
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0017
+  topic: 2-4-salt-energy
+  kind: mcq
+  prompt: "What does a high specific heat mean?"
+  choices:
+    - { id: A, text: "It melts instantly", explanation: "Melting is separate." }
+    - { id: B, text: "It conducts well", explanation: "Conduction is separate." }
+    - { id: C, text: "It dissolves fast", explanation: "Rate is separate." }
+    - { id: D, text: "It warms up slowly", explanation: "More energy is needed for each degree." }
+  answer: D
+  difficulty: 2
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: sample-course.u2.q0018
+  topic: 2-4-salt-energy
+  kind: numeric
+  prompt: "800 J warms 50 g of brine. How many degrees does it rise? Use c = 4.0 J/(g·°C)."
+  numeric: { value: 4, tolerance: 0.1, unit: "°C" }
+  explanation: "\\(\\Delta T = \\frac{800}{50 \\times 4.0} = 4\\)"
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

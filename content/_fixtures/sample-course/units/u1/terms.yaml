@@ -1,0 +1,80 @@
+- id: salt-spring
+  term: "Salt spring"
+  definition: "A place where salty water comes up from underground"
+  whyItMatters: "It let families store fish and live inland"
+  topic: 1-1-salt-towns
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: spring-council
+  term: "Spring council"
+  definition: "The group of owners who ran a town and its spring"
+  whyItMatters: "Councils held all the power until 1769"
+  topic: 1-1-salt-towns
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: osk-river
+  term: "Osk River"
+  definition: "The one river all six towns used to ship salt"
+  whyItMatters: "Sharing it caused the Toll War"
+  topic: 1-2-river-compact
+  mustKnow: false
+  kind: other
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: toll-war
+  term: "Toll War"
+  definition: "The 1731 fight over river tolls that stopped trade"
+  whyItMatters: "It pushed the towns to make a deal"
+  topic: 1-2-river-compact
+  mustKnow: true
+  kind: event
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: river-compact
+  term: "River Compact"
+  definition: "The 1734 agreement that set one shared river toll"
+  whyItMatters: "It was the first rule all six towns followed"
+  topic: 1-2-river-compact
+  mustKnow: true
+  kind: law
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: oma-teld
+  term: "Oma Teld"
+  definition: "The spring worker who led the 1768 strike"
+  whyItMatters: "She kept the strike to one clear demand"
+  topic: 1-3-lantern-strike
+  mustKnow: true
+  kind: person
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: lantern-strike
+  term: "Lantern Strike"
+  definition: "The nine-day 1768 walkout that closed every spring"
+  whyItMatters: "It won spring workers the vote"
+  topic: 1-3-lantern-strike
+  mustKnow: true
+  kind: event
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: spring-law
+  term: "Spring Law"
+  definition: "The 1752 ban on night work that no one enforced"
+  whyItMatters: "It showed workers that laws alone were not enough"
+  topic: 1-3-lantern-strike
+  mustKnow: false
+  kind: law
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: union-charter
+  term: "Union Charter"
+  definition: "The 1791 document that joined the six towns"
+  whyItMatters: "It made Veldra one country"
+  topic: 1-4-union-of-veldra
+  mustKnow: true
+  kind: law
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: assembly
+  term: "Assembly"
+  definition: "The shared lawmaking body created in 1791"
+  whyItMatters: "Every town had an equal say in it"
+  topic: 1-4-union-of-veldra
+  mustKnow: false
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

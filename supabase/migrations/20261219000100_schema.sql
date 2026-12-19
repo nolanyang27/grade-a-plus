@@ -321,7 +321,8 @@ $$;
 revoke execute on function public.is_group_member(uuid) from public, anon;
 grant execute on function public.is_group_member(uuid) to authenticated, service_role;
 
-grant select on public.groups to authenticated;
+-- Not owner_id: a student's id is never shown to another student.
+grant select (id, name, created_at) on public.groups to authenticated;
 create policy "read joined" on public.groups for select to authenticated using (public.is_group_member(id));
 -- Students see only their own membership row. Member lists come from get_group(), which returns nicknames, not ids.
 grant select on public.group_members to authenticated;

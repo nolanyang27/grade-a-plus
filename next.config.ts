@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   images: { formats: ["image/avif", "image/webp"] },
   turbopack: {
+    // Worktrees live inside the main checkout, which has its own lockfile. Without this, Next picks the wrong root.
+    root: import.meta.dirname,
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],

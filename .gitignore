@@ -34,3 +34,9 @@ playwright/.cache/
 
 # private planning notes
 docs/private/
+
+generated/
+public/content/sample-course/
+
+# parallel checkouts
+.claude/worktrees/

@@ -58,7 +58,8 @@ end $$;
 create function public.delete_comment(p_user uuid, p_comment bigint) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 begin
-  if not exists (select 1 from public.comments where id = p_comment and user_id = p_user and status <> 'deleted') then
+  perform 1 from public.comments where id = p_comment and user_id = p_user and status <> 'deleted' for update;
+  if not found then
     return jsonb_build_object('error', 'not_found');
   end if;
   if exists (select 1 from public.comments where parent_id = p_comment) then
@@ -152,6 +153,7 @@ create function public.admin_mute(p_admin uuid, p_user uuid, p_days int, p_note 
 language plpgsql security definer set search_path = '' as $$
 begin
   perform public.assert_admin(p_admin);
+  if p_days not in (0, 1, 7) then raise exception 'bad argument'; end if;
   update public.profiles set mute_note = p_note, muted_until = case when p_days is null then 'infinity'::timestamptz
     when p_days <= 0 then null else now() + make_interval(days => p_days) end where id = p_user;
   insert into public.moderation_log (admin_id, action, target, note)
@@ -191,6 +193,7 @@ create function public.admin_reset_xp(p_admin uuid, p_user uuid, p_note text) re
 language plpgsql security definer set search_path = '' as $$
 begin
   perform public.assert_admin(p_admin);
+  perform public.lock_user(p_user);
   delete from public.xp_events where user_id = p_user;
   update public.daily_activity set xp = 0 where user_id = p_user;
   insert into public.moderation_log (admin_id, action, target, note) values (p_admin, 'reset_xp', 'user:' || p_user, p_note);

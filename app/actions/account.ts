@@ -1,0 +1,202 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { actor, BAD_INPUT, NOT_SAVED, SLOW_DOWN, type Failure } from "@/lib/action";
+import { getUser } from "@/lib/auth";
+import { nicknameProblem, normalize } from "@/lib/community/text";
+import { getCourse } from "@/lib/content";
+import { emailCodeEnabled, env } from "@/lib/env";
+import { pacificToday } from "@/lib/format";
+import { allow, clientIp } from "@/lib/rate-limit";
+import { isAllowedEmail, safeNext } from "@/lib/safe-next";
+import { adminClient, rpc } from "@/lib/supabase/admin";
+import { userClient } from "@/lib/supabase/server";
+
+const PREF = { path: "/", maxAge: 400 * 86400, sameSite: "lax", httpOnly: true } as const;
+
+async function setPreferenceCookies(theme: string, reduceMotion: boolean | null) {
+  const jar = await cookies();
+  if (theme === "system") jar.delete("theme");
+  else jar.set("theme", theme, PREF);
+  if (reduceMotion === null) jar.delete("motion");
+  else jar.set("motion", reduceMotion ? "reduce" : "full", PREF);
+}
+
+export type CodeState = { step: "email" | "code"; email: string; error?: string };
+
+/** Email-code sign-in, for students whose school account blocks outside apps. Off until email sending is set up. */
+export async function emailCode(previous: CodeState, form: FormData): Promise<CodeState> {
+  if (!emailCodeEnabled())
+    return { step: "email", email: "", error: "Email codes aren't available right now. Use Google." };
+  const ip = await clientIp();
+  const supabase = await userClient();
+
+  if (previous.step === "email" || form.get("again")) {
+    const email = String(form.get("email") ?? previous.email)
+      .trim()
+      .toLowerCase();
+    const back = { step: "email", email } as const;
+    if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !z.email().safeParse(email).success)
+      return { ...back, error: "Use your @bcp.org email address." };
+    if (!(await allow("codeIp", ip)) || !(await allow("codeEmail", email)))
+      return { ...back, error: SLOW_DOWN };
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    if (error) return { ...back, error: "We couldn't send a code. Wait a minute and try again." };
+    return { step: "code", email };
+  }
+
+  const { email } = previous;
+  const token = String(form.get("code") ?? "").replace(/\s/g, "");
+  if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !/^\d{6}$/.test(token))
+    return { step: "code", email, error: "The code is 6 digits." };
+  if (!(await allow("verifyIp", ip)) || !(await allow("verifyEmail", email)))
+    return { step: "code", email, error: "Too many tries. Wait 10 minutes, then ask for a new code." };
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error) return { step: "code", email, error: "That code didn't work. Check it, or ask for a new one." };
+  redirect(safeNext(form.get("next")));
+}
+
+export async function signOut() {
+  await (await userClient()).auth.signOut({ scope: "local" });
+  redirect("/");
+}
+
+export async function signOutEverywhere() {
+  await (await userClient()).auth.signOut({ scope: "global" });
+  redirect("/");
+}
+
+const Onboarding = z.object({
+  nickname: z.string().max(100),
+  visible: z.boolean(),
+  courses: z.array(z.object({ id: z.string().max(60), testDate: z.iso.date().nullable() })).max(20),
+});
+
+export async function finishOnboarding(input: z.input<typeof Onboarding>): Promise<Failure | void> {
+  const user = await getUser();
+  if (!user || !(await allow("any", user.id))) return { error: SLOW_DOWN };
+  const parsed = Onboarding.safeParse(input);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const problem = nicknameProblem(parsed.data.nickname);
+  if (problem) return { error: problem };
+  for (const c of parsed.data.courses) if (!(await getCourse(c.id))) return { error: BAD_INPUT };
+  const supabase = await userClient();
+  if (parsed.data.courses.length) {
+    const rows = parsed.data.courses.map((c) => ({
+      user_id: user.id,
+      course_id: c.id,
+      test_date: c.testDate,
+    }));
+    const { error } = await supabase.from("enrollments").upsert(rows);
+    if (error) return { error: NOT_SAVED };
+  }
+  const { error } = await adminClient()
+    .from("profiles")
+    .update({
+      nickname: normalize(parsed.data.nickname),
+      visible: parsed.data.visible,
+      onboarded_at: new Date().toISOString(),
+    })
+    .eq("id", user.id);
+  if (error) return { error: NOT_SAVED };
+  revalidatePath("/", "layout");
+}
+
+export async function saveProfile(input: {
+  nickname: string;
+  visible: boolean;
+}): Promise<Failure | { ok: true }> {
+  const user = await actor();
+  if ("error" in user) return user;
+  const parsed = z.object({ nickname: z.string().max(100), visible: z.boolean() }).safeParse(input);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const problem = nicknameProblem(parsed.data.nickname);
+  if (problem) return { error: problem };
+  const { error } = await adminClient()
+    .from("profiles")
+    .update({ nickname: normalize(parsed.data.nickname), visible: parsed.data.visible })
+    .eq("id", user.id);
+  if (error) return { error: NOT_SAVED };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function saveAppearance(input: {
+  theme: string;
+  reduceMotion: boolean | null;
+}): Promise<Failure | { ok: true }> {
+  const user = await actor();
+  if ("error" in user) return user;
+  const parsed = z
+    .object({ theme: z.enum(["system", "light", "dark"]), reduceMotion: z.boolean().nullable() })
+    .safeParse(input);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const { theme, reduceMotion } = parsed.data;
+  const { error } = await (
+    await userClient()
+  )
+    .from("profiles")
+    .update({ theme, reduce_motion: reduceMotion })
+    .eq("id", user.id);
+  if (error) return { error: NOT_SAVED };
+  await setPreferenceCookies(theme, reduceMotion);
+  return { ok: true };
+}
+
+export async function setCourse(input: {
+  course: string;
+  on: boolean;
+  testDate?: string | null;
+}): Promise<Failure | { ok: true }> {
+  const user = await actor();
+  if ("error" in user) return user;
+  const parsed = z
+    .object({ course: z.string().max(60), on: z.boolean(), testDate: z.iso.date().nullish() })
+    .safeParse(input);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const { course, on, testDate } = parsed.data;
+  if (on && !(await getCourse(course, user.isAdmin))) return { error: BAD_INPUT };
+  if (testDate && testDate < pacificToday()) return { error: "Pick a date that hasn't passed." };
+  const table = (await userClient()).from("enrollments");
+  const { error } = on
+    ? await table.upsert({
+        user_id: user.id,
+        course_id: course,
+        ...(testDate !== undefined && { test_date: testDate }),
+      })
+    : await table.delete().eq("user_id", user.id).eq("course_id", course);
+  if (error) return { error: NOT_SAVED };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function sendFeedback(message: string): Promise<Failure | { ok: true }> {
+  const user = await actor("feedback");
+  if ("error" in user) return user;
+  const parsed = z.string().max(1000).safeParse(message);
+  const text = normalize(parsed.data ?? "");
+  if (!text) return { error: "Write something first." };
+  const { error } = await adminClient().from("feedback").insert({ user_id: user.id, message: text });
+  return error ? { error: NOT_SAVED } : { ok: true };
+}
+
+export async function dismissAnnouncement(id: number): Promise<void> {
+  const user = await actor();
+  if ("error" in user || !Number.isSafeInteger(id)) return;
+  await adminClient().from("profiles").update({ dismissed_announcement: id }).eq("id", user.id);
+  revalidatePath("/");
+}
+
+/** Deletes every row, then the sign-in account. Comments stay, shown as "Deleted user". */
+export async function deleteAccount(confirmation: string): Promise<Failure | void> {
+  const user = await actor();
+  if ("error" in user) return user;
+  if (confirmation !== "DELETE") return { error: "Type DELETE to confirm." };
+  await rpc("prepare_account_deletion", { p_user: user.id });
+  const { error } = await adminClient().auth.admin.deleteUser(user.id);
+  if (error) return { error: "That didn't work, and your account is still here. Try again in a minute." };
+  await (await userClient()).auth.signOut({ scope: "local" });
+  redirect("/");
+}

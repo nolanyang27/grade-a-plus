@@ -1,0 +1,12 @@
+- id: sample-course.u2.qf1
+  topic: 2-2-reaction-rates
+  kind: frq
+  prompt: "Explain two ways to make veldrite dissolve faster and why each works."
+  explanation: "Heating gives particles more energy, so collisions succeed more often. Crushing the solid exposes more surface for water to reach."
+  rubric:
+    - point: "Names two working methods"
+    - point: "Explains the first using collisions or surface area"
+    - point: "Explains the second using collisions or surface area"
+  difficulty: 3
+  status: verified
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

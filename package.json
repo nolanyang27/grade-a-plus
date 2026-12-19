@@ -9,9 +9,10 @@
   },
   "packageManager": "pnpm@12.30.1",
   "scripts": {
-    "dev": "pnpm content:build && next dev",
+    "dev": "pnpm content:build && next dev -p $(sh scripts/port.sh)",
     "build": "pnpm content:check && pnpm content:build && next build",
-    "start": "next start",
+    "start": "next start -p ${PORT:-$(sh scripts/port.sh)}",
+    "worktree:setup": "./scripts/worktree-setup.sh",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

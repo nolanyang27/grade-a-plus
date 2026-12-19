@@ -1,0 +1,9 @@
+# TEST DATA. Veldra does not exist. Never shown on the live site.
+id: sample-course
+title: Sample Course (test data)
+shortTitle: Sample
+level: Honors
+type: other
+description: The history and chemistry of Veldra, a country we made up for testing.
+units: [u1, u2]
+status: verified

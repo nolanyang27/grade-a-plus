@@ -110,6 +110,8 @@ begin
   if not found or s.kind = 'game' then return jsonb_build_object('error', 'not_found'); end if;
   if s.finished_at is not null then return jsonb_build_object('repeat', true, 'result', s.result); end if;
   for l in select * from jsonb_to_recordset(p_levels) as x(topic text, unit text, course text, level public.mastery_level) loop
+    -- Second lock on the rule that only a unit test or course challenge can reach Mastered.
+    if l.level = 'mastered' and s.kind not in ('unit_test', 'course_challenge') then raise exception 'level not allowed for %', s.kind; end if;
     insert into public.topic_mastery (user_id, topic_id, unit_id, course_id, level)
       values (p_user, l.topic, l.unit, l.course, l.level)
       on conflict (user_id, topic_id) do update set level = excluded.level, updated_at = now();
@@ -156,7 +158,7 @@ begin
   if s.expires_at < now() then return jsonb_build_object('error', 'expired'); end if;
   select coalesce(sum(amount), 0) into today from public.xp_events
     where user_id = p_user and reason = 'game_' || s.ref and created_at >= public.day_start();
-  earned := public.award_xp(p_user, least(p_xp, 100, 300 - today), 'game_' || s.ref, p_session::text, s.course_id);
+  earned := public.award_xp(p_user, least(coalesce(p_xp, 0), 100, 300 - today), 'game_' || s.ref, p_session::text, s.course_id);
   select max(score) into best from public.activity_sessions
     where user_id = p_user and kind = 'game' and ref = s.ref and unit_id = s.unit_id and finished_at is not null;
   final := p_result || jsonb_build_object('xp', earned, 'best', greatest(coalesce(best, 0), p_score), 'previousBest', best);
@@ -176,7 +178,7 @@ begin
   perform public.lock_user(p_user);
   update public.profiles set last_place = jsonb_build_object('course', p_course, 'unit', p_unit, 'tab', p_place, 'at', now())
     where id = p_user;
-  if not p_active then return; end if;
+  if p_active is not true then return; end if;
   select max(last_beat_at) into last_beat from public.study_time where user_id = p_user;
   if last_beat is not null and now() - last_beat < interval '25 seconds' then return; end if;
   select coalesce(sum(seconds), 0) into today from public.study_time where user_id = p_user and day = public.pacific_today();
@@ -309,6 +311,7 @@ declare
   code text;
   gid uuid;
 begin
+  perform public.lock_user(p_user);
   if (select count(*) from public.group_members where user_id = p_user) >= 20 then return jsonb_build_object('error', 'too_many'); end if;
   loop
     select string_agg(substr(alphabet, 1 + get_byte(extensions.gen_random_bytes(1), 0) % 31, 1), '') into code from generate_series(1, 8);
@@ -326,6 +329,7 @@ create function public.join_group(p_user uuid, p_code text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare gid uuid;
 begin
+  perform public.lock_user(p_user);
   select id into gid from public.groups where invite_code = upper(btrim(p_code)) for update;
   if gid is null then return jsonb_build_object('error', 'not_found'); end if;
   if exists (select 1 from public.group_members where group_id = gid and user_id = p_user) then return jsonb_build_object('id', gid); end if;
@@ -340,15 +344,16 @@ create function public.member_key(p_group uuid, p_user uuid) returns text langua
   select left(encode(sha256(convert_to(p_group::text || ':' || p_user::text, 'UTF8')), 'hex'), 16);
 $$;
 
+-- The combined totals leave hidden students out. Otherwise a two-person group would reveal the other one's XP.
 create function public.get_group(p_user uuid, p_group uuid) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
   if not exists (select 1 from public.group_members where group_id = p_group and user_id = p_user) then return null; end if;
   return (select jsonb_build_object('id', g.id, 'name', g.name, 'code', g.invite_code, 'isOwner', g.owner_id = p_user,
     'weekXp', (select coalesce(sum(e.amount), 0) from public.xp_events e join public.group_members m on m.user_id = e.user_id
-      where m.group_id = g.id and e.created_at >= public.week_start()),
+      join public.profiles v on v.id = m.user_id and v.visible where m.group_id = g.id and e.created_at >= public.week_start()),
     'weekSeconds', (select coalesce(sum(s.seconds), 0) from public.study_time s join public.group_members m on m.user_id = s.user_id
-      where m.group_id = g.id and s.day >= (public.week_start() at time zone 'America/Los_Angeles')::date),
+      join public.profiles v on v.id = m.user_id and v.visible where m.group_id = g.id and s.day >= (public.week_start() at time zone 'America/Los_Angeles')::date),
     'members', (select jsonb_agg(jsonb_build_object('key', public.member_key(g.id, p.id), 'nickname', p.nickname,
         'isOwner', p.id = g.owner_id, 'isMe', p.id = p_user) order by m.joined_at)
       from public.group_members m join public.profiles p on p.id = m.user_id where m.group_id = g.id))
@@ -398,6 +403,12 @@ begin
   for g in select group_id from public.group_members where user_id = p_user loop
     perform public.leave_group(p_user, g);
   end loop;
+  insert into public.carried_mutes (email_hash, muted_until, note)
+    select public.email_hash(u.email), p.muted_until, p.mute_note from public.profiles p join auth.users u on u.id = p.id
+    where p.id = p_user and p.muted_until > now()
+    on conflict (email_hash) do update set muted_until = excluded.muted_until, note = excluded.note;
+  delete from public.feedback where user_id = p_user;
+  delete from public.reports where user_id = p_user;
 end $$;
 
 do $$

@@ -1,0 +1,6 @@
+- id: heat-formula
+  front: "Formula for heat"
+  back: "\\(q = mc\\Delta T\\)"
+  topic: 2-4-salt-energy
+  mustKnow: true
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

@@ -37,7 +37,9 @@ for (const file of files) {
   for (const [why, re] of FORBIDDEN_PATHS) if (re.test(file)) problems.push(`${file}: ${why}`);
   let text;
   try {
-    text = staged ? git("show", `:${file}`).toString("latin1") : git("show", `HEAD:${file}`).toString("latin1");
+    text = staged
+      ? git("show", `:${file}`).toString("latin1")
+      : git("show", `HEAD:${file}`).toString("latin1");
   } catch {
     continue; // not in HEAD yet, or a submodule
   }

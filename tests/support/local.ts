@@ -28,7 +28,10 @@ export async function makeUser(name: string, profile: Record<string, unknown> = 
   const link = await admin.auth.admin.generateLink({ type: "magiclink", email });
   if (link.error) throw link.error;
   const client = anon();
-  const session = await client.auth.verifyOtp({ token_hash: link.data.properties.hashed_token, type: "magiclink" });
+  const session = await client.auth.verifyOtp({
+    token_hash: link.data.properties.hashed_token,
+    type: "magiclink",
+  });
   if (session.error) throw session.error;
   return { id: data.user.id, email, client };
 }

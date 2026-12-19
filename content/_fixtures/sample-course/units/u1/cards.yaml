@@ -1,0 +1,12 @@
+- id: compact-date
+  front: "When was the River Compact signed?"
+  back: "May 2, 1734"
+  topic: 1-2-river-compact
+  mustKnow: true
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: strike-length
+  front: "How long did the Lantern Strike last?"
+  back: "Nine days in November 1768"
+  topic: 1-3-lantern-strike
+  mustKnow: true
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

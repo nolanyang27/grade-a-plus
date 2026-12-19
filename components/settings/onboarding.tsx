@@ -1,0 +1,148 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useRef, useState, useTransition } from "react";
+import { finishOnboarding } from "@/app/actions/account";
+
+type Props = { nickname: string; courses: { id: string; title: string; level: string }[]; today: string };
+
+export function Onboarding({ nickname: initial, courses, today }: Props) {
+  const [step, setStep] = useState(1);
+  const [nickname, setNickname] = useState(initial);
+  const [visible, setVisible] = useState(true);
+  const [picked, setPicked] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
+  const [pending, start] = useTransition();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const router = useRouter();
+  const chosen = courses.filter((c) => c.id in picked);
+  const last = step === 3 || (step === 2 && !chosen.length);
+
+  const go = (to: number) => {
+    setError("");
+    setStep(to);
+    requestAnimationFrame(() => heading.current?.focus());
+  };
+  const finish = () =>
+    start(async () => {
+      const result = await finishOnboarding({
+        nickname,
+        visible,
+        courses: chosen.map((c) => ({ id: c.id, testDate: picked[c.id] || null })),
+      });
+      if (result?.error) {
+        setError(result.error);
+        if (/nickname|name|letters/i.test(result.error)) setStep(1);
+      } else router.replace("/");
+    });
+
+  return (
+    <form
+      className="mt-12"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (last) finish();
+        else go(step + 1);
+      }}
+    >
+      <p className="text-13 text-muted">Step {step} of 3</p>
+      <h1 ref={heading} tabIndex={-1} className="text-28 mt-1 outline-none">
+        {step === 1 ? "Pick a nickname" : step === 2 ? "Your courses" : "Next test dates"}
+      </h1>
+      {step === 1 && (
+        <>
+          <label className="mt-6 block">
+            <span className="mb-1.5 block font-semibold">Nickname</span>
+            <input
+              className="field"
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              minLength={2}
+              maxLength={24}
+              required
+              autoComplete="off"
+              aria-describedby="nickname-help"
+            />
+            <span id="nickname-help" className="text-muted mt-2 block">
+              This is the only name other students see.
+            </span>
+          </label>
+          <label className="mt-6 flex min-h-11 items-start gap-3">
+            <input
+              type="checkbox"
+              className="mt-0.5 size-5 accent-(--accent)"
+              checked={visible}
+              onChange={(e) => setVisible(e.target.checked)}
+            />
+            <span>
+              <span className="block font-semibold">Show me on leaderboards and in Community</span>
+              <span className="text-muted block">
+                Turn this off to study privately. You can change it in Settings.
+              </span>
+            </span>
+          </label>
+        </>
+      )}
+      {step === 2 &&
+        (courses.length ? (
+          <fieldset className="mt-6 space-y-2">
+            <legend className="text-muted mb-3">Pick the ones you&apos;re taking.</legend>
+            {courses.map((c) => (
+              <label
+                key={c.id}
+                className="rounded-card has-checked:border-accent flex min-h-14 items-center gap-3 border px-4"
+              >
+                <input
+                  type="checkbox"
+                  className="size-5 accent-(--accent)"
+                  checked={c.id in picked}
+                  onChange={(e) =>
+                    setPicked((p) =>
+                      e.target.checked
+                        ? { ...p, [c.id]: "" }
+                        : Object.fromEntries(Object.entries(p).filter(([k]) => k !== c.id)),
+                    )
+                  }
+                />
+                <span className="font-semibold">{c.title}</span>
+                <span className="text-13 text-muted ml-auto">{c.level}</span>
+              </label>
+            ))}
+          </fieldset>
+        ) : (
+          <p className="text-muted mt-6">No courses yet. They&apos;re on the way.</p>
+        ))}
+      {step === 3 && (
+        <div className="mt-6 space-y-5">
+          <p className="text-muted">Optional. We use these to plan what you study each day.</p>
+          {chosen.map((c) => (
+            <label key={c.id} className="block">
+              <span className="mb-1.5 block font-semibold">{c.title}</span>
+              <input
+                type="date"
+                min={today}
+                className="field"
+                value={picked[c.id]}
+                onChange={(e) => setPicked((p) => ({ ...p, [c.id]: e.target.value }))}
+              />
+            </label>
+          ))}
+        </div>
+      )}
+      {error && (
+        <p role="alert" className="text-danger mt-4">
+          {error}
+        </p>
+      )}
+      <div className="mt-10 flex gap-3">
+        {step > 1 && (
+          <button type="button" className="btn" onClick={() => go(step - 1)}>
+            Back
+          </button>
+        )}
+        <button className="btn btn-primary flex-1" disabled={pending}>
+          {pending ? "Saving" : !last ? "Next" : step === 2 ? "Skip for now" : "Start studying"}
+        </button>
+      </div>
+    </form>
+  );
+}

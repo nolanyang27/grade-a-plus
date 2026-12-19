@@ -25,14 +25,51 @@ const functions = sql(
 const STUDENT_FUNCTIONS = ["get_unit_state", "get_course_state", "get_home_state", "is_group_member"];
 const UUID = "00000000-0000-0000-0000-000000000000";
 const argFor = (name: string) =>
-  /user|admin|session|group$/.test(name) ? UUID : /^p_(comment|parent|report|id|max|limit|lim|offset|days|amount|xp|score|window_seconds)$/.test(name) ? 1
-  : /correct|active|on$|track/.test(name) ? true : /levels|response|result|^event$/.test(name) ? {} : "x";
+  /user|admin|session|group$/.test(name)
+    ? UUID
+    : /^p_(comment|parent|report|id|max|limit|lim|offset|days|amount|xp|score|window_seconds)$/.test(name)
+      ? 1
+      : /correct|active|on$|track/.test(name)
+        ? true
+        : /levels|response|result|^event$/.test(name)
+          ? {}
+          : "x";
 
 // Structure
-check("RLS is on for every table", sql("select count(*) from pg_tables t join pg_class c on c.relname=t.tablename and c.relnamespace='public'::regnamespace where t.schemaname='public' and not c.relrowsecurity") === "0");
-check("every security definer function pins search_path", sql("select count(*) from pg_proc where pronamespace='public'::regnamespace and prosecdef and not coalesce(proconfig::text,'') like '%search_path=%'") === "0");
-check("anon has no table grants", sql("select count(*) from information_schema.role_table_grants where table_schema='public' and grantee in ('anon','PUBLIC')") === "0");
-check("only the active-announcement policy ignores ownership", sql("select string_agg(tablename, ',') from pg_policies where schemaname='public' and coalesce(qual,'')||coalesce(with_check,'') not like '%auth.uid()%' and tablename <> 'groups'") === "announcements");
+check(
+  "RLS is on for every table",
+  sql(
+    "select count(*) from pg_tables t join pg_class c on c.relname=t.tablename and c.relnamespace='public'::regnamespace where t.schemaname='public' and not c.relrowsecurity",
+  ) === "0",
+);
+check(
+  "every security definer function pins search_path",
+  sql(
+    "select count(*) from pg_proc where pronamespace='public'::regnamespace and prosecdef and not coalesce(proconfig::text,'') like '%search_path=%'",
+  ) === "0",
+);
+const callable = (role: string) =>
+  sql(
+    `select coalesce(string_agg(distinct proname, ',' order by proname), '') from pg_proc where pronamespace='public'::regnamespace and has_function_privilege('${role}', oid, 'execute')`,
+  );
+check(
+  "students can execute only the four state functions",
+  callable("authenticated") === [...STUDENT_FUNCTIONS].sort().join(","),
+  callable("authenticated"),
+);
+check("anon can execute nothing", callable("anon") === "", callable("anon"));
+check(
+  "anon has no table grants",
+  sql(
+    "select count(*) from information_schema.role_table_grants where table_schema='public' and grantee in ('anon','PUBLIC')",
+  ) === "0",
+);
+check(
+  "only the active-announcement policy ignores ownership",
+  sql(
+    "select string_agg(tablename, ',') from pg_policies where schemaname='public' and coalesce(qual,'')||coalesce(with_check,'') not like '%auth.uid()%' and tablename <> 'groups'",
+  ) === "announcements",
+);
 
 const a = await makeUser("alice");
 const b = await makeUser("bob");
@@ -41,29 +78,76 @@ const boss = await makeUser("boss", { role: "admin" });
 
 try {
   // Sign-up rules
-  for (const email of ["x@gmail.com", "x@bcp.org.evil.com", "x@sub.bcp.org", "x@notbcp.org", "bcp.org@evil.com"]) {
+  for (const email of [
+    "x@gmail.com",
+    "x@bcp.org.evil.com",
+    "x@sub.bcp.org",
+    "x@notbcp.org",
+    "bcp.org@evil.com",
+    "x+alt@bcp.org",
+  ]) {
     const viaAdmin = await admin.auth.admin.createUser({ email, email_confirm: true });
     check(`rejects ${email} (admin API)`, !!viaAdmin.error);
     const viaOtp = await anon().auth.signInWithOtp({ email });
     check(`rejects ${email} (email code)`, !!viaOtp.error);
   }
-  const change = await admin.auth.admin.updateUserById(a.id, { email: "alice@gmail.com", email_confirm: true });
+  const change = await admin.auth.admin.updateUserById(a.id, {
+    email: "alice@gmail.com",
+    email_confirm: true,
+  });
   check("an existing account can't move to another domain", !!change.error);
 
   // Seed rows for B
   const now = new Date().toISOString();
-  const session = await admin.from("activity_sessions").insert({ user_id: b.id, kind: "game", ref: "match", item_ids: ["q1"], choice_orders: { secret: "answers" }, expires_at: now }).select("id").single();
+  const session = await admin
+    .from("activity_sessions")
+    .insert({
+      user_id: b.id,
+      kind: "game",
+      ref: "match",
+      item_ids: ["q1"],
+      choice_orders: { secret: "answers" },
+      expires_at: now,
+    })
+    .select("id")
+    .single();
   const seeds: [string, object][] = [
     ["enrollments", { user_id: b.id, course_id: "c" }],
     ["topic_reviewed", { user_id: b.id, topic_id: "c.u.t" }],
-    ["topic_mastery", { user_id: b.id, topic_id: "c.u.t", unit_id: "c.u", course_id: "c", level: "proficient" }],
-    ["attempts", { user_id: b.id, session_id: session.data!.id, question_id: "q1", topic_id: "c.u.t", correct: true }],
+    [
+      "topic_mastery",
+      { user_id: b.id, topic_id: "c.u.t", unit_id: "c.u", course_id: "c", level: "proficient" },
+    ],
+    [
+      "attempts",
+      { user_id: b.id, session_id: session.data!.id, question_id: "q1", topic_id: "c.u.t", correct: true },
+    ],
     ["mistakes", { user_id: b.id, question_id: "q1", unit_id: "c.u", course_id: "c" }],
     ["card_state", { user_id: b.id, card_id: "k", unit_id: "c.u", course_id: "c" }],
     ["xp_events", { user_id: b.id, amount: 10, reason: "t", course_id: "c" }],
     ["xp_events", { user_id: hidden.id, amount: 90, reason: "t", course_id: "c" }],
-    ["study_time", { user_id: b.id, unit_id: "c.u", course_id: "c", day: now.slice(0, 10), seconds: 60, last_beat_at: now }],
-    ["study_time", { user_id: hidden.id, unit_id: "c.u", course_id: "c", day: now.slice(0, 10), seconds: 600, last_beat_at: now }],
+    [
+      "study_time",
+      {
+        user_id: b.id,
+        unit_id: "c.u",
+        course_id: "c",
+        day: now.slice(0, 10),
+        seconds: 60,
+        last_beat_at: now,
+      },
+    ],
+    [
+      "study_time",
+      {
+        user_id: hidden.id,
+        unit_id: "c.u",
+        course_id: "c",
+        day: now.slice(0, 10),
+        seconds: 600,
+        last_beat_at: now,
+      },
+    ],
     ["daily_activity", { user_id: b.id, day: now.slice(0, 10), xp: 10 }],
     ["comments", { user_id: b.id, course_id: "c", unit_id: "c.u", kind: "tip", body: "hello" }],
     ["reports", { user_id: b.id, target_id: "t", kind: "typo" }],
@@ -85,7 +169,12 @@ try {
     check(`anon can't insert ${t}`, !!(await visitor.from(t).insert({})).error);
   }
   for (const [name, args] of functions) {
-    const params = Object.fromEntries(args.split(",").filter(Boolean).map((x) => [x, argFor(x)]));
+    const params = Object.fromEntries(
+      args
+        .split(",")
+        .filter(Boolean)
+        .map((x) => [x, argFor(x)]),
+    );
     const asAnon = await visitor.rpc(name, params);
     check(`anon can't call ${name}`, !!asAnon.error, asAnon.data);
     if (STUDENT_FUNCTIONS.includes(name)) continue;
@@ -95,20 +184,47 @@ try {
 
   // Student A against student B
   for (const t of tables) {
-    const key = t === "profiles" ? "id" : t === "groups" ? "owner_id" : ["rate_limits", "moderation_log", "announcements"].includes(t) ? null : "user_id";
-    const columns = t === "activity_sessions" ? "id,user_id" : t === "announcements" ? "id,active" : "*";
+    const key =
+      t === "profiles"
+        ? "id"
+        : t === "groups"
+          ? "owner_id"
+          : ["rate_limits", "moderation_log", "announcements", "carried_mutes"].includes(t)
+            ? null
+            : "user_id";
+    const columns =
+      t === "groups"
+        ? "id,owner_id"
+        : t === "activity_sessions"
+          ? "id,user_id"
+          : t === "announcements"
+            ? "id,active"
+            : "*";
     const all = await a.client.from(t).select(columns);
     const rows = (all.data ?? []) as unknown as Record<string, unknown>[];
-    check(`A sees no one else's ${t}`, !!all.error || rows.every((r) => (key ? r[key] === a.id : t === "announcements" && r.active)), rows);
+    check(
+      `A sees no one else's ${t}`,
+      !!all.error || rows.every((r) => (key ? r[key] === a.id : t === "announcements" && r.active)),
+      rows,
+    );
     if (key) {
-      const upd = await a.client.from(t).update({ [key]: a.id }).eq(key, b.id).select(key);
+      const upd = await a.client
+        .from(t)
+        .update({ [key]: a.id })
+        .eq(key, b.id)
+        .select(key);
       check(`A can't update B's ${t}`, !!upd.error || upd.data.length === 0);
       const del = await a.client.from(t).delete().eq(key, b.id).select(key);
       check(`A can't delete B's ${t}`, !!del.error || del.data.length === 0);
     }
   }
   for (const t of ["enrollments", "topic_reviewed", "card_state"]) {
-    const extra = t === "enrollments" ? { course_id: "z" } : t === "topic_reviewed" ? { topic_id: "z" } : { card_id: "z", unit_id: "u", course_id: "c" };
+    const extra: Record<string, string> =
+      t === "enrollments"
+        ? { course_id: "z" }
+        : t === "topic_reviewed"
+          ? { topic_id: "z" }
+          : { card_id: "z", unit_id: "u", course_id: "c" };
     check(`A can't insert ${t} as B`, !!(await a.client.from(t).insert({ user_id: b.id, ...extra })).error);
     check(`A can insert own ${t}`, !(await a.client.from(t).insert(extra)).error);
   }
@@ -124,13 +240,53 @@ try {
     ["reports", { target_id: "t", kind: "typo" }],
     ["feedback", { message: "x" }],
   ];
-  for (const [t, row] of serverOnly) check(`A can't insert own ${t} directly`, !!(await a.client.from(t).insert({ user_id: a.id, ...row })).error);
-  for (const change of [{ role: "admin" }, { muted_until: null }, { nickname: "Free Text" }, { onboarded_at: now }, { id: b.id }]) {
-    check(`A can't change own ${Object.keys(change)}`, !!(await a.client.from("profiles").update(change).eq("id", a.id)).error);
+  for (const [t, row] of serverOnly)
+    check(
+      `A can't insert own ${t} directly`,
+      !!(await a.client.from(t).insert({ user_id: a.id, ...row })).error,
+    );
+  for (const change of [
+    { role: "admin" },
+    { muted_until: null },
+    { nickname: "Free Text" },
+    { onboarded_at: now },
+    { id: b.id },
+  ]) {
+    check(
+      `A can't change own ${Object.keys(change)}`,
+      !!(await a.client.from("profiles").update(change).eq("id", a.id)).error,
+    );
   }
-  check("A can change own theme", !(await a.client.from("profiles").update({ theme: "dark" }).eq("id", a.id)).error);
-  check("B can't read the answers stored on a game session", !!(await b.client.from("activity_sessions").select("choice_orders")).error);
-  check("A can't read a group they aren't in", (await admin.rpc("get_group", { p_user: a.id, p_group: group.data.id })).data === null);
+  check(
+    "A can change own theme",
+    !(await a.client.from("profiles").update({ theme: "dark" }).eq("id", a.id)).error,
+  );
+  check(
+    "B can't read the answers stored on a game session",
+    !!(await b.client.from("activity_sessions").select("choice_orders")).error,
+  );
+  check(
+    "A can't read a group they aren't in",
+    (await admin.rpc("get_group", { p_user: a.id, p_group: group.data.id })).data === null,
+  );
+  check(
+    "B can't read the owner id of their own group",
+    !!(await b.client.from("groups").select("owner_id")).error,
+  );
+  check(
+    "B can read their own group's name",
+    (await b.client.from("groups").select("name")).data?.length === 1,
+  );
+
+  // A mute follows the student through delete and re-signup
+  const muted = await makeUser("muted", { muted_until: "infinity" });
+  await admin.rpc("prepare_account_deletion", { p_user: muted.id });
+  await removeUser(muted);
+  const again = await admin.auth.admin.createUser({ email: muted.email, email_confirm: true });
+  const back = await admin.from("profiles").select("muted_until").eq("id", again.data.user!.id).single();
+  check("deleting an account doesn't clear a mute", back.data?.muted_until === "infinity", back.data);
+  await admin.auth.admin.deleteUser(again.data.user!.id);
+  await admin.from("carried_mutes").delete().neq("email_hash", "");
   const own = await a.client.rpc("get_home_state");
   check("A can load own home state", !own.error && own.data.weekXp === 0, own.error);
 
@@ -148,12 +304,31 @@ try {
   }
 
   // What other students can see
-  const board = await admin.rpc("get_leaderboard", { p_user: a.id, p_period: "all", p_scope: "course", p_scope_id: "c" });
+  const board = await admin.rpc("get_leaderboard", {
+    p_user: a.id,
+    p_period: "all",
+    p_scope: "course",
+    p_scope_id: "c",
+  });
   const studiers = await admin.rpc("get_unit_studiers", { p_user: a.id, p_unit: "c.u", p_sort: "time" });
-  const feed = await admin.rpc("get_comments", { p_user: a.id, p_unit: "c.u", p_sort: "new", p_kind: null, p_topic: null, p_offset: 0 });
+  const feed = await admin.rpc("get_comments", {
+    p_user: a.id,
+    p_unit: "c.u",
+    p_sort: "new",
+    p_kind: null,
+    p_topic: null,
+    p_offset: 0,
+  });
   const text = JSON.stringify([board.data, studiers.data, feed.data]);
-  check("leaderboard, studiers and feed have rows", board.data.length === 1 && studiers.data.length === 1 && feed.data.length === 1, text);
-  check("they contain no ids or emails", ![a, b, hidden].some((u) => text.includes(u.id) || text.includes(u.email)) && !text.includes("@"));
+  check(
+    "leaderboard, studiers and feed have rows",
+    board.data.length === 1 && studiers.data.length === 1 && feed.data.length === 1,
+    text,
+  );
+  check(
+    "they contain no ids or emails",
+    ![a, b, hidden].some((u) => text.includes(u.id) || text.includes(u.email)) && !text.includes("@"),
+  );
   check("hidden students don't appear", !text.includes("hidden"));
 } finally {
   await admin.rpc("admin_announce", { p_admin: boss.id, p_title: null, p_body: null });

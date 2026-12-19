@@ -1,0 +1,80 @@
+- id: veldrite
+  term: "Veldrite"
+  definition: "An invented salt that splits into ions in water"
+  whyItMatters: "It is the solute in every problem in this unit"
+  topic: 2-1-veldrite
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: ion
+  term: "Ion"
+  definition: "An atom or group of atoms with an electric charge"
+  whyItMatters: "Free ions let a solution conduct electricity"
+  topic: 2-1-veldrite
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: activation-energy
+  term: "Activation energy"
+  definition: "The least energy particles need to react"
+  whyItMatters: "It explains why heat speeds reactions up"
+  topic: 2-2-reaction-rates
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: catalyst
+  term: "Catalyst"
+  definition: "A substance that speeds a reaction and is not used up"
+  whyItMatters: "It lowers the activation energy"
+  topic: 2-2-reaction-rates
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: reaction-rate
+  term: "Reaction rate"
+  definition: "How fast reactants turn into products"
+  whyItMatters: "It is what heat and catalysts change"
+  topic: 2-2-reaction-rates
+  mustKnow: false
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: molarity
+  term: "Molarity"
+  definition: "Moles of solute in each liter of solution"
+  whyItMatters: "It is how concentration is measured here"
+  topic: 2-3-brine-balance
+  mustKnow: true
+  kind: formula
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: saturated
+  term: "Saturated"
+  definition: "Holding as much solute as possible at that temperature"
+  whyItMatters: "Extra solid sinks instead of dissolving"
+  topic: 2-3-brine-balance
+  mustKnow: false
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: solute
+  term: "Solute"
+  definition: "The substance that gets dissolved"
+  whyItMatters: "Veldrite is the solute in brine"
+  topic: 2-3-brine-balance
+  mustKnow: false
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: specific-heat
+  term: "Specific heat"
+  definition: "The energy that warms one gram by one degree Celsius"
+  whyItMatters: "You need it to solve for heat"
+  topic: 2-4-salt-energy
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]
+- id: endothermic
+  term: "Endothermic"
+  definition: "Taking in heat from the surroundings"
+  whyItMatters: "The beaker feels cold"
+  topic: 2-4-salt-energy
+  mustKnow: true
+  kind: concept
+  sources: [{ label: "Invented for testing. Veldra is not a real place.", kind: reference }]

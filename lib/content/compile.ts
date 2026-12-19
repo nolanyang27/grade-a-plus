@@ -1,0 +1,243 @@
+// Reads content files, checks every rule, and returns the data the site runs on. Used by content:check and content:build.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, join, relative } from "node:path";
+import { parse as parseYaml } from "yaml";
+import type { z } from "zod";
+import { imageSize } from "./image-size";
+import { mathml, parseMdx, rich } from "./mdx";
+import { CardFile, CourseFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
+import type { Course, Question, Status, Topic, Unit } from "./types";
+
+export type Report = { courses: Course[]; errors: string[]; warnings: string[] };
+
+/** "1850", "1850-09-18", "Sept 1850", "c. 1200", "300 BCE" → a sortable year. */
+export function parseYear(date: string): number | null {
+  const iso = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(date);
+  if (iso) return +iso[1]! + (+iso[2]! - 1) / 12 + (+(iso[3] ?? 1) - 1) / 372;
+  const m = /(\d{1,5})\s*(BCE|BC|CE|AD)?\s*$/i.exec(date.trim());
+  if (!m) return null;
+  return /^bc/i.test(m[2] ?? "") ? -m[1]! : +m[1]!;
+}
+
+export function compile(roots: { dir: string; isFixture: boolean }[], publicDir: string): Report {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const courses: Course[] = [];
+  const questionIds = new Set<string>();
+  const courseIds = new Set<string>();
+
+  const figureSize = (src: string) => {
+    if (!/^\/content\/[\w./-]+\.(png|jpe?g|webp|avif)$/.test(src) || src.includes("..")) return null;
+    const file = [publicDir, ...roots.filter((r) => r.isFixture).map((r) => join(r.dir, "_public"))].map((d) => join(d, src)).find(existsSync);
+    return file ? imageSize(readFileSync(file)) : null;
+  };
+
+  function load<T extends z.ZodType>(schema: T, data: unknown, where: string): z.infer<T> | null {
+    const result = schema.safeParse(data);
+    if (result.success) return result.data;
+    for (const issue of result.error.issues) errors.push(`${where}: ${issue.path.join(".") || "file"}: ${issue.message}`);
+    return null;
+  }
+  function read(path: string, name: string): string | null {
+    if (!existsSync(path)) return null;
+    const text = readFileSync(path, "utf8");
+    if (/(^|[^\w])resources\//.test(text)) errors.push(`${name}: mentions resources/. Source files are never published; cite them by name`);
+    return text;
+  }
+  function yaml(path: string, name: string): unknown {
+    const text = read(path, name);
+    if (text === null) return undefined;
+    try {
+      return parseYaml(text);
+    } catch (error) {
+      errors.push(`${name}: ${(error as Error).message.split("\n")[0]}`);
+      return undefined;
+    }
+  }
+  const todo = (text: string) => text.includes("TODO-VERIFY");
+
+  for (const { dir, isFixture } of roots) {
+    if (!existsSync(dir)) continue;
+    for (const folder of readdirSync(dir, { withFileTypes: true })) {
+      if (!folder.isDirectory() || folder.name.startsWith("_")) continue;
+      const at = (...path: string[]) => join(dir, folder.name, ...path);
+      const label = (path: string) => relative(join(dir, ".."), path);
+      const raw = yaml(at("course.yaml"), label(at("course.yaml")));
+      if (raw === undefined) {
+        errors.push(`${label(at("course.yaml"))}: missing or unreadable`);
+        continue;
+      }
+      const c = load(CourseFile, raw, label(at("course.yaml")));
+      if (!c) continue;
+      if (c.id !== folder.name) errors.push(`${c.id}: the id must match its folder name, ${folder.name}`);
+      if (courseIds.has(c.id)) errors.push(`${c.id}: course id used twice`);
+      courseIds.add(c.id);
+      const units: Unit[] = [];
+
+      for (const unitSlug of c.units) {
+        const unitDir = at("units", unitSlug);
+        const name = label(unitDir);
+        const rawUnit = yaml(join(unitDir, "unit.yaml"), `${name}/unit.yaml`);
+        if (rawUnit === undefined) {
+          errors.push(`${name}/unit.yaml: missing or unreadable`);
+          continue;
+        }
+        const u = load(UnitFile, rawUnit, `${name}/unit.yaml`);
+        if (!u) continue;
+        if (u.id !== unitSlug) errors.push(`${name}: unit id must be ${unitSlug}`);
+        const unitId = `${c.id}.${u.id}`;
+        const full = (topic: string) => `${unitId}.${topic}`;
+        const knownTopic = (topic: string, where: string) => {
+          if (!u.topics.includes(topic)) errors.push(`${where}: topic "${topic}" isn't in this unit`);
+          return full(topic);
+        };
+
+        // Terms first, so topics can refer to them.
+        const list = <T extends z.ZodType>(schema: T, file: string): z.infer<T>[] => {
+          const data = yaml(join(unitDir, file), `${name}/${file}`);
+          if (data === undefined || data === null) return [];
+          if (!Array.isArray(data)) {
+            errors.push(`${name}/${file}: must be a list`);
+            return [];
+          }
+          const seen = new Set<string>();
+          return data.flatMap((item, i) => {
+            const parsed = load(schema, item, `${name}/${file}[${(item as { id?: string })?.id ?? i}]`) as { id: string } | null;
+            if (!parsed) return [];
+            if (seen.has(parsed.id)) errors.push(`${name}/${file}: id "${parsed.id}" used twice`);
+            seen.add(parsed.id);
+            return [parsed as z.infer<T>];
+          });
+        };
+        const terms = list(TermFile, "terms.yaml");
+        const cards = list(CardFile, "cards.yaml");
+        const questions = [...list(QuestionFile, "questions.yaml"), ...list(QuestionFile, "frq.yaml")];
+        const termIds = new Set(terms.map((t) => t.id));
+
+        const topics: Topic[] = [];
+        for (const topicSlug of u.topics) {
+          const path = join(unitDir, "topics", `${topicSlug}.mdx`);
+          const where = `${name}/topics/${basename(path)}`;
+          const text = read(path, where);
+          const parts = text === null ? null : /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(text);
+          if (!parts) {
+            errors.push(`${where}: ${text === null ? "missing" : "needs frontmatter between --- lines"}`);
+            continue;
+          }
+          let front: unknown;
+          try {
+            front = parseYaml(parts[1]!);
+          } catch (error) {
+            errors.push(`${where}: ${(error as Error).message.split("\n")[0]}`);
+            continue;
+          }
+          const t = load(TopicFile, front, where);
+          if (!t) continue;
+          if (t.id !== topicSlug) errors.push(`${where}: topic id must be ${topicSlug}`);
+          const mdx = parseMdx(parts[2]!, figureSize);
+          errors.push(...mdx.errors.map((e) => `${where}: ${e}`));
+          for (const id of mdx.refs.terms) if (!termIds.has(id)) errors.push(`${where}: <Term id="${id}"> isn't in terms.yaml`);
+          for (const n of mdx.refs.cites) if (n > t.sources.length) errors.push(`${where}: <Cite n="${n}"> but there are ${t.sources.length} sources`);
+          if (t.status === "verified") {
+            const { pass1, pass2, pass3 } = t.checks;
+            if (!pass1 || !pass2 || !pass3) errors.push(`${where}: verified needs all three checks recorded`);
+            else if (pass2.at < pass1.at || pass3.at < pass2.at) errors.push(`${where}: the three checks must be in date order`);
+            if (todo(text!)) errors.push(`${where}: still has a TODO-VERIFY`);
+            if (!t.sources.length) errors.push(`${where}: verified needs at least one source`);
+          }
+          topics.push({ ...t, id: full(topicSlug), slug: topicSlug, body: mdx.body, plain: mdx.plain });
+        }
+        const topicStatus = new Map(topics.map((t) => [t.slug, t.status]));
+        const needsProof = (item: { topic: string; sources: unknown[] }, where: string, status?: Status) => {
+          if ((status ?? topicStatus.get(item.topic)) !== "verified") return;
+          if (topicStatus.get(item.topic) !== "verified") errors.push(`${where}: can't be verified before its topic is`);
+          if (!item.sources.length) errors.push(`${where}: verified needs at least one source`);
+          if (todo(JSON.stringify(item))) errors.push(`${where}: still has a TODO-VERIFY`);
+        };
+        if (u.status === "verified" && (todo(JSON.stringify(u)) || !u.sources.length)) errors.push(`${name}/unit.yaml: verified needs sources and no TODO-VERIFY`);
+        for (const t of terms) needsProof(t, `${name}/terms.yaml[${t.id}]`);
+        for (const card of cards) needsProof(card, `${name}/cards.yaml[${card.id}]`);
+
+        const attempt = <T,>(where: string, fn: () => T, fallback: T): T => {
+          try {
+            return fn();
+          } catch (error) {
+            errors.push(`${where}: ${(error as Error).message}`);
+            return fallback;
+          }
+        };
+
+        const built: Question[] = questions.map((q) => {
+          const where = `${name}/${q.id}`;
+          if (questionIds.has(q.id)) errors.push(`${q.id}: question id used twice`);
+          questionIds.add(q.id);
+          if (!q.id.startsWith(`${unitId}.`)) errors.push(`${q.id}: must start with ${unitId}.`);
+          needsProof(q, where, q.status);
+          if (q.stimulus?.type === "image" && !figureSize(q.stimulus.content)) errors.push(`${where}: image must exist under public/content/`);
+          const { topic, prompt, choices, explanation, ...rest } = q;
+          return {
+            ...rest,
+            topicId: knownTopic(topic, where),
+            prompt: attempt(where, () => rich(prompt), prompt),
+            choices: choices?.map((x) => ({ id: x.id, text: attempt(where, () => rich(x.text), x.text), explanation: attempt(where, () => rich(x.explanation), x.explanation) })),
+            explanation: explanation && attempt(where, () => rich(explanation), explanation),
+          };
+        });
+
+        // Answer patterns students could exploit.
+        const mcqs = questions.filter((q) => q.kind === "mcq" && q.answer && q.choices?.length === 4);
+        if (mcqs.length >= 5) {
+          for (const letter of ["A", "B", "C", "D"]) {
+            const share = mcqs.filter((q) => q.answer === letter).length / mcqs.length;
+            if (share > 0.4) warnings.push(`${name}: ${letter} is the answer ${Math.round(share * 100)}% of the time`);
+          }
+          const longest = mcqs.filter((q) => {
+            const right = q.choices!.find((x) => x.id === q.answer)!.text.length;
+            return q.choices!.every((x) => x.id === q.answer || x.text.length < right);
+          }).length;
+          if (longest / mcqs.length > 0.4) warnings.push(`${name}: the right answer is the longest choice ${Math.round((longest / mcqs.length) * 100)}% of the time`);
+        }
+
+        if (u.timeline?.length && !u.years) errors.push(`${name}/unit.yaml: a timeline needs "years: [first, last]"`);
+        const timeline = (u.timeline ?? []).map((e) => {
+          const sort = parseYear(e.date);
+          if (sort === null) errors.push(`${name}: timeline date "${e.date}" can't be read`);
+          else if (u.years && (Math.floor(sort) < u.years[0] || Math.floor(sort) > u.years[1])) errors.push(`${name}: "${e.label}" (${e.date}) is outside ${u.years.join("–")}`);
+          return { id: e.id, date: e.date, label: e.label, topicId: knownTopic(e.topic, `${name} timeline`), sort: sort ?? 0 };
+        });
+        for (const group of u.categories ?? [])
+          for (const item of group.items) if (!group.buckets.includes(item.bucket)) errors.push(`${name}: "${item.text}" is in unknown category "${item.bucket}"`);
+
+        const { topics: _topics, ...meta } = u;
+        units.push({
+          ...meta,
+          id: unitId,
+          slug: u.id,
+          courseId: c.id,
+          topics,
+          terms: terms.map((t) => ({
+            id: `${unitId}.${t.id}`, slug: t.id, term: t.term, definition: t.definition, whyItMatters: t.whyItMatters,
+            topicId: knownTopic(t.topic, `${name}/terms.yaml[${t.id}]`), mustKnow: t.mustKnow, kind: t.kind, aliases: t.aliases ?? [],
+          })),
+          cards: [
+            ...terms.map((t) => ({ id: `${unitId}.term.${t.id}`, front: t.term, back: t.definition, topicId: full(t.topic), mustKnow: t.mustKnow, isTerm: true })),
+            ...cards.map((x) => ({
+              id: `${unitId}.card.${x.id}`, front: attempt(x.id, () => rich(x.front), x.front), back: attempt(x.id, () => rich(x.back), x.back),
+              topicId: knownTopic(x.topic, `${name}/cards.yaml[${x.id}]`), mustKnow: x.mustKnow, isTerm: false,
+            })),
+          ],
+          questions: built,
+          timeline: timeline.sort((a, b) => a.sort - b.sort),
+          processes: (u.processes ?? []).map((p) => ({ id: p.id, title: p.title, steps: p.steps, topicId: knownTopic(p.topic, `${name} processes`) })),
+          formulas: (u.formulas ?? []).map((f) => ({
+            id: f.id, name: f.name, note: f.note, topicId: knownTopic(f.topic, `${name} formulas`), html: attempt(`${name} formula ${f.id}`, () => mathml(f.tex, true), ""),
+          })),
+        });
+      }
+      courses.push({ ...c, units, isFixture });
+    }
+  }
+  return { courses, errors, warnings };
+}
+
+export { filterCourse } from "./compile-filter";
