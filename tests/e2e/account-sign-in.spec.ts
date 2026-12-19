@@ -1,16 +1,17 @@
 import { spawn } from "node:child_process";
-import { createHash } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import type { Page } from "@playwright/test";
 import {
   askForCode,
   codeFrom,
+  counted,
   enterCode,
   findUser,
   forget,
   mailTo,
   readSession,
   roomInWindow,
+  setCount,
   signInWithCode,
   spend,
   sql,
@@ -20,6 +21,7 @@ import {
 import { admin, expect, expectAccessible } from "../support/e2e";
 
 const MINUTE = 60;
+const HOUR = 60 * MINUTE;
 const ONLY_BCP = "Grade A+ is only for @bcp.org accounts. Try again with your school account.";
 const SLOW = "Slow down a little and try again in a minute.";
 const WRONG = "That code didn't work. Check it, or ask for a new one.";
@@ -28,22 +30,26 @@ const codeField = (page: Page) => page.getByLabel("6-digit code");
 const alert = (page: Page) => page.getByRole("main").getByRole("alert");
 const wrongFor = (code: string) => String((Number(code) + 1) % 1_000_000).padStart(6, "0");
 
-test("a new student signs in with an email code using only the keyboard, and lands in setup", async ({
+test("a new student makes an account using only the keyboard, and lands in setup", async ({
   page,
   visitor,
 }) => {
   await page.goto("/sign-in");
   await expectAccessible(page);
-  await tabTo(page, "Use an email code instead");
-  await page.keyboard.press("Enter");
-  await expect(page.getByLabel("School email")).toBeFocused();
-  await expectAccessible(page);
+  // Ready to type, with no extra click. A screen reader hears how accounts work along with the field's name.
+  const field = page.getByLabel("School email");
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAccessibleDescription(/first time here.+creates your account.+no password/);
   await page.keyboard.type(visitor.email.toUpperCase());
   await page.keyboard.press("Enter");
   await expect(codeField(page)).toBeFocused();
   await expect(page.getByText(`We sent it to ${visitor.email}.`)).toBeVisible();
   await expectAccessible(page);
   const code = await codeFrom(visitor.email);
+
+  // Asking for a code isn't enough: there's no session, and the account isn't confirmed.
+  expect(await readSession(page.context())).toBeNull();
+  expect((await findUser(visitor.email))!.email_confirmed_at).toBeFalsy();
 
   await page.keyboard.type(wrongFor(code));
   await page.keyboard.press("Enter");
@@ -55,6 +61,12 @@ test("a new student signs in with an email code using only the keyboard, and lan
   await page.keyboard.type(`${code.slice(0, 3)} ${code.slice(3)}`);
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/onboarding$/);
+  // We have no name for them, so nothing from their email becomes one.
+  await expect(page.getByLabel("Nickname")).toHaveValue("");
+  await expect(page.getByText(visitor.email.split("@")[0]!)).toHaveCount(0);
+  const { id } = (await findUser(visitor.email))!;
+  const saved = await admin.from("profiles").select("nickname").eq("id", id).single();
+  expect(saved.data).toEqual({ nickname: "Student" });
   const cookies = (await page.context().cookies()).filter((c) => c.name.startsWith("sb-"));
   expect(cookies.length).toBeGreaterThan(0);
   for (const c of cookies) expect([c.httpOnly, c.sameSite], c.name).toEqual([true, "Lax"]);
@@ -66,12 +78,39 @@ test("a returning student goes back to the page they asked for", async ({ page, 
   await admin.from("profiles").update(onboarded).eq("id", made.data.user!.id);
   await page.goto("/c/sample-course?from=link");
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fc%2Fsample-course%3Ffrom%3Dlink$/);
-  await page.getByRole("button", { name: "Use an email code instead" }).click();
   await page.getByLabel("School email").fill(visitor.email);
   await page.getByRole("button", { name: "Send code" }).click();
   await expect(codeField(page)).toBeVisible();
   await enterCode(page, await codeFrom(visitor.email));
   await expect(page).toHaveURL(/\/c\/sample-course\?from=link$/);
+});
+
+test("the landing page has one way in, for new and returning students", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link")).toHaveCount(1);
+  await main.getByRole("link", { name: "Sign in or create an account" }).click();
+  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page.getByLabel("School email")).toBeFocused();
+  await expect(page.getByRole("button")).toHaveCount(1);
+});
+
+test("the site never says whether an email has an account", async ({ page, visitor }) => {
+  const steps = async () => {
+    const seen: string[] = [];
+    const look = async () => seen.push(await page.getByRole("main").innerText());
+    await askForCode(page, visitor.email);
+    await expect(codeField(page)).toBeFocused();
+    await look();
+    await enterCode(page, "000000");
+    await expect(alert(page)).toHaveText(WRONG);
+    await look();
+    return seen;
+  };
+  const without = await steps();
+  await forget(visitor);
+  await admin.auth.admin.createUser({ email: visitor.email, email_confirm: true });
+  expect(await steps()).toEqual(without);
 });
 
 test("a code works once, and a newer code replaces it", async ({ page, visitor, browser, baseURL }) => {
@@ -122,7 +161,6 @@ test("only a plain @bcp.org address gets a code", async ({ page, visitor }) => {
     `${name}+1@bcp.org`,
   ];
   await page.goto("/sign-in");
-  await page.getByRole("button", { name: "Use an email code instead" }).click();
   for (const email of refused) {
     await page.getByLabel("School email").fill(email);
     await page.getByRole("button", { name: "Send code" }).click();
@@ -131,7 +169,6 @@ test("only a plain @bcp.org address gets a code", async ({ page, visitor }) => {
     expect(await mailTo(email), email).toEqual([]);
     expect(await findUser(email), email).toBeUndefined();
     await page.reload();
-    await page.getByRole("button", { name: "Use an email code instead" }).click();
   }
 });
 
@@ -198,15 +235,37 @@ test("5 tries at a code, then even the right one is refused", async ({ page, vis
 
 test("one network address can't ask for, or guess, codes without end", async ({ page, visitor }) => {
   test.setTimeout(90_000);
-  await spend("verifyIp", visitor.ip, 20, 60 * MINUTE);
+  await setCount("verifyIp", visitor.ip, 300, HOUR);
   await askForCode(page, visitor.email);
-  await enterCode(page, await codeFrom(visitor.email));
+  const code = await codeFrom(visitor.email);
+  await enterCode(page, code);
   await expect(alert(page)).toHaveText(TOO_MANY);
+  // The student's own tries are still there, so another network can use the code.
+  expect(await counted("verifyEmail", visitor.email)).toBe(0);
 
-  await spend("codeIp", visitor.ip, 9, 60 * MINUTE); // The code above was the first of 10.
+  await setCount("codeIp", visitor.ip, 100, HOUR);
   await askForCode(page, visitor.email);
   await expect(alert(page)).toHaveText(SLOW);
   expect(await mailTo(visitor.email)).toHaveLength(1);
+  expect(await counted("codeEmail", visitor.email)).toBe(1);
+});
+
+test("a class on one network can all sign in, whatever one email has used up", async ({ page, visitor }) => {
+  test.setTimeout(90_000);
+  // 99 codes and 299 tries came from this address already this hour.
+  await setCount("codeIp", visitor.ip, 99, HOUR);
+  await setCount("verifyIp", visitor.ip, 299, HOUR);
+  const flooded = { ...visitor, email: visitor.email.replace("visitor", "flooded") };
+  try {
+    await spend("codeEmail", flooded.email, 3, 15 * MINUTE);
+    await askForCode(page, flooded.email);
+    await expect(alert(page)).toHaveText(SLOW);
+    expect(await counted("codeIp", visitor.ip)).toBe(99);
+    await signInWithCode(page, visitor.email);
+    await expect(page).toHaveURL(/\/onboarding$/);
+  } finally {
+    await forget(flooded);
+  }
 });
 
 test("an address gets 10 codes a day", async ({ page, visitor }) => {
@@ -227,117 +286,7 @@ for (const next of ["https://evil.example", "//evil.example", "/\\evil.example",
     expect(left).toEqual([]);
   });
 
-/** What Microsoft sign-in ends with: a one-time code for /auth/callback. Made here from an email code. */
-async function callbackCode(page: Page, email: string, back: string) {
-  await askForCode(page, email);
-  const hash = createHash("sha224")
-    .update(email + (await codeFrom(email)))
-    .digest("hex");
-  const verify = new URL("/auth/v1/verify", process.env.SUPABASE_URL);
-  verify.search = new URLSearchParams({
-    token: `pkce_${hash}`,
-    type: "magiclink",
-    redirect_to: back,
-  }).toString();
-  // "signup" for an account that isn't confirmed yet.
-  const tries = ["signup", "magiclink"];
-  for (const type of tries) {
-    verify.searchParams.set("type", type);
-    const answer = await fetch(verify, { redirect: "manual" });
-    const to = new URL(answer.headers.get("location")!);
-    const code = to.searchParams.get("code");
-    if (code) return { code, to };
-  }
-  throw new Error("Supabase didn't give a code");
-}
-
-test("the callback signs a student in and keeps them on this site", async ({ page, visitor, baseURL }) => {
-  const { to, code } = await callbackCode(page, visitor.email, `${baseURL}/auth/callback?next=/courses`);
-  expect([to.origin, to.pathname, to.searchParams.get("next")]).toEqual([
-    baseURL,
-    "/auth/callback",
-    "/courses",
-  ]);
-  const answer = await page.request.get(`/auth/callback?code=${code}&next=//evil.example`, {
-    maxRedirects: 0,
-  });
-  expect(answer.headers().location).toBe(`${baseURL}/`);
-  expect((await readSession(page.context()))?.user.email).toBe(visitor.email);
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/onboarding$/);
-  // The code was good once.
-  const again = await page.request.get(`/auth/callback?code=${code}&next=/courses`, { maxRedirects: 0 });
-  expect(again.headers().location).toBe(`${baseURL}/sign-in?error=microsoft`);
-});
-
-test("the callback explains what went wrong", async ({ page }) => {
-  await page.goto(
-    `/auth/callback?error=server_error&error_description=${encodeURIComponent("Grade A+ is only for @bcp.org accounts.")}`,
-  );
-  await expect(page).toHaveURL(/\/sign-in\?error=domain$/);
-  await expect(alert(page)).toHaveText(ONLY_BCP);
-  await expect(page.getByRole("link", { name: "Use your school account" })).toHaveAttribute(
-    "href",
-    /switch=1/,
-  );
-  await expectAccessible(page);
-  for (const query of ["", "?error=access_denied&error_description=The+user+said+no", "?code=made-up"]) {
-    await page.goto(`/auth/callback${query}`);
-    await expect(page).toHaveURL(/\/sign-in\?error=microsoft$/);
-    await expect(alert(page)).toHaveText("Microsoft sign-in didn't finish. Try again.");
-  }
-  for (const [description, message] of [
-    [
-      "AADSTS90094: Administrator consent is required.",
-      "The school has to approve Grade A+ first. Until it does, you can't sign in with Microsoft.",
-    ],
-    [
-      "AADSTS65004: User declined to consent to access the app.",
-      'Microsoft sign-in didn\'t finish. If it said "Need admin approval," the school has to approve Grade A+ first.',
-    ],
-  ] as const) {
-    await page.goto(
-      `/auth/callback?error=access_denied&error_description=${encodeURIComponent(description)}`,
-    );
-    await expect(alert(page)).toHaveText(message);
-    await expect(page.getByText("That isn't a school account")).toHaveCount(0);
-    await expectAccessible(page);
-  }
-  // Text in the address is never shown.
-  await page.goto("/sign-in?error=Call+555-0100");
-  await expect(page.getByText("555-0100")).toHaveCount(0);
-});
-
-// tests/unit/microsoft-sign-in.test.ts checks where our server sends the browser after this.
-test("the Microsoft buttons start the right sign-in", async ({ page, visitor }) => {
-  expect(visitor.ip).toBeTruthy();
-  const next = "/c/sample-course?from=link";
-  for (const [path, button, back, pick] of [
-    ["/", "Continue with Microsoft", "/", null],
-    [next, "Continue with Microsoft", next, null],
-    [next, "Use a different account", next, "1"],
-    ["/sign-in?error=domain", "Use your school account", "/", "1"],
-    ["/sign-in?next=//evil.example", "Continue with Microsoft", "/", null],
-  ] as const) {
-    await page.goto(path);
-    const asked = page.waitForRequest((r) => new URL(r.url()).pathname === "/auth/microsoft");
-    await page.getByRole("link", { name: button }).click();
-    const query = new URL((await asked).url()).searchParams;
-    expect(query.get("next") ?? "/", `${button} on ${path}`).toBe(back);
-    expect(query.get("switch"), `${button} on ${path}`).toBe(pick);
-    await page.waitForURL(/error=closed/);
-  }
-});
-
-test("starting a sign-in is limited to 10 a minute", async ({ page, visitor, baseURL }) => {
-  await spend("signInIp", visitor.ip, 10, MINUTE);
-  await page.goto("/sign-in");
-  await page.getByRole("link", { name: "Continue with Microsoft" }).click();
-  await expect(page).toHaveURL(`${baseURL}/sign-in?error=slow`);
-  await expect(alert(page)).toHaveText(SLOW);
-});
-
-test("when email codes are off, the option is gone and the server refuses", async ({ page, visitor }) => {
+test("until sign-in opens, the page has no form and the server refuses", async ({ page, visitor }) => {
   test.setTimeout(90_000);
   // Same build, run the way the live site is: without EMAIL_CODE_ENABLED.
   const port = await new Promise<number>((done) => {
@@ -364,33 +313,28 @@ test("when email codes are off, the option is gone and the server refuses", asyn
       )
       .toBe(200);
     await page.goto(`${off}/sign-in`);
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
-    await expect(page.getByText(/email code/i)).toHaveCount(0);
-    await expect(page.getByRole("textbox")).toHaveCount(0);
+    await expect(page.getByRole("main")).toHaveText(/^Sign-in isn't open yet\.\s*Check back soon\.$/, {
+      useInnerText: true,
+    });
+    await expect(page.locator("form, input, button")).toHaveCount(0);
+    await expectAccessible(page);
 
-    // Send the form's request there anyway.
-    await page.goto("/sign-in");
+    // Send the form's requests there anyway: one with a code that's still good, and one for a new code.
+    await askForCode(page, visitor.email);
+    const code = await codeFrom(visitor.email);
     await page.route("**/sign-in**", async (route) => {
       const request = route.request();
       if (request.method() !== "POST") return route.continue();
       const headers = { ...request.headers(), origin: off, host: `localhost:${port}` };
       await route.fulfill({ response: await route.fetch({ url: `${off}/sign-in`, headers }) });
     });
-    await page.getByRole("button", { name: "Use an email code instead" }).click();
-    await page.getByLabel("School email").fill(visitor.email);
-    await page.getByRole("button", { name: "Send code" }).click();
-    await expect(alert(page)).toHaveText("Email codes aren't available right now. Use Microsoft.");
-    expect(await mailTo(visitor.email)).toEqual([]);
-    expect(await findUser(visitor.email)).toBeUndefined();
+    await enterCode(page, code);
+    await expect(alert(page)).toHaveText("Sign-in isn't open yet. Check back soon.");
+    expect(await readSession(page.context())).toBeNull();
+    await askForCode(page, visitor.email);
+    await expect(alert(page)).toHaveText("Sign-in isn't open yet. Check back soon.");
+    expect(await mailTo(visitor.email)).toHaveLength(1);
   } finally {
     process.kill(-server.pid!);
   }
-});
-
-test("says sign-in isn't open while Microsoft is switched off", async ({ page }) => {
-  // Microsoft is off in the local database, as it is on the live site until a founder adds the keys.
-  await page.goto("/sign-in");
-  await page.getByRole("link", { name: "Continue with Microsoft" }).click();
-  await expect(page).toHaveURL(/\/sign-in\?error=closed$/);
-  await expect(alert(page)).toHaveText("Sign-in isn't open yet. Check back soon.");
 });

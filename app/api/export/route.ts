@@ -79,7 +79,11 @@ export async function GET() {
     .single();
   if (error) return failed();
   data.profile = profile;
-  data.sign_in_records = await rpc("export_sign_in_records", { p_user: user.id });
+  // The database function dates from Microsoft sign-in. Nobody signs in that way, so those two lines have nothing to say.
+  const records = await rpc<Record<string, unknown>>("export_sign_in_records", { p_user: user.id });
+  delete records.name_from_microsoft;
+  delete records.microsoft_account;
+  data.sign_in_records = records;
   return new NextResponse(JSON.stringify(data, null, 2), {
     headers: {
       "content-type": "application/json",

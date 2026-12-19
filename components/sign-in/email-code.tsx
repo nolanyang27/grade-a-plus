@@ -1,29 +1,25 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { emailCode, type CodeState } from "@/app/actions/account";
 
 export function EmailCode({ next }: { next: string }) {
-  const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<CodeState, FormData>(emailCode, {
     step: "email",
     email: "",
   });
-  if (!open)
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="link text-muted mt-6 min-h-11 w-full text-center"
-      >
-        Use an email code instead
-      </button>
-    );
   return (
-    <form action={action} className="mt-6 border-t pt-6">
+    <form action={action} className="mt-2">
       <input type="hidden" name="next" value={next} />
-      {state.step === "email" ? (
-        <label className="block">
-          <span className="mb-1.5 block font-semibold">School email</span>
+      <p id="sign-in-help" className="text-muted">
+        {state.step === "email"
+          ? "We'll email you a 6-digit code. If it's your first time here, entering the code creates your account. There's no password."
+          : `We sent it to ${state.email}. It expires in 10 minutes.`}
+      </p>
+      <label className="mt-8 block">
+        <span className="mb-1.5 block font-semibold">
+          {state.step === "email" ? "School email" : "6-digit code"}
+        </span>
+        {state.step === "email" ? (
           <input
             key="email"
             name="email"
@@ -31,17 +27,12 @@ export function EmailCode({ next }: { next: string }) {
             required
             autoFocus
             autoComplete="email"
+            aria-describedby="sign-in-help"
             defaultValue={state.email}
             placeholder="you@bcp.org"
             className="field"
           />
-        </label>
-      ) : (
-        <label className="block">
-          <span className="mb-1.5 block font-semibold">6-digit code</span>
-          <span className="text-muted mb-3 block">
-            We sent it to {state.email}. It expires in 10 minutes.
-          </span>
+        ) : (
           <input
             key="code"
             name="code"
@@ -49,17 +40,18 @@ export function EmailCode({ next }: { next: string }) {
             autoFocus
             inputMode="numeric"
             autoComplete="one-time-code"
+            aria-describedby="sign-in-help"
             maxLength={7}
             className="field num text-20 tracking-widest"
           />
-        </label>
-      )}
+        )}
+      </label>
       {state.error && (
         <p role="alert" className="text-danger mt-2">
           {state.error}
         </p>
       )}
-      <button disabled={pending} className="btn mt-4 w-full">
+      <button disabled={pending} className="btn btn-primary mt-4 w-full">
         {pending ? "One moment" : state.step === "email" ? "Send code" : "Sign in"}
       </button>
       {state.step === "code" && (

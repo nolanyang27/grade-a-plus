@@ -363,7 +363,7 @@ test("signing out ends this device's session only", async ({ page, student, brow
     await page.keyboard.press("Enter");
     await tabTo(page, "Sign out", "button", page.getByRole("banner"));
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
     expect((await anon().auth.refreshSession({ refresh_token })).error).not.toBeNull();
 
@@ -396,7 +396,7 @@ for (const [name, place] of [
     await expireAccess(page.context());
     if (place === "banner") await page.getByLabel(/^Account menu/).click();
     await page.getByRole(place).getByRole("button", { name, exact: true }).click();
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
   });
 
@@ -423,7 +423,7 @@ test("signing out everywhere ends the other devices' sessions too", async ({
     );
     await tabTo(page, "Sign out everywhere");
     await page.keyboard.press("Enter");
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
 
     // The other device can't renew its session, so it ends when its access token does (an hour at most).

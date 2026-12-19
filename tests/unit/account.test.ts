@@ -1,7 +1,6 @@
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { deleteAccount } from "@/app/actions/account";
-import { GET as callback } from "@/app/auth/callback/route";
 import { POST as heartbeat } from "@/app/api/heartbeat/route";
 import { restorePreferences } from "@/lib/preferences";
 
@@ -98,25 +97,4 @@ describe("a heartbeat for an account that was just deleted", () => {
     fake.user!.onboarded = false;
     expect((await beat()).status).toBe(204);
   });
-});
-
-describe("why Microsoft sign-in failed", () => {
-  const reason = async (description: string) => {
-    const query = new URLSearchParams({ error: "access_denied", error_description: description });
-    const answer = await callback(new NextRequest(`http://localhost/auth/callback?${query}`));
-    return new URL(answer.headers.get("location")!).searchParams.get("error");
-  };
-  it.each([
-    ["Grade A+ is only for @bcp.org accounts.", "domain"],
-    ["AADSTS90094: Administrator consent is required.", "approval"],
-    ["AADSTS90095: You need to ask an admin for consent.", "approval"],
-    ["AADSTS65001: The user or administrator has not consented to use the application.", "approval"],
-    ["AADSTS65004: User declined to consent to access the app.", "declined"],
-    // These only mention the words. None of them means the wrong account.
-    ["AADSTS50105: sam@bcp.org is not assigned to a role for the application.", "microsoft"],
-    ["Signups not allowed for this instance", "microsoft"],
-    ["Failed to reach hook within maximum time", "microsoft"],
-    ["AADSTS700016: Application was not found in the directory.", "microsoft"],
-    ["", "microsoft"],
-  ])("%s → %s", async (description, error) => expect(await reason(description)).toBe(error));
 });

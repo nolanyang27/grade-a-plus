@@ -158,7 +158,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
     });
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/:\d+\/$/);
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
     await expect(page).toHaveTitle("Grade A+");
     await expect(page.locator("html")).not.toHaveAttribute("data-saw-error");
@@ -192,7 +192,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   await page.setExtraHTTPHeaders({ "x-real-ip": visitor.ip });
   await signInWithCode(page, visitor.email, "/", 2);
   await expect(page).toHaveURL(/\/onboarding$/);
-  await expect(page.getByLabel("Nickname")).toHaveValue("Student");
+  await expect(page.getByLabel("Nickname")).toHaveValue("");
   const again = (await findUser(visitor.email))!;
   expect(again.id).not.toBe(id);
   expect((await admin.from("enrollments").select("*").eq("user_id", again.id)).data).toEqual([]);

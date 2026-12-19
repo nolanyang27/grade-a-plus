@@ -44,7 +44,7 @@ for (const [name, place] of [
     if (place === "main") await page.goto("/settings");
     else await page.getByLabel(/^Account menu/).click();
     await page.getByRole(place).getByRole("button", { name, exact: true }).click();
-    await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await stored(page)).toBe("[{},{}]");
     await expect.poll(() => stored(tab)).not.toContain("In another tab");
   });
@@ -65,7 +65,7 @@ test("deleting the account leaves nothing typed behind", async ({ page, visitor 
   expect(await stored(page), "kept while the account is still here").toContain("Half an answer");
   await confirm.fill("DELETE");
   await confirm.press("Enter");
-  await expect(page.getByRole("link", { name: "Continue with Microsoft" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
   expect(await findUser(visitor.email)).toBeUndefined();
   expect(await stored(page)).toBe("[{},{}]");
 });

@@ -49,6 +49,21 @@ export async function spend(limit: string, who: string, times: number, seconds: 
   for (let i = 0; i < times; i++) expect((await admin.rpc("check_rate_limit", args)).error).toBeNull();
 }
 
+const windowStart = (seconds: number) =>
+  new Date(Math.floor(Date.now() / 1000 / seconds) * seconds * 1000).toISOString();
+/** The same as spend(), in one step, for limits too big to count up to. */
+export async function setCount(limit: string, who: string, count: number, seconds: number) {
+  await roomInWindow(seconds, 45);
+  const row = { key: limitKey(limit, who), window_start: windowStart(seconds), count };
+  expect((await admin.from("rate_limits").upsert(row)).error).toBeNull();
+}
+/** How many uses this address or email has on record. */
+export async function counted(limit: string, who: string): Promise<number> {
+  const { data, error } = await admin.from("rate_limits").select("count").eq("key", limitKey(limit, who));
+  expect(error).toBeNull();
+  return data!.reduce((n, row) => n + row.count, 0);
+}
+
 /** Limits count in fixed windows. If this one is about to end, wait for the next so a test can't straddle two. */
 export async function roomInWindow(seconds: number, need = 20) {
   const left = seconds - ((Date.now() / 1000) % seconds);
@@ -106,7 +121,7 @@ export async function forget(visitor: Visitor) {
       body: JSON.stringify({ IDs }),
     });
   const keys = [
-    ...["signInIp", "codeIp", "verifyIp"].map((l) => limitKey(l, visitor.ip)),
+    ...["codeIp", "verifyIp"].map((l) => limitKey(l, visitor.ip)),
     ...["codeEmail", "codeEmailDay", "verifyEmail"].map((l) => limitKey(l, visitor.email)),
   ];
   await admin.from("rate_limits").delete().in("key", keys);
@@ -126,10 +141,9 @@ export const test = base.extend<{ visitor: Visitor }>({
   },
 });
 
-/** Opens the email form on the sign-in page and asks for a code. */
+/** Asks for a code on the sign-in page. */
 export async function askForCode(page: Page, email: string, next = "/") {
   await page.goto(`/sign-in?next=${encodeURIComponent(next)}`);
-  await page.getByRole("button", { name: "Use an email code instead" }).click();
   await page.getByLabel("School email").fill(email);
   await page.getByRole("button", { name: "Send code" }).click();
 }

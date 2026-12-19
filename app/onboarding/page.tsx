@@ -15,10 +15,12 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/onboa
   const target = safeNext(next);
   if (user.onboarded) redirect(target);
   const courses = (await getCourses()).map((c) => ({ id: c.id, title: c.title, level: c.level }));
+  // "Student" is the database's stand-in when it has no name. Starting empty makes each student choose one.
+  const nickname = user.nickname === "Student" ? "" : user.nickname;
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-5 py-10">
       <Wordmark />
-      <Onboarding nickname={user.nickname} courses={courses} today={pacificToday()} next={target} />
+      <Onboarding nickname={nickname} courses={courses} today={pacificToday()} next={target} />
     </main>
   );
 }

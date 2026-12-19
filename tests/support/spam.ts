@@ -163,8 +163,8 @@ export async function bystander(): Promise<string> {
   made.ids.add(data.user.id);
   return data.user.id;
 }
-export function newEmail(): string {
-  const email = `test-${PREFIX}-${randomBytes(6).toString("hex")}@bcp.org`;
+export function newEmail(ending = ""): string {
+  const email = `test-${PREFIX}-${randomBytes(6).toString("hex")}${ending}@bcp.org`;
   made.emails.add(email);
   return email;
 }

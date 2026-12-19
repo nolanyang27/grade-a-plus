@@ -18,14 +18,13 @@ export default function Privacy() {
 
       <h2>Signing in</h2>
       <p>
-        You sign in with Microsoft, using your @bcp.org account. We never see your password. Microsoft sends
-        us your school email and an account ID, and it may send your name. If it does, we suggest your first
-        name and last initial as a nickname, and you can change that on the first screen. The name stays in
-        your sign-in record until you delete your account.
+        You type your @bcp.org email and we send a 6-digit code to it. Entering the code proves the inbox is
+        yours. There&apos;s no password, and we don&apos;t get your name from the school. We save your email
+        when you ask for a code, even if you never enter the code.
       </p>
       <p>
-        Your Microsoft account belongs to the school, so Bellarmine&apos;s IT staff may be able to see that
-        you signed in to Grade A+.
+        Your inbox belongs to the school, so Bellarmine&apos;s IT staff may be able to see the emails we send
+        you, including the codes.
       </p>
 
       <h2>What we collect and why</h2>
@@ -101,9 +100,9 @@ export default function Privacy() {
       </p>
       <p>
         <strong>Supabase</strong> stores our data and handles sign-in. <strong>Vercel</strong> runs the
-        website. Your data passes through both, and they keep short-term logs of requests.{" "}
-        <strong>Microsoft</strong> knows when you use your account to sign in. We don&apos;t give your data to
-        anyone else.
+        website. Your data passes through both, and they keep short-term logs of requests. Our{" "}
+        <strong>email sender</strong>, the service that delivers the codes, handles your school email and the
+        code, and nothing else about you. We don&apos;t give your data to anyone else.
       </p>
 
       <h2>How long we keep it</h2>

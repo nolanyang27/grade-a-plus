@@ -79,18 +79,6 @@ const guessCode = async (email: string, ip: string, code = "000000") =>
 const guessed = (reply: Reply) => !reply.error?.startsWith("Too many tries");
 
 const LIMITS: Record<string, Limit> = {
-  signInIp: {
-    max: 10,
-    window: MINUTE,
-    what: "Start sign-in, 10 a minute per address",
-    fresh: async () => {
-      const ip = newIp();
-      return async () => {
-        const { headers } = await send("/auth/microsoft", { headers: { "x-real-ip": ip } });
-        return headers.get("location")!.includes("/auth/v1/authorize");
-      };
-    },
-  },
   codeEmail: {
     max: 3,
     window: 15 * MINUTE,
@@ -119,12 +107,14 @@ const LIMITS: Record<string, Limit> = {
     },
   },
   codeIp: {
-    max: 10,
+    max: 100,
     window: HOUR,
-    what: "Email codes, 10 an hour per address",
+    what: "Email codes, 100 an hour per address",
     fresh: async () => {
       const ip = newIp();
-      return () => askForCode(newEmail(), ip);
+      // Supabase turns away an email this long after our limits have counted it. Real ones would use up most of the
+      // 500 emails an hour that every worktree's tests share.
+      return () => askForCode(newEmail("a".repeat(250)), ip);
     },
   },
   verifyEmail: {
@@ -137,9 +127,9 @@ const LIMITS: Record<string, Limit> = {
     },
   },
   verifyIp: {
-    max: 20,
+    max: 300,
     window: HOUR,
-    what: "Guess a sign-in code, 20 an hour per address",
+    what: "Guess a sign-in code, 300 an hour per address",
     fresh: async () => {
       const ip = newIp();
       return async () => guessed(await guessCode(newEmail(), ip));
@@ -240,6 +230,39 @@ function checkCoverage() {
   );
 }
 
+/** One flooded email can't lock its network out, and a network that's out of tries can't lock other emails out. */
+async function sharedNetwork() {
+  const counted = async (limit: string, who: string) =>
+    sum(
+      (await rows(admin.from("rate_limits").select("count").eq("key", limitKey(limit, who)))).map(
+        (r: { count: number }) => r.count,
+      ),
+    );
+  const used = await inOneWindow(10 * MINUTE, 25, async () => {
+    const [flooded, ip, full, victim] = [newEmail(), newIp(), newIp(), newEmail()];
+    for (let i = 0; i < 50; i++) await guessCode(flooded, ip);
+    const start = Math.floor(Date.now() / 1000 / HOUR) * HOUR * 1000;
+    const row = { key: limitKey("verifyIp", full), window_start: new Date(start).toISOString(), count: 300 };
+    await rows(admin.from("rate_limits").insert(row).select("key"));
+    for (let i = 0; i < 50; i++) await guessCode(victim, full);
+    return { network: await counted("verifyIp", ip), victim: await counted("verifyEmail", victim) };
+  });
+  result(
+    "Rate limits",
+    "Guesses at one email that count against its network",
+    "50",
+    `${used.network}`,
+    used.network === 5,
+  );
+  result(
+    "Rate limits",
+    "Guesses from a used-up network that count against an email",
+    "50",
+    `${used.victim}`,
+    used.victim === 0,
+  );
+}
+
 async function rateLimits() {
   checkCoverage();
   for (const { max, window, what, fresh } of Object.values(LIMITS)) {
@@ -288,6 +311,7 @@ async function rateLimits() {
     late.redirect ? "1" : "0",
     !guessed(late),
   );
+  await sharedNetwork();
   result(
     "Groups",
     "Guessing invite codes: the right one, after 20 wrong ones",

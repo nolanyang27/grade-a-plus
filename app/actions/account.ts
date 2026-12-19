@@ -8,19 +8,21 @@ import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourse } from "@/lib/content";
 import { emailCodeEnabled, env } from "@/lib/env";
 import { pacificToday } from "@/lib/format";
-import { PAST_DATE } from "@/lib/messages";
+import { NOT_OPEN, ONLY_SCHOOL, PAST_DATE } from "@/lib/messages";
 import { restorePreferences, setPreferenceCookies } from "@/lib/preferences";
-import { allow, clientIp } from "@/lib/rate-limit";
+import { allow, allowEmail, clientIp } from "@/lib/rate-limit";
 import { isAllowedEmail, safeNext } from "@/lib/safe-next";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 
 export type CodeState = { step: "email" | "code"; email: string; error?: string };
 
-/** Email-code sign-in, for students whose school account blocks outside apps. Off until email sending is set up. */
+/**
+ * The only way in, for new and returning students. Typing the code proves the inbox is theirs, so no account works
+ * without it. The answers are the same whether or not the email has an account. Closed until email sending is set up.
+ */
 export async function emailCode(previous: CodeState, form: FormData): Promise<CodeState> {
-  if (!emailCodeEnabled())
-    return { step: "email", email: "", error: "Email codes aren't available right now. Use Microsoft." };
+  if (!emailCodeEnabled()) return { step: "email", email: "", error: NOT_OPEN };
   const ip = await clientIp();
   const supabase = await userClient();
 
@@ -32,15 +34,8 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
     // If a new code can't be sent, the one they already have may still work, so stay on that step.
     const back = { step: form.get("again") ? "code" : "email", email } as const;
     if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !z.email().safeParse(email).success)
-      return {
-        ...back,
-        error: "Grade A+ is only for @bcp.org accounts. Try again with your school account.",
-      };
-    if (
-      !(await allow("codeIp", ip)) ||
-      !(await allow("codeEmail", email)) ||
-      !(await allow("codeEmailDay", email))
-    )
+      return { ...back, error: ONLY_SCHOOL };
+    if (!(await allowEmail(email, ["codeEmail", "codeEmailDay"], ip, "codeIp")))
       return { ...back, error: SLOW_DOWN };
     const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
     if (error) return { ...back, error: "We couldn't send a code. Wait a minute and try again." };
@@ -51,7 +46,7 @@ export async function emailCode(previous: CodeState, form: FormData): Promise<Co
   const token = String(form.get("code") ?? "").replace(/\s/g, "");
   if (!isAllowedEmail(email, env().ALLOWED_EMAIL_DOMAIN) || !/^\d{6}$/.test(token))
     return { step: "code", email, error: "The code is 6 digits." };
-  if (!(await allow("verifyIp", ip)) || !(await allow("verifyEmail", email)))
+  if (!(await allowEmail(email, ["verifyEmail"], ip, "verifyIp")))
     return { step: "code", email, error: "Too many tries. Wait 10 minutes, then ask for a new code." };
   const { data, error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
   if (error || !data.user)

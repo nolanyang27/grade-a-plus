@@ -27,7 +27,7 @@ One line each: date, decision, why.
 - 2026-12-19: A mute survives deleting the account. We keep a hash of the email and the end date until the mute ends, and nothing else.
 - 2026-12-19: Group totals leave out students who hid themselves. In a two-person group the total would reveal the other person's XP.
 - 2026-12-19: Parallel work happens in git worktrees. `pnpm worktree:setup` gives each one its own port, env file, and dependencies. They share one local database, so only one branch at a time may change migrations.
-- 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`.
+- 2026-12-19: Sign-in uses Microsoft, not Google as the spec says. Nolan said bcp.org accounts are Outlook, and public records confirm it (a Microsoft 365 tenant and Outlook mail records). The tenant is locked to the school's: `b0e91a46-079b-4108-bd1a-e246d5d2f971`. Replaced the same day by email codes (below).
 - 2026-12-19: Default nicknames handle "Last, First" directory names, so a student's last name is never shown in full.
 - 2026-12-19: `--control` (a mid gray) is an extra token. `--border` is too faint to be the only edge of a field or button (WCAG 1.4.11 needs 3:1).
 - 2026-12-19: Only the live address may receive a sign-in. Preview links can't sign in, because a wildcard could match someone else's Vercel site.
@@ -49,3 +49,13 @@ One line each: date, decision, why.
 - 2026-12-19: The loading test holds every font back a full second, which is harsher than the spec's "mid-range phone, 4G". It allows a
   layout shift of 0.1 there, Google's limit for a good page. Phones reached 0.075 on Learn pages, where one line wraps differently until
   the serif font arrives. Lighthouse measures 0.00 on the same page, and moving between pages still has to stay under the spec's 0.05.
+- 2026-12-19: Nolan decided there's no Microsoft sign-in. Students create an account in the app with a @bcp.org email and a 6-digit code
+  sent to it, and sign in again the same way. It doesn't need the school to approve an app. The code has to be entered before an account
+  works, because an unverified email would let anyone pose as a student. Microsoft's routes and `/auth/callback` are gone, so the code
+  form is the only way in. It stays closed until `EMAIL_CODE_ENABLED` is `true`.
+- 2026-12-19: One network address can ask for 100 codes and make 300 tries an hour (the spec says 10 and 20). A class on school Wi-Fi may
+  share one address, and the old numbers would have stopped the 11th student. The limits per email didn't change. They're what stops
+  someone from guessing one student's code: at most 10 guesses before a code runs out, or 1 in 100,000.
+- 2026-12-19: A request refused for its email doesn't count against the network, and a network that's out of tries doesn't use up any
+  email's limit. Otherwise one person could use up the whole class's network, or lock every student out of their own email's codes.
+- 2026-12-19: A student with no name on file starts setup with an empty nickname, not "Student," so a leaderboard isn't full of Students.

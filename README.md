@@ -15,8 +15,9 @@ If the repo ever goes private, it needs Vercel Pro with everyone who commits on 
 
 ## What this is
 
-Grade A+ is a study site for Bellarmine College Preparatory students in honors and AP classes. Students sign in with their
-@bcp.org Microsoft account and get a study guide, practice, flashcards, games, and a moderated discussion for each unit.
+Grade A+ is a study site for Bellarmine College Preparatory students in honors and AP classes. Students create an
+account with their @bcp.org email, signing in with a 6-digit code instead of a password. They get a study guide, practice,
+flashcards, games, and a moderated discussion for each unit.
 
 It isn't affiliated with Bellarmine or the College Board.
 
@@ -39,9 +40,11 @@ pnpm exec supabase start    # the local database; the first run downloads a lot
 pnpm dev
 ```
 
-Open http://localhost:3000. Microsoft sign-in isn't set up locally, so go to http://localhost:3000/sign-in, choose "Use an
-email code instead," and type any made-up `@bcp.org` address. The code shows up at http://127.0.0.1:55324. No real email is
-sent.
+Open http://localhost:3000/sign-in and type any made-up `@bcp.org` address. The code shows up at http://127.0.0.1:55324. No
+real email is sent.
+
+Sign-in is closed wherever `EMAIL_CODE_ENABLED` isn't `true`: the page says it isn't open yet, and the server refuses to send
+or check a code. `./scripts/local-env.sh` turns it on for your computer. The live site needs an email service first.
 
 You never need production keys to work on the site. Nobody should paste a secret into a chat, an issue, or a pull request.
 
@@ -210,8 +213,7 @@ A backup goes into a new, empty project. Leave the old one alone until the new o
    If anything fails, nothing is saved, so you can fix it and run it again.
 5. A backup doesn't include the sign-in settings. Put the new project's id in `project_id` under `remotes` → `production` in
    `supabase/config.jsonc`, then run `./scripts/push-auth-config.sh --diff` to see the changes and
-   `./scripts/push-auth-config.sh` to apply them. It needs the Mac that has the Microsoft keys in its Keychain. Add the new
-   project's callback address to the Microsoft app too (`FOUNDER_TODO.md` shows the format).
+   `./scripts/push-auth-config.sh` to apply them. `FOUNDER_TODO.md` has the steps for email sending.
 6. In Vercel, change `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`, then redeploy. Students will have
    to sign in again.
 7. Delete the accounts of anyone who deleted theirs after the backup was made.
