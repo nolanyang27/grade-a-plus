@@ -162,6 +162,7 @@ number: "1.2"
 title: "The River Compact"
 dates: "1731–1734"
 focus: "How did the towns stop fighting over the river?"
+summary: "Six separate tolls cost more than the salt was worth, and trade stopped in 1731. The councils ended the fight in 1734 by agreeing on one toll."
 status: verified
 checks:
   pass1: { by: "Claude, writing session", at: 2026-12-17 }
@@ -221,10 +222,35 @@ Six towns split 120 barrels of tolls equally. How much does each one get?
 | Field | Rules |
 | --- | --- |
 | `number`, `title`, `focus` | Required. `focus` is one question the topic answers, up to 300 characters |
+| `summary` | Optional, but write one. One or two sentences that answer `focus`, up to 400 characters. It goes on the unit's study guide. See below |
 | `dates` | Optional, up to 60 characters |
 | `cedRef` | Optional. The CED topic it matches: `"Topic 5.4"` |
 | `checks` | All three are required before `status: verified`. Dates can't go backward |
 | `sources` | Numbered from 1 in the order you list them. `<Cite n="2" />` points to the second one |
+
+### The study guide
+Each unit opens with a study guide: the whole unit on one page that a student can scroll through before a test. The site builds
+it from what you already wrote. Nothing is written just for it except `summary`.
+
+| On the study guide | Comes from |
+| --- | --- |
+| The big picture, timeline, what's on the test, formula sheet | `unit.yaml` |
+| A few lines on each topic | the topic's `summary`, or its `focus` question if there isn't one |
+| Terms and definitions | terms with `mustKnow: true` |
+| Exam tips and common mistakes | `<ExamTip>` and `<Mistakes>` in the topic's notes |
+
+- A summary is part of its topic. Say only what the notes already say, so the same sources back it up, and run the three checks
+  on it too. If you add one to a topic that's already verified, check it three times and update `checks`.
+- It's plain text. Bold, math code, and components fail the check.
+- Keep the guide short enough to be useful: about 3 to 5 must-know terms, one exam tip, and 2 or 3 mistakes per topic.
+
+### Sections
+Students see a list of the page's sections beside the notes, so break a topic up. Each `##` heading starts a section. Common
+mistakes, worked examples, comparisons, and check-yourself questions get a section of their own when they come after the notes.
+
+- Start the notes with a `##` heading.
+- Keep headings to about 2 to 6 words that say what's in the section: "The Toll War", not "Background".
+- Aim for 3 to 6 bullets in a section. If it runs longer, split it or use `###`.
 
 ### Order inside a topic
 Notes first, then exam tip, common mistakes, worked example (math, science, economics), know-the-difference, and one to three

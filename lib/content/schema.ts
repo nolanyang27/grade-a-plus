@@ -77,6 +77,8 @@ export const TopicFile = z.strictObject({
   title: short(120),
   dates: short(60).optional(),
   focus: short(300),
+  /** Answers the focus question in a sentence or two on the unit's study guide. Plain text. */
+  summary: short(400).optional(),
   cedRef: short(120).optional(),
   status: Status,
   checks: z.strictObject({ pass1: Check.optional(), pass2: Check.optional(), pass3: Check.optional() }).default({}),

@@ -114,3 +114,21 @@ describe("exam dates", () => {
     expect(real.errors).toEqual([]);
   });
 });
+
+test("a topic can leave out its summary", () => {
+  edit(TOPIC, /summary:.*\n/, "");
+  expect(errors()).toBe("");
+});
+
+test.each(["Salt was **everything**.", "Salt \\\\(x\\\\) mattered.", "See <Cite n='1' />."])(
+  "a summary is plain text, so %s is an error",
+  (text) => {
+    edit(TOPIC, /summary:.*/, `summary: "${text}"`);
+    expect(errors()).toContain("the summary is plain text");
+  },
+);
+
+test("a summary can't be verified with a TODO-VERIFY in it", () => {
+  edit(TOPIC, /summary:.*/, 'summary: "TODO-VERIFY: six towns."');
+  expect(errors()).toContain("still has a TODO-VERIFY");
+});

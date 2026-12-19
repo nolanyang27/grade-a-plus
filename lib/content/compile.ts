@@ -153,6 +153,8 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           const mdx = parseMdx(parts[2]!, figureSize);
           // Attributes like q="..." accept \( \). The notes themselves would print it as plain text.
           if (/(?<!\\)\\[()[\]]/.test(parts[2]!.replace(/="[^"]*"/g, ""))) errors.push(`${where}: write math between dollar signs, $x$ or $$x$$, not \\( \\) or \\[ \\]`);
+          // The notes accept these, so it's an easy slip. Here they'd show up as typed.
+          if (/\\[([]|\*\*|<\/?[a-z]/i.test(t.summary ?? "")) errors.push(`${where}: the summary is plain text, without math code, bold, or components`);
           errors.push(...mdx.errors.map((e) => `${where}: ${e}`));
           for (const id of mdx.refs.terms) if (!termIds.has(id)) errors.push(`${where}: <Term id="${id}"> isn't in terms.yaml`);
           for (const n of mdx.refs.cites) if (n > t.sources.length) errors.push(`${where}: <Cite n="${n}"> but there are ${t.sources.length} sources`);
