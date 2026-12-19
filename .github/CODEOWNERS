@@ -1,0 +1,4 @@
+# Once the collaborator joins, turn on "require review from code owners" for these paths only.
+/supabase/migrations/ @nolanyang27
+/lib/ @nolanyang27
+/proxy.ts @nolanyang27

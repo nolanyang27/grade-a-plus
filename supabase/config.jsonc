@@ -1,0 +1,58 @@
+{
+  // Local development runs on 553xx ports so it can sit beside other local Supabase projects.
+  // "remotes.production" at the bottom holds what differs on the live project.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "grade-aplus",
+  "api": {
+    "enabled": true,
+    "port": 55321,
+    "schemas": ["public"],
+    "extra_search_path": ["public"],
+    "max_rows": 1000
+  },
+  "db": { "port": 55322, "shadow_port": 55320, "major_version": 17, "seed": { "enabled": false } },
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false, "port": 55323 },
+  "local_smtp": { "enabled": true, "port": 55324 },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false, "port": 55327 },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://localhost:3000/auth/callback"],
+    "jwt_expiry": 3600,
+    // Students stay signed in: rotation on, no timebox, no inactivity timeout.
+    "enable_refresh_token_rotation": true,
+    "refresh_token_reuse_interval": 10,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "enable_manual_linking": false,
+    "minimum_password_length": 32,
+    "rate_limit": {
+      "email_sent": 500,
+      "token_refresh": 1000,
+      "sign_in_sign_ups": 300,
+      "token_verifications": 300
+    },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "double_confirm_changes": true,
+      "secure_password_change": true,
+      "max_frequency": "1s",
+      "otp_length": 6,
+      "otp_expiry": 600,
+      "template": {
+        "magic_link": { "subject": "Your Grade A+ code", "content_path": "./supabase/templates/code.html" },
+        "confirmation": { "subject": "Your Grade A+ code", "content_path": "./supabase/templates/code.html" }
+      }
+    },
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/hook_before_user_created"
+      }
+    }
+  }
+}
