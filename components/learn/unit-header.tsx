@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import type { Course, Unit } from "@/lib/content/types";
 import { progressOf } from "@/lib/learning/mastery";
 import type { UnitState } from "@/lib/state";
+import { topicName } from "@/lib/format";
 
 export function UnitHeader({ course, unit, state }: { course: Course; unit: Unit; state: UnitState }) {
   const { proficient, total, percent } = progressOf(
@@ -37,7 +38,7 @@ export function UnitHeader({ course, unit, state }: { course: Course; unit: Unit
         <ul aria-label="Topic progress" className="flex flex-wrap gap-1.5">
           {unit.topics.map((t) => (
             <li key={t.id} className="flex">
-              <MasteryIcon level={state.mastery[t.id]} label={`${t.number} ${t.title}`} />
+              <MasteryIcon level={state.mastery[t.id]} label={topicName(t)} />
             </li>
           ))}
         </ul>

@@ -1,4 +1,5 @@
 import "server-only";
+import { topicName } from "@/lib/format";
 import type { User } from "@/lib/auth";
 import { findQuestion, findTopic, findUnit, getCourse } from "@/lib/content";
 import type { Question } from "@/lib/content/types";
@@ -104,7 +105,7 @@ async function questions(user: User, ids: string[]): Promise<Found[]> {
 }
 
 export const topicLink = ({ course, unit, topic }: Pick<Found, "course" | "unit" | "topic">): TopicLink => ({
-  label: `${topic.number} ${topic.title}`,
+  label: topicName(topic),
   href: `/c/${course.id}/${unit.slug}/learn/${topic.slug}`,
 });
 export const orderOf = (row: Pick<Row, "choice_orders">, q: Pick<Question, "id">) =>
@@ -133,7 +134,7 @@ function resultsOf(
     xp: saved.reduce((sum, a) => sum + a.xp, done.bonus ?? 0),
     levels: (done.levels ?? []).flatMap((l) => {
       const topic = found.find((f) => f.topic.id === l.topic)?.topic;
-      return topic ? [{ ...l, topic: `${topic.number} ${topic.title}` }] : [];
+      return topic ? [{ ...l, topic: topicName(topic) }] : [];
     }),
   };
 }

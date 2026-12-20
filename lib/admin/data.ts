@@ -1,4 +1,5 @@
 import "server-only";
+import { topicName } from "@/lib/format";
 import { findQuestion, findTopic, findUnit } from "@/lib/content";
 import type { ClassStatus } from "@/lib/requests";
 import { adminClient, rpc } from "@/lib/supabase/admin";
@@ -134,13 +135,13 @@ export async function placeOf(id: string): Promise<Place> {
   const question = await findQuestion(id, true);
   if (question)
     return {
-      label: `Question ${id.split(".").at(-1)} in ${question.topic.number} ${question.topic.title}`,
+      label: `Question ${id.split(".").at(-1)} in ${topicName(question.topic)}`,
       href: `/admin/questions/${id}`,
     };
   const topic = await findTopic(id, true);
   if (topic)
     return {
-      label: `${topic.course.shortTitle}: ${topic.topic.number} ${topic.topic.title}`,
+      label: `${topic.course.shortTitle}: ${topicName(topic.topic)}`,
       href: `/c/${topic.course.id}/${topic.unit.slug}/learn/${topic.topic.slug}`,
     };
   const unit = await findUnit(id, true);

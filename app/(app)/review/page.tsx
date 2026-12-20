@@ -8,7 +8,7 @@ import { StartCard } from "@/components/practice/start-card";
 import { Empty } from "@/components/ui/empty";
 import { requireUser } from "@/lib/auth";
 import { findUnit, getCourses } from "@/lib/content";
-import { plural } from "@/lib/format";
+import { plural, topicName } from "@/lib/format";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
 import { FIX } from "@/lib/practice/choose";
 import { dueDeck } from "@/lib/practice/deck";
@@ -121,7 +121,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
                     <RichText value={m.question.prompt} />
                   </p>
                   <p className="text-13 text-muted mt-0.5">
-                    {m.course.shortTitle}, {m.topic.number} {m.topic.title}
+                    {m.course.shortTitle}, {topicName(m.topic)}
                   </p>
                 </li>
               ))}

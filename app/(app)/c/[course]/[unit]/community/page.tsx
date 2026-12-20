@@ -12,6 +12,7 @@ import { getFeed, getStudiers, MAX_PAGES, type FeedSort, type StudierSort } from
 import type { Kind } from "@/lib/community/limits";
 import { mutedMessage } from "@/lib/community/rules";
 import { getUnit } from "@/lib/content";
+import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/community">;
 
@@ -64,7 +65,7 @@ export default async function Community({ params, searchParams }: Props) {
       pages,
     }),
   ]);
-  const topics = unit.topics.map((t) => ({ id: t.id, slug: t.slug, label: `${t.number} ${t.title}` }));
+  const topics = unit.topics.map((t) => ({ id: t.id, slug: t.slug, label: topicName(t) }));
   const filtered = show !== "all" || topic !== null;
 
   return (

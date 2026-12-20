@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { guideMinutes, guideTopics } from "@/lib/content/guide";
 import { unitState } from "@/lib/state";
+import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/learn">;
 
@@ -29,7 +30,7 @@ export default async function StudyGuide({ params }: Props) {
   const sections = [
     { id: "big_picture", label: "The big picture" },
     ...(unit.timeline.length ? [{ id: "timeline_", label: "Timeline" }] : []),
-    ...unit.topics.map((t) => ({ id: t.slug, label: `${t.number} ${t.title}` })),
+    ...unit.topics.map((t) => ({ id: t.slug, label: topicName(t) })),
     ...(unit.formulas.length ? [{ id: "formula_sheet", label: "Formula sheet" }] : []),
   ];
   return (
@@ -67,7 +68,7 @@ export default async function StudyGuide({ params }: Props) {
             <section key={topic.id} className={BREAK}>
               <div className="flex items-baseline justify-between gap-4">
                 <h2 id={topic.slug} className="text-20 min-w-0 wrap-anywhere">
-                  {topic.number} {topic.title}
+                  {topicName(topic)}
                 </h2>
                 <Link
                   href={`${base}/${topic.slug}`}

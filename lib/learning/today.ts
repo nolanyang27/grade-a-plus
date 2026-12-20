@@ -1,5 +1,5 @@
 import type { Course } from "@/lib/content/types";
-import { pacificToday } from "@/lib/format";
+import { pacificToday, topicName } from "@/lib/format";
 import type { HomeState } from "@/lib/state";
 import { FIX, TOPIC_QUIZ } from "@/lib/practice/choose";
 import { minutesFor } from "@/lib/practice/outcome";
@@ -30,7 +30,7 @@ export const outlineOf = (course: Course): OutlineCourse => ({
     topics: u.topics.map((t) => ({
       id: t.id,
       slug: t.slug,
-      title: `${t.number} ${t.title}`,
+      title: topicName(t),
       quiz: Math.min(TOPIC_QUIZ, u.questions.filter((q) => q.topicId === t.id).length),
     })),
   })),
