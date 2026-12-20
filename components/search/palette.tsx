@@ -2,7 +2,7 @@
 import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent } from "react";
 import { createSearch, type Group } from "@/lib/search/engine";
 import { plural } from "@/lib/format";
 import type { DocType, SearchDoc } from "@/lib/search/docs";
@@ -25,6 +25,7 @@ const OPTION =
 const SHORT_LIST = 5;
 /** One line in the list: a result, or the row that shows the rest of its group. */
 type Row = { type: DocType; doc?: SearchDoc };
+const keyOf = ({ type, doc }: Row) => `${type}:${doc?.id ?? ""}`;
 
 // Kept for the life of the tab, so the index downloads once and then works offline.
 const search = createSearch();
@@ -67,7 +68,8 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
+  /** The row they moved to. Null until they move, which means the top one. */
+  const [picked, setPicked] = useState<string | null>(null);
   const [groups, setGroups] = useState<Group[]>(() => search.search(""));
   const [expanded, setExpanded] = useState<DocType[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
@@ -78,7 +80,6 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
       Promise.allSettled(courses.map(load)).then((results) => {
         setStatus(results.some((r) => r.status === "rejected") ? "failed" : "ready");
         setGroups(search.search(latest.current));
-        setActive(0);
       }),
     [courses],
   );
@@ -92,27 +93,38 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
     const shown: Row[] = (all ? docs : docs.slice(0, SHORT_LIST)).map((doc) => ({ type, doc }));
     return all ? shown : [...shown, { type }];
   });
+  // Found by name, not by place, because a course that loads late can add results above it.
+  const active = Math.max(
+    0,
+    rows.findIndex((row) => keyOf(row) === picked),
+  );
   const current = rows[active];
   const optionId = (index: number) => `${id}-option-${index}`;
+
+  const keepInView = useEffectEvent(() => {
+    if (picked) document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
+  });
+  useEffect(() => keepInView(), [groups]);
 
   function change(next: string) {
     latest.current = next;
     setQuery(next);
     setGroups(search.search(next));
-    setActive(0);
+    setPicked(null);
     setExpanded([]);
     list.current?.scrollTo(0, 0);
   }
   function move(to: number) {
     if (!rows.length) return;
     const next = (to + rows.length) % rows.length;
-    setActive(next);
+    setPicked(keyOf(rows[next]!));
     document.getElementById(optionId(next))?.scrollIntoView({ block: "nearest" });
   }
   /** The first new result takes the row's place, so it ends up selected. */
-  function showAll(type: DocType, at: number) {
+  function showAll(type: DocType) {
     setExpanded([...expanded, type]);
-    setActive(at);
+    const doc = groups.find((g) => g.type === type)?.docs[SHORT_LIST];
+    setPicked(keyOf({ type, doc }));
   }
   function opened(doc: SearchDoc) {
     onClose();
@@ -126,7 +138,7 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
       if (current.doc) {
         opened(current.doc);
         router.push(current.doc.href);
-      } else showAll(current.type, active);
+      } else showAll(current.type);
     } else return;
     e.preventDefault();
   }
@@ -182,12 +194,12 @@ function Panel({ courses, onClose }: { courses: string[]; onClose: () => void })
                 id: optionId(at),
                 role: "option",
                 "aria-selected": at === active,
-                onMouseMove: () => at !== active && setActive(at),
+                onMouseMove: () => at !== active && setPicked(keyOf({ type, doc })),
                 className: OPTION,
               };
               if (!doc)
                 return (
-                  <div key="more" {...option} onClick={() => showAll(type, at)}>
+                  <div key="more" {...option} onClick={() => showAll(type)}>
                     <span className="text-muted">Show all {g.docs.length}</span>
                   </div>
                 );

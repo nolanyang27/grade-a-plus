@@ -407,6 +407,41 @@ test.describe("search", () => {
     await expect(selected(page)).toBeInViewport();
   });
 
+  test("a course that loads late doesn't move the highlight", async ({ page, student }) => {
+    expect(student.id).toBeTruthy();
+    const doc = (title: string, type = "term") => ({ id: title, type, title, context: "", href: "/about" });
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    await page.route("**/api/search/**", async (r) => {
+      if (r.request().url().endsWith(`/${COURSE}`))
+        return r.fulfill({ json: ["Zebu calf", "Zebu cow", "Zebu herd"].map((t) => doc(t)) });
+      await held;
+      // The closest match, so it lands above the highlighted row.
+      return r.fulfill({ json: [doc("Zebu", "topic")] });
+    });
+    await page.goto("/settings");
+    await page.keyboard.press("ControlOrMeta+k");
+    await expect(box(page)).toBeFocused();
+    await page.keyboard.type("zeb");
+    await expect(page.getByText("Loading courses…")).toBeVisible();
+    // The results come in with the next letter, since one course is still on its way.
+    await expect(async () => {
+      await box(page).fill("zeb");
+      await box(page).fill("zebu");
+      await expect(page.getByRole("dialog").getByRole("option")).toHaveCount(3, { timeout: 500 });
+    }).toPass();
+    await page.keyboard.press("ArrowDown");
+    const row = (await selected(page).textContent())!;
+    release();
+    await expect(page.getByText("Loading courses…")).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Topics" })).toBeVisible();
+    await expect(selected(page)).toHaveText(row);
+
+    // Typing starts over at the top.
+    await page.keyboard.type(" ");
+    await expect(selected(page)).toHaveText("Zebu");
+  });
+
   test("pressing the shortcut twice while it loads leaves it closed", async ({ page, student }) => {
     expect(student.id).toBeTruthy();
     await page.goto("/settings");
