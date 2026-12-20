@@ -1,18 +1,14 @@
-import type { BoardRow } from "@/lib/groups";
+import { BOARD_SIZE, type BoardRow } from "@/lib/groups";
 
 const points = (n: number) => n.toLocaleString("en-US");
 
-function Row({ row, pinned }: { row: Omit<BoardRow, "rank"> & { rank: number | null }; pinned?: boolean }) {
+function Row({ row, pinned }: { row: BoardRow; pinned?: boolean }) {
   return (
     <tr className={pinned ? "border-control border-t" : "border-b"} aria-current={row.is_me || undefined}>
       <td
-        className={`num text-muted w-16 border-l-2 py-3 pl-3 ${row.is_me ? "border-l-accent" : "border-l-transparent"}`}
+        className={`num text-muted w-24 border-l-2 py-3 pl-3 ${row.is_me ? "border-l-accent" : "border-l-transparent"}`}
       >
-        {row.rank ?? (
-          <span role="img" aria-label="No rank yet">
-            –
-          </span>
-        )}
+        {row.rank ?? <span className="text-13">Unranked</span>}
       </td>
       <th scope="row" className="py-3 pr-4 text-left font-normal wrap-anywhere">
         <span className={row.is_me ? "font-semibold" : undefined}>{row.nickname}</span>
@@ -23,7 +19,7 @@ function Row({ row, pinned }: { row: Omit<BoardRow, "rank"> & { rank: number | n
   );
 }
 
-/** The top 25, with your own row kept at the bottom when you're further down or have no XP yet. */
+/** Everyone with a rank, then students with no XP yet. Your own row stays at the bottom when you're past the end. */
 export function BoardTable({
   rows,
   caption,
@@ -33,11 +29,12 @@ export function BoardTable({
   caption: string;
   me: { nickname: string; visible: boolean };
 }) {
-  const top = rows.filter((r) => r.rank <= 25);
-  const mine =
-    rows.find((r) => r.is_me) ??
-    (me.visible ? { rank: null, nickname: me.nickname, xp: 0, is_me: true } : undefined);
-  const pinned = mine && (mine.rank === null || mine.rank > 25) ? mine : undefined;
+  const top = rows.slice(0, BOARD_SIZE);
+  const pinned =
+    rows[BOARD_SIZE] ??
+    (me.visible && !rows.some((r) => r.is_me)
+      ? { rank: null, nickname: me.nickname, xp: 0, is_me: true }
+      : undefined);
   return (
     <table className="w-full border-collapse">
       <caption className="sr-only">{caption}</caption>
@@ -55,8 +52,8 @@ export function BoardTable({
         </tr>
       </thead>
       <tbody>
-        {top.map((r) => (
-          <Row key={r.rank} row={r} />
+        {top.map((r, i) => (
+          <Row key={i} row={r} />
         ))}
       </tbody>
       {pinned && (

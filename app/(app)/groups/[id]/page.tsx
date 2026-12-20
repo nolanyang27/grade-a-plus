@@ -34,7 +34,7 @@ export default async function GroupPage({ params }: Props) {
         <section className="min-w-0">
           <h2 className="text-17 mb-2">This week</h2>
           {rows.length === 0 ? (
-            <Empty>No one here has earned XP this week yet.</Empty>
+            <Empty>No one to show.</Empty>
           ) : (
             <BoardTable rows={rows} caption={`${group.name}, this week`} me={user} />
           )}
@@ -43,7 +43,7 @@ export default async function GroupPage({ params }: Props) {
             <Link href="/settings#profile" className="link">
               Settings
             </Link>{" "}
-            aren&apos;t ranked or counted in the totals.
+            aren&apos;t shown or counted in the totals.
           </p>
         </section>
         <div className="min-w-0 space-y-10">

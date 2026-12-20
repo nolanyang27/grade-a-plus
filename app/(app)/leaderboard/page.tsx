@@ -58,7 +58,7 @@ export default async function Leaderboard({ searchParams }: PageProps<"/leaderbo
               </Link>
             }
           >
-            {board.period === "week" ? "No one has earned XP this week yet." : "No one has earned XP yet."}
+            No one is here yet.
           </Empty>
         ) : (
           <BoardTable rows={rows} caption={caption} me={user} />

@@ -175,6 +175,48 @@ test("the leaderboard keeps its choices in the address, and hiding takes effect 
   }
 });
 
+test("a new student is on the leaderboard as unranked until they earn XP", async ({ page, student }) => {
+  const name = `New ${crypto.randomUUID().slice(0, 8)}`;
+  const viewer = await makeUser("viewer");
+  const setup = await makeUser("setup", { onboarded_at: null });
+  await admin.from("profiles").update({ nickname: name }).eq("id", student.id);
+  await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });
+  const place = async (who: string, scope: string, id: string | null) => {
+    const args = { p_user: who, p_period: "week", p_scope: scope, p_scope_id: id, p_limit: 100 };
+    const { data } = await admin.rpc("get_leaderboard", args);
+    return data as { rank: number | null; nickname: string; xp: number; is_me: boolean }[];
+  };
+  try {
+    const rows = await place(viewer.id, "everyone", null);
+    expect(rows.find((r) => r.nickname === name)).toEqual({
+      rank: null,
+      nickname: name,
+      xp: 0,
+      is_me: false,
+    });
+    const firstUnranked = rows.findIndex((r) => r.rank === null);
+    expect(rows.slice(firstUnranked).every((r) => r.rank === null)).toBe(true);
+    // Only students taking a course are on its board, and no one is on any board before they finish setup.
+    const course = await place(viewer.id, "course", "sample-course");
+    expect(course.map((r) => r.nickname)).toContain(name);
+    expect(course.some((r) => r.is_me)).toBe(false);
+    expect((await place(setup.id, "everyone", null)).some((r) => r.is_me)).toBe(false);
+
+    await page.goto("/leaderboard");
+    const mine = page.getByRole("row").filter({ hasText: `${name} (you)` });
+    await expect(mine).toHaveCount(1);
+    await expect(mine).toContainText("Unranked");
+    await expectAccessible(page);
+    await fits(page);
+
+    await award(student.id, 10);
+    expect((await place(student.id, "everyone", null)).find((r) => r.is_me)?.rank).toBeGreaterThan(0);
+  } finally {
+    await removeUser(viewer);
+    await removeUser(setup);
+  }
+});
+
 test("a student can create five groups a day", async ({ page, student }) => {
   expect(student.id).toBeTruthy();
   for (let i = 1; i <= 5; i++) {

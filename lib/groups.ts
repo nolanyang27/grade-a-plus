@@ -5,7 +5,8 @@ import { z } from "zod";
 import type { Board } from "@/lib/board";
 import { rpc } from "@/lib/supabase/admin";
 
-export type BoardRow = { rank: number; nickname: string; xp: number; is_me: boolean };
+/** `rank` is null until they earn XP. */
+export type BoardRow = { rank: number | null; nickname: string; xp: number; is_me: boolean };
 export type GroupSummary = { id: string; name: string; isOwner: boolean; members: number };
 export type Member = { key: string; nickname: string; isOwner: boolean; isMe: boolean };
 export type Group = {
@@ -26,6 +27,8 @@ export const getGroup = cache(async (userId: string, id: string) =>
   z.uuid().safeParse(id).success ? rpc<Group | null>("get_group", { p_user: userId, p_group: id }) : null,
 );
 
+export const BOARD_SIZE = 100;
+
 // The minute is part of the key because unstable_cache hands back an old entry once before replacing it, which
 // after a quiet weekend would be last week's board.
 const cachedBoard = unstable_cache(
@@ -35,6 +38,7 @@ const cachedBoard = unstable_cache(
       p_period: period,
       p_scope: scope,
       p_scope_id: scopeId,
+      p_limit: BOARD_SIZE,
     }),
   ["leaderboard"],
   { revalidate: 60, tags: ["leaderboard"] },
