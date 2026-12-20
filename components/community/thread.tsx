@@ -12,7 +12,7 @@ import { KINDS, MAX_NOTE, REASONS, SUPPORT, type Reason } from "@/lib/community/
 import { NOT_SAVED } from "@/lib/messages";
 import { BodyField } from "./body-field";
 import { Menu } from "./menu";
-import { SupportPanel } from "./support-panel";
+import { SentWithSupport } from "./support-panel";
 import { useDraft } from "./use-draft";
 import { useHash } from "./use-hash";
 
@@ -120,6 +120,8 @@ function CommentBody({
     );
 
   const author = comment.author ?? "Deleted user";
+  // "General" is what a post is when its author didn't pick a type, so there's nothing to say about it.
+  const label = comment.kind === "general" ? "" : KINDS[comment.kind];
   const items = comment.isMine
     ? [
         ...(comment.canEdit && canPost ? [{ text: "Edit", onSelect: () => setMode("edit") }] : []),
@@ -130,14 +132,14 @@ function CommentBody({
   return (
     <article
       id={`comment-${comment.id}`}
-      aria-label={`${isReply ? "Reply" : KINDS[comment.kind]} from ${author}`}
+      aria-label={`${isReply ? "Reply" : label || "Post"} from ${author}`}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-semibold break-words">{author}</span>
           {comment.team && <span className="rounded-btn text-13 border px-1.5 py-0.5">Grade A+ team</span>}
           <span className="text-13 text-muted flex flex-wrap gap-x-3">
-            {!isReply && <span>{KINDS[comment.kind]}</span>}
+            {!isReply && label && <span>{label}</span>}
             {comment.topic && (
               <Link href={`${learn}/${comment.topic.slug}`} prefetch={false} className="link">
                 {comment.topic.label}
@@ -148,7 +150,7 @@ function CommentBody({
           </span>
         </p>
         <Menu
-          label={`More for this ${isReply ? "reply" : "comment"} from ${author}`}
+          label={`More for this ${isReply ? "reply" : "post"} from ${author}`}
           items={items}
           buttonRef={menu}
         />
@@ -323,26 +325,14 @@ function ReportForm({ id, onDone }: { id: number; onDone: () => void }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const toast = useToast();
-  // The report went to an admin. What the student wrote about themselves still needs an answer.
   if (sent)
     return (
-      <>
-        <div role="alert">
-          <p className="mb-3">Your report was sent. An admin will take a look.</p>
-          <SupportPanel report />
-        </div>
-        <button
-          type="button"
-          autoFocus
-          className="btn mt-5 w-full"
-          onClick={() => {
-            onDone();
-            router.refresh();
-          }}
-        >
-          Done
-        </button>
-      </>
+      <SentWithSupport
+        onDone={() => {
+          onDone();
+          router.refresh();
+        }}
+      />
     );
   return (
     <form

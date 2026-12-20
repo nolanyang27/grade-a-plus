@@ -11,10 +11,12 @@ import {
   signOut,
   signOutEverywhere,
 } from "@/app/actions/account";
+import { SupportPanel } from "@/components/community/support-panel";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { ChangePassword } from "./change-password";
 import { applyAppearance } from "@/lib/appearance";
+import { needsSupport } from "@/lib/community/harm";
 import { clearDrafts } from "@/lib/drafts";
 import { NOT_SAVED, PAST_DATE, SLOW_DOWN } from "@/lib/messages";
 
@@ -80,6 +82,7 @@ export function SettingsForms(props: Props) {
   }, []);
   const [reduce, setReduce] = useState(props.reduceMotion);
   const [feedback, setFeedback] = useState("");
+  const [support, setSupport] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [troubles, setTroubles] = useState<Record<string, Trouble | undefined>>({});
   const [refused, setRefused] = useState<{ field: string } | null>(null);
@@ -303,12 +306,15 @@ export function SettingsForms(props: Props) {
               "message",
               () => sendFeedback(feedback),
               "Thanks for the feedback.",
-              () => setFeedback(""),
+              () => {
+                setFeedback("");
+                setSupport(needsSupport(feedback));
+              },
             );
           }}
         >
           <label className="block">
-            <span className="mb-1.5 block font-semibold">Suggest a feature or a course</span>
+            <span className="mb-1.5 block font-semibold">Idea or question</span>
             <textarea
               {...describe("message")}
               id="message"
@@ -331,6 +337,14 @@ export function SettingsForms(props: Props) {
             <span className="num text-13 text-muted">{feedback.length}/1000</span>
           </div>
         </form>
+        <div role="alert" className="mt-4 empty:hidden">
+          {support && <SupportPanel report />}
+        </div>
+        <p className="text-muted mt-4">
+          <Link href="/courses#request" className="link">
+            Ask for a class
+          </Link>
+        </p>
       </Section>
 
       <Section id="data" title="Your data">
@@ -376,7 +390,7 @@ export function SettingsForms(props: Props) {
           >
             <p>
               This erases your sign-in account, nickname, courses, progress, XP, study time, group
-              memberships, votes, reports, and feedback. It can&apos;t be undone.
+              memberships, votes, reports, feedback, and class requests. It can&apos;t be undone.
             </p>
             <p className="mt-3">
               Comments you posted stay, shown as &quot;Deleted user.&quot;{" "}

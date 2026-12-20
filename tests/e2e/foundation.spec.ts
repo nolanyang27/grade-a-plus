@@ -24,7 +24,7 @@ test("a student can go from courses to a topic and mark it reviewed", async ({ p
   await page.getByRole("link", { name: /^Unit 1/ }).click();
   await expect(page.getByRole("heading", { name: "The big picture" })).toBeVisible();
   await expectAccessible(page);
-  await page.getByRole("link", { name: /^Start with/ }).click();
+  await page.getByRole("link", { name: /^Start \d/ }).click();
   await expect(page).toHaveURL(/\/learn\/[^/]+$/);
   await expectAccessible(page);
   const saved = page.waitForResponse(

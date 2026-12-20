@@ -90,6 +90,19 @@ One line each: date, decision, why.
   they did before, and can turn that off in Settings. `/onboarding` stays for an account whose username didn't get saved.
 - 2026-12-19: A student with no name on file starts setup with an empty nickname, not "Student," so a leaderboard isn't full of Students.
 - 2026-12-19: Community actions use `revalidatePath`, not `refresh()`. `refresh()` kept showing the copy of the page loaded ahead of time, so a new comment stayed hidden until a reload.
+- 2026-12-19: The unit overview is now the unit's study guide, instead of a second page beside it. Every link to a unit already lands there,
+  so old addresses, search, and study time keep working. It shows must-know terms, exam tips, and common mistakes from each topic, never the
+  notes themselves.
+- 2026-12-19: A topic can have a `summary`, one or two sentences that answer its focus question. Without it, a topic with no tips or mistakes
+  would be a bare list of terms. It's optional, and the three checks on the topic cover it. `content:check` refuses markup in it.
+- 2026-12-19: "On this page" replaces the Topics list beside Learn pages. Nolan asked for this panel and its dots from a picture, so the rule
+  against colored dots has an exception here only. The current row has a border instead of the picture's shadow, and green replaces blue.
+  The unit's topics moved into the same panel, under "Topics", so there's one list and not two.
+- 2026-12-19: The reading bar is moved by the browser (a scroll-driven animation). A script sets the same position for browsers that can't,
+  and for students who turned motion off.
+- 2026-12-19: Reading time is the page's real word count at 200 words a minute.
+- 2026-12-19: The study guide prints smaller than topic pages, in one column. Two columns saved 2 pages of 7 on a 12-topic unit, but Chrome
+  left the first page nearly blank on a short one.
 - 2026-12-19: A student's first unit test has 30 questions and every one after they finish one has 25. The spec says 15. The first takes
   the hardest questions in the unit: every difficulty 3, then 2, and 1 only to fill up or to cover a topic that has nothing else.
   Later ones start with questions they missed and questions they haven't seen, taking turns so neither crowds out the other, then hard
@@ -129,3 +142,20 @@ One line each: date, decision, why.
 - 2026-12-19: A shared link shows the logo and one sentence. The picture and icons are public; every other page still needs sign-in.
 - 2026-12-19: The GitHub check runs the browser tests on six machines at once and no longer repeats after a merge. `check` is still the
   one branch protection needs, and it passes only if every part did.
+- 2026-12-19: Only admins see class requests. They're free text from students, so showing them to other students would mean
+  moderating them like comments. The form gives the same answer whether or not someone already asked, and each student sees
+  only their own requests, in their own words, with what we decided.
+- 2026-12-19: Two spellings of a class count as one when they differ only in case, accents, spacing, or punctuation. "APUSH"
+  and "AP US History" stay separate, because joining them would be a guess.
+- 2026-12-19: "Report a problem" saves to the feedback table with the page it came from, instead of a new table. It's in the
+  account menu and at the bottom of every signed-in page. A wrong question or fact still goes through "Report a mistake".
+- 2026-12-19: Limits on writing to the team live in the database functions: 3 class requests, 5 feedback or problem messages, and
+  20 mistake reports a day, 20 seconds between sends, and never the same message twice. A refused class request or message doesn't use up the day.
+- 2026-12-19: Discussion comes before "Who's studying", the reverse of the spec, because Nolan wants an open thread. A post needs
+  no type (it defaults to General, which isn't shown), and the sorts are New and Top. Top counts Helpful votes. No downvotes.
+- 2026-12-19: Nolan wants on-page instructions as short as possible, so helper text stays only where a student needs it to finish, or
+  where it says who can see what they send.
+- 2026-12-19: Nolan liked the wider pages but wanted them halfway back, and the top bar too. Pages are halfway between 1040px and the window,
+  up to 1420px. The top bar is 76px, between 56 and 96.
+- 2026-12-19: Nolan chose two fact checks instead of three. A verified topic needs `pass1` and `pass2`; `pass3` is optional. The 30 APUSH
+  Unit 6 questions reworded during or after the second check got one more read before the unit opened, so every question has had two.

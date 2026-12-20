@@ -33,7 +33,8 @@ jobs:
         # Linux can hand these ports to any outgoing connection, which then keeps the database from starting.
         run: |
           sudo sysctl -w net.ipv4.ip_local_reserved_ports=55320-55329
-          pnpm exec supabase start
+          # Now and then the port is still busy for a moment. A second try gets it.
+          pnpm exec supabase start || { pnpm exec supabase stop --no-backup; sleep 5; pnpm exec supabase start; }
           ./scripts/local-env.sh
       - run: pnpm test:rls
       - run: pnpm build
@@ -63,7 +64,8 @@ jobs:
         # Linux can hand these ports to any outgoing connection, which then keeps the database from starting.
         run: |
           sudo sysctl -w net.ipv4.ip_local_reserved_ports=55320-55329
-          pnpm exec supabase start
+          # Now and then the port is still busy for a moment. A second try gets it.
+          pnpm exec supabase start || { pnpm exec supabase stop --no-backup; sleep 5; pnpm exec supabase start; }
           ./scripts/local-env.sh
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium

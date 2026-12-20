@@ -57,8 +57,13 @@ test("\\( \\) inside a tag's attributes is fine", () => {
 });
 
 test("verified content can't skip a check, a source, or a TODO", () => {
-  edit(TOPIC, /pass3:.*(\n {4}.*)*/, "pass3: null");
-  expect(errors()).not.toBe("");
+  edit(TOPIC, /\n {2}pass2:.*(\n {4}.*)*/, "");
+  expect(errors()).toContain("needs both checks");
+});
+
+test("the third check is optional", () => {
+  edit(TOPIC, /\n {2}pass3:.*(\n {4}.*)*/, "");
+  expect(errors()).toBe("");
 });
 
 test("a TODO-VERIFY blocks verified content", () => {
@@ -125,6 +130,24 @@ describe("exam dates", () => {
     const real = compile([{ dir: "content/courses", isFixture: false }], "public");
     expect(real.errors).toEqual([]);
   });
+});
+
+test("a topic can leave out its summary", () => {
+  edit(TOPIC, /summary:.*\n/, "");
+  expect(errors()).toBe("");
+});
+
+test.each(["Salt was **everything**.", "Salt \\\\(x\\\\) mattered.", "See <Cite n='1' />."])(
+  "a summary is plain text, so %s is an error",
+  (text) => {
+    edit(TOPIC, /summary:.*/, `summary: "${text}"`);
+    expect(errors()).toContain("the summary is plain text");
+  },
+);
+
+test("a summary can't be verified with a TODO-VERIFY in it", () => {
+  edit(TOPIC, /summary:.*/, 'summary: "TODO-VERIFY: six towns."');
+  expect(errors()).toContain("still has a TODO-VERIFY");
 });
 
 const QUESTIONS = "units/u1/questions.yaml";

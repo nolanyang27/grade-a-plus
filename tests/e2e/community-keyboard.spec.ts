@@ -58,13 +58,13 @@ test("post, reply, vote, report, edit, and delete", async ({ page, student }) =>
       await expect(page).toHaveURL(/\/u1\/learn$/);
       await press(page, page.getByRole("link", { name: "Community", exact: true }));
       await expect(page).toHaveURL(/\/u1\/community$/);
-      await press(page, page.getByRole("link", { name: "Skip to the discussion" }));
-      await on(page, heading);
+      await press(page, page.getByRole("link", { name: "See who's studying" }));
+      await on(page, page.getByRole("heading", { name: "Who's studying this unit" }));
     });
 
     await test.step("post", async () => {
-      const composer = page.getByLabel("Write a comment");
-      await tabTo(page, composer);
+      const composer = page.getByLabel("Write a post");
+      await tabTo(page, composer, "Shift+Tab");
       await page.keyboard.type(mine);
       await tabTo(page, page.getByLabel("Type"));
       await page.keyboard.type("Tip");

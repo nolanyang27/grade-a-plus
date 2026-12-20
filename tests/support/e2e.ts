@@ -42,7 +42,10 @@ export async function expectAccessible(page: Page) {
     Promise.all(
       document
         .getAnimations()
-        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        // One that follows the scroll only ends when the reader gets to the bottom.
+        .filter((a) => a.timeline === document.timeline && a.effect?.getComputedTiming().endTime !== Infinity)
+        // One inside a closed menu never ends, because the browser doesn't run it.
+        .filter((a) => !(a.effect instanceof KeyframeEffect) || a.effect.target?.checkVisibility())
         .map((a) => a.finished.catch(() => {})),
     ),
   );

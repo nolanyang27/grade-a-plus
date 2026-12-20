@@ -187,7 +187,7 @@ try {
         ? "id"
         : t === "groups"
           ? "owner_id"
-          : ["rate_limits", "moderation_log", "announcements", "carried_mutes"].includes(t)
+          : ["rate_limits", "moderation_log", "announcements", "carried_mutes", "class_requests"].includes(t)
             ? null
             : "user_id";
     const columns =
@@ -237,6 +237,7 @@ try {
     ["comments", { course_id: "c", unit_id: "u", kind: "tip", body: "x" }],
     ["reports", { target_id: "t", kind: "typo" }],
     ["feedback", { message: "x" }],
+    ["class_request_votes", { request_id: 1, name: "AP Latin" }],
   ];
   for (const [t, row] of serverOnly)
     check(
@@ -316,6 +317,157 @@ try {
   check("the owner can remove A", (await remove(b.id, key)).data === true);
   check("the old code stops working", (await join(first)).data?.error === "not_found");
   check("the new code is a fresh 8 characters", /^[A-HJKMNP-Z2-9]{8}$/.test((await view()).code));
+  // Asking for a class, and the limits on writing to the team. No student can see that another one asked.
+  type Outcome = { error?: string };
+  const call = async (name: string, args: object) => {
+    const { data, error } = await admin.rpc(name, args);
+    if (error) throw new Error(`${name}: ${error.message}`);
+    return (data as Outcome).error ?? "ok";
+  };
+  const word = crypto.randomUUID().slice(0, 8);
+  const ask = (user: { id: string }, name: string, note = "") =>
+    call("request_class", { p_user: user.id, p_name: name, p_key: name.toLowerCase(), p_note: note });
+  const tell = (message: string, page: string | null = null) =>
+    call("send_feedback", { p_user: a.id, p_message: message, p_page: page });
+  const flagOn = (kind: string, message = "") =>
+    call("send_report", { p_user: a.id, p_target: "c.limits", p_kind: kind, p_message: message });
+  /** Runs the same thing many times at once, then says how many got through. */
+  const atOnce = async (send: (i: number) => Promise<string>) =>
+    (await Promise.all(Array.from({ length: 8 }, (_, i) => send(i)))).filter((r) => r === "ok").length;
+  /** Stands in for waiting out the 20 seconds. */
+  const wait = (table: string, user = a) =>
+    sql(`update public.${table} set created_at = now() - interval '21 seconds' where user_id = '${user.id}'`);
+
+  check("B can ask for a class", (await ask(b, `Latin ${word}`, "Bob's note")) === "ok");
+  check("8 requests at once: one gets in", (await atOnce((i) => ask(a, `Greek ${i} ${word}`))) === 1);
+  check("the next one has to wait", (await ask(a, `LATIN ${word}`)) === "too_fast");
+  wait("class_request_votes");
+  check("A asking for B's class adds a vote", (await ask(a, `LATIN ${word}`)) === "ok");
+  check("one vote each", (await ask(a, `latin ${word}`)) === "duplicate");
+  wait("class_request_votes");
+  check("a third class is fine", (await ask(a, `Third ${word}`)) === "ok");
+  wait("class_request_votes");
+  check("8 more at once: 3 a day is the limit", (await atOnce((i) => ask(a, `More ${i} ${word}`))) === 0);
+  check("and it says so", (await ask(a, `Fourth ${word}`)) === "daily_limit");
+  wait("class_request_votes", b);
+  check(
+    "the database refuses an overlong name",
+    !!(await admin.rpc("request_class", { p_user: b.id, p_name: "x".repeat(81), p_key: word, p_note: "" }))
+      .error,
+  );
+
+  const wanted = await admin
+    .from("class_requests")
+    .select("id, class_request_votes(user_id)")
+    .eq("name_key", `latin ${word}`);
+  const latin = wanted.data?.[0]?.id as number;
+  check("both students are on one request", wanted.data?.[0]?.class_request_votes.length === 2, wanted);
+  const asked = await a.client.from("class_request_votes").select("*");
+  check(
+    "A sees only their own requests, in their own words",
+    asked.data?.length === 3 &&
+      asked.data.every((r) => r.user_id === a.id) &&
+      !JSON.stringify(asked.data).includes("Bob"),
+    asked,
+  );
+  check(
+    "A sees what was decided about the classes they asked for, and no others",
+    (await a.client.from("class_requests").select("id, status")).data?.length === 3,
+  );
+  check(
+    "B sees only the one they asked for",
+    JSON.stringify((await b.client.from("class_requests").select("id")).data) === `[{"id":${latin}}]`,
+  );
+  for (const column of ["name_key", "created_at"])
+    check(
+      `A can't read ${column}, which could show that someone asked before them`,
+      !!(await a.client.from("class_requests").select(column)).error,
+    );
+  check(
+    "A can't count another student's votes",
+    (await a.client.from("class_request_votes").select("user_id").eq("request_id", latin)).data?.length === 1,
+  );
+
+  type Wanted = { id: number; name: string; votes: number; status: string; notes: { text: string }[] };
+  const list = async () =>
+    ((await admin.rpc("admin_class_requests", { p_admin: boss.id })).data as Wanted[]).filter((r) =>
+      r.name.includes(word),
+    );
+  const top = await list();
+  check(
+    "admins see the most wanted class first, with its notes",
+    top[0]?.id === latin && top[0].votes === 2 && top[0].notes[0]?.text === "Bob's note",
+    top,
+  );
+  const decide = (by: string, status: string) =>
+    admin.rpc("admin_class_request", { p_admin: by, p_request: latin, p_status: status });
+  check("a student can't decide, even through the server", !!(await decide(a.id, "added")).error);
+  check("an unknown status is refused", !!(await decide(boss.id, "maybe")).error);
+  check("an admin can decline a class", !(await decide(boss.id, "declined")).data?.error);
+  check("doing it twice changes nothing", (await decide(boss.id, "declined")).data?.error === "not_found");
+  const decisions = await admin
+    .from("moderation_log")
+    .select("action, admin_id")
+    .eq("target", `class:${latin}`);
+  check(
+    "the decision is logged once, with who made it",
+    JSON.stringify(decisions.data) === JSON.stringify([{ action: "class_declined", admin_id: boss.id }]),
+    decisions,
+  );
+  check("a declined class moves to the end", (await list()).at(-1)?.id === latin);
+
+  const leaver = await makeUser("leaver");
+  await ask(leaver, `Latin ${word}`, "Leaving soon");
+  await ask(leaver, `Only mine ${word}`); // Too soon, so it isn't saved.
+  sql(
+    `update public.class_request_votes set created_at = now() - interval '1 minute' where user_id = '${leaver.id}'`,
+  );
+  check("a student can ask for a class no one else did", (await ask(leaver, `Only mine ${word}`)) === "ok");
+  await removeUser(leaver);
+  const remaining = JSON.stringify(
+    (
+      await admin
+        .from("class_requests")
+        .select("name_key, class_request_votes(name, note)")
+        .like("name_key", `%${word}`)
+    ).data,
+  );
+  check(
+    "deleting an account deletes its requests, and a class only it asked for",
+    !remaining.includes("Leaving soon") &&
+      !remaining.includes("only mine") &&
+      remaining.includes(`latin ${word}`),
+    remaining,
+  );
+
+  check("8 messages at once: one gets in", (await atOnce((i) => tell(`Note ${i}`))) === 1);
+  wait("feedback");
+  check("a problem report keeps its page", (await tell("It broke", "/courses")) === "ok");
+  check("the same message twice is refused", (await tell("it BROKE", "/courses")) === "duplicate");
+  check("a different one has to wait", (await tell("Still broken", "/courses")) === "too_fast");
+  for (const i of [3, 4, 5]) {
+    wait("feedback");
+    check(`message ${i} of the day`, (await tell(`Number ${i}`)) === "ok");
+  }
+  wait("feedback");
+  check("8 more at once: 5 a day is the limit", (await atOnce((i) => tell(`Extra ${i}`))) === 0);
+  check("the limit says so", (await tell("Number 6")) === "daily_limit");
+
+  check("8 mistake reports at once: one gets in", (await atOnce((i) => flagOn("typo", `${i}`))) === 1);
+  check("the next one has to wait", (await flagOn("wrong")) === "too_fast");
+  wait("reports");
+  check("then it goes through", (await flagOn("wrong")) === "ok");
+  check("the same report twice is refused", (await flagOn("wrong")) === "duplicate");
+  wait("reports");
+  for (let i = 0; i < 18; i++) {
+    await flagOn("typo", `more ${i}`);
+    wait("reports");
+  }
+  check("20 a day is the limit", (await flagOn("typo", "one more")) === "daily_limit");
+  const anyone = await makeUser("newcomer", { onboarded_at: null });
+  check("an account that isn't set up can't ask", (await ask(anyone, `Early ${word}`)) === "not_onboarded");
+  await removeUser(anyone);
+
   // Two admins press Hide at the same moment
   const contested = await admin
     .from("comments")
@@ -615,6 +767,9 @@ try {
   check("hidden students don't appear", !text.includes("hidden"));
 } finally {
   await admin.rpc("admin_announce", { p_admin: boss.id, p_title: null, p_body: null });
+  await admin.from("reports").delete().eq("target_id", "c.limits");
+  await admin.from("feedback").delete().in("user_id", [a.id, b.id]);
+  await admin.from("moderation_log").delete().eq("admin_id", boss.id);
   for (const user of [a, b, hidden, boss]) await removeUser(user);
   await admin.from("comments").delete().eq("unit_id", "c.u");
   await admin.from("announcements").delete().in("title", ["Off", "Hello"]);

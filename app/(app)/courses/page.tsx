@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClassRequest } from "@/components/settings/class-request";
 import { CourseToggle } from "@/components/settings/course-toggle";
 import { CourseArt } from "@/components/ui/course-art";
 import { Empty } from "@/components/ui/empty";
@@ -9,7 +10,9 @@ import { getCourses } from "@/lib/content";
 import type { Course } from "@/lib/content/types";
 import { plural } from "@/lib/format";
 import { progressOf } from "@/lib/learning/mastery";
+import { CLASS_STATUS, type ClassStatus } from "@/lib/requests";
 import { homeState, type HomeState } from "@/lib/state";
+import { userClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Courses" };
 
@@ -57,9 +60,23 @@ function Tiles({
   );
 }
 
+/** This student's own requests, newest first. */
+async function askedFor(): Promise<{ name: string; status: ClassStatus }[]> {
+  const { data, error } = await (
+    await userClient()
+  )
+    .from("class_request_votes")
+    .select("name, class_requests(status)")
+    .order("created_at", { ascending: false })
+    .limit(20);
+  if (error) throw new Error(`class requests: ${error.message}`);
+  const rows = data as unknown as { name: string; class_requests: { status: ClassStatus } }[];
+  return rows.map((r) => ({ name: r.name, status: r.class_requests.status }));
+}
+
 export default async function Courses() {
   const user = await requireUser();
-  const [courses, state] = await Promise.all([getCourses(user.isAdmin), homeState()]);
+  const [courses, state, asked] = await Promise.all([getCourses(user.isAdmin), homeState(), askedFor()]);
   const added = new Set(state.enrollments.map((e) => e.course));
   const mine = courses.filter((c) => added.has(c.id));
   const rest = courses.filter((c) => !added.has(c.id));
@@ -68,15 +85,7 @@ export default async function Courses() {
       <h1 className="text-28">Courses</h1>
       {courses.length === 0 && (
         <div className="mt-8">
-          <Empty
-            action={
-              <Link href="/settings#feedback" className="btn">
-                Ask for a course
-              </Link>
-            }
-          >
-            No courses yet.
-          </Empty>
+          <Empty>No courses yet.</Empty>
         </div>
       )}
       {mine.length > 0 && (
@@ -95,6 +104,25 @@ export default async function Courses() {
           <Tiles courses={rest} mastery={state.mastery} mine={false} />
         </section>
       )}
+      <section id="request" aria-labelledby="request-title" className="mt-16 scroll-mt-(--below-header)">
+        <h2 id="request-title" className="text-20">
+          {courses.length ? "Don't see your class?" : "Ask for your class"}
+        </h2>
+        <ClassRequest />
+        {asked.length > 0 && (
+          <>
+            <h3 className="mt-8 font-semibold">Classes you asked for</h3>
+            <ul className="mt-2 max-w-lg divide-y border-y">
+              {asked.map((c) => (
+                <li key={c.name} className="flex justify-between gap-4 py-3">
+                  <span className="min-w-0 break-words">{c.name}</span>
+                  <span className="text-muted shrink-0">{CLASS_STATUS[c.status]}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
     </div>
   );
 }

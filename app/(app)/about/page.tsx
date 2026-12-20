@@ -25,8 +25,8 @@ export default function About() {
         </Link>
       </p>
       <p>
-        <Link href="/settings#feedback" className="link">
-          Request a course or send feedback
+        <Link href="/courses#request" className="link">
+          Request a class
         </Link>
       </p>
     </PlainPage>

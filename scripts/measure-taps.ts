@@ -53,7 +53,7 @@ try {
     await tap("Learn: mark as reviewed", (p) => p.getByRole("button", { name: /eviewed$/ }));
     await tap("Learn: report a mistake", (p) => p.getByRole("button", { name: "Report a mistake" }));
     await open("/c/sample-course/u1/learn/1-1-salt-towns");
-    await tap("Learn: open the topic list", (p) => p.getByRole("button", { name: "Topics" }));
+    await tap("Learn: open the section list", (p) => p.locator(".learn summary").first());
     await open(await startedQuiz(student));
     await tap("Quiz: choose an answer", (p) => p.getByRole("radiogroup").locator("label").nth(1));
     await tap("Quiz: submit", (p) => p.getByRole("button", { name: "Submit" }));

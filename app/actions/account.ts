@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { actor, BAD_INPUT, NOT_SAVED, SIGNED_OUT, SLOW_DOWN, type Failure } from "@/lib/action";
 import { getUser } from "@/lib/auth";
+import { size } from "@/lib/community/harm";
+import { tooLong } from "@/lib/community/limits";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourse } from "@/lib/content";
 import { pacificToday } from "@/lib/format";
@@ -11,6 +13,7 @@ import { PAST_DATE } from "@/lib/messages";
 import { setPreferenceCookies } from "@/lib/preferences";
 import { forgetDevice } from "@/lib/known-device";
 import { allow } from "@/lib/rate-limit";
+import { isPage, MAX_MESSAGE, whyNotSent } from "@/lib/requests";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 
@@ -146,14 +149,29 @@ export async function setCourse(input: {
   return { ok: true };
 }
 
-export async function sendFeedback(message: string): Promise<Failure | { ok: true }> {
-  const user = await actor("feedback");
+/**
+ * The box in Settings, and "Report a problem" when it comes with a page. Only admins read it, so it isn't filtered, and
+ * a student who sounds in danger sees the support panel after it's sent.
+ */
+export async function sendFeedback(
+  message: string,
+  page: string | null = null,
+): Promise<Failure | { ok: true }> {
+  const user = await actor();
   if ("error" in user) return user;
-  const parsed = z.string().max(1000).safeParse(message);
-  const text = normalize(parsed.data ?? "");
+  const parsed = z
+    .object({ message: z.string().max(4000), page: z.string().refine(isPage).nullable() })
+    .safeParse({ message, page });
+  if (!parsed.success) return { error: BAD_INPUT };
+  const text = normalize(parsed.data.message);
   if (!text) return { error: "Write something first." };
-  const { error } = await adminClient().from("feedback").insert({ user_id: user.id, message: text });
-  return error ? { error: NOT_SAVED } : { ok: true };
+  if (size(text) > MAX_MESSAGE) return { error: tooLong(MAX_MESSAGE) };
+  const { error } = await rpc<{ error?: string }>("send_feedback", {
+    p_user: user.id,
+    p_message: text,
+    p_page: parsed.data.page,
+  });
+  return error ? { error: whyNotSent(error, "You already sent that.") } : { ok: true };
 }
 
 export async function dismissAnnouncement(id: number): Promise<void> {
