@@ -2,6 +2,8 @@ import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TestDate } from "@/components/practice/test-date";
+import { TestPlanList } from "@/components/practice/test-plan";
 import { CourseToggle } from "@/components/settings/course-toggle";
 import { CourseArt } from "@/components/ui/course-art";
 import { Empty } from "@/components/ui/empty";
@@ -9,12 +11,13 @@ import { MasteryIcon } from "@/components/ui/mastery";
 import { Progress } from "@/components/ui/progress";
 import { requireUser } from "@/lib/auth";
 import { getCourse } from "@/lib/content";
-import { duration, longDate, pacificToday, shortDate } from "@/lib/format";
+import { duration, longDate, pacificToday, shortDate, weekdayDate } from "@/lib/format";
 import { upcoming } from "@/lib/learning/exam";
 import { progressOf } from "@/lib/learning/mastery";
+import { outlineOf, testPlan } from "@/lib/learning/today";
 import { pickChallenge } from "@/lib/practice/choose";
 import { challengeText } from "@/lib/practice/summary";
-import { courseState } from "@/lib/state";
+import { courseState, homeState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]">;
 
@@ -26,7 +29,7 @@ export default async function CoursePage({ params }: Props) {
   const [user, { course: id }] = await Promise.all([requireUser(), params]);
   const course = await getCourse(id, user.isAdmin);
   if (!course) notFound();
-  const state = await courseState(course.id);
+  const [state, home] = await Promise.all([courseState(course.id), homeState()]);
   const total = progressOf(
     course.units.flatMap((u) => u.topics.map((t) => t.id)),
     state.mastery,
@@ -35,6 +38,7 @@ export default async function CoursePage({ params }: Props) {
   const today = pacificToday();
   const test = upcoming(state.testDate, today);
   const exam = upcoming(course.exam?.date, today);
+  const plan = testPlan(home, outlineOf(course), today, user.lastPlace?.unit);
   const late = upcoming(course.exam?.late, today);
   return (
     <div className="page">
@@ -67,6 +71,28 @@ export default async function CoursePage({ params }: Props) {
           </p>
         )}
       </div>
+      {state.enrolled && course.units.length > 0 && (
+        <section aria-labelledby="plan" className="mt-10">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div>
+              <h2 id="plan" className="text-20 scroll-mt-(--below-header)">
+                Cram plan
+              </h2>
+              <p className="text-muted mt-1">
+                {plan && plan.daysLeft > 0
+                  ? `Unit ${plan.unit.number}, test ${weekdayDate(plan.date)}`
+                  : plan
+                    ? "Your test is today. Good luck."
+                    : test
+                      ? "Your plan shows up two weeks before."
+                      : "Pick your test date to get a plan for each day."}
+              </p>
+            </div>
+            <TestDate key={test} course={course.id} date={test} today={today} />
+          </div>
+          {plan && plan.daysLeft > 0 && <TestPlanList course={course.id} plan={plan} />}
+        </section>
+      )}
       {course.units.length === 0 && (
         <div className="mt-8">
           <Empty>Coming soon</Empty>

@@ -7,6 +7,11 @@ export const UNIT_TEST = 30;
 export const NEXT_UNIT_TEST = 25;
 export const COURSE_CHALLENGE = 30;
 export const FIX = 5;
+export const ULTRA = 20;
+/** Seconds for each question in ultra hard mode. */
+export const ULTRA_PACE = 45;
+export const WEEKLY = 10;
+export const STARRED = 10;
 
 type Item = Pick<Question, "id" | "kind" | "topicId">;
 /** The student's latest attempt at each question they've seen. */
@@ -154,3 +159,37 @@ export const choiceOrders = (questions: Item[], random?: Random): Record<string,
   Object.fromEntries(
     questions.filter((q) => q.kind === "mcq").map((q) => [q.id, shuffle([..."ABCD"], random).join("")]),
   );
+
+/** The hardest questions in the unit. Among equally hard ones: new, then missed, then known. */
+export function pickUltra<T extends Leveled>(questions: T[], seen: Seen, random?: Random): T[] {
+  const hardest = byPreference(questions.filter(graded), seen, random).sort(
+    (a, b) => b.difficulty - a.difficulty,
+  );
+  return shuffle(hardest.slice(0, ULTRA), random);
+}
+
+/** The same numbers every time for the same text. */
+function seeded(text: string): Random {
+  let state = 2166136261;
+  for (const c of text) state = Math.imul(state ^ c.charCodeAt(0), 16777619);
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * The week's questions for a course, the same for every student. `monday` is when the week starts. The course's harder
+ * questions are put in one fixed order and each week takes the next ten, so none repeats until they've all been used.
+ */
+export function pickWeekly<T extends Leveled>(courseId: string, questions: T[], monday: string): T[] {
+  const pool = questions.filter((q) => graded(q) && q.difficulty > 1).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const order = shuffle(pool, seeded(courseId));
+  const week = Math.floor(Date.parse(monday) / (7 * 86_400_000));
+  return Array.from(
+    { length: Math.min(WEEKLY, order.length) },
+    (_, i) => order[(week * WEEKLY + i) % order.length]!,
+  );
+}

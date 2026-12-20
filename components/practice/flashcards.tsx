@@ -12,6 +12,7 @@ import { plural } from "@/lib/format";
 import type { StudyCard } from "@/lib/practice/deck";
 import { isControl, isTyping, send } from "./send";
 import { SignInLink } from "./sign-in-link";
+import { StarButton, useStars } from "./star";
 
 const GRADES = ["Again", "Hard", "Good", "Easy"];
 
@@ -31,6 +32,8 @@ type Props = {
 export function Flashcards({ title, cards, empty, topics, sitting, secondsPerCard, back, countTime }: Props) {
   const [topic, setTopic] = useState("");
   const [mustKnow, setMustKnow] = useState(false);
+  // With nothing due or new, the deck holds only stars.
+  const [starred, setStarred] = useState(cards.length > 0 && cards.every((c) => c.later));
   const [definitionFirst, setDefinitionFirst] = useState(false);
   const [queue, setQueue] = useState<StudyCard[] | null>(null);
 
@@ -62,7 +65,9 @@ export function Flashcards({ title, cards, empty, topics, sitting, secondsPerCar
       </>
     );
 
-  const matching = cards.filter((c) => (!topic || c.topicId === topic) && (!mustKnow || c.mustKnow));
+  const matching = cards.filter(
+    (c) => (!topic || c.topicId === topic) && (!mustKnow || c.mustKnow) && (starred ? c.starred : !c.later),
+  );
   const chosen = matching.slice(0, sitting);
   const due = chosen.filter((c) => c.reps > 0).length;
   return (
@@ -74,7 +79,7 @@ export function Flashcards({ title, cards, empty, topics, sitting, secondsPerCar
           : "No cards match."}
       </p>
       <p className="text-muted mt-2">
-        {topics && chosen.length > 0 && `${due} due and ${chosen.length - due} new. `}
+        {topics && !starred && chosen.length > 0 && `${due} due and ${chosen.length - due} new. `}
         Cards don&apos;t change your topic levels. Ten or more counts toward your streak.
       </p>
       {topics && (
@@ -90,15 +95,24 @@ export function Flashcards({ title, cards, empty, topics, sitting, secondsPerCar
               ))}
             </select>
           </label>
-          <label className="mt-2 flex min-h-11 items-center gap-3">
-            <input
-              type="checkbox"
-              checked={mustKnow}
-              onChange={(e) => setMustKnow(e.target.checked)}
-              className="accent-accent size-5"
-            />
-            Must-know only
-          </label>
+          <div className="mt-2 flex flex-wrap gap-x-6">
+            {(
+              [
+                ["Must-know only", mustKnow, setMustKnow],
+                ["Starred", starred, setStarred],
+              ] as const
+            ).map(([label, on, set]) => (
+              <label key={label} className="flex min-h-11 items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={on}
+                  onChange={(e) => set(e.target.checked)}
+                  className="accent-accent size-5"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
         </>
       )}
       <fieldset className="mt-3">
@@ -155,6 +169,11 @@ function Session({
   const [unsaved, setUnsaved] = useState(0);
   const [signedOut, setSignedOut] = useState(false);
   const toast = useToast();
+  const stars = useStars(
+    "card",
+    cards.filter((c) => c.starred).map((c) => c.id),
+    () => setSignedOut(true),
+  );
   const face = useRef<HTMLButtonElement>(null);
   const done = useRef<HTMLHeadingElement>(null);
   const card = signedOut ? undefined : cards[index];
@@ -240,19 +259,27 @@ function Session({
       <div className="mt-2">
         <Progress value={(index / cards.length) * 100} label="Cards done" />
       </div>
-      {/* Keyed by card, so the next one starts face up instead of turning back and showing its answer. */}
-      <button
-        key={`${card.id}-${index}`}
-        ref={face}
-        type="button"
-        onClick={() => setFlipped(!flipped)}
-        className="enter rounded-card mt-6 block w-full perspective-distant"
-      >
-        <span className="flip grid" data-flipped={flipped}>
-          <Face hidden={flipped} value={front} />
-          <Face hidden={!flipped} value={reverse} />
-        </span>
-      </button>
+      <div className="relative mt-6">
+        {/* Keyed by card, so the next one starts face up instead of turning back and showing its answer. */}
+        <button
+          key={`${card.id}-${index}`}
+          ref={face}
+          type="button"
+          onClick={() => setFlipped(!flipped)}
+          className="enter rounded-card block w-full perspective-distant"
+        >
+          <span className="flip grid" data-flipped={flipped}>
+            <Face hidden={flipped} value={front} />
+            <Face hidden={!flipped} value={reverse} />
+          </span>
+        </button>
+        {/* Beside the card, not in it, so it stays put when the card flips. */}
+        <StarButton
+          on={stars.has(card.id)}
+          onClick={() => stars.toggle(card.id)}
+          className="absolute top-2 right-2"
+        />
+      </div>
       <div aria-live="polite" className="sr-only">
         {flipped && <RichText value={reverse} />}
       </div>

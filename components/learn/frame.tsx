@@ -36,6 +36,13 @@ export function LearnFrame({
           Study guide
         </Link>
       </li>
+      {unit.cheatSheet && (
+        <li>
+          <Link href={base.replace(/learn$/, "cheat-sheet")} className={ROW}>
+            Cheat sheet
+          </Link>
+        </li>
+      )}
       {unit.topics.map((t) => (
         <li key={t.id}>
           <Link

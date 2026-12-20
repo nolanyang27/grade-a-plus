@@ -11,8 +11,12 @@ import {
   FIX,
   pickChallenge,
   pickTopicQuiz,
+  pickUltra,
   pickUnitTest,
+  pickWeekly,
   shuffle,
+  STARRED,
+  ULTRA_PACE,
 } from "@/lib/practice/choose";
 import { feedback, grade, guide, selfScorePassed, type Response } from "@/lib/practice/grade";
 import { levelsAfter, scoreOf, XP } from "@/lib/practice/outcome";
@@ -22,13 +26,18 @@ import {
   mistakesIn,
   OPEN_FOR,
   orderOf,
+  questions,
   readyToFinish,
   saveDraft,
   seenIn,
   topicLink,
+  weeklySession,
   type SessionRow,
 } from "@/lib/practice/session";
 import type { Feedback, Guide, LevelChange, QuizKind, Results } from "@/lib/practice/types";
+import { mondayOf, pacificToday } from "@/lib/format";
+import { ultraOpen } from "@/lib/learning/mastery";
+import { allStars } from "@/lib/stars";
 import { courseState, unitState } from "@/lib/state";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 
@@ -44,6 +53,8 @@ const FINISHED: Problem = {
   error: "This quiz is already finished. Refresh to see your results.",
   over: true,
 };
+const TIME_UP: Problem = { error: "Time's up.", over: true, closed: true };
+const closed = (row: SessionRow) => (row.kind === "ultra" ? TIME_UP : EXPIRED);
 const CHANGED: Problem = { error: "We just updated this question. Refresh the page to keep going." };
 
 const id = z.string().min(1).max(160);
@@ -57,9 +68,20 @@ const Start = z.discriminatedUnion("kind", [
     course: id.optional(),
     unit: id.optional(),
   }),
+  z.object({ kind: z.literal("ultra"), unit: id }),
+  z.object({ kind: z.literal("weekly"), course: id }),
+  z.object({ kind: z.literal("starred") }),
 ]);
 
-type Plan = { ref: string; course: string | null; unit: string | null; items: Question[]; href: string };
+type Plan = {
+  ref: string;
+  course: string | null;
+  unit: string | null;
+  items: Question[];
+  href: string;
+  /** When it closes, if that isn't a day from now. */
+  until?: number;
+};
 
 /** Picks the questions and where the quiz opens. Null when the topic, unit, or course doesn't exist. */
 async function plan(user: User, input: z.infer<typeof Start>): Promise<Plan | null> {
@@ -102,6 +124,48 @@ async function plan(user: User, input: z.infer<typeof Start>): Promise<Plan | nu
     const items = pickChallenge(course.units, state.mastery, seen);
     return { ref: course.id, course: course.id, unit: null, items, href: `/c/${course.id}/challenge` };
   }
+  if (input.kind === "ultra") {
+    const found = await findUnit(input.unit, user.isAdmin);
+    if (!found) return null;
+    const { course, unit } = found;
+    const [state, seen] = await Promise.all([unitState(unit.id), seenIn("question_id", unit.id)]);
+    if (!ultraOpen(unit, state.mastery)) return null;
+    const items = pickUltra(unit.questions, seen);
+    return {
+      ref: unit.id,
+      course: course.id,
+      unit: unit.id,
+      items,
+      href: `/c/${course.id}/${unit.slug}/practice`,
+      until: Date.now() + items.length * ULTRA_PACE * 1000,
+    };
+  }
+  if (input.kind === "weekly") {
+    const course = await getCourse(input.course, user.isAdmin);
+    if (!course) return null;
+    const monday = mondayOf(pacificToday());
+    const all = course.units.flatMap((u) => u.questions);
+    return {
+      ref: `${course.id}:${monday}`,
+      course: course.id,
+      unit: null,
+      items: pickWeekly(course.id, all, monday),
+      href: `/c/${course.id}/weekly`,
+      // Midnight in California, or 1 am in the summer, after the last Sunday of the challenge.
+      until: Date.parse(`${monday}T08:00:00Z`) + 7 * OPEN_FOR,
+    };
+  }
+  if (input.kind === "starred") {
+    const found = await questions(user, await allStars("question"));
+    const items = shuffle(found).slice(0, STARRED);
+    return {
+      ref: "starred",
+      course: null,
+      unit: null,
+      items: items.sort((a, b) => a.unit.id.localeCompare(b.unit.id)).map((f) => f.question),
+      href: "/review",
+    };
+  }
   const { from, course, unit } = input;
   const found = unit ? await findUnit(unit, user.isAdmin) : null;
   if ((from === "unit" || unit) && !found) return null;
@@ -140,10 +204,13 @@ export async function startQuiz(input: z.input<typeof Start>): Promise<Failure |
       unit_id: quiz.unit,
       item_ids: quiz.items.map((q) => q.id),
       choice_orders: choiceOrders(quiz.items),
-      expires_at: new Date(Date.now() + OPEN_FOR).toISOString(),
+      expires_at: new Date(quiz.until ?? Date.now() + OPEN_FOR).toISOString(),
     })
     .select("id")
     .single();
+  // Everyone gets one try at the weekly challenge, so starting it again opens the same one.
+  const already = error?.code === "23505" && (await weeklySession(user, quiz.ref));
+  if (already) return { href: `${quiz.href}?session=${already}` };
   if (error) throw new Error(`start: ${error.code}`);
   const timer = parsed.data.kind === "unit_test" && parsed.data.timer ? "&timer=1" : "";
   return { href: `${quiz.href}?session=${data.id}${timer}` };
@@ -190,9 +257,12 @@ async function record(
     p_track_mistake: !written,
   });
   if ("error" in saved)
-    return { not_found: MISSING, not_in_session: { error: BAD_INPUT }, finished: FINISHED, expired: EXPIRED }[
-      saved.error
-    ];
+    return {
+      not_found: MISSING,
+      not_in_session: { error: BAD_INPUT },
+      finished: FINISHED,
+      expired: closed(row),
+    }[saved.error];
   revalidatePath("/", "layout");
   const attempt = saved.repeat ? saved : { ...saved, response };
   return { feedback: feedback(question, orderOf(row, question), attempt, topicLink(found)) };
@@ -225,7 +295,7 @@ export async function answerQuestion(
 
   if (q.kind === "frq") {
     if (row.finished_at) return FINISHED;
-    if (Date.parse(row.expires_at) < Date.now()) return EXPIRED;
+    if (Date.parse(row.expires_at) < Date.now()) return closed(row);
     const text = "text" in answer ? normalize(answer.text) : "";
     if (!text) return { error: "Write your answer first." };
     const saved = await saveDraft(user, row, q.id, text);
@@ -267,7 +337,10 @@ export async function finishQuiz(session: string): Promise<Problem | { results: 
   if (!row) return MISSING;
   const quiz = await readyToFinish(user, row);
   if (row.finished_at) return { results: quiz.results(row.result ?? {}) };
-  if (!quiz.done.length || quiz.left > 0) return { error: "Answer every question first." };
+  // Ultra hard mode ends when the time does, with whatever is answered.
+  const timeUp = row.kind === "ultra" && Date.parse(row.expires_at) <= Date.now();
+  if (timeUp && !quiz.done.length) return TIME_UP;
+  if (!timeUp && (!quiz.done.length || quiz.left > 0)) return { error: "Answer every question first." };
   const levels = levelsAfter(row.kind, quiz.done, quiz.mastery);
   const saved = await rpc<{ error: string } | { result: { levels: LevelChange[]; bonus: number } }>(
     "finish_session",

@@ -20,6 +20,7 @@ const LIMITS = {
   changePassword: [5, 10 * MINUTE],
   answer: [60, MINUTE],
   game: [20, MINUTE],
+  star: [60, MINUTE],
   vote: [60, MINUTE],
   report: [20, DAY],
   groupCreate: [5, DAY],

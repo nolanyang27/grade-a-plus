@@ -75,6 +75,22 @@ export const UnitFile = z.strictObject({
 });
 
 const Check = z.strictObject({ by: short(80), at: day });
+
+/** One printed page for a unit: how things changed and why, not a list of events. Short enough to fit the page. */
+export const CheatSheetFile = z.strictObject({
+  thesis: short(320),
+  /** The names of the two columns in `changes`. */
+  columns: z.tuple([short(20), short(20)]),
+  /** What changed, what it was like first, what it was like after. */
+  changes: z.array(z.tuple([short(24), short(64), short(64)])).min(3).max(7),
+  /** `**Bold**` and `*italics*` work in a point. */
+  sections: z
+    .array(z.strictObject({ title: short(44), points: z.array(short(150)).min(2).max(6) }))
+    .min(6)
+    .max(15),
+  status: Status,
+  checks: z.strictObject({ pass1: Check.optional(), pass2: Check.optional() }).default({}),
+});
 export const TopicFile = z.strictObject({
   id: slug,
   number: z.coerce.string(),

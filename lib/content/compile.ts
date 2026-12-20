@@ -6,7 +6,7 @@ import type { z } from "zod";
 import { checkBank } from "./bank";
 import { imageSize } from "./image-size";
 import { mathml, parseMdx, rich } from "./mdx";
-import { CardFile, CourseFile, ExamDatesFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
+import { CardFile, CheatSheetFile, CourseFile, ExamDatesFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
 import type { Course, Question, Status, Topic, Unit } from "./types";
 
 export type Report = { courses: Course[]; errors: string[]; warnings: string[] };
@@ -129,6 +129,9 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
         const terms = list(TermFile, "terms.yaml");
         const cards = list(CardFile, "cards.yaml");
         const questions = [...list(QuestionFile, "questions.yaml"), ...list(QuestionFile, "frq.yaml")];
+        const rawSheet = yaml(join(unitDir, "cheatsheet.yaml"), `${name}/cheatsheet.yaml`);
+        const sheet = rawSheet === undefined ? null : load(CheatSheetFile, rawSheet, `${name}/cheatsheet.yaml`);
+        if (sheet?.status === "verified" && !(sheet.checks.pass1 && sheet.checks.pass2 && !todo(JSON.stringify(sheet)))) errors.push(`${name}/cheatsheet.yaml: verified needs pass1, pass2, and no TODO-VERIFY`);
         const termIds = new Set(terms.map((t) => t.id));
 
         const topics: Topic[] = [];
@@ -247,6 +250,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
             })),
           ],
           questions: built,
+          cheatSheet: sheet ? { thesis: sheet.thesis, columns: sheet.columns, changes: sheet.changes, sections: sheet.sections, status: sheet.status } : undefined,
           timeline: timeline.sort((a, b) => a.sort - b.sort),
           processes: (u.processes ?? []).map((p) => ({ id: p.id, title: p.title, steps: p.steps, topicId: knownTopic(p.topic, `${name} processes`) })),
           formulas: (u.formulas ?? []).map((f) => ({

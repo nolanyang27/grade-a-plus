@@ -1,17 +1,26 @@
 import type { Course } from "@/lib/content/types";
 import { pacificToday, topicName } from "@/lib/format";
 import type { HomeState } from "@/lib/state";
-import { FIX, TOPIC_QUIZ } from "@/lib/practice/choose";
+import { FIX, TOPIC_QUIZ, UNIT_TEST } from "@/lib/practice/choose";
 import { minutesFor } from "@/lib/practice/outcome";
 import { SECONDS_PER_CARD, SITTING } from "./cards";
 import { nextTest } from "./exam";
-import { LEVEL_LABEL, rank } from "./mastery";
+import { LEVEL_LABEL } from "./mastery";
+import { spreadTopics } from "./plan";
 
-/** The parts of a course the plan needs. `quiz` is how many questions a quiz on the topic has. */
-export type OutlineTopic = { id: string; slug: string; title: string; quiz: number };
+/** The parts of a course the plan needs. `quiz` and `test` are how many questions each has. */
+export type OutlineTopic = {
+  id: string;
+  slug: string;
+  title: string;
+  quiz: number;
+  questions: Set<string>;
+};
 export type OutlineUnit = {
   id: string;
   slug: string;
+  number: number;
+  test: number;
   topics: OutlineTopic[];
   cards: Set<string>;
   questions: Set<string>;
@@ -25,6 +34,8 @@ export const outlineOf = (course: Course): OutlineCourse => ({
   units: course.units.map((u) => ({
     id: u.id,
     slug: u.slug,
+    number: u.number,
+    test: Math.min(UNIT_TEST, u.questions.filter((q) => q.kind !== "frq").length),
     cards: new Set(u.cards.map((c) => c.id)),
     questions: new Set(u.questions.map((q) => q.id)),
     topics: u.topics.map((t) => ({
@@ -32,6 +43,7 @@ export const outlineOf = (course: Course): OutlineCourse => ({
       slug: t.slug,
       title: topicName(t),
       quiz: Math.min(TOPIC_QUIZ, u.questions.filter((q) => q.topicId === t.id).length),
+      questions: new Set(u.questions.filter((q) => q.topicId === t.id).map((q) => q.id)),
     })),
   })),
 });
@@ -43,6 +55,8 @@ export type TodayItem = {
   minutes: number;
   href: string;
   done: boolean;
+  /** The topics it covers, so What to study next can list others. */
+  topics?: string[];
 };
 /** `minutes` is what's left to do. */
 export type TodayPlan = { items: TodayItem[]; minutes: number };
@@ -54,8 +68,10 @@ const LEARN_MINUTES = 10;
 const TEST_WINDOW_DAYS = 14;
 
 const cardMinutes = (count: number) => Math.max(1, Math.round((count * SECONDS_PER_CARD) / 60));
-const daysBetween = (from: string, to: string) =>
-  Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+const DAY_MS = 86_400_000;
+const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+const addDays = (day: string, count: number) =>
+  new Date(Date.parse(day) + count * DAY_MS).toISOString().slice(0, 10);
 const countdown = (name: string, days: number) =>
   `${name} ${days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}.`;
 
@@ -72,13 +88,80 @@ export const currentUnit = <U extends { id: string }>(
   course.units.find((u) => u.id === state.units[course.id]) ??
   course.units[0];
 
-/** Finished items always stay. Unfinished ones fill the room that's left, in order. */
-function choose(items: TodayItem[]): TodayItem[] {
+/** Close enough to a test to plan for it. */
+export const planWindow = (today: string, test: string) => daysBetween(today, test) <= TEST_WINDOW_DAYS;
+
+/** `test` days are for the unit test instead of topics. */
+export type PlanDay = {
+  day: string;
+  test: boolean;
+  topics: { unit: OutlineUnit; topic: OutlineTopic; done: boolean }[];
+  done: boolean;
+};
+export type TestPlan = {
+  unit: OutlineUnit;
+  date: string;
+  isExam: boolean;
+  daysLeft: number;
+  days: PlanDay[];
+};
+
+/**
+ * Every day until the next test, when it's two weeks away or less: topics from the unit they're on, then the unit test
+ * the day before. Today's list and the course page both read it, so they always say the same thing. On the day of the
+ * test it's one topic.
+ */
+export function testPlan(
+  state: HomeState,
+  course: OutlineCourse,
+  today: string,
+  lastUnit?: string | null,
+): TestPlan | null {
+  const enrollment = state.enrollments.find((e) => e.course === course.id);
+  const next = enrollment && nextTest(today, enrollment.testDate, course.examDate);
+  if (!next || !planWindow(today, next.date)) return null;
+  const daysLeft = daysBetween(today, next.date);
+  const units = course.units.filter((u) => u.topics.some((t) => t.quiz > 0));
+  const unit = currentUnit({ ...course, units }, state, lastUnit);
+  if (!unit) return null;
+
+  const finished = new Set(state.doneToday.map((d) => `${d.kind}:${d.ref}`));
+  const isDone = (t: OutlineTopic) => finished.has(`topic_quiz:${t.id}`);
+  const unitOf = new Map(course.units.flatMap((u) => u.topics.map((t) => [t.id, u])));
+  const testDay = daysLeft > 0 && unit.test > 0;
+  const topics = unit.topics.filter((t) => t.quiz > 0);
+  // A quiz on any topic in the course counts for today.
+  const quizzed = course.units.flatMap((u) => u.topics.filter(isDone));
+  const lists =
+    daysLeft > 0
+      ? spreadTopics(topics, state, testDay ? daysLeft - 1 : daysLeft, quizzed)
+      : [quizzed.length ? quizzed : spreadTopics(topics, state, 1)[0]!.slice(0, 1)];
+  const days = lists.map((topics, i): PlanDay => {
+    const list = topics.map((topic) => ({
+      unit: unitOf.get(topic.id)!,
+      topic,
+      done: i === 0 && isDone(topic),
+    }));
+    return { day: addDays(today, i), test: false, topics: list, done: list.every((t) => t.done) };
+  });
+  if (testDay) {
+    const day = addDays(today, daysLeft - 1);
+    days.push({ day, test: true, topics: [], done: day === today && finished.has(`unit_test:${unit.id}`) });
+  }
+  return { unit, date: next.date, isExam: next.isExam, daysLeft, days };
+}
+
+/**
+ * Finished items always stay. Unfinished ones fill the room that's left, in order. Practice for a test is never left out
+ * for time, because the course page has the same plan.
+ */
+function choose(items: TodayItem[], planned: Set<TodayItem>): TodayItem[] {
   const kept = new Set(items.filter((i) => i.done).slice(0, MAX_ITEMS));
   let total = [...kept].reduce((sum, i) => sum + i.minutes, 0);
   for (const item of items) {
     if (item.done) continue;
-    if (kept.size >= MAX_ITEMS || (kept.size > 0 && total + item.minutes > MAX_MINUTES)) break;
+    if (kept.size >= MAX_ITEMS) break;
+    if (!planned.has(item) && kept.size > 0 && total + item.minutes > MAX_MINUTES) continue;
     kept.add(item);
     total += item.minutes;
   }
@@ -86,7 +169,7 @@ function choose(items: TodayItem[]): TodayItem[] {
 }
 
 /**
- * What to study today, in order, at most 4 things and about 25 minutes. Nothing is stored: finished items are
+ * What to study today, in order: at most 4 things, and about 25 minutes on top of practice for a test. Nothing is stored: finished items are
  * worked out from what the student did today, so they stay on the list with a check.
  * `today` is a date in California. `lastUnit` is the unit they opened most recently in any course.
  */
@@ -100,7 +183,6 @@ export function planToday(
     const course = outline.find((c) => c.id === e.course);
     return course ? [{ course, testDate: e.testDate }] : [];
   });
-  const quizzed = new Set(state.doneToday.flatMap((d) => (d.kind === "topic_quiz" ? [d.ref] : [])));
   const levelOf = (topic: OutlineTopic) => state.mastery[topic.id] ?? "not_started";
   const items: TodayItem[] = [];
 
@@ -135,47 +217,61 @@ export function planToday(
     });
   }
 
-  // 3. The weakest topic for each test or AP exam coming up, soonest first. Any topic quiz in the course checks it off.
+  // 3. Today's part of the plan for each test or AP exam coming up, soonest first.
   const tests = enrolled
-    .flatMap(({ course, testDate }) => {
-      const test = nextTest(today, testDate, course.examDate);
-      const days = test ? daysBetween(today, test.date) : Infinity;
-      return days <= TEST_WINDOW_DAYS ? [{ course, days, name: test?.isExam ? "AP exam" : "Test" }] : [];
+    .flatMap(({ course }) => {
+      const plan = testPlan(state, course, today, lastUnit);
+      return plan ? [{ course, ...plan }] : [];
     })
-    .sort((a, b) => a.days - b.days);
-  let testComing = false;
-  for (const { course, days, name } of tests) {
-    const unit = currentUnit(course, state, lastUnit);
-    const finished = course.units.flatMap((u) =>
-      u.topics.filter((t) => quizzed.has(t.id)).map((topic) => ({ unit: u, topic })),
-    );
-    const weakest = (unit?.topics ?? [])
-      .filter((t) => t.quiz > 0)
-      .sort(
-        (a, b) =>
-          rank(levelOf(a)) - rank(levelOf(b)) ||
-          (state.practicedAt[a.id] ?? "").localeCompare(state.practicedAt[b.id] ?? ""),
-      )[0];
-    const pick = finished[0] ?? (unit && weakest && { unit, topic: weakest });
-    if (!pick) continue;
-    testComing = true;
-    const level = levelOf(pick.topic);
-    const several = finished.length > 1;
-    items.push({
-      key: `practice:${course.id}`,
-      label: several ? `Practice ${finished.length} topics` : `Practice ${pick.topic.title}`,
-      detail: `${level === "not_started" ? "Not started yet." : `You're at ${LEVEL_LABEL[level]}.`} ${countdown(name, days)}`,
-      minutes: minutesFor("topic_quiz", pick.topic.quiz || TOPIC_QUIZ),
-      href: several
-        ? `/c/${course.id}/${pick.unit.slug}/practice`
-        : `/c/${course.id}/${pick.unit.slug}/practice?topic=${pick.topic.slug}`,
-      done: finished.length > 0,
-    });
+    .sort((a, b) => a.daysLeft - b.daysLeft);
+  const planned = new Set<TodayItem>();
+  for (const { course, unit, isExam, daysLeft, days } of tests) {
+    const { test, topics, done } = days[0]!;
+    const when = countdown(isExam ? "AP exam" : "Test", daysLeft);
+    const base = `/c/${course.id}`;
+    const left = topics.filter((t) => !t.done);
+    const shown = left.length ? left : topics;
+    const minutes = shown.reduce((sum, t) => sum + minutesFor("topic_quiz", t.topic.quiz), 0);
+    const key = `practice:${course.id}`;
+    let item: TodayItem;
+    if (test)
+      item = {
+        key,
+        label: `Take the Unit ${unit.number} test`,
+        detail: when,
+        minutes: minutesFor("unit_test", unit.test),
+        href: `${base}/${unit.slug}/practice?start=test`,
+        done,
+      };
+    else if (shown.length > 1)
+      item = {
+        key,
+        label: `Practice ${shown.length} topics`,
+        detail: when,
+        minutes,
+        href: `${base}#plan`,
+        done,
+      };
+    else {
+      const { topic, unit: home } = shown[0]!;
+      const level = levelOf(topic);
+      item = {
+        key,
+        label: `Practice ${topic.title}`,
+        detail: `${level === "not_started" ? "Not started yet." : `You're at ${LEVEL_LABEL[level]}.`} ${when}`,
+        minutes,
+        href: `${base}/${home.slug}/practice?topic=${topic.slug}`,
+        done,
+      };
+    }
+    item.topics = topics.map((t) => t.topic.id);
+    planned.add(item);
+    items.push(item);
   }
 
   // 4. Something new, only if nothing above. Once it's finished it stays, whatever today's studying adds above it.
   // Cards due before today and tests can't have come from today's studying. Other lines might have.
-  const busyAlready = testComing || cards.some((c) => pacificToday(new Date(c.due)) < today);
+  const busyAlready = tests.length > 0 || cards.some((c) => pacificToday(new Date(c.due)) < today);
   const changedToday = (t: OutlineTopic) =>
     !!state.practicedAt[t.id] && pacificToday(new Date(state.practicedAt[t.id]!)) === today;
   const learned = enrolled.flatMap(({ course }) =>
@@ -201,10 +297,11 @@ export function planToday(
       minutes: LEARN_MINUTES,
       href: several ? base : `${base}/${learn.topic.slug}`,
       done: learned.length > 0,
+      topics: (several ? learned.map((l) => l.topic) : [learn.topic]).map((t) => t.id),
     });
   }
 
-  const chosen = choose(items);
+  const chosen = choose(items, planned);
   return { items: chosen, minutes: chosen.reduce((sum, i) => sum + (i.done ? 0 : i.minutes), 0) };
 }
 

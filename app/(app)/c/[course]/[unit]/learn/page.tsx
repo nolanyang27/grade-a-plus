@@ -36,7 +36,14 @@ export default async function StudyGuide({ params }: Props) {
   return (
     <LearnFrame base={base} unit={unit} state={state} sections={sections} minutes={guideMinutes(unit)}>
       <div className="guide max-w-[52rem] print:max-w-none">
-        <h1 className="text-28">Study guide</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-28">Study guide</h1>
+          {unit.cheatSheet && (
+            <Link href={`/c/${course}/${slug}/cheat-sheet`} className="btn no-print">
+              Cheat sheet
+            </Link>
+          )}
+        </div>
         <div data-sections>
           <section className="mt-8 print:mt-4">
             <h2 id="big_picture" className="text-20">

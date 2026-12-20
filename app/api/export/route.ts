@@ -12,6 +12,7 @@ const OWN: Record<string, string[]> = {
   attempts: ["id"],
   mistakes: ["question_id"],
   card_state: ["card_id"],
+  stars: ["kind", "item_id"],
   xp_events: ["id"],
   study_time: ["day", "unit_id"],
   daily_activity: ["day"],

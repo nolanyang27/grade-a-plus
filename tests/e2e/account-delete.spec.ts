@@ -92,6 +92,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
   await add("attempts", { session_id: session.id, question_id: "q", topic_id, correct: true });
   await add("mistakes", { question_id: "q", unit_id, course_id, added_at: at });
   await add("card_state", { card_id: "c", unit_id, course_id, due: at });
+  await add("stars", { kind: "card", item_id: "c", unit_id, course_id });
   await add("xp_events", { amount: 10, reason: "test" });
   await add("study_time", { unit_id, course_id, day: at.slice(0, 10), seconds: 60 });
   await add("daily_activity", { day: at.slice(0, 10), xp: 10, activities: 1 });
@@ -120,6 +121,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
       "attempts",
       "mistakes",
       "card_state",
+      "stars",
     ],
     ...[
       "xp_events",

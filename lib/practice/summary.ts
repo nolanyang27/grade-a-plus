@@ -1,5 +1,6 @@
 import { LEVEL_LABEL, rank, type Level } from "@/lib/learning/mastery";
 import { plural } from "@/lib/format";
+import { changesLevels } from "./outcome";
 import type { QuizView, Results } from "./types";
 
 /** A course can open with one unit. */
@@ -11,12 +12,15 @@ export function summary(view: QuizView, results: Results): string {
   const { correct, total } = results;
   const answers = view.items.flatMap((q) => view.answers[q.id] ?? []);
   if (view.closed)
-    return `This quiz closed after a day. You answered ${answers.length} of ${view.items.length}.${view.kind === "mistakes" ? "" : " Your level changes only when you finish every question."}`;
+    return `${view.kind === "weekly" ? "That week is over." : "This quiz closed after a day."} You answered ${answers.length} of ${view.items.length}.${changesLevels(view.kind) ? " Your level changes only when you finish every question." : ""}`;
   if (!total) return "You scored this one yourself, so there's no grade.";
   if (view.kind === "mistakes")
     return correct === total
       ? "All of them are off your review list."
       : `${correct ? `${correct === 1 ? "One is" : `${correct} are`} off your review list. ` : ""}${total - correct === 1 ? "One stays" : `${total - correct} stay`} on it for next time.`;
+
+  const blank = view.items.length - answers.length;
+  if (blank > 0) return `Time ran out with ${plural(blank, "question")} left.`;
 
   const missed = answers.filter((f) => f.kind !== "frq" && !f.correct);
   const written = answers.filter((f) => f.kind === "frq");

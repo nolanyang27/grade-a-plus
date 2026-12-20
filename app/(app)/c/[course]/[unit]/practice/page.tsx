@@ -9,9 +9,10 @@ import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { plural, topicName } from "@/lib/format";
 import { sortDeck } from "@/lib/learning/cards";
-import { FIX, pickTopicQuiz, pickUnitTest } from "@/lib/practice/choose";
+import { ultraOpen } from "@/lib/learning/mastery";
+import { FIX, pickTopicQuiz, pickUltra, pickUnitTest, ULTRA_PACE } from "@/lib/practice/choose";
 import { param } from "@/lib/practice/params";
-import { finishedTest } from "@/lib/practice/session";
+import { bestUltra, finishedTest } from "@/lib/practice/session";
 import { unitState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]/[unit]/practice">;
@@ -41,7 +42,11 @@ export default async function Practice({ params, searchParams }: Props) {
       </div>
     );
 
-  const [state, next] = await Promise.all([unitState(unit.id), finishedTest(unit.id)]);
+  const [state, next, best] = await Promise.all([
+    unitState(unit.id),
+    finishedTest(unit.id),
+    bestUltra(user, unit.id),
+  ]);
   const mistakes = state.mistakes.filter((id) => unit.questions.some((q) => q.id === id)).length;
   const quizSize = (topicId: string) =>
     pickTopicQuiz(
@@ -49,6 +54,9 @@ export default async function Practice({ params, searchParams }: Props) {
       {},
     ).length;
   const testSize = pickUnitTest(unit.questions, {}, {}, next).length;
+  const ultraSize = pickUltra(unit.questions, {}).length;
+  const ultra = ultraOpen(unit, state.mastery);
+  const ultraRules = `The hardest questions, ${plural((ultraSize * ULTRA_PACE) / 60, "minute")}`;
   const back = { href: base, label: "Back" };
 
   const topic = unit.topics.find((t) => t.slug === param(search, "topic"));
@@ -73,6 +81,14 @@ export default async function Practice({ params, searchParams }: Props) {
         title="Fix your mistakes"
         questions={Math.min(FIX, mistakes)}
         input={{ kind: "mistakes", from: "unit", unit: unit.id }}
+        back={back}
+      />
+    ) : starting === "ultra" && ultra ? (
+      <StartCard
+        title={`Unit ${unit.number}, ultra hard`}
+        questions={ultraSize}
+        note={`${ultraRules}.`}
+        input={{ kind: "ultra", unit: unit.id }}
         back={back}
       />
     ) : null;
@@ -119,6 +135,21 @@ export default async function Practice({ params, searchParams }: Props) {
           text={plural(testSize, "question")}
           href={`${base}?start=test`}
           action="Take the test"
+        />
+      )}
+
+      {ultraSize > 0 && (
+        <Row
+          title="Ultra hard"
+          text={
+            !ultra
+              ? "Opens when every topic is Mastered"
+              : best
+                ? `${ultraRules}. Best: ${best.score} of ${best.total}`
+                : ultraRules
+          }
+          href={ultra ? `${base}?start=ultra` : undefined}
+          action="Try it"
         />
       )}
 

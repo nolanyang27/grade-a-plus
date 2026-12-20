@@ -32,6 +32,10 @@ export type HomeState = {
   weekXp: number;
   weekSeconds: number;
   streak: number;
+  /** Whether this week's day off from the streak is used. */
+  dayOff: boolean;
+  /** This week's challenges they've started. `ref` is the course and the Monday. */
+  weekly: { id: string; ref: string; done: boolean; score: number | null; total: number }[];
   announcement: { id: number; title: string; body: string } | null;
 };
 

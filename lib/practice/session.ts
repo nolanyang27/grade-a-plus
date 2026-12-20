@@ -6,6 +6,7 @@ import type { Question } from "@/lib/content/types";
 import type { MasteryMap } from "@/lib/learning/mastery";
 import { adminClient } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
+import { starsIn } from "@/lib/stars";
 import type { Seen } from "./choose";
 import { feedback, guide, publicQuestion, type Attempt, type Response } from "./grade";
 import { scoreOf, type Outcome } from "./outcome";
@@ -72,6 +73,38 @@ export async function seenIn(column: "topic_id" | "question_id", id: string): Pr
   return seen;
 }
 
+/** Their best finished run of ultra hard mode on a unit. Students can't read `item_ids`, so the server does. */
+export async function bestUltra(
+  user: Pick<User, "id">,
+  unit: string,
+): Promise<{ score: number; total: number } | null> {
+  const { data, error } = await adminClient()
+    .from("activity_sessions")
+    .select("score, item_ids")
+    .eq("user_id", user.id)
+    .eq("kind", "ultra")
+    .eq("ref", unit)
+    .not("finished_at", "is", null)
+    .order("score", { ascending: false })
+    .limit(1);
+  if (error) fail("ultra", error);
+  const [best] = data!;
+  return best ? { score: best.score ?? 0, total: best.item_ids.length } : null;
+}
+
+/** The quiz a student already started on this week's challenge. */
+export async function weeklySession(user: Pick<User, "id">, ref: string): Promise<string | null> {
+  const { data, error } = await adminClient()
+    .from("activity_sessions")
+    .select("id")
+    .eq("user_id", user.id)
+    .eq("kind", "weekly")
+    .eq("ref", ref)
+    .maybeSingle();
+  if (error) fail("weekly", error);
+  return data?.id ?? null;
+}
+
 /** True once this student has finished a test on the unit. One that closed partway doesn't count. */
 export async function finishedTest(unit: string): Promise<boolean> {
   const { data, error } = await (
@@ -100,7 +133,7 @@ export async function mistakesIn(user: User, where: { unit?: string; course?: st
   );
 }
 
-async function questions(user: User, ids: string[]): Promise<Found[]> {
+export async function questions(user: User, ids: string[]): Promise<Found[]> {
   return (await Promise.all(ids.map((id) => findQuestion(id, user.isAdmin)))).filter((f) => f !== null);
 }
 
@@ -125,12 +158,16 @@ const outcomes = (found: Found[], saved: Saved[]): Outcome[] =>
   });
 
 function resultsOf(
+  row: Row,
   found: Found[],
   saved: Saved[],
   done: { levels?: LevelChange[]; bonus?: number },
 ): Results {
+  const score = scoreOf(outcomes(found, saved));
   return {
-    ...scoreOf(outcomes(found, saved)),
+    ...score,
+    // Out of every question, so running out of time counts against them.
+    ...(row.kind === "ultra" && { total: found.length }),
     xp: saved.reduce((sum, a) => sum + a.xp, done.bonus ?? 0),
     levels: (done.levels ?? []).flatMap((l) => {
       const topic = found.find((f) => f.topic.id === l.topic)?.topic;
@@ -141,6 +178,11 @@ function resultsOf(
 
 async function titleOf(row: Row, admin: boolean): Promise<string> {
   if (row.kind === "mistakes") return "Fix your mistakes";
+  if (row.kind === "starred") return "Starred questions";
+  if (row.kind === "weekly")
+    return `${(await getCourse(row.ref.split(":")[0]!, admin))?.shortTitle ?? ""} weekly challenge`.trim();
+  if (row.kind === "ultra")
+    return `${(await findUnit(row.ref, admin))?.unit.title ?? ""}, ultra hard`.replace(/^, /, "");
   if (row.kind === "topic_quiz") return (await findTopic(row.ref, admin))?.topic.title ?? "Topic quiz";
   if (row.kind === "unit_test")
     return `${(await findUnit(row.ref, admin))?.unit.title ?? ""} unit test`.trim();
@@ -151,7 +193,10 @@ async function titleOf(row: Row, admin: boolean): Promise<string> {
 export async function loadQuiz(user: User, id: string): Promise<(QuizView & { ref: string }) | null> {
   const [row, saved] = await Promise.all([findSession(user, id), attemptsIn(id)]);
   if (!row) return null;
-  const found = await questions(user, row.item_ids);
+  const [found, starred] = await Promise.all([
+    questions(user, row.item_ids),
+    starsIn("question", row.item_ids),
+  ]);
   const view: QuizView = {
     id: row.id,
     kind: row.kind,
@@ -160,8 +205,11 @@ export async function loadQuiz(user: User, id: string): Promise<(QuizView & { re
     answers: {},
     guides: {},
     elapsed: Math.round((Date.now() - Date.parse(row.started_at)) / 1000),
+    left:
+      row.kind === "ultra" ? Math.max(0, Math.ceil((Date.parse(row.expires_at) - Date.now()) / 1000)) : null,
+    starred: [...starred],
     closed: false,
-    results: row.finished_at ? resultsOf(found, saved, row.result ?? {}) : null,
+    results: row.finished_at ? resultsOf(row, found, saved, row.result ?? {}) : null,
   };
   for (const f of found) {
     const attempt = saved.find((a) => a.question_id === f.question.id);
@@ -171,9 +219,11 @@ export async function loadQuiz(user: User, id: string): Promise<(QuizView & { re
     else if (draft && f.question.kind === "frq") view.guides[f.question.id] = guide(f.question, draft);
   }
   const unanswered = view.items.some((q) => !view.answers[q.id]);
-  if (!row.finished_at && unanswered && Date.parse(row.expires_at) < Date.now()) {
+  // Ultra hard mode with something answered isn't closed: the page hands it in as soon as it opens.
+  const handIn = row.kind === "ultra" && saved.length > 0;
+  if (!row.finished_at && unanswered && !handIn && Date.parse(row.expires_at) < Date.now()) {
     view.closed = true;
-    view.results = resultsOf(found, saved, {});
+    view.results = resultsOf(row, found, saved, {});
   }
   return { ...view, ref: row.ref };
 }
@@ -195,7 +245,7 @@ export async function readyToFinish(user: User, row: Row) {
     left: found.length - done.length,
     mastery: Object.fromEntries(data!.map((m) => [m.topic_id, m.level])) as MasteryMap,
     place: (topicId: string) => found.find((f) => f.topic.id === topicId)!,
-    results: (result: { levels?: LevelChange[]; bonus?: number }) => resultsOf(found, saved, result),
+    results: (result: { levels?: LevelChange[]; bonus?: number }) => resultsOf(row, found, saved, result),
   };
 }
 
