@@ -6,6 +6,7 @@ import { cache } from "react";
 import { env } from "@/lib/env";
 import { isAllowedEmail } from "@/lib/safe-next";
 import { userClient } from "@/lib/supabase/server";
+import { isTemporary } from "@/lib/supabase/session";
 
 export type User = {
   id: string;
@@ -27,7 +28,9 @@ export type User = {
  */
 export const getSession = cache(async (): Promise<User | null> => {
   const supabase = await userClient();
-  const { data } = await supabase.auth.getClaims();
+  const { data, error: unread } = await supabase.auth.getClaims();
+  // Not the same as signed out. The error page offers another try, and sign-in would look like a lost session.
+  if (isTemporary(unread)) throw new Error("session: couldn't be checked");
   const claims = data?.claims;
   if (!claims || !isAllowedEmail(claims.email, env().ALLOWED_EMAIL_DOMAIN)) return null;
   const { data: p, error } = await supabase

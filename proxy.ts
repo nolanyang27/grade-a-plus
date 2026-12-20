@@ -1,7 +1,8 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAllowedEmail } from "@/lib/safe-next";
 import { cookieOptions } from "@/lib/supabase/cookies";
+import { isTemporary } from "@/lib/supabase/session";
 
 const PUBLIC = new Set(["/", "/sign-in", "/privacy", "/terms", "/about", "/community-guidelines"]);
 
@@ -23,6 +24,43 @@ function contentSecurityPolicy(nonce: string) {
   ].join("; ");
 }
 
+type SessionCookie = { name: string; value: string; options: CookieOptions };
+const LONGEST_WAIT = 8000;
+const pause = (ms: number) => new Promise<null>((done) => setTimeout(() => done(null), ms));
+
+/**
+ * Who this is, and the cookies to send back. Only a clear "no" from Supabase clears a session. When Supabase is busy or
+ * down it tries a few times, then answers `unknown` and leaves the student's session alone.
+ */
+async function readSession(request: NextRequest) {
+  const jar = new Map(request.cookies.getAll().map((c) => [c.name, c.value]));
+  const cookies: SessionCookie[] = [];
+  const deadline = pause(LONGEST_WAIT);
+  for (let tries = 1; ; tries++) {
+    const changes: SessionCookie[] = [];
+    const supabase = createServerClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
+      cookieOptions,
+      cookies: {
+        getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+        setAll: (list) => void changes.push(...list),
+      },
+    });
+    const answer = await Promise.race([supabase.auth.getClaims(), deadline]);
+    const unknown = !answer || isTemporary(answer.error);
+    // Supabase's library drops the session on any error that isn't a 5xx, such as "too many requests".
+    if (!unknown || changes.some((c) => c.value)) {
+      cookies.push(...changes);
+      for (const { name, value } of changes) {
+        if (value) jar.set(name, value);
+        else jar.delete(name);
+      }
+    }
+    if (!unknown) return { claims: answer.data?.claims, cookies, unknown };
+    if (!answer || tries === 3) return { claims: undefined, cookies, unknown };
+    await pause(250 * tries);
+  }
+}
+
 /**
  * Runs before every page: refreshes the session so a returning student is never asked to sign in again, sends
  * signed-out visitors to sign-in, and sets the CSP. Pages and actions still check the user themselves.
@@ -30,52 +68,50 @@ function contentSecurityPolicy(nonce: string) {
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString("base64");
   const csp = contentSecurityPolicy(nonce);
-  const pass = () => {
-    const headers = new Headers(request.headers);
-    headers.set("x-nonce", nonce);
-    headers.set("x-path", request.nextUrl.pathname);
-    headers.set("x-address", request.nextUrl.pathname + request.nextUrl.search);
-    headers.set("content-security-policy", csp);
-    return NextResponse.next({ request: { headers } });
+  const headers = () => {
+    const all = new Headers(request.headers);
+    all.set("x-nonce", nonce);
+    all.set("x-path", request.nextUrl.pathname);
+    all.set("x-address", request.nextUrl.pathname + request.nextUrl.search);
+    all.set("content-security-policy", csp);
+    return all;
   };
 
-  let response = pass();
-  const supabase = createServerClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {
-    cookieOptions,
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll: (list, extra) => {
-        for (const { name, value } of list) request.cookies.set(name, value);
-        response = pass();
-        for (const { name, value, options } of list)
-          response.cookies.set(name, value, { ...options, ...cookieOptions, maxAge: options.maxAge });
-        for (const [key, value] of Object.entries(extra ?? {})) response.headers.set(key, value);
-      },
-    },
-  });
-  const { data } = await supabase.auth.getClaims();
-  const signedIn = isAllowedEmail(data?.claims.email, process.env.ALLOWED_EMAIL_DOMAIN ?? "bcp.org");
+  const { claims, cookies, unknown } = await readSession(request);
+  for (const { name, value } of cookies) request.cookies.set(name, value);
+  const withCookies = (to: NextResponse) => {
+    for (const { name, value, options } of cookies)
+      to.cookies.set(name, value, { ...options, ...cookieOptions, maxAge: options.maxAge });
+    // Never let a shared cache keep an answer that carries a session.
+    if (cookies.length)
+      to.headers.set("cache-control", "private, no-cache, no-store, must-revalidate, max-age=0");
+    to.headers.set("content-security-policy", csp);
+    return to;
+  };
+  const signedIn = isAllowedEmail(claims?.email, process.env.ALLOWED_EMAIL_DOMAIN ?? "bcp.org");
 
   const { pathname, search } = request.nextUrl;
   // A redirect would reach the browser as a failed save. Every action checks the session itself, so let it answer
   // "you're signed out". Anything that only claims to be an action still meets the page's own check.
   const isAction =
     request.method === "POST" && request.headers.has("next-action") && !pathname.startsWith("/api/");
+  if (unknown) {
+    if (isAction || pathname.startsWith("/api/")) return withCookies(new NextResponse(null, { status: 503 }));
+    // The address in the browser stays the same, so refreshing tries again.
+    const url = new URL("/unavailable", request.url);
+    return withCookies(NextResponse.rewrite(url, { status: 503, request: { headers: headers() } }));
+  }
   // Clearing the ended session's cookies here would make Next redraw the page, which leaves for sign-in and loses
   // what the student typed. The action doesn't get them, and the next page they open clears them.
-  if (!signedIn && isAction) response = pass();
+  if (!signedIn && isAction) cookies.length = 0;
   if (!signedIn && !PUBLIC.has(pathname) && !isAction) {
-    if (pathname.startsWith("/api/")) response = NextResponse.json({ error: "signed_out" }, { status: 401 });
-    else {
-      const url = new URL("/sign-in", request.url);
-      url.searchParams.set("next", pathname + search);
-      const redirect = NextResponse.redirect(url);
-      for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
-      response = redirect;
-    }
+    if (pathname.startsWith("/api/"))
+      return withCookies(NextResponse.json({ error: "signed_out" }, { status: 401 }));
+    const url = new URL("/sign-in", request.url);
+    url.searchParams.set("next", pathname + search);
+    return withCookies(NextResponse.redirect(url));
   }
-  response.headers.set("content-security-policy", csp);
-  return response;
+  return withCookies(NextResponse.next({ request: { headers: headers() } }));
 }
 
 export const config = {
