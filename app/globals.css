@@ -297,7 +297,7 @@
     padding-inline: var(--gutter);
   }
   .page {
-    padding-block: clamp(24px, 4vw, 56px) 96px;
+    padding-block: clamp(16px, 2vw, 28px) 96px;
   }
   .skeleton {
     position: relative;
