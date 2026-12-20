@@ -9,4 +9,5 @@ image: apush/icon.webp
 order: 1
 units:
 - u6
+- u7
 status: verified

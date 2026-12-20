@@ -1,0 +1,3280 @@
+- id: imperialism
+  term: Imperialism
+  definition: A policy of taking military, political, or economic control over other countries or peoples.
+  whyItMatters: In the 1890s markets, naval power, rivalry with Europe, and racial ideas all pushed the United States
+    toward it.
+  topic: 7-1-looking-overseas
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1808–1812
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.3.I.A
+  - label: OpenStax U.S. History, 22.1
+    kind: textbook
+    locator: Turner, Mahan, and the Plan for Empire
+    url: https://openstax.org/books/us-history/pages/22-1-turner-mahan-and-the-roots-of-empire
+    accessed: '2026-12-19'
+- id: alfred-thayer-mahan
+  term: Alfred Thayer Mahan
+  definition: Navy officer whose 1890 book argued that great nations need merchant ships, a battleship navy, and
+    overseas bases.
+  whyItMatters: His plan guided the new steel navy and gave a reason to want Hawaii and a canal across Central America.
+  topic: 7-1-looking-overseas
+  mustKnow: true
+  kind: person
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Mahan's The Influence of Sea Power upon History
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/mahan
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 22.1
+    kind: textbook
+    locator: Turner, Mahan, and the Plan for Empire
+    url: https://openstax.org/books/us-history/pages/22-1-turner-mahan-and-the-roots-of-empire
+    accessed: '2026-12-19'
+- id: white-mans-burden
+  term: White man's burden
+  definition: The claim, named for an 1899 Rudyard Kipling poem, that white nations had a duty to rule and "civilize"
+    other peoples.
+  whyItMatters: It let imperialists describe taking colonies as a sacrifice for others instead of a gain for themselves.
+  topic: 7-1-looking-overseas
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Rudyard Kipling, The White Man's Burden, 1899
+    kind: primary
+    url: https://www.americanyawp.com/reader/19-american-empire/rudyard-kipling-the-white-mans-burden-1899/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 22.1
+    kind: textbook
+    locator: Business, Religious, and Social Interests Set the Stage for Empire
+    url: https://openstax.org/books/us-history/pages/22-1-turner-mahan-and-the-roots-of-empire
+    accessed: '2026-12-19'
+- id: queen-liliuokalani
+  term: Queen Liliuokalani
+  definition: Last monarch of Hawaii, overthrown in 1893 by businessmen with sugar interests backed by U.S. Marines.
+  whyItMatters: Cleveland refused to annex the islands after her overthrow, but Congress did it in 1898, during
+    the war with Spain.
+  topic: 7-1-looking-overseas
+  mustKnow: true
+  kind: person
+  aliases:
+  - Lili'uokalani
+  sources:
+  - label: National Archives, Joint Resolution to Provide for Annexing the Hawaiian Islands (1898)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1818
+- id: yellow-journalism
+  term: Yellow journalism
+  definition: Exaggerated, shocking news stories printed to sell papers, as in the rivalry between William Randolph
+    Hearst and Joseph Pulitzer.
+  whyItMatters: Stories about Cuba and the Maine built support for war with Spain, but they didn't cause it alone.
+  topic: 7-1-looking-overseas
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: U.S. Department of State, Office of the Historian, U.S. Diplomacy and Yellow Journalism
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/yellow-journalism
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 22.2
+    kind: textbook
+    locator: The Challenge of Declaring War
+    url: https://openstax.org/books/us-history/pages/22-2-the-spanish-american-war-and-overseas-empire
+    accessed: '2026-12-19'
+- id: seward-and-alaska
+  term: William Seward and Alaska
+  definition: The secretary of state who bought a huge northern territory from Russia in 1867 and hoped for trade
+    across the Pacific.
+  whyItMatters: Few people shared his plans at the time, but imperialists took them up again in the 1890s.
+  topic: 7-1-looking-overseas
+  mustKnow: false
+  kind: person
+  aliases:
+  - William Seward
+  - William H. Seward
+  - Purchase of Alaska
+  - Seward's Folly
+  sources:
+  - label: Office of the Historian, Purchase of Alaska, 1867
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/alaska-purchase
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1810
+- id: american-exceptionalism
+  term: American exceptionalism
+  definition: The belief that the United States is unlike other nations and has a special mission to spread freedom
+    and civilization.
+  whyItMatters: It let people support taking land overseas while saying the country wasn't a greedy empire like
+    those in Europe.
+  topic: 7-1-looking-overseas
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1811
+- id: josiah-strong
+  term: Josiah Strong
+  definition: Protestant minister whose 1885 book Our Country said Anglo-Saxons were meant to spread their faith
+    and institutions over the world.
+  whyItMatters: He mixed religion with Social Darwinism, which made expansion sound like both a duty and a law of
+    nature.
+  topic: 7-1-looking-overseas
+  mustKnow: false
+  kind: person
+  aliases:
+  - Our Country
+  sources:
+  - label: Josiah Strong, Our Country, 1885
+    kind: primary
+    url: https://web.viu.ca/davies/H321GildedAge/Strong.OurCountry.1885.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1811
+- id: jingoism
+  term: Jingoism
+  definition: Extreme national pride that calls for a tough foreign policy and welcomes war.
+  whyItMatters: In 1898 it made going to war with Spain seem like a test of the nation's strength and honor.
+  topic: 7-1-looking-overseas
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Jingo
+  - Jingoes
+  sources:
+  - label: Cambridge Dictionary, Jingoism
+    kind: reference
+    url: https://dictionary.cambridge.org/us/dictionary/english/jingoism
+    accessed: '2026-12-19'
+  - label: National Archives, De Lôme Letter (1898)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/delome-letter
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1813
+- id: de-lome-letter
+  term: De Lôme letter
+  definition: Private note by Spain's minister in Washington that called President McKinley weak and was printed
+    in a New York paper in February 1898.
+  whyItMatters: It made Americans angrier at Spain just days before the Maine exploded.
+  topic: 7-1-looking-overseas
+  mustKnow: false
+  kind: event
+  aliases:
+  - de Lome letter
+  - Dupuy de Lôme letter
+  sources:
+  - label: National Archives, De Lôme Letter (1898)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/delome-letter
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1814
+- id: uss-maine
+  term: USS Maine
+  definition: U.S. battleship that exploded in Havana harbor on February 15, 1898, killing about 260 sailors.
+  whyItMatters: Newspapers blamed Spain, and Congress declared war about ten weeks later. Many historians now think
+    it was an accident.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: event
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1814
+  - label: OpenStax U.S. History, 22.2
+    kind: textbook
+    locator: The Challenge of Declaring War
+    url: https://openstax.org/books/us-history/pages/22-2-the-spanish-american-war-and-overseas-empire
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Spanish-American War
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/spanish-american-war
+    accessed: '2026-12-19'
+- id: treaty-of-paris-1898
+  term: Treaty of Paris (1898)
+  definition: Agreement in which Spain gave up Cuba, ceded Puerto Rico and Guam, and sold the Philippines to the
+    United States for $20 million.
+  whyItMatters: It made the United States an overseas empire and set off the fight between imperialists and anti-imperialists.
+  topic: 7-2-war-of-1898
+  mustKnow: true
+  kind: event
+  aliases:
+  - Treaty of Paris of 1898
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Spanish-American War
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/spanish-american-war
+    accessed: '2026-12-19'
+  - label: Treaty of Peace Between the United States and Spain, December 10, 1898, Avalon Project, Yale Law School
+    kind: primary
+    url: https://avalon.law.yale.edu/19th_century/sp1898.asp
+    accessed: '2026-12-19'
+- id: philippine-american-war
+  term: Philippine-American War
+  definition: Conflict from 1899 to 1902 in which U.S. forces put down Emilio Aguinaldo's movement for independence.
+  whyItMatters: It was longer and far deadlier than the war with Spain, and it gave anti-imperialists their strongest
+    evidence.
+  topic: 7-2-war-of-1898
+  mustKnow: true
+  kind: event
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Philippine-American War
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/war
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.3.I.C
+- id: anti-imperialist-league
+  term: Anti-Imperialist League
+  definition: Group, with members like Mark Twain, Andrew Carnegie, and Jane Addams, that opposed U.S. rule over
+    the Philippines.
+  whyItMatters: It said governing people without their consent broke the country's own principles.
+  topic: 7-2-war-of-1898
+  mustKnow: true
+  kind: other
+  sources:
+  - label: Platform of the American Anti-Imperialist League, 1899
+    kind: primary
+    url: https://sourcebooks.fordham.edu/mod/1899antiimp.asp
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1820
+  - label: OpenStax U.S. History, 22.2
+    kind: textbook
+    locator: Establishing Peace and Creating an Empire
+    url: https://openstax.org/books/us-history/pages/22-2-the-spanish-american-war-and-overseas-empire
+    accessed: '2026-12-19'
+- id: platt-amendment
+  term: Platt Amendment
+  definition: 'Terms of 1901 that Cuba had to accept: limits on its treaties, a U.S. right to step in, and a U.S.
+    naval base at Guantánamo Bay.'
+  whyItMatters: It kept the Teller promise not to annex Cuba but still left the United States in control.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: law
+  sources:
+  - label: National Archives, Platt Amendment (1903)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/platt-amendment
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1827
+- id: open-door-policy
+  term: Open Door policy
+  definition: John Hay's request in 1899 and 1900 that every nation have an equal chance to trade in China and that
+    China stay whole.
+  whyItMatters: It sought China's market without taking colonies, because rival powers already had spheres of influence
+    there.
+  topic: 7-2-war-of-1898
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Open Door Notes
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Secretary of State John Hay and the Open Door in China
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/hay-and-china
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1828–1830
+- id: panama-canal
+  term: Panama Canal
+  definition: Waterway across Central America, built by the United States from 1904 to 1914, that joins the Atlantic
+    and Pacific.
+  whyItMatters: Roosevelt got the land by backing a revolt against Colombia, and the new route served the trade
+    and navy Mahan wanted.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: event
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Building the Panama Canal
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/panama-canal
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 22.4
+    kind: textbook
+    locator: The Construction of the Panama Canal
+    url: https://openstax.org/books/us-history/pages/22-4-roosevelts-big-stick-foreign-policy
+    accessed: '2026-12-19'
+- id: roosevelt-corollary
+  term: Roosevelt Corollary
+  definition: The 1904 addition to the Monroe Doctrine saying the United States could step into Latin American countries
+    as a police power.
+  whyItMatters: A warning to Europe became a reason for the United States itself to intervene again and again.
+  topic: 7-2-war-of-1898
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: National Archives, Theodore Roosevelt's Corollary to the Monroe Doctrine (1905)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/roosevelt-corollary
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, Roosevelt Corollary to the Monroe Doctrine
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/roosevelt-and-monroe-doctrine
+    accessed: '2026-12-19'
+- id: teller-amendment
+  term: Teller Amendment
+  definition: Congress's promise in 1898, as war began, that the United States wouldn't take permanent control of
+    Cuba.
+  whyItMatters: It made the war look unselfish, but it left room for U.S. troops to stay, and it said nothing about
+    Spain's other colonies.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: law
+  sources:
+  - label: National Archives, Platt Amendment (1903)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/platt-amendment
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1815
+- id: emilio-aguinaldo
+  term: Emilio Aguinaldo
+  definition: Filipino leader who fought Spain and then the United States to win independence for his country.
+  whyItMatters: His fight showed that many Filipinos did want to govern themselves, which undercut the case for
+    U.S. rule.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: person
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Philippine-American War
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/war
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1822
+- id: insular-cases
+  term: Insular Cases
+  definition: Supreme Court rulings from 1901 saying that people in new overseas territories didn't automatically
+    get citizenship or full constitutional rights.
+  whyItMatters: They let the United States rule places like Puerto Rico and the Philippines without planning to
+    make them states.
+  topic: 7-2-war-of-1898
+  mustKnow: true
+  kind: case
+  aliases:
+  - Downes v. Bidwell
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1827
+  - label: Downes v. Bidwell, 182 U.S. 244 (1901)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/182/244
+    accessed: '2026-12-19'
+- id: spheres-of-influence
+  term: Spheres of influence
+  definition: Areas, as in China around 1900, where one foreign power controls trade without ruling the whole country.
+  whyItMatters: The United States had none in China, so it asked for equal trading rights in all of them.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Sphere of influence
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: p. 1828
+  - label: U.S. Department of State, Office of the Historian, Secretary of State John Hay and the Open Door in China
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/hay-and-china
+    accessed: '2026-12-19'
+- id: dollar-diplomacy
+  term: Dollar diplomacy
+  definition: President Taft's policy of using American bank loans and investment to gain influence in Latin America
+    and Asia.
+  whyItMatters: It was meant to replace force with money, but Marines still landed in places like Nicaragua.
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Dollar Diplomacy, 1909-1913
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/dollar-diplo
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 22.5
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/22-5-tafts-dollar-diplomacy
+    accessed: '2026-12-19'
+- id: muckrakers
+  term: Muckrakers
+  definition: Journalists and writers of the Progressive Era who exposed corruption, unsafe products, and bad living
+    and working conditions.
+  whyItMatters: They turned private abuses into public anger, which pushed lawmakers to act, as The Jungle did with
+    food laws.
+  topic: 7-3-progressive-reformers
+  mustKnow: true
+  kind: other
+  aliases:
+  - Muckraker
+  sources:
+  - label: OpenStax U.S. History, 21.1
+    kind: textbook
+    locator: The Muckrakers
+    url: https://openstax.org/books/us-history/pages/21-1-the-origins-of-the-progressive-spirit-in-america
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.1.II.A
+- id: muller-v-oregon
+  term: Muller v. Oregon
+  definition: 1908 Supreme Court case that upheld a state law limiting how long women could work each day.
+  whyItMatters: A win for labor reform, but it treated women as weaker and left men without the same protection.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: case
+  sources:
+  - label: Muller v. Oregon, 208 U.S. 412 (1908)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/208/412
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1756–1757
+- id: triangle-shirtwaist-fire
+  term: Triangle Shirtwaist fire
+  definition: 1911 New York factory disaster that killed 146 garment workers, mostly young immigrant women trapped
+    by locked doors.
+  whyItMatters: Public anger led New York to pass dozens of safety and labor laws that other states copied.
+  topic: 7-3-progressive-reformers
+  mustKnow: true
+  kind: event
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1688, 1693–1694
+  - label: The American Yawp, Chapter 18
+    kind: textbook
+    locator: Mobilizing for Reform
+    url: https://www.americanyawp.com/textbook/18-the-progressive-era/
+    accessed: '2026-12-19'
+  - label: 'Cornell University, ILR School, Triangle Factory Fire: Legislative Reform'
+    kind: reference
+    url: https://trianglefire.ilr.cornell.edu/legacy/legislativeReform.html
+    accessed: '2026-12-19'
+- id: direct-democracy
+  term: Initiative, referendum, and recall
+  definition: State reforms that let voters propose laws, approve or reject laws, and remove officials themselves.
+  whyItMatters: They were meant to get around legislatures and party bosses controlled by special interests.
+  topic: 7-3-progressive-reformers
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Direct democracy
+  - Initiative
+  - Referendum
+  - Recall
+  sources:
+  - label: OpenStax U.S. History, 21.2
+    kind: textbook
+    locator: Expanding Democracy
+    url: https://openstax.org/books/us-history/pages/21-2-progressivism-at-the-grassroots-level
+    accessed: '2026-12-19'
+- id: w-e-b-du-bois
+  term: W. E. B. Du Bois
+  definition: Scholar who demanded full civil rights at once, led by a college-educated "talented tenth," and edited
+    The Crisis.
+  whyItMatters: He rejected Booker T. Washington's plan to put economic progress ahead of political rights.
+  topic: 7-3-progressive-reformers
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Booker T. Washington and W. E. B. Du Bois on Black Progress, 1895 and 1903
+    kind: primary
+    url: https://www.americanyawp.com/reader/20-the-progressive-era/booker-t-washington-w-e-b-dubois-on-black-progress-1895-1903/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 21.3
+    kind: textbook
+    locator: Leaders Emerge in the Early Civil Rights Movement
+    url: https://openstax.org/books/us-history/pages/21-3-new-voices-for-women-and-african-americans
+    accessed: '2026-12-19'
+- id: naacp
+  term: NAACP
+  definition: Civil rights group founded in 1909 by Black and white reformers to fight segregation, lynching, and
+    voting limits.
+  whyItMatters: It grew out of the Springfield riot and the Niagara Movement, and it used the courts and the press.
+  topic: 7-3-progressive-reformers
+  mustKnow: true
+  kind: other
+  aliases:
+  - National Association for the Advancement of Colored People
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1762
+  - label: 'Library of Congress, NAACP: Founding and Early Years'
+    kind: reference
+    url: https://www.loc.gov/exhibits/naacp/founding-and-early-years.html
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 21.3
+    kind: textbook
+    locator: Leaders Emerge in the Early Civil Rights Movement
+    url: https://openstax.org/books/us-history/pages/21-3-new-voices-for-women-and-african-americans
+    accessed: '2026-12-19'
+- id: lochner-v-new-york
+  term: Lochner v. New York
+  definition: 1905 Supreme Court case that struck down a state limit on bakers' hours as a violation of the right
+    to make contracts.
+  whyItMatters: It showed how courts could block labor reform, and it makes the 1908 ruling on women's hours stand
+    out.
+  topic: 7-3-progressive-reformers
+  mustKnow: true
+  kind: case
+  sources:
+  - label: Lochner v. New York, 198 U.S. 45 (1905)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/198/45
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1746
+- id: industrial-workers-of-the-world
+  term: Industrial Workers of the World
+  definition: Radical union founded in 1905 that was open to all workers and wanted them to overthrow capitalism
+    through strikes.
+  whyItMatters: It went far beyond the Progressives, who wanted to repair the economic system, not end it.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: other
+  aliases:
+  - IWW
+  - Wobblies
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1758
+  - label: William Haywood, opening speech, Industrial Workers of the World convention, June 27, 1905
+    kind: primary
+    url: https://www.marxists.org/history/usa/unions/iww/1905/convention/ch01.htm
+    accessed: '2026-12-19'
+- id: secret-ballot
+  term: Secret ballot
+  definition: A government-printed list of candidates that each voter marks in private.
+  whyItMatters: Bosses could no longer see whether the people they paid or threatened had voted their way.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Australian ballot
+  sources:
+  - label: 'Congressional Research Service, Election Policy Fundamentals: The Secret Ballot'
+    kind: reference
+    url: https://www.everycrsreport.com/reports/IN12389.html
+    accessed: '2026-12-19'
+- id: city-commission-and-manager
+  term: City commissions and city managers
+  definition: New forms of local government that put a few department heads or one hired expert in charge of public
+    services.
+  whyItMatters: They took power from political machines, but they also moved some decisions away from voters.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Commission government
+  - City manager
+  sources:
+  - label: OpenStax U.S. History, 21.2
+    kind: textbook
+    locator: Expertise and Efficiency
+    url: https://openstax.org/books/us-history/pages/21-2-progressivism-at-the-grassroots-level
+    accessed: '2026-12-19'
+- id: wisconsin-idea
+  term: Wisconsin Idea
+  definition: Governor Robert La Follette's plan to have university experts help write state laws while voters gained
+    more direct power.
+  whyItMatters: It turned one state into a model of Progressive reform.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Robert La Follette
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1755
+  - label: OpenStax U.S. History, 21.2
+    kind: textbook
+    locator: Expertise and Efficiency
+    url: https://openstax.org/books/us-history/pages/21-2-progressivism-at-the-grassroots-level
+    accessed: '2026-12-19'
+- id: niagara-movement
+  term: Niagara Movement
+  definition: Group of Black leaders, started in 1905, that demanded full voting rights and an end to segregation.
+  whyItMatters: It broke with Booker T. Washington's go-slow plan, and many of its members soon joined the NAACP.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1761–1762
+  - label: 'Library of Congress, NAACP: Prelude'
+    kind: reference
+    url: https://www.loc.gov/exhibits/naacp/prelude.html
+    accessed: '2026-12-19'
+- id: margaret-sanger
+  term: Margaret Sanger
+  definition: Nurse who spread information about birth control, opened a clinic in New York City in 1916, and supported
+    eugenics.
+  whyItMatters: She gave poor women more control over their lives, but she also backed a false theory that some
+    people were unfit to have children.
+  topic: 7-3-progressive-reformers
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1685–1686
+  - label: Howard Markel, PBS NewsHour, How This New York Clinic Helped Transform Reproductive Health Care
+    kind: web
+    url: https://www.pbs.org/newshour/nation/how-this-new-york-clinic-helped-transform-reproductive-health-care
+    accessed: '2026-12-19'
+- id: square-deal
+  term: Square Deal
+  definition: Theodore Roosevelt's program of using government to be fair to business, workers, and consumers.
+  whyItMatters: It made the president a referee in the economy, as in the coal strike, trust suits, and food laws.
+  topic: 7-4-progressive-government
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1751
+  - label: 'Miller Center, Theodore Roosevelt: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/roosevelt/domestic-affairs
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 21.4
+    kind: textbook
+    locator: The Square Deal
+    url: https://openstax.org/books/us-history/pages/21-4-progressivism-in-the-white-house
+    accessed: '2026-12-19'
+- id: conservation
+  term: Conservation
+  definition: Managing forests, water, and land so people can use them now and later, as Gifford Pinchot wanted.
+  whyItMatters: It differed from John Muir's preservation, which would leave wild places alone, though both sides
+    backed national parks.
+  topic: 7-4-progressive-government
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Preservation
+  - Conservation and preservation
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1752–1753
+  - label: The American Yawp, Chapter 18
+    kind: textbook
+    locator: Progressive Environmentalism
+    url: https://www.americanyawp.com/textbook/18-the-progressive-era/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.1.II.C
+- id: new-nationalism
+  term: New Nationalism
+  definition: Roosevelt's 1912 plan to accept big corporations and have a strong national government regulate them.
+  whyItMatters: It was the rival of Wilson's plan, though Wilson moved closer to it once he was in office.
+  topic: 7-4-progressive-government
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 18
+    kind: textbook
+    locator: Targeting the Trusts
+    url: https://www.americanyawp.com/textbook/18-the-progressive-era/
+    accessed: '2026-12-19'
+  - label: 'Miller Center, Woodrow Wilson: Campaigns and Elections'
+    kind: reference
+    url: https://millercenter.org/president/wilson/campaigns-and-elections
+    accessed: '2026-12-19'
+- id: new-freedom
+  term: New Freedom
+  definition: Woodrow Wilson's 1912 plan to break up monopolies and lower tariffs so smaller firms could compete.
+  whyItMatters: It led to the Underwood Tariff, the Federal Reserve Act, and the Clayton Antitrust Act.
+  topic: 7-4-progressive-government
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: 'Miller Center, Woodrow Wilson: Campaigns and Elections'
+    kind: reference
+    url: https://millercenter.org/president/wilson/campaigns-and-elections
+    accessed: '2026-12-19'
+  - label: 'Miller Center, Woodrow Wilson: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/wilson/domestic-affairs
+    accessed: '2026-12-19'
+- id: federal-reserve-act
+  term: Federal Reserve Act
+  definition: 1913 law that set up 12 regional banks and a board that can change interest rates and the money supply.
+  whyItMatters: It answered the Panic of 1907, when the country had to depend on J. P. Morgan to calm the banks.
+  topic: 7-4-progressive-government
+  mustKnow: true
+  kind: law
+  sources:
+  - label: 'Miller Center, Woodrow Wilson: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/wilson/domestic-affairs
+    accessed: '2026-12-19'
+  - label: Federal Reserve History, Federal Reserve Act Signed into Law
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/federal-reserve-act-signed
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1775–1776
+- id: clayton-antitrust-act
+  term: Clayton Antitrust Act
+  definition: 1914 law that named and banned certain unfair business practices and said that unions generally weren't
+    illegal trusts.
+  whyItMatters: It tightened the vague Sherman Act, which courts had turned against unions.
+  topic: 7-4-progressive-government
+  mustKnow: true
+  kind: law
+  sources:
+  - label: 'Miller Center, Woodrow Wilson: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/wilson/domestic-affairs
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 18
+    kind: textbook
+    locator: Targeting the Trusts
+    url: https://www.americanyawp.com/textbook/18-the-progressive-era/
+    accessed: '2026-12-19'
+  - label: Clayton Antitrust Act, section 6 (1914)
+    kind: primary
+    url: https://www.law.cornell.edu/uscode/text/15/17
+    accessed: '2026-12-19'
+- id: nineteenth-amendment
+  term: Nineteenth Amendment
+  definition: 1920 change to the Constitution that stopped states from denying the vote because of sex.
+  whyItMatters: It ended a fight that began before the Civil War, but state laws still kept many Black women from
+    voting.
+  topic: 7-4-progressive-government
+  mustKnow: true
+  kind: law
+  aliases:
+  - 19th Amendment
+  sources:
+  - label: National Archives, 19th Amendment (1920)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/19th-amendment
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 21.3
+    kind: textbook
+    locator: Leaders Emerge in the Women's Movement
+    url: https://openstax.org/books/us-history/pages/21-3-new-voices-for-women-and-african-americans
+    accessed: '2026-12-19'
+- id: hepburn-act
+  term: Hepburn Act
+  definition: 1906 law that gave the Interstate Commerce Commission the power to set railroad rates.
+  whyItMatters: 'It shows Roosevelt''s usual approach: leave a big industry in private hands, but regulate it.'
+  topic: 7-4-progressive-government
+  mustKnow: false
+  kind: law
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1751
+  - label: 'Miller Center, Theodore Roosevelt: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/roosevelt/domestic-affairs
+    accessed: '2026-12-19'
+- id: pure-food-and-drug-act
+  term: Pure Food and Drug Act
+  definition: 1906 law that banned the sale across state lines of harmful or falsely labeled things to eat and medicines.
+  whyItMatters: It followed the uproar over The Jungle, and it made the national government responsible for protecting
+    buyers.
+  topic: 7-4-progressive-government
+  mustKnow: true
+  kind: law
+  sources:
+  - label: U.S. House of Representatives, The Pure Food and Drug Act
+    kind: reference
+    url: https://history.house.gov/Historical-Highlights/1901-1950/Pure-Food-and-Drug-Act/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: pp. 1686–1687
+- id: newlands-reclamation-act
+  term: Newlands Reclamation Act
+  definition: 1902 law that sold public land in the West and used the money for dams and irrigation.
+  whyItMatters: 'It shows conservation as careful use: the government changed rivers so that dry land could be farmed.'
+  topic: 7-4-progressive-government
+  mustKnow: false
+  kind: law
+  aliases:
+  - Newlands Act
+  - Reclamation Act of 1902
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1753
+  - label: 'Miller Center, Theodore Roosevelt: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/roosevelt/domestic-affairs
+    accessed: '2026-12-19'
+- id: triple-wall-of-privilege
+  term: Triple wall of privilege
+  definition: Woodrow Wilson's phrase for the tariff, the banks, and the trusts, which he said protected the rich.
+  whyItMatters: 'It''s a simple way to sort his main laws: the Underwood Tariff, the Federal Reserve Act, and the
+    Clayton Act.'
+  topic: 7-4-progressive-government
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: U.S. History Online Textbook, Woodrow Wilson's New Freedom
+    kind: web
+    url: https://www.ushistory.org/us/43g.asp
+    accessed: '2026-12-19'
+  - label: 'Miller Center, Woodrow Wilson: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/wilson/domestic-affairs
+    accessed: '2026-12-19'
+- id: national-womans-party
+  term: National Woman's Party
+  definition: Group led by Alice Paul that picketed the White House in 1917 to demand a suffrage amendment.
+  whyItMatters: The jailing of its members won attention, while Carrie Chapman Catt's larger group worked by supporting
+    the war.
+  topic: 7-4-progressive-government
+  mustKnow: false
+  kind: other
+  aliases:
+  - Alice Paul
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1856–1858
+- id: unrestricted-submarine-warfare
+  term: Unrestricted submarine warfare
+  definition: Germany's policy of sinking any ship near Britain, armed or not, without warning.
+  whyItMatters: Its return in February 1917 ended the Sussex pledge and did the most to bring the United States
+    into the war.
+  topic: 7-5-world-war-one
+  mustKnow: true
+  kind: concept
+  aliases:
+  - U-boat warfare
+  sources:
+  - label: U.S. Department of State, Office of the Historian, American Entry into World War I
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/wwi
+    accessed: '2026-12-19'
+  - label: EH.net, U.S. Economy in World War I
+    kind: reference
+    locator: The Economics of World War I
+    url: https://eh.net/encyclopedia/u-s-economy-in-world-war-i/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1840–1842
+- id: lusitania
+  term: Lusitania
+  definition: The British passenger liner, also carrying ammunition, that a German submarine sank in May 1915, killing
+    more than 100 Americans.
+  whyItMatters: Turned many Americans against Germany and led Wilson to demand limits on submarine attacks, but
+    it didn't bring the U.S. into the war.
+  topic: 7-5-world-war-one
+  mustKnow: false
+  kind: event
+  aliases:
+  - Sinking of the Lusitania
+  sources:
+  - label: National Archives, Joint Address to Congress Leading to a Declaration of War Against Germany (1917)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, American Entry into World War I
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/wwi
+    accessed: '2026-12-19'
+- id: zimmermann-telegram
+  term: Zimmermann Telegram
+  definition: Germany's secret 1917 offer to help Mexico win back Texas, New Mexico, and Arizona if it joined a
+    war against the United States.
+  whyItMatters: Made the war look like a threat to American soil just as submarines began sinking American ships
+    again.
+  topic: 7-5-world-war-one
+  mustKnow: true
+  kind: event
+  aliases:
+  - Zimmermann Note
+  sources:
+  - label: National Archives, Zimmermann Telegram (1917)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/zimmermann-telegram
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, American Entry into World War I
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/wwi
+    accessed: '2026-12-19'
+- id: selective-service-act
+  term: Selective Service Act
+  definition: The May 1917 law that set up a draft, run by local boards, to build an army for World War I.
+  whyItMatters: Turned a force of about 200,000 into one of millions, and showed how much power Washington could
+    take in wartime.
+  topic: 7-5-world-war-one
+  mustKnow: false
+  kind: law
+  aliases:
+  - Draft Act of 1917
+  sources:
+  - label: EH.net, U.S. Economy in World War I
+    kind: reference
+    locator: The Economics of World War I
+    url: https://eh.net/encyclopedia/u-s-economy-in-world-war-i/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1842–1846
+- id: american-expeditionary-forces
+  term: American Expeditionary Forces
+  definition: The U.S. army sent to France under General John J. Pershing in 1917 and 1918.
+  whyItMatters: Fought for only a few months, but its fresh troops tipped the war toward the worn-out Allies.
+  topic: 7-5-world-war-one
+  mustKnow: false
+  kind: other
+  aliases:
+  - AEF
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.3.II.B
+  - label: EH.net, U.S. Economy in World War I
+    kind: reference
+    url: https://eh.net/encyclopedia/u-s-economy-in-world-war-i/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.4
+    kind: textbook
+    locator: Section 23.4
+    url: https://openstax.org/books/us-history/pages/23-4-from-war-to-peace
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1842–1846
+- id: fourteen-points
+  term: Fourteen Points
+  definition: Wilson's January 1918 plan for peace, based on open treaties, free seas, free trade, fewer arms, self-determination,
+    and an association of nations.
+  whyItMatters: Gave the war a purpose beyond beating Germany, and set the standard people used to judge the treaty
+    that followed.
+  topic: 7-5-world-war-one
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: National Archives, President Woodrow Wilson's 14 Points (1918)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/president-woodrow-wilsons-14-points
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, Wilson's Fourteen Points
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/fourteen-points
+    accessed: '2026-12-19'
+- id: league-of-nations
+  term: League of Nations
+  definition: The world organization created after World War I to settle disputes and protect members from attack.
+  whyItMatters: Wilson's idea, but the United States never joined because senators feared losing control over when
+    to go to war.
+  topic: 7-5-world-war-one
+  mustKnow: true
+  kind: other
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The League of Nations
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/league
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Paris Peace Conference and the Treaty of Versailles
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/paris-peace
+    accessed: '2026-12-19'
+- id: treaty-of-versailles
+  term: Treaty of Versailles
+  definition: The 1919 agreement that ended World War I for Germany, making it accept blame, pay reparations, and
+    give up land and all its colonies.
+  whyItMatters: Its harsh terms angered Germans, and its Article X led the U.S. Senate to reject it.
+  topic: 7-5-world-war-one
+  mustKnow: true
+  kind: event
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Paris Peace Conference and the Treaty of Versailles
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/paris-peace
+    accessed: '2026-12-19'
+- id: reparations-and-war-guilt
+  term: War guilt and reparations
+  definition: The terms that made Germany accept blame for World War I and pay the Allies for the damage.
+  whyItMatters: Broke with Wilson's hope for a peace among equals, and fed the German anger that helped lead to
+    World War II.
+  topic: 7-5-world-war-one
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Article 231
+  - War guilt clause
+  - Reparations
+  sources:
+  - label: Treaty of Versailles, Part VIII (1919), Avalon Project
+    kind: primary
+    url: https://avalon.law.yale.edu/imt/partviii.asp
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Paris Peace Conference and the Treaty of Versailles
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/paris-peace
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1866–1870
+- id: article-x
+  term: Article X
+  definition: The part of the League of Nations plan in which members promised to protect each other from outside
+    attack.
+  whyItMatters: Wilson saw it as the heart of the League. Senators feared it would take the power to go to war away
+    from Congress.
+  topic: 7-5-world-war-one
+  mustKnow: true
+  kind: law
+  aliases:
+  - Article 10
+  sources:
+  - label: Covenant of the League of Nations (1919), Avalon Project
+    kind: primary
+    url: https://avalon.law.yale.edu/20th_century/leagcov.asp
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Paris Peace Conference and the Treaty of Versailles
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/paris-peace
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1871–1873
+- id: irreconcilables-and-reservationists
+  term: Irreconcilables and Reservationists
+  definition: The two groups of senators against Wilson's treaty, one refusing any League and the other, under Lodge,
+    asking for changes.
+  whyItMatters: Together with Wilson's refusal to bend, they kept the treaty from getting two-thirds of the Senate.
+  topic: 7-5-world-war-one
+  mustKnow: false
+  kind: other
+  aliases:
+  - Irreconcilables
+  - Reservationists
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Paris Peace Conference and the Treaty of Versailles
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/paris-peace
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1871–1873
+- id: war-industries-board
+  term: War Industries Board
+  definition: The federal agency that set priorities and prices for war production in 1917 and 1918, led by Bernard
+    Baruch.
+  whyItMatters: Showed how far the government would go in directing business during a war, and gave later leaders
+    a model.
+  topic: 7-6-war-at-home
+  mustKnow: false
+  kind: other
+  aliases:
+  - WIB
+  sources:
+  - label: EH.net, U.S. Economy in World War I
+    kind: reference
+    url: https://eh.net/encyclopedia/u-s-economy-in-world-war-i/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1849–1851
+- id: national-war-labor-board
+  term: National War Labor Board
+  definition: The 1918 federal agency that settled disputes between workers and employers, backing the eight-hour
+    day and the right to organize in return for no strikes.
+  whyItMatters: Won unions federal support they'd long wanted, though only for the length of the war.
+  topic: 7-6-war-at-home
+  mustKnow: false
+  kind: other
+  aliases:
+  - NWLB
+  sources:
+  - label: OpenStax U.S. History, 23.3
+    kind: textbook
+    locator: Section 23.3
+    url: https://openstax.org/books/us-history/pages/23-3-a-new-home-front
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1849–1851
+- id: committee-on-public-information
+  term: Committee on Public Information
+  definition: The agency under George Creel that used posters, films, news, and speakers to build support for World
+    War I.
+  whyItMatters: Made backing the war seem like proof of loyalty, which fed anti-German feeling.
+  topic: 7-6-war-at-home
+  mustKnow: true
+  kind: other
+  aliases:
+  - Creel Committee
+  - CPI
+  sources:
+  - label: National Archives, Records of the Committee on Public Information
+    kind: web
+    url: https://www.archives.gov/research/guide-fed-records/groups/063.html
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 19
+    kind: textbook
+    locator: On the Homefront
+    url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+    accessed: '2026-12-19'
+- id: american-protective-league
+  term: American Protective League
+  definition: A wartime group of about 250,000 volunteers who watched and reported on neighbors and coworkers, with
+    the Justice Department's support.
+  whyItMatters: Showed that the push for loyalty came from ordinary people as well as from laws.
+  topic: 7-6-war-at-home
+  mustKnow: false
+  kind: other
+  aliases:
+  - APL
+  sources:
+  - label: The American Yawp, Chapter 19
+    kind: textbook
+    locator: On the Homefront
+    url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1851–1853
+- id: espionage-and-sedition-acts
+  term: Espionage and Sedition Acts
+  definition: The 1917 and 1918 laws that made it a crime to obstruct the draft or to speak disloyally about the
+    government, the flag, or the armed forces.
+  whyItMatters: Led to more than 1,000 convictions, including the Socialist leader Eugene Debs.
+  topic: 7-6-war-at-home
+  mustKnow: true
+  kind: law
+  aliases:
+  - Espionage Act
+  - Sedition Act
+  sources:
+  - label: The Sedition Act of 1918
+    kind: primary
+    url: https://www.americanyawp.com/reader/21-world-war-i/the-sedition-act-of-1918-1918/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.2
+    kind: textbook
+    locator: Section 23.2
+    url: https://openstax.org/books/us-history/pages/23-2-the-united-states-prepares-for-war
+    accessed: '2026-12-19'
+- id: schenck-v-united-states
+  term: Schenck v. United States
+  definition: The 1919 Supreme Court case that upheld the conviction of a Socialist for mailing leaflets against
+    the draft.
+  whyItMatters: Set the "clear and present danger" test, which let the government limit speech in wartime.
+  topic: 7-6-war-at-home
+  mustKnow: true
+  kind: case
+  sources:
+  - label: Schenck v. United States, 249 U.S. 47 (1919)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/249/47
+    accessed: '2026-12-19'
+- id: great-migration
+  term: Great Migration
+  definition: The movement of millions of Black Americans out of the rural South to northern and western cities,
+    beginning in the 1910s.
+  whyItMatters: Built large Black communities in cities like Chicago and New York, which led to both riots and the
+    Harlem Renaissance.
+  topic: 7-6-war-at-home
+  mustKnow: true
+  kind: event
+  sources:
+  - label: National Archives, The Great Migration (1910–1970)
+    kind: web
+    url: https://www.archives.gov/research/african-americans/migrations/great-migration
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.2.II.C
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1853–1856
+- id: red-summer
+  term: Red Summer
+  definition: The wave of white mob attacks on Black communities in about 25 U.S. cities in 1919.
+  whyItMatters: Showed that moving north didn't end racial violence, and that many Black Americans were now ready
+    to fight back.
+  topic: 7-6-war-at-home
+  mustKnow: false
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 19
+    kind: textbook
+    locator: Aftermath of World War I
+    url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1893–1896
+- id: tulsa-race-massacre
+  term: Tulsa race massacre
+  definition: The 1921 attack in which a white mob burned the Black district of Greenwood in Oklahoma, destroying
+    more than 1,000 homes and businesses.
+  whyItMatters: Wiped out one of the most successful Black business districts in the country, and showed that the
+    violence of 1919 hadn't ended.
+  topic: 7-6-war-at-home
+  mustKnow: false
+  kind: event
+  aliases:
+  - Greenwood massacre
+  sources:
+  - label: Oklahoma Historical Society, Tulsa Race Massacre
+    kind: reference
+    url: https://www.okhistory.org/publications/enc/entry?entry=TU013
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1893–1896
+- id: red-scare
+  term: Red Scare
+  definition: The 1919 to 1920 panic that communists and anarchists were plotting a revolution in the United States.
+  whyItMatters: Led to the Palmer raids, weakened unions, and fed the push to limit immigration.
+  topic: 7-6-war-at-home
+  mustKnow: true
+  kind: event
+  aliases:
+  - First Red Scare
+  sources:
+  - label: The American Yawp, Chapter 19
+    kind: textbook
+    locator: Aftermath of World War I
+    url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.5
+    kind: textbook
+    locator: Section 23.5
+    url: https://openstax.org/books/us-history/pages/23-5-demobilization-and-its-difficult-aftermath
+    accessed: '2026-12-19'
+- id: palmer-raids
+  term: Palmer raids
+  definition: The 1919 and 1920 roundups of suspected radicals ordered by Attorney General A. Mitchell Palmer.
+  whyItMatters: Thousands were arrested, many without warrants, which led critics to form the American Civil Liberties
+    Union.
+  topic: 7-6-war-at-home
+  mustKnow: true
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 19
+    kind: textbook
+    locator: Aftermath of World War I
+    url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.5
+    kind: textbook
+    locator: Section 23.5
+    url: https://openstax.org/books/us-history/pages/23-5-demobilization-and-its-difficult-aftermath
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1889–1892
+- id: american-civil-liberties-union
+  term: American Civil Liberties Union
+  definition: The group formed in 1920 to defend free speech and other rights in court.
+  whyItMatters: Began as an answer to the arrests of the Red Scare, and later backed the teacher in the Scopes trial.
+  topic: 7-6-war-at-home
+  mustKnow: false
+  kind: other
+  aliases:
+  - ACLU
+  sources:
+  - label: The American Yawp, Chapter 19
+    kind: textbook
+    locator: Aftermath of World War I
+    url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: p. 1934
+- id: return-to-normalcy
+  term: Return to normalcy
+  definition: Warren Harding's 1920 campaign promise of calm after years of reform, war, and unrest.
+  whyItMatters: Won him the White House by a landslide and opened twelve years of Republican presidents who favored
+    business.
+  topic: 7-7-new-economy-1920s
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Normalcy
+  sources:
+  - label: Warren G. Harding and the Return to Normalcy, 1920
+    kind: primary
+    url: https://www.americanyawp.com/reader/22-the-new-era/warren-g-harding-and-the-return-to-normalcy-1920/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1905–1907
+- id: trickle-down-economics
+  term: Trickle-down economics
+  definition: Critics' name for the idea that tax cuts for business and the rich will end up helping everyone else.
+  whyItMatters: Guided the tax cuts of Treasury Secretary Andrew Mellon, which left more money with the richest
+    Americans.
+  topic: 7-7-new-economy-1920s
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Trickle-down
+  sources:
+  - label: 'Miller Center, Calvin Coolidge: Domestic Affairs'
+    kind: reference
+    url: https://millercenter.org/president/coolidge/domestic-affairs
+    accessed: '2026-12-19'
+  - label: U.S. Treasury, Andrew W. Mellon (1921–1932)
+    kind: reference
+    url: https://home.treasury.gov/about/history/prior-secretaries/andrew-w-mellon-1921-1932
+    accessed: '2026-12-19'
+- id: teapot-dome-scandal
+  term: Teapot Dome scandal
+  definition: The affair in which Interior Secretary Albert Fall secretly leased navy oil land in Wyoming to a private
+    company for cash.
+  whyItMatters: Became the best-known sign of corruption under Harding and of how close business and government
+    had grown.
+  topic: 7-7-new-economy-1920s
+  mustKnow: false
+  kind: event
+  aliases:
+  - Teapot Dome
+  sources:
+  - label: U.S. Senate, Senate Investigates the Teapot Dome Scandal
+    kind: reference
+    url: https://www.senate.gov/about/powers-procedures/investigations/senate-investigates-the-teapot-dome-scandal.htm
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Republican White House, 1921–1933
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: american-plan
+  term: American Plan
+  definition: The 1920s campaign by employers to keep unions out of their companies, partly by calling them un-American.
+  whyItMatters: Helped cut union membership by more than a million during the decade.
+  topic: 7-7-new-economy-1920s
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Open shop
+  sources:
+  - label: EH.net, The U.S. Economy in the 1920s
+    kind: reference
+    locator: The U.S. Economy in the 1920s
+    url: https://eh.net/encyclopedia/the-u-s-economy-in-the-1920s/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1900–1901
+- id: welfare-capitalism
+  term: Welfare capitalism
+  definition: The practice of companies giving workers pensions, insurance, and stock plans to keep them loyal and
+    out of unions.
+  whyItMatters: Helped push union membership down in the 1920s, but the benefits lasted only as long as the company
+    chose to pay.
+  topic: 7-7-new-economy-1920s
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: EH.net, The U.S. Economy in the 1920s
+    kind: reference
+    url: https://eh.net/encyclopedia/the-u-s-economy-in-the-1920s/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1900–1901
+- id: assembly-line
+  term: Assembly line
+  definition: A way of making goods in which the product moves past workers who each repeat one small task, used
+    for cars by Henry Ford from 1913.
+  whyItMatters: Cut the time and cost of building a car so much that ordinary families could buy one.
+  topic: 7-7-new-economy-1920s
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Moving assembly line
+  sources:
+  - label: Henry Ford, My Life and Work (1922)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/7213
+    accessed: '2026-12-19'
+  - label: EH.net, The U.S. Economy in the 1920s
+    kind: reference
+    url: https://eh.net/encyclopedia/the-u-s-economy-in-the-1920s/
+    accessed: '2026-12-19'
+- id: consumer-advertising
+  term: Consumer advertising
+  definition: The use of magazines, radio, and posters to make people want products by playing on their hopes and
+    worries.
+  whyItMatters: Turned people into steady buyers of things they'd never thought they needed, which kept factories
+    busy.
+  topic: 7-7-new-economy-1920s
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture of Consumption
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1908–1911
+- id: installment-buying
+  term: Installment buying
+  definition: Taking home a product after a small first payment and paying the rest, with interest, month by month.
+  whyItMatters: Let families buy cars and appliances they couldn't pay for at once, but tied the boom to growing
+    debt.
+  topic: 7-7-new-economy-1920s
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Buying on credit
+  - Installment plan
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture of Consumption
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: mass-media
+  term: Mass media
+  definition: Radio, movies, and magazines that bring the same news, ads, and entertainment to millions of people
+    at once.
+  whyItMatters: Spread a national culture in the 1920s and also made people more aware of other regions.
+  topic: 7-7-new-economy-1920s
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.2.I.A
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture of Escape
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: hollywood
+  term: Hollywood
+  definition: The part of Los Angeles that became the center of the world's movie business by the 1920s.
+  whyItMatters: Its stars and stories spread one popular culture across the country and American styles abroad.
+  topic: 7-7-new-economy-1920s
+  mustKnow: false
+  kind: other
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture of Escape
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1911–1913
+- id: flapper
+  term: Flapper
+  definition: A young woman of the 1920s who wore short skirts and bobbed hair and smoked, drank, or danced in public.
+  whyItMatters: Stood for new freedom for women, though the image fit mainly young, white, middle-class women in
+    cities.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: The New Woman
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+  - label: Ellen Welles Page, A Flapper's Appeal to Parents, 1922
+    kind: primary
+    url: https://www.americanyawp.com/reader/22-the-new-era/ellen-welles-page-a-flappers-appeal-to-parents-1922/
+    accessed: '2026-12-19'
+- id: sacco-and-vanzetti
+  term: Sacco and Vanzetti
+  definition: Two Italian immigrants and anarchists convicted of murder in 1921 on weak evidence and executed in
+    1927.
+  whyItMatters: Their trial became the best-known sign of how fear of radicals and fear of immigrants had mixed.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  kind: case
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture War
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1892–1893
+- id: emergency-quota-act
+  term: Emergency Quota Act
+  definition: The 1921 law that limited each country to 3 percent of its people living in the United States in 1910.
+  whyItMatters: The first law to cap European immigration by country, and the model for the tougher law of 1924.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  kind: law
+  aliases:
+  - Quota Act of 1921
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Immigration Act of 1924
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/immigration-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1935–1936
+- id: national-origins-act
+  term: National Origins Act
+  definition: The 1924 law that limited each country to 2 percent of its people counted in the 1890 census and barred
+    immigrants from Asia.
+  whyItMatters: Cut arrivals from southern and eastern Europe to a trickle and set American policy for decades.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: true
+  kind: law
+  aliases:
+  - Immigration Act of 1924
+  - Johnson-Reed Act
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Immigration Act of 1924
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/immigration-act
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture War
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: second-ku-klux-klan
+  term: Second Ku Klux Klan
+  definition: The white supremacist group reborn in Georgia in 1915 that spread nationwide and added immigrants,
+    Catholics, and Jews to its targets.
+  whyItMatters: Its millions of members and election wins showed how widespread fear of change was, well beyond
+    the South.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: true
+  kind: other
+  aliases:
+  - Second Klan
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Rebirth of the Ku Klux Klan
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: prohibition
+  term: Prohibition
+  definition: The nationwide ban on making, moving, and selling alcohol from 1920 to 1933, under the Eighteenth
+    Amendment.
+  whyItMatters: Lowered drinking at first, but weak enforcement let bootleggers and gangs thrive, and it split the
+    country until repeal.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: true
+  kind: law
+  aliases:
+  - Eighteenth Amendment
+  sources:
+  - label: National Archives, The Volstead Act
+    kind: web
+    url: https://www.archives.gov/education/lessons/volstead-act
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 24.3
+    kind: textbook
+    locator: Section 24.3
+    url: https://openstax.org/books/us-history/pages/24-3-a-new-generation
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1931–1934
+- id: volstead-act
+  term: Volstead Act
+  definition: The law Congress passed to enforce the Eighteenth Amendment's ban on making and selling alcohol.
+  whyItMatters: Was never backed with enough money or agents, so the ban was widely broken.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  kind: law
+  sources:
+  - label: National Archives, The Volstead Act
+    kind: web
+    url: https://www.archives.gov/education/lessons/volstead-act
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.3
+    kind: textbook
+    locator: Section 23.3
+    url: https://openstax.org/books/us-history/pages/23-3-a-new-home-front
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1931–1934
+- id: fundamentalism-and-modernism
+  term: Fundamentalism and modernism
+  definition: Two sides in American Protestant churches, one holding that the Bible is literally true and the other
+    fitting faith to modern science.
+  whyItMatters: Their split lay behind the Scopes trial and the wider quarrel between tradition and change.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  kind: concept
+  aliases:
+  - Fundamentalism
+  - Modernism
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Fundamentalist Christianity
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: scopes-trial
+  term: Scopes trial
+  definition: The 1925 case in Dayton, Tennessee, against a teacher who broke a state law by teaching evolution.
+  whyItMatters: Became a national showdown between modern science and fundamentalist belief.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: true
+  kind: case
+  aliases:
+  - Monkey Trial
+  sources:
+  - label: Famous Trials (UMKC), The Scopes Trial
+    kind: reference
+    url: https://www.famous-trials.com/scopesmonkey/2127-home
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Fundamentalist Christianity
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: harlem-renaissance
+  term: Harlem Renaissance
+  definition: The burst of Black writing, art, and music centered in New York in the 1920s that expressed pride
+    and challenged stereotypes.
+  whyItMatters: Grew out of the Great Migration and gave Black Americans a stronger voice in national culture.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: true
+  kind: event
+  aliases:
+  - New Negro Movement
+  sources:
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: The New Negro
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+  - label: Alain Locke, The New Negro, 1925
+    kind: primary
+    url: https://www.americanyawp.com/reader/22-the-new-era/alain-locke-on-the-new-negro-1925/
+    accessed: '2026-12-19'
+- id: marcus-garvey
+  term: Marcus Garvey
+  definition: The Jamaican-born leader of the Universal Negro Improvement Association, who called for Black-owned
+    business and a return to Africa.
+  whyItMatters: Drew a mass following that had given up on equal treatment in America, and inspired later Black
+    nationalists.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: true
+  kind: person
+  aliases:
+  - UNIA
+  - Universal Negro Improvement Association
+  sources:
+  - label: Marcus Garvey, Explanation of the Objects of the Universal Negro Improvement Association, 1921
+    kind: primary
+    url: https://www.americanyawp.com/reader/22-the-new-era/marcus-garvey-explanation-of-the-objects-of-the-universal-negro-improvement-association-1921/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: The New Negro
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+- id: lost-generation
+  term: Lost Generation
+  definition: The American writers of the 1920s, such as Ernest Hemingway and F. Scott Fitzgerald, who lost faith
+    in old beliefs after World War I.
+  whyItMatters: Gave the decade its sharpest criticism of money, war, and middle-class life.
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  kind: other
+  sources:
+  - label: OpenStax U.S. History, 24.3
+    kind: textbook
+    locator: Section 24.3
+    url: https://openstax.org/books/us-history/pages/24-3-a-new-generation
+    accessed: '2026-12-19'
+  - label: National Archives, Hemingway on War and Its Aftermath (2006)
+    kind: web
+    url: https://www.archives.gov/publications/prologue/2006/spring/hemingway.html
+    accessed: '2026-12-19'
+- id: black-tuesday
+  term: Black Tuesday
+  definition: October 29, 1929, when panicked investors sold millions of shares and stock prices fell almost 12
+    percent.
+  whyItMatters: It ended the 1920s boom and scared people into spending less, but the slump had other causes too.
+  topic: 7-9-great-depression
+  mustKnow: true
+  kind: event
+  aliases:
+  - Stock market crash
+  - Crash of 1929
+  sources:
+  - label: Federal Reserve History, Stock Market Crash of 1929
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1929
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 25.1
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-1-the-stock-market-crash-of-1929
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The Origins of the Great Depression
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+- id: bank-run
+  term: Bank run
+  definition: When many depositors try to take out their money at the same time because they fear it will be lost.
+  whyItMatters: Runs closed thousands of banks from 1930 to 1933. Deposits weren't insured, so savings were lost.
+  topic: 7-9-great-depression
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Bank runs
+  - Banking panic
+  sources:
+  - label: Federal Reserve History, Banking Panics of 1930-31
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/banking-panics-1930-31
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The Origins of the Great Depression
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: p. 1953
+- id: hawley-smoot-tariff
+  term: Smoot-Hawley Tariff
+  definition: The 1930 law that set very high taxes on imports to protect American farms and factories.
+  whyItMatters: Other countries raised their own rates, and world trade shrank as the slump got worse.
+  topic: 7-9-great-depression
+  mustKnow: true
+  kind: law
+  aliases:
+  - Hawley-Smoot Tariff
+  - Tariff Act of 1930
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Protectionism in the Interwar Period
+    kind: reference
+    locator: The Smoot-Hawley Tariff Act
+    url: https://history.state.gov/milestones/1921-1936/protectionism
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1972–1973
+- id: dust-bowl
+  term: Dust Bowl
+  definition: The part of the southern Plains where drought and overplowing in the 1930s let wind strip away the
+    topsoil.
+  whyItMatters: Together with low crop prices, it drove many farm families to leave for California.
+  topic: 7-9-great-depression
+  mustKnow: true
+  kind: event
+  sources:
+  - label: National Drought Mitigation Center, The Dust Bowl
+    kind: reference
+    url: https://drought.unl.edu/dustbowl/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: Migration and the Great Depression
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 25.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-3-the-depths-of-the-great-depression
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2030–2032
+- id: hooverville
+  term: Hooverville
+  definition: A camp of homemade shacks where people who had lost their homes lived, named to blame the president.
+  whyItMatters: Shows how many Americans held the White House responsible for the lack of help.
+  topic: 7-9-great-depression
+  mustKnow: false
+  kind: term
+  aliases:
+  - Hoovervilles
+  sources:
+  - label: OpenStax U.S. History, 25.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-2-president-hoovers-response
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1974–1976
+- id: reconstruction-finance-corporation
+  term: Reconstruction Finance Corporation
+  definition: The 1932 federal agency that made emergency loans to banks, railroads, and other large businesses.
+  whyItMatters: Hoover's biggest break with hands-off government, but it mostly helped large banks and gave no direct
+    aid to the jobless.
+  topic: 7-9-great-depression
+  mustKnow: false
+  kind: other
+  aliases:
+  - RFC
+  sources:
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: Herbert Hoover and the Politics of the Depression
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 25.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-2-president-hoovers-response
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1973
+- id: bonus-army
+  term: Bonus Army
+  definition: World War I veterans who camped in Washington in 1932 to ask for early payment of money promised for
+    1945.
+  whyItMatters: Troops drove them out with tear gas, which made Hoover look cruel a few months before the election.
+  topic: 7-9-great-depression
+  mustKnow: false
+  kind: event
+  aliases:
+  - Bonus Expeditionary Force
+  sources:
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The Bonus Army
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: National Park Service, The 1932 Bonus Army
+    kind: reference
+    url: https://www.nps.gov/articles/the-1932-bonus-army.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1976
+- id: buying-on-margin
+  term: Buying on margin
+  definition: Paying a small part of a stock's price, often 10 percent, and borrowing the rest.
+  whyItMatters: It drove prices up in the 1920s, then left buyers with debts they couldn't pay when prices fell.
+  topic: 7-9-great-depression
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Margin buying
+  sources:
+  - label: Federal Reserve History, Stock Market Crash of 1929
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1929
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 25.1
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-1-the-stock-market-crash-of-1929
+    accessed: '2026-12-19'
+- id: deflation
+  term: Deflation
+  definition: A general fall in prices and pay across the economy.
+  whyItMatters: Loans stay the same size while incomes shrink, so families, farmers, and banks went broke from 1930
+    to 1933.
+  topic: 7-9-great-depression
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Federal Reserve History, The Great Depression
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/great-depression
+    accessed: '2026-12-19'
+  - label: Federal Reserve History, Banking Panics of 1930-31
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/banking-panics-1930-31
+    accessed: '2026-12-19'
+- id: mexican-repatriation
+  term: Mexican repatriation
+  definition: The raids and pressure that drove 500,000 to 1 million people of Mexican descent out of the country
+    in the 1930s.
+  whyItMatters: Officials wanted to save jobs and relief money, and many of the people they pushed out were U.S.
+    citizens.
+  topic: 7-9-great-depression
+  mustKnow: false
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: Migration and the Great Depression
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2021–2022
+- id: election-of-1932
+  term: Election of 1932
+  definition: The race in which Franklin Roosevelt beat Herbert Hoover in a landslide during the Depression.
+  whyItMatters: Voters turned away from the hands-off policies of the 1920s and gave Democrats the White House and
+    Congress.
+  topic: 7-9-great-depression
+  mustKnow: true
+  kind: event
+  sources:
+  - label: OpenStax U.S. History, 25.4
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-4-assessing-the-hoover-years-on-the-eve-of-the-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1976–1980
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: p. 1956
+- id: fdic
+  term: FDIC
+  definition: The federal agency, set up in 1933, that promises to repay savers up to a limit if their bank fails.
+  whyItMatters: It took away the main reason to panic, so bank runs became rare.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: other
+  aliases:
+  - Federal Deposit Insurance Corporation
+  sources:
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: Federal Reserve History, Banking Act of 1933 (Glass-Steagall)
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/glass-steagall-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1981
+- id: civilian-conservation-corps
+  term: Civilian Conservation Corps
+  definition: A New Deal program that paid young men from poor families to plant trees, fight fires, and build parks.
+  whyItMatters: Gave quick relief to families and did lasting work on public land.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - CCC
+  sources:
+  - label: National Park Service, The Civilian Conservation Corps
+    kind: reference
+    url: https://www.nps.gov/articles/the-civilian-conservation-corps.htm
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1984–1985
+- id: agricultural-adjustment-act
+  term: Agricultural Adjustment Act
+  definition: The 1933 law that paid farmers to raise fewer crops and animals so that farm prices would go up.
+  whyItMatters: Prices rose, but many landowners kept the payments and forced tenants and sharecroppers off the
+    land.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: law
+  aliases:
+  - AAA
+  sources:
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The New Deal in the South
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1982–1983
+- id: national-recovery-administration
+  term: National Recovery Administration
+  definition: The 1933 agency that had each industry write a code setting its prices, wages, and hours.
+  whyItMatters: It tried to stop price and wage cutting, until the Supreme Court struck it down in 1935.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: other
+  aliases:
+  - NRA
+  sources:
+  - label: EH.net, The National Recovery Administration
+    kind: reference
+    url: https://eh.net/encyclopedia/the-national-recovery-administration/
+    accessed: '2026-12-19'
+  - label: A. L. A. Schechter Poultry Corp. v. United States, 295 U.S. 495 (1935)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/295/495
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1983
+- id: tennessee-valley-authority
+  term: Tennessee Valley Authority
+  definition: A federal agency that built dams to control floods and make electricity in a poor part of the South.
+  whyItMatters: It put the government in the power business and tried to rebuild a whole region.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - TVA
+  sources:
+  - label: National Archives, Tennessee Valley Authority Act (1933)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/tennessee-valley-authority-act
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2032–2033
+- id: works-progress-administration
+  term: Works Progress Administration
+  definition: The largest New Deal jobs program, started in 1935, which hired people to build public works and make
+    art.
+  whyItMatters: It gave out paychecks instead of handouts and employed over 8 million people by 1943.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: other
+  aliases:
+  - WPA
+  sources:
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+  - label: EH.net, The Works Progress Administration
+    kind: reference
+    url: https://eh.net/encyclopedia/the-works-progress-administration/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2002
+- id: social-security-act
+  term: Social Security Act
+  definition: The 1935 law that set up old-age pensions paid for by payroll taxes, along with unemployment insurance.
+  whyItMatters: It made the government responsible for some basic security, but it left out farm and household workers.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Social Security Act (1935)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/social-security-act
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1999–2001
+- id: wagner-act
+  term: Wagner Act
+  definition: The 1935 law that protected workers' right to form unions and set up a board to make employers bargain.
+  whyItMatters: It put the government behind unions, and membership grew fast.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: law
+  aliases:
+  - National Labor Relations Act
+  sources:
+  - label: National Archives, National Labor Relations Act (1935)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/national-labor-relations-act
+    accessed: '2026-12-19'
+  - label: EH.net, Labor Unions in the United States
+    kind: reference
+    url: https://eh.net/encyclopedia/labor-unions-in-the-united-states/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1998
+- id: hundred-days
+  term: Hundred Days
+  definition: The first months of Roosevelt's presidency in 1933, when Congress passed fifteen major laws to fight
+    the crisis.
+  whyItMatters: It set the pattern of fast federal action on banks, farms, factories, and jobs.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: event
+  aliases:
+  - First Hundred Days
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1980
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: Franklin Delano Roosevelt and the “First” New Deal
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+- id: fireside-chats
+  term: Fireside chats
+  definition: Roosevelt's evening radio talks, in which he explained his policies to millions of people at home.
+  whyItMatters: They built trust in him and in the banks, and they gave presidents a direct line to voters.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: term
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1979, 1981
+  - label: Federal Reserve History, Bank Holiday of 1933
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/bank-holiday-of-1933
+    accessed: '2026-12-19'
+- id: glass-steagall-act
+  term: Glass-Steagall Act
+  definition: The June 1933 law that kept everyday banks out of risky investing and set up insurance for deposits.
+  whyItMatters: It changed how banks worked, so savers had less reason to panic.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: law
+  aliases:
+  - Banking Act of 1933
+  sources:
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1981
+- id: public-works-administration
+  term: Public Works Administration
+  definition: The 1933 agency that paid for large building projects such as dams, bridges, hospitals, and schools.
+  whyItMatters: It made jobs and left lasting works, such as the Grand Coulee Dam, that helped the West grow.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - PWA
+  sources:
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1984, 2034
+- id: securities-and-exchange-commission
+  term: Securities and Exchange Commission
+  definition: The federal agency, set up in 1934, that polices the stock market and makes companies tell investors
+    the truth.
+  whyItMatters: It answered the reckless trading behind the 1929 crash, and it still regulates the market.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - SEC
+  sources:
+  - label: U.S. Securities and Exchange Commission, The Role of the SEC
+    kind: reference
+    url: https://www.investor.gov/introduction-investing/investing-basics/role-sec
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1992
+- id: federal-housing-administration
+  term: Federal Housing Administration
+  definition: The 1934 agency that insures home loans, so a lender is paid back if a buyer can't pay.
+  whyItMatters: It made home buying easier and helped to set up the spread of home ownership after World War II.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - FHA
+  sources:
+  - label: EH.net, Reconstruction Finance Corporation
+    kind: reference
+    locator: RFC Mortgage Company
+    url: https://eh.net/encyclopedia/reconstruction-finance-corporation/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1987
+  - label: U.S. Department of Housing and Urban Development, FHA History
+    kind: reference
+    url: https://www.hud.gov/aboutus/fhahistory
+    accessed: '2026-12-19'
+- id: rural-electrification-administration
+  term: Rural Electrification Administration
+  definition: The 1935 agency that lent money to farm cooperatives so that they could run power lines.
+  whyItMatters: About one farm in ten had power when it began. By 1950 about nine in ten did.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - REA
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2033
+  - label: National Park Service, Rural Electrification Act
+    kind: reference
+    url: https://www.nps.gov/home/learn/historyculture/ruralelect.htm
+    accessed: '2026-12-19'
+- id: federal-writers-project
+  term: Federal Writers' Project
+  definition: The part of the Works Progress Administration that hired writers for guidebooks, local histories,
+    and interviews.
+  whyItMatters: It treated writing as real work and saved about two thousand life stories of people who had been
+    enslaved.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: other
+  aliases:
+  - FWP
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2026, 2035
+- id: keynesian-economics
+  term: Keynesian economics
+  definition: The idea that government should spend more in a slump, even by borrowing, to raise demand and create
+    jobs.
+  whyItMatters: It broke with balanced budgets, and war spending in the 1940s seemed to prove it right.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Keynesianism
+  - John Maynard Keynes
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2007
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+- id: welfare-state
+  term: Welfare state
+  definition: A government that takes on the duty of protecting people from poverty, job loss, and old age.
+  whyItMatters: The New Deal built a limited one, and later presidents added to it.
+  topic: 7-10-new-deal
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Limited welfare state
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1998–2001
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.1.III
+- id: fair-labor-standards-act
+  term: Fair Labor Standards Act
+  definition: The 1938 law that set a national minimum wage, limited working hours, and banned most child labor.
+  whyItMatters: It was the last major New Deal law, and it won reforms that Progressives had wanted for decades.
+  topic: 7-10-new-deal
+  mustKnow: false
+  kind: law
+  aliases:
+  - FLSA
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2008
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+- id: huey-long
+  term: Huey Long
+  definition: The Louisiana senator who wanted to cap large fortunes and guarantee every family a basic income and
+    home.
+  whyItMatters: His Share Our Wealth clubs showed how many people wanted Roosevelt to go further.
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  kind: person
+  sources:
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: Voices of Protest
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1994–1995
+  - label: Huey P. Long, Every Man a King and Share Our Wealth, 1934
+    kind: primary
+    url: https://www.americanyawp.com/reader/23-the-great-depression/huey-p-long-every-man-a-king-and-share-our-wealth-1934/
+    accessed: '2026-12-19'
+- id: court-packing
+  term: Court-packing plan
+  definition: Roosevelt's failed 1937 proposal to add up to six justices to the Supreme Court.
+  whyItMatters: It split the Democrats and helped conservatives, even though the Court began to uphold New Deal
+    laws.
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  kind: event
+  aliases:
+  - Court packing
+  sources:
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The End of the New Deal (1937–1939)
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2006–2007
+  - label: Franklin D. Roosevelt, fireside chat on reorganizing the judiciary, March 9, 1937
+    kind: primary
+    url: https://web.archive.org/web/2016/http://docs.fdrlibrary.marist.edu/030937.html
+    accessed: '2026-12-19'
+- id: congress-of-industrial-organizations
+  term: Congress of Industrial Organizations
+  definition: The union group led by John L. Lewis that organized all the workers in an industry, skilled and unskilled.
+  whyItMatters: It brought unions into auto and steel plants and gave the Democrats a strong ally.
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  kind: other
+  aliases:
+  - CIO
+  sources:
+  - label: EH.net, Labor Unions in the United States
+    kind: reference
+    url: https://eh.net/encyclopedia/labor-unions-in-the-united-states/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The “Second” New Deal (1935–1936)
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2012
+- id: new-deal-coalition
+  term: New Deal coalition
+  definition: The mix of union members, immigrants' families, Black northerners, and white southerners who voted
+    Democratic from the 1930s.
+  whyItMatters: It kept Democrats strong for decades, but its members disagreed sharply about civil rights.
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.1.III.C
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: The Legacy of the New Deal
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 21
+    kind: textbook
+    locator: Equal Rights and the New Deal
+    url: https://www.americanyawp.com/textbook/21-the-great-depression/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2036–2037
+- id: indian-reorganization-act
+  term: Indian Reorganization Act
+  definition: The 1934 law that stopped the breakup of tribal lands and let tribes write their own constitutions.
+  whyItMatters: It reversed the Dawes Act, though federal officials still held a great deal of power over tribes.
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  kind: law
+  aliases:
+  - Wheeler-Howard Act
+  - Indian New Deal
+  - John Collier
+  sources:
+  - label: Indian Reorganization Act (1934)
+    kind: primary
+    url: https://teachinglegalhistory.unl.edu/s/oer/item/2553
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2019–2021
+- id: american-liberty-league
+  term: American Liberty League
+  definition: The group of business leaders and conservative Democrats, formed in 1934, that called the New Deal
+    socialist.
+  whyItMatters: It shows that Roosevelt was attacked from the right, even though he said that he was saving capitalism.
+  topic: 7-11-new-deal-debates
+  mustKnow: false
+  kind: other
+  aliases:
+  - Liberty League
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1993
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+- id: townsend-plan
+  term: Townsend Plan
+  definition: The proposal to pay everyone over 60 $200 a month if they retired and spent it within 30 days.
+  whyItMatters: Its clubs spread across the country and built support for the old-age pensions in Social Security.
+  topic: 7-11-new-deal-debates
+  mustKnow: false
+  kind: other
+  aliases:
+  - Francis Townsend
+  - Old Age Revolving Pension Plan
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1994, 1999
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+- id: father-coughlin
+  term: Father Coughlin
+  definition: The Catholic priest whose radio show reached 30 million people and called for government control of
+    banks.
+  whyItMatters: He showed the power of radio to stir up anger, and he later embraced Nazi antisemitism.
+  topic: 7-11-new-deal-debates
+  mustKnow: false
+  kind: person
+  aliases:
+  - Charles Coughlin
+  - Radio Priest
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1994, 1996
+  - label: Father Charles Coughlin, address on the National Union for Social Justice, November 11, 1934
+    kind: primary
+    url: https://web.mit.edu/21h.102/www/Primary%20source%20collections/The%20New%20Deal/Coughlin,%20Address%20on%20the%20Ntl%20Union%20for%20Social%20Justice.htm
+    accessed: '2026-12-19'
+- id: frances-perkins
+  term: Frances Perkins
+  definition: The secretary of labor from 1933 to 1945 and the first woman to serve in a president's cabinet.
+  whyItMatters: She carried Progressive ideas about worker protection into Social Security and the Fair Labor Standards
+    Act.
+  topic: 7-11-new-deal-debates
+  mustKnow: false
+  kind: person
+  sources:
+  - label: National Park Service, Frances Perkins
+    kind: reference
+    url: https://www.nps.gov/people/frances-perkins.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2013
+- id: eleanor-roosevelt
+  term: Eleanor Roosevelt
+  definition: The First Lady who toured the country and pressed her husband to do more for women, the poor, and
+    Black Americans.
+  whyItMatters: She took public stands that the president avoided, such as support for a law against lynching.
+  topic: 7-11-new-deal-debates
+  mustKnow: false
+  kind: person
+  sources:
+  - label: National Park Service, Eleanor Roosevelt
+    kind: reference
+    url: https://www.nps.gov/people/eleanor-roosevelt.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2013, 2016
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+- id: mary-mcleod-bethune
+  term: Mary McLeod Bethune
+  definition: The educator who ran Black programs in the National Youth Administration and led the Black Cabinet.
+  whyItMatters: She won more jobs and training for Black youth, and she helped to bring Black voters to the Democrats.
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  kind: person
+  sources:
+  - label: National Park Service, Mary McLeod Bethune
+    kind: reference
+    url: https://www.nps.gov/people/mary-mcleod-bethune.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2015–2016
+- id: dawes-plan
+  term: Dawes Plan
+  definition: The 1924 deal that lowered Germany's yearly war payments and had American banks lend it money to make
+    them.
+  whyItMatters: It kept Europe's payments moving without a political commitment by the U.S. It fell apart when the
+    loans stopped in the Depression.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: other
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Dawes Plan, the Young Plan, German Reparations,
+      and Inter-allied War Debts
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/dawes
+    accessed: '2026-12-19'
+- id: kellogg-briand-pact
+  term: Kellogg-Briand Pact
+  definition: The 1928 treaty in which dozens of nations gave up war as a tool of national policy.
+  whyItMatters: The Senate accepted it because it required no action. With no enforcement, it did little to stop
+    aggression in the 1930s.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: law
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Kellogg-Briand Pact
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/kellogg
+    accessed: '2026-12-19'
+  - label: Kellogg-Briand Pact, signed August 27, 1928
+    kind: primary
+    url: https://avalon.law.yale.edu/20th_century/kbpact.asp
+    accessed: '2026-12-19'
+- id: good-neighbor-policy
+  term: Good Neighbor Policy
+  definition: Franklin Roosevelt's promise to deal with Latin America through trade and cooperation instead of sending
+    troops.
+  whyItMatters: It moved away from the Roosevelt Corollary. The U.S. left Haiti and gave up its treaty right to
+    intervene in Cuba.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Good Neighbor Policy
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/good-neighbor
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: p. 1904
+  - label: U.S. Department of State, Office of the Historian, U.S. Invasion and Occupation of Haiti, 1915–34
+    kind: web
+    url: https://history.state.gov/milestones/1914-1920/haiti
+    accessed: '2026-12-19'
+- id: fascism
+  term: Fascism
+  definition: A system of rule by one all-powerful leader, built on extreme nationalism and military strength and
+    hostile to democracy and individual rights.
+  whyItMatters: Mussolini's Italy and Hitler's Germany followed it. Fear of its spread pulled Americans away from
+    neutrality.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2052–2055
+  - label: OpenStax U.S. History, 27.1
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-1-the-origins-of-war-europe-asia-and-the-united-states
+    accessed: '2026-12-19'
+- id: appeasement
+  term: Appeasement
+  definition: Giving in to an aggressor's demands in the hope of avoiding war.
+  whyItMatters: 'Britain and France tried it with Hitler at Munich in 1938. It failed: he broke his promise within
+    months, and war began in 1939.'
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2057–2058
+  - label: OpenStax U.S. History, 27.1
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-1-the-origins-of-war-europe-asia-and-the-united-states
+    accessed: '2026-12-19'
+- id: nye-committee
+  term: Nye Committee
+  definition: The Senate group that investigated in the mid-1930s whether arms makers and bankers had pushed the
+    country into World War I.
+  whyItMatters: It found little proof of a plot, but it fed isolationism and helped lead to the Neutrality Acts.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: other
+  sources:
+  - label: U.S. Senate Historical Office, Merchants of Death
+    kind: web
+    url: https://www.senate.gov/about/powers-procedures/investigations/merchants-of-death.htm
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2056
+  - label: U.S. Department of State, Office of the Historian, American Isolationism in the 1930s
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/american-isolationism
+    accessed: '2026-12-19'
+- id: neutrality-acts
+  term: Neutrality Acts
+  definition: Laws of the 1930s that banned arms sales and loans to countries at war, to keep the United States
+    from being pulled into another war.
+  whyItMatters: They show how strong isolationism was. Roosevelt had to loosen them step by step to help Britain
+    and France.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  kind: law
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Neutrality Acts, 1930s
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/neutrality-acts
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, American Isolationism in the 1930s
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/american-isolationism
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2056
+- id: america-first-committee
+  term: America First Committee
+  definition: The group, with Charles Lindbergh as its best-known speaker, that fought against entering World War
+    II and wanted to defend only the Western Hemisphere.
+  whyItMatters: It opposed Roosevelt's aid to the Allies and made him move with caution. Pearl Harbor ended its
+    cause.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: other
+  sources:
+  - label: Charles A. Lindbergh, America First, 1941
+    kind: primary
+    url: https://www.americanyawp.com/reader/24-world-war-ii/charles-a-lindbergh-america-first-1941/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: The Loosening of American Neutrality
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2059–2060
+- id: cash-and-carry
+  term: Cash-and-carry
+  definition: The rule that let countries at war buy American goods if they paid right away and took them home on
+    their own ships.
+  whyItMatters: It began in 1937 and covered arms from 1939. It favored Britain and France, until Britain ran out
+    of money.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: law
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Neutrality Acts, 1930s
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/neutrality-acts
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, Lend-Lease and Military Aid to the Allies
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/lend-lease
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2056
+- id: four-freedoms
+  term: Four Freedoms
+  definition: 'Roosevelt''s January 1941 list of what all people should have: freedom of speech, freedom of worship,
+    freedom from want, and freedom from fear.'
+  whyItMatters: It became the main idea of what Americans were fighting for, and it shaped the Atlantic Charter.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Franklin D. Roosevelt, Annual Message to Congress, January 6, 1941
+    kind: primary
+    url: https://www.archives.gov/milestone-documents/president-franklin-roosevelts-annual-message-to-congress
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2061–2062
+- id: lend-lease
+  term: Lend-Lease
+  definition: The March 1941 program that sent war supplies to countries fighting the Axis and put off payment.
+  whyItMatters: Britain had run out of cash. The program ended real American neutrality months before Pearl Harbor.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  kind: law
+  aliases:
+  - Lend-Lease Act
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Lend-Lease and Military Aid to the Allies
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/lend-lease
+    accessed: '2026-12-19'
+  - label: National Archives, Lend-Lease Act (1941)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/lend-lease-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2061–2062
+- id: atlantic-charter
+  term: Atlantic Charter
+  definition: The August 1941 statement by Roosevelt and Churchill of their goals for the postwar world, such as
+    self-government and freer trade.
+  whyItMatters: It gave the Allies shared war aims. Colonized peoples used it to demand independence.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: false
+  kind: other
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Atlantic Conference and Charter
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/atlantic-conf
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2062
+- id: pearl-harbor
+  term: Pearl Harbor
+  definition: The American naval base in Hawaii that Japan bombed in a surprise attack on December 7, 1941.
+  whyItMatters: It ended the debate over staying out, and the United States entered World War II.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  kind: event
+  sources:
+  - label: National Archives, Joint Address to Congress Leading to a Declaration of War Against Japan (1941)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: The Loosening of American Neutrality
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2063–2064
+- id: war-powers-act
+  term: War Powers Act (1941)
+  definition: The December 1941 law that gave the president broad authority over how the country ran World War II.
+  whyItMatters: It made the presidency far stronger. The federal government stayed large after the war.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: law
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2065
+- id: war-production-board
+  term: War Production Board
+  definition: The federal agency set up in January 1942 to switch factories to war goods and divide up scarce metals
+    such as steel and aluminum.
+  whyItMatters: It shows how much control Washington took over the economy to supply its own troops and the Allies.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: other
+  sources:
+  - label: EH.net, The American Economy during World War II
+    kind: reference
+    url: https://eh.net/encyclopedia/the-american-economy-during-world-war-ii/
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: The Wartime Economy
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2066–2067
+- id: revenue-act-of-1942
+  term: Revenue Act of 1942
+  definition: The law that made most American workers pay federal income tax for the first time.
+  whyItMatters: Taxpayers grew from about 4 million to about 43 million. Taxes covered close to half the cost of
+    the war.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: law
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2065
+  - label: EH.net, The American Economy during World War II
+    kind: reference
+    url: https://eh.net/encyclopedia/the-american-economy-during-world-war-ii/
+    accessed: '2026-12-19'
+- id: rosie-the-riveter
+  term: Rosie the Riveter
+  definition: The strong woman in work clothes on wartime posters that urged women to take factory jobs.
+  whyItMatters: She stands for the millions of women who did men's jobs during the war. Many lost those jobs when
+    it ended.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: OpenStax U.S. History, 27.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-2-the-home-front
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Women and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2075–2076
+- id: a-philip-randolph
+  term: A. Philip Randolph
+  definition: The head of the Brotherhood of Sleeping Car Porters, who planned a 1941 march on Washington for defense
+    jobs and equal treatment.
+  whyItMatters: He called it off when Roosevelt issued Executive Order 8802. His threat showed that mass protest
+    could win federal action.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: person
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2077
+  - label: National Archives, Executive Order 8802 (1941)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-8802
+    accessed: '2026-12-19'
+  - label: A. Philip Randolph and Franklin Roosevelt on Racial Discrimination in the Defense Industry, 1941
+    kind: primary
+    url: https://www.americanyawp.com/reader/24-world-war-ii/a-phillip-randolph-and-franklin-roosevelt-on-racial-discrimination-in-the-defense-industry-1941/
+    accessed: '2026-12-19'
+- id: executive-order-8802
+  term: Executive Order 8802
+  definition: Roosevelt's June 1941 rule that banned racial discrimination in defense industries and federal jobs.
+  whyItMatters: A. Philip Randolph won it by threatening a march on Washington. It opened jobs, but its enforcement
+    committee was weak, and the army stayed segregated.
+  topic: 7-13-home-front
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Executive Order 8802 (1941)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-8802
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Race and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2077
+- id: tuskegee-airmen
+  term: Tuskegee Airmen
+  definition: The all-Black group of military pilots who trained in Alabama and flew in World War II.
+  whyItMatters: Their success undercut the racist claims behind segregation, yet the army kept its units separate
+    through the war.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: other
+  sources:
+  - label: OpenStax U.S. History, 27.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-2-the-home-front
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Race and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2048, 2072
+- id: double-v
+  term: Double V
+  definition: The wartime campaign, started by the Pittsburgh Courier, for victory over fascism abroad and over
+    racism at home.
+  whyItMatters: It used the war's own goals to demand equal rights, and it helped lay the groundwork for the civil
+    rights movement.
+  topic: 7-13-home-front
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Double V campaign
+  sources:
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Race and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 27.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-2-the-home-front
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2076–2078
+- id: bracero-program
+  term: Bracero Program
+  definition: The 1942 agreement that brought Mexican men to the United States on short-term contracts for farm
+    and railroad work.
+  whyItMatters: It filled jobs left open by the war and lasted until 1964. Many workers were underpaid and mistreated.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: law
+  sources:
+  - label: 'Library of Congress, 1942: Bracero Program'
+    kind: reference
+    url: https://guides.loc.gov/latinx-civil-rights/bracero-program
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: The Wartime Economy
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+- id: zoot-suit-riots
+  term: Zoot-suit riots
+  definition: Several days of attacks by white servicemen on young Mexican Americans in Los Angeles in June 1943.
+  whyItMatters: They show how crowded wartime cities and old prejudice led to violence. Police arrested the victims.
+  topic: 7-13-home-front
+  mustKnow: false
+  kind: event
+  aliases:
+  - Zoot suit riots
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2090–2092
+  - label: OpenStax U.S. History, 27.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-2-the-home-front
+    accessed: '2026-12-19'
+- id: executive-order-9066
+  term: Executive Order 9066
+  definition: Roosevelt's February 1942 order that let the army bar any person from areas it named as military zones.
+  whyItMatters: It never named Japanese Americans, but the army used it to force them from the West Coast.
+  topic: 7-13-home-front
+  mustKnow: true
+  kind: law
+  sources:
+  - label: National Archives, Executive Order 9066 (1942)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-9066
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2095
+- id: japanese-american-incarceration
+  term: Japanese American incarceration
+  definition: The forced removal of more than 110,000 people, most of them U.S. citizens, from the West Coast to
+    guarded camps during World War II.
+  whyItMatters: It followed Executive Order 9066 and is a major example of civil liberties lost in wartime. Congress
+    apologized in 1988.
+  topic: 7-13-home-front
+  mustKnow: true
+  kind: event
+  aliases:
+  - Japanese internment
+  - Japanese American internment
+  sources:
+  - label: National Archives, Executive Order 9066 (1942)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-9066
+    accessed: '2026-12-19'
+  - label: National Park Service, A Brief History of Japanese American Relocation During World War II
+    kind: reference
+    url: https://www.nps.gov/articles/historyinternment.htm
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Race and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+- id: korematsu
+  term: Korematsu v. United States
+  definition: The 1944 Supreme Court case that upheld the order removing people of Japanese descent from the West
+    Coast.
+  whyItMatters: The Court let a claim of military need outweigh equal rights. Three justices dissented.
+  topic: 7-13-home-front
+  mustKnow: true
+  kind: case
+  aliases:
+  - Korematsu
+  sources:
+  - label: Korematsu v. United States, 323 U.S. 214 (1944)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/323/214
+    accessed: '2026-12-19'
+- id: gi-bill
+  term: GI Bill
+  definition: The 1944 law that gave veterans money for school, home loans, and unemployment pay.
+  whyItMatters: It helped millions into college and the middle class. Banks and segregated suburbs shut many Black
+    veterans out of its home loans.
+  topic: 7-13-home-front
+  mustKnow: true
+  kind: law
+  aliases:
+  - Servicemen's Readjustment Act
+  sources:
+  - label: National Archives, Servicemen's Readjustment Act (1944)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/servicemens-readjustment-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2084–2085
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Toward a Postwar World
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+- id: women-codebreakers
+  term: Women codebreakers
+  definition: The thousands of American women who worked in secret to read enemy messages during World War II.
+  whyItMatters: They were about two-thirds of the army's codebreaking staff by 1945. They kept the secret, so their
+    part in the victory went unseen for years.
+  topic: 7-14-winning-the-war
+  mustKnow: false
+  kind: other
+  aliases:
+  - Code girls
+  sources:
+  - label: National Park Service, The 'Code Girls' of Arlington Hall Station
+    kind: web
+    url: https://www.nps.gov/articles/000/the-code-girls-of-arlington-hall-station-women-cryptologists-of-the-second-world-war-teaching-with-historic-places.htm
+    accessed: '2026-12-19'
+- id: big-three
+  term: Big Three
+  definition: 'The leaders of the main Allied powers in World War II: Roosevelt, Churchill, and Stalin.'
+  whyItMatters: They agreed to beat Germany first but argued over the timing of a second front and the future of
+    Eastern Europe.
+  topic: 7-14-winning-the-war
+  mustKnow: false
+  kind: other
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2104–2105
+  - label: OpenStax U.S. History, 27.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-3-victory-in-the-european-theater
+    accessed: '2026-12-19'
+- id: d-day
+  term: D-Day
+  definition: The Allied landing on the beaches of Normandy, France, on June 6, 1944.
+  whyItMatters: It opened a western front, so Germany had to fight on two sides, and led to the freeing of France.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  kind: event
+  aliases:
+  - Operation Overlord
+  - Normandy invasion
+  sources:
+  - label: OpenStax U.S. History, 27.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-3-victory-in-the-european-theater
+    accessed: '2026-12-19'
+  - label: National Archives, General Dwight D. Eisenhower's Order of the Day (1944)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/general-eisenhowers-order-of-the-day
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2109–2110
+- id: holocaust
+  term: Holocaust
+  definition: Nazi Germany's planned murder of six million Jews, along with millions of other people.
+  whyItMatters: The U.S. knew of the plan by 1942 but made little effort at rescue until 1944. What troops found
+    in the camps strengthened the view of the war as a fight for freedom.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  kind: event
+  sources:
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Race and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: United States Holocaust Memorial Museum, The United States and the Holocaust, 1942-45
+    kind: reference
+    url: https://encyclopedia.ushmm.org/content/en/article/the-united-states-and-the-holocaust-1942-45
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2111–2112
+- id: midway
+  term: Battle of Midway
+  definition: The June 1942 sea battle in which planes from American aircraft carriers smashed the Japanese fleet.
+  whyItMatters: It stopped Japan's advance and let the United States begin island-hopping.
+  topic: 7-14-winning-the-war
+  mustKnow: false
+  kind: event
+  aliases:
+  - Midway
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2113
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: America at War
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+- id: island-hopping
+  term: Island-hopping
+  definition: The Pacific strategy of skipping Japan's strongest bases and seizing others that could hold airfields.
+  whyItMatters: It brought American bombers within range of Japan by 1945.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: America at War
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 27.4
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-4-the-pacific-theater-and-the-atomic-bomb
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2113
+- id: code-talkers
+  term: Code talkers
+  definition: Native American soldiers and marines, most famously Navajo, who sent battle orders by radio in codes
+    based on their own languages.
+  whyItMatters: Japan never broke the Navajo code, which helped win battles such as Iwo Jima. They served a country
+    that had tried to erase those languages.
+  topic: 7-14-winning-the-war
+  mustKnow: false
+  kind: other
+  aliases:
+  - Navajo code talkers
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2073
+  - label: OpenStax U.S. History, 27.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-2-the-home-front
+    accessed: '2026-12-19'
+  - label: Library of Congress, World War II's Navajo Code Talkers, in Their Own Words
+    kind: reference
+    url: https://blogs.loc.gov/loc/2023/11/world-war-iis-navajo-code-talkers-in-their-own-words/
+    accessed: '2026-12-19'
+- id: manhattan-project
+  term: Manhattan Project
+  definition: The secret American program that built the first atomic bombs.
+  whyItMatters: It began as a race against Germany. Its bombs were used on Hiroshima and Nagasaki and led to an
+    arms race with the Soviet Union.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  kind: other
+  sources:
+  - label: National Archives, Manhattan Project Notebook (1945)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/manhattan-project-notebook
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 27.4
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-4-the-pacific-theater-and-the-atomic-bomb
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2117
+- id: harry-truman
+  term: Harry Truman
+  definition: The president who took over when Franklin Roosevelt died in April 1945 and led the country through
+    the end of World War II.
+  whyItMatters: He chose to use atomic bombs on Japan and took a firmer line with Stalin at Potsdam.
+  topic: 7-14-winning-the-war
+  mustKnow: false
+  kind: person
+  aliases:
+  - Harry S. Truman
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2117–2119
+  - label: U.S. Department of State, Office of the Historian, The Potsdam Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/potsdam-conf
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Yalta Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/yalta-conf
+    accessed: '2026-12-19'
+- id: yalta-conference
+  term: Yalta Conference
+  definition: The February 1945 meeting where Roosevelt, Churchill, and Stalin planned the end of the war and the
+    future of Eastern Europe.
+  whyItMatters: Stalin promised free elections in Eastern Europe. Fights over that promise soon divided the Allies.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  kind: event
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Yalta Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/yalta-conf
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2116
+- id: potsdam-conference
+  term: Potsdam Conference
+  definition: The July 1945 meeting in Germany where Truman, Stalin, and the British settled how the Allies would
+    occupy Germany.
+  whyItMatters: It confirmed four zones and showed that the Allies were splitting once their shared enemy was gone.
+  topic: 7-14-winning-the-war
+  mustKnow: false
+  kind: event
+  aliases:
+  - Potsdam
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Potsdam Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/potsdam-conf
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2117–2118
+- id: united-nations
+  term: United Nations
+  definition: The international organization founded in 1945 to keep the peace, with a Security Council led by five
+    permanent members.
+  whyItMatters: The United States joined this time, after staying out of the League of Nations.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  kind: other
+  aliases:
+  - UN
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Formation of the United Nations
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/un
+    accessed: '2026-12-19'
+  - label: National Archives, United Nations Charter (1945)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/united-nations-charter
+    accessed: '2026-12-19'

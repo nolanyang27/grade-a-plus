@@ -1,0 +1,573 @@
+id: u7
+number: 7
+title: World Power and Crisis
+subtitle: Empire, reform, depression and two world wars
+years:
+- 1890
+- 1945
+bigPicture:
+- title: The country turns outward
+  body: Business wanted markets, and the navy wanted bases. The war with Spain in 1898 left the United States ruling
+    islands in the Caribbean and the Pacific, and Americans argued over whether a republic should have an empire.
+- title: Reformers give government new jobs
+  body: Progressives went after bosses, trusts, unsafe food and long hours. New laws made Washington a referee in
+    the economy, and four amendments changed taxes, voting and alcohol, though many reformers accepted segregation.
+- title: War, boom and backlash
+  body: World War I brought government control of the economy and limits on speech, and it sped up the Great Migration.
+    In the 1920s cars, credit and radio changed daily life, while quotas, the Klan and Prohibition showed how much
+    people feared the changes.
+- title: The Depression remakes government
+  body: Banks and jobs collapsed after 1929, and Hoover's response wasn't enough. The New Deal didn't end the Depression,
+    but it gave the country Social Security, insured deposits, protected unions and a new Democratic coalition.
+- title: World War II ends isolation
+  body: The country tried to stay out, then armed the Allies, then fought after Pearl Harbor. War production ended
+    the Depression, people at home fought over equal rights, and the United States came out as the strongest power
+    in the world.
+topics:
+- 7-1-looking-overseas
+- 7-2-war-of-1898
+- 7-3-progressive-reformers
+- 7-4-progressive-government
+- 7-5-world-war-one
+- 7-6-war-at-home
+- 7-7-new-economy-1920s
+- 7-8-culture-clashes-1920s
+- 7-9-great-depression
+- 7-10-new-deal
+- 7-11-new-deal-debates
+- 7-12-road-to-world-war-two
+- 7-13-home-front
+- 7-14-winning-the-war
+timeline:
+- id: liliuokalani-overthrown-1893
+  date: '1893-01-17'
+  label: Queen Liliuokalani of Hawaii is overthrown
+  topic: 7-1-looking-overseas
+- id: maine-explodes-1898
+  date: '1898-02-15'
+  label: The USS Maine explodes in Havana harbor
+  topic: 7-2-war-of-1898
+- id: treaty-of-paris-signed-1898
+  date: '1898-12-10'
+  label: The Treaty of Paris ends the war with Spain
+  topic: 7-2-war-of-1898
+- id: naacp-founded-1909
+  date: '1909'
+  label: Black and white reformers found the NAACP
+  topic: 7-3-progressive-reformers
+- id: triangle-fire-1911
+  date: '1911-03-25'
+  label: The Triangle Shirtwaist fire kills 146 workers
+  topic: 7-3-progressive-reformers
+- id: election-1912
+  date: '1912'
+  label: Wilson wins as the Republicans split
+  topic: 7-4-progressive-government
+- id: assembly-line-1913
+  date: '1913'
+  label: Henry Ford's factory tries the moving assembly line
+  topic: 7-7-new-economy-1920s
+- id: us-enters-ww1
+  date: '1917-04-06'
+  label: The United States declares war on Germany
+  topic: 7-5-world-war-one
+- id: espionage-act-1917
+  date: '1917-06-15'
+  label: The Espionage Act limits speech against the war
+  topic: 7-6-war-at-home
+- id: red-summer-1919
+  date: '1919-07-27'
+  label: A week of riots begins in Chicago during the Red Summer
+  topic: 7-6-war-at-home
+- id: senate-rejects-versailles
+  date: '1920-03-19'
+  label: The Senate rejects the Treaty of Versailles for the last time
+  topic: 7-5-world-war-one
+- id: nineteenth-ratified-1920
+  date: '1920-08-18'
+  label: The Nineteenth Amendment is ratified
+  topic: 7-4-progressive-government
+- id: harding-elected-1920
+  date: 1920-11
+  label: Warren Harding wins the presidency by promising a return to normalcy
+  topic: 7-7-new-economy-1920s
+- id: national-origins-1924
+  date: '1924'
+  label: The National Origins Act sharply limits immigration
+  topic: 7-8-culture-clashes-1920s
+- id: scopes-1925
+  date: 1925-07
+  label: The Scopes trial opens in Dayton, Tennessee
+  topic: 7-8-culture-clashes-1920s
+- id: black-tuesday-1929
+  date: '1929-10-29'
+  label: Stock prices collapse on Black Tuesday
+  topic: 7-9-great-depression
+- id: roosevelt-elected-1932
+  date: '1932'
+  label: Franklin Roosevelt beats Hoover in a landslide
+  topic: 7-9-great-depression
+- id: new-deal-begins-1933
+  date: '1933-03-04'
+  label: Roosevelt takes office and starts the New Deal
+  topic: 7-10-new-deal
+- id: social-security-1935
+  date: '1935-08-14'
+  label: Roosevelt signs the Social Security Act
+  topic: 7-10-new-deal
+- id: court-packing-1937
+  date: '1937'
+  label: Roosevelt's plan to add Supreme Court justices fails
+  topic: 7-11-new-deal-debates
+- id: lend-lease-1941
+  date: '1941-03-11'
+  label: Congress passes Lend-Lease to send war supplies to the Allies
+  topic: 7-12-road-to-world-war-two
+- id: pearl-harbor-1941
+  date: '1941-12-07'
+  label: Japan attacks Pearl Harbor, and the U.S. enters World War II
+  topic: 7-12-road-to-world-war-two
+- id: executive-order-9066-1942
+  date: '1942-02-19'
+  label: Executive Order 9066 clears the way for Japanese American incarceration
+  topic: 7-13-home-front
+- id: d-day-1944
+  date: '1944-06-06'
+  label: 'D-Day: Allied troops land in Normandy'
+  topic: 7-14-winning-the-war
+- id: hiroshima-1945
+  date: '1945-08-06'
+  label: The U.S. drops an atomic bomb on Hiroshima
+  topic: 7-14-winning-the-war
+processes:
+- id: cuba-revolt-to-crisis
+  title: From Cuba's revolt to the edge of war
+  steps:
+  - '1895: Cubans rise up again for independence from Spain'
+  - Spain forces civilians into guarded camps, and many starve
+  - The fighting hurts American trade and sugar plantations, and New York papers fill up with shocking stories
+  - 'January 1898: McKinley sends the battleship Maine to Havana'
+  - 'February 9, 1898: a New York paper prints the de Lôme letter insulting McKinley'
+  - 'February 15, 1898: the Maine explodes in Havana harbor'
+  topic: 7-1-looking-overseas
+- id: panama-canal-steps
+  title: How the United States got the Panama Canal
+  steps:
+  - Roosevelt wants a canal through Panama, then part of Colombia
+  - '1903: Colombia''s congress turns down the U.S. offer'
+  - 'November 1903: Panama revolts, and U.S. warships keep Colombia from stopping it'
+  - The new country signs a treaty giving the United States a strip of land for the canal
+  - '1904: work begins, and thousands of workers die of disease and accidents over the next ten years'
+  - '1914: the canal opens'
+  topic: 7-2-war-of-1898
+- id: triangle-fire-to-laws
+  title: From the Triangle fire to new labor laws
+  steps:
+  - In 1909 Triangle workers join a big strike for safer conditions, but the owners break it
+  - The owners break the strike and keep doors locked
+  - 'March 25, 1911: fire spreads through the upper floors, and 146 workers die'
+  - Public anger leads New York to set up a commission to investigate factories
+  - New York passes dozens of safety and labor laws, and other states copy them
+  topic: 7-3-progressive-reformers
+- id: panic-to-federal-reserve
+  title: From the Panic of 1907 to the Federal Reserve
+  steps:
+  - 'Panic of 1907: a financial crisis shakes the banks'
+  - With no central bank, the country turns to J. P. Morgan to steady the system
+  - '1908: Congress sets up a commission to study banking'
+  - '1912: the commission sends Congress a plan that bankers like and Democrats oppose'
+  - Wilson and Congress agree on regional banks with a board chosen by the president
+  - 'December 1913: Wilson signs the Federal Reserve Act'
+  topic: 7-4-progressive-government
+- id: versailles-to-rejection
+  title: How the U.S. ended up outside the League
+  steps:
+  - Wilson's Fourteen Points call for an association of nations
+  - In Paris, he gets the League written into the Treaty of Versailles
+  - Senators object that Article X takes war powers from Congress
+  - Wilson tours the country for the treaty and has a stroke
+  - Lodge adds reservations, and Wilson tells Democrats to refuse them
+  - The treaty falls short of two-thirds, and the U.S. never joins the League
+  topic: 7-5-world-war-one
+- id: war-to-palmer-raids
+  title: From wartime loyalty to the Palmer raids
+  steps:
+  - Wartime laws make disloyal speech a crime
+  - Bolsheviks take power in Russia in November 1917
+  - Prices climb, and 4 million Americans go on strike in 1919
+  - Mail bombs target officials, including the attorney general
+  - Agents raid radical groups and arrest thousands of people
+  - Reports of arrests without warrants help start the American Civil Liberties Union
+  topic: 7-6-war-at-home
+- id: assembly-line-to-debt
+  title: How the car boom grew, and why it was shaky
+  steps:
+  - The moving assembly line cuts the hours it takes to build a car
+  - Ford lowers the price year after year
+  - Installment plans let families buy without saving up first
+  - Car sales lift steel, rubber, glass, oil, and road building
+  - By the late 1920s most people who can afford a car have one, and sales slow
+  topic: 7-7-new-economy-1920s
+- id: harlem-renaissance-rise
+  title: How the Harlem Renaissance began
+  steps:
+  - Black southerners move to northern cities for jobs, schools, and the vote
+  - Harlem grows into a crowded center of Black life
+  - Veterans and the riots of 1919 feed a new spirit of fighting back
+  - Writers and artists put race pride into poems, novels, and music
+  - Langston Hughes and Zora Neale Hurston draw on everyday Black life
+  - Jazz and Black writing reach a national audience
+  topic: 7-8-culture-clashes-1920s
+- id: plains-to-dust
+  title: How the Plains turned to dust
+  steps:
+  - High wheat prices during World War I draw farmers to borrow and expand
+  - Prices fall after the war, and the debts are still due
+  - Farmers plow up more grassland to grow enough wheat to pay
+  - Drought comes in the 1930s, and the bare soil dries out
+  - Wind carries the topsoil away in giant dust storms
+  - Families lose their farms, and many head for California
+  topic: 7-9-great-depression
+- id: banks-reopen
+  title: How Roosevelt calmed the bank panic
+  steps:
+  - Scared savers pull out so much cash that banks across the country can't pay
+  - Roosevelt closes every bank two days after he takes office
+  - Congress passes an emergency law so that sound banks can reopen
+  - He explains the plan to the country in his first fireside chat
+  - Banks reopen, and people bring their money back
+  - A June law insures deposits to prevent future runs
+  topic: 7-10-new-deal
+- id: court-fight
+  title: Roosevelt's fight with the Supreme Court
+  steps:
+  - The Court strikes down the National Recovery Administration in 1935
+  - It strikes down the Agricultural Adjustment Act in 1936
+  - Roosevelt wins reelection in a landslide
+  - He asks Congress to let him add up to six justices
+  - Opponents in both parties attack the plan, and the Court upholds the Wagner Act
+  - The plan dies, but conservatives gain seats in 1938
+  topic: 7-11-new-deal-debates
+- id: neutrality-to-war
+  title: From neutrality to war, 1935–1941
+  steps:
+  - Neutrality Acts ban arms sales and loans to countries at war
+  - Germany invades Poland, and cash-and-carry lets the Allies buy arms
+  - France falls, and the U.S. trades old destroyers for British bases
+  - Britain runs out of cash, and Lend-Lease sends supplies without it
+  - Roosevelt and Churchill set out shared goals in the Atlantic Charter
+  - Japan attacks Pearl Harbor, and Congress declares war
+  topic: 7-12-road-to-world-war-two
+- id: how-order-8802-came-about
+  title: How Executive Order 8802 came about
+  steps:
+  - Defense plants hire for the war effort but turn Black workers away
+  - A. Philip Randolph plans a mass march on Washington
+  - Black leaders bring their demands to Eleanor Roosevelt and the cabinet
+  - Executive Order 8802 bans discrimination in defense and federal jobs
+  - Randolph calls off the march
+  - Black workers' share of defense jobs rises, though enforcement is weak
+  topic: 7-13-home-front
+- id: midway-to-surrender
+  title: From Midway to Japan's surrender
+  steps:
+  - The U.S. cripples Japan's navy at Midway in 1942
+  - Island-hopping seizes islands that can hold airfields
+  - U.S. bombers come within range of Japan's cities
+  - Iwo Jima and Okinawa cost huge losses, and leaders fear an invasion
+  - In August 1945 atomic bombs hit two cities, and the Soviets join the fight
+  - Japan surrenders
+  topic: 7-14-winning-the-war
+categories:
+- id: empire-for-or-against
+  title: Sort each person, group, or act by its side in the fight over empire
+  buckets:
+  - For an overseas empire
+  - Against an overseas empire
+  items:
+  - text: Alfred Thayer Mahan's call for bases across the oceans
+    bucket: For an overseas empire
+  - text: Albert Beveridge's campaign speeches in 1898
+    bucket: For an overseas empire
+  - text: Rudyard Kipling's 1899 poem
+    bucket: For an overseas empire
+  - text: McKinley's decision to keep the Philippines
+    bucket: For an overseas empire
+  - text: Josiah Strong's book Our Country
+    bucket: For an overseas empire
+  - text: The Senate's vote for the Treaty of Paris
+    bucket: For an overseas empire
+  - text: Mark Twain
+    bucket: Against an overseas empire
+  - text: Andrew Carnegie
+    bucket: Against an overseas empire
+  - text: Emilio Aguinaldo's war for Philippine independence
+    bucket: Against an overseas empire
+  - text: The 1897 petition signed by Native Hawaiians
+    bucket: Against an overseas empire
+  - text: Jane Addams
+    bucket: Against an overseas empire
+  - text: William Jennings Bryan's 1900 campaign
+    bucket: Against an overseas empire
+- id: progressive-presidents
+  title: Sort each action by president
+  buckets:
+  - Theodore Roosevelt
+  - William Howard Taft
+  - Woodrow Wilson
+  items:
+  - text: Steps into the 1902 coal strike
+    bucket: Theodore Roosevelt
+  - text: Sues the Northern Securities Company
+    bucket: Theodore Roosevelt
+  - text: Signs the Pure Food and Drug Act
+    bucket: Theodore Roosevelt
+  - text: Signs the Hepburn Act on railroad rates
+    bucket: Theodore Roosevelt
+  - text: Signs the Payne-Aldrich Tariff
+    bucket: William Howard Taft
+  - text: Fires Gifford Pinchot
+    bucket: William Howard Taft
+  - text: Is president when the Supreme Court breaks up Standard Oil
+    bucket: William Howard Taft
+  - text: Signs the Federal Reserve Act
+    bucket: Woodrow Wilson
+  - text: Signs the Clayton Antitrust Act
+    bucket: Woodrow Wilson
+  - text: Names Louis Brandeis to the Supreme Court
+    bucket: Woodrow Wilson
+  - text: Attacks the "triple wall of privilege"
+    bucket: Woodrow Wilson
+- id: wilson-or-senate-critics
+  title: Wilson or his critics in the Senate?
+  buckets:
+  - Wilson and League supporters
+  - Senate critics of the treaty
+  items:
+  - text: Fourteen Points
+    bucket: Wilson and League supporters
+  - text: War to make the world "safe for democracy"
+    bucket: Wilson and League supporters
+  - text: Train tour to win over the public in 1919
+    bucket: Wilson and League supporters
+  - text: Article X as the best way to stop the next war
+    bucket: Wilson and League supporters
+  - text: Telling Democrats to vote against any changes
+    bucket: Wilson and League supporters
+  - text: Henry Cabot Lodge
+    bucket: Senate critics of the treaty
+  - text: Irreconcilables
+    bucket: Senate critics of the treaty
+  - text: Reservationists
+    bucket: Senate critics of the treaty
+  - text: Fourteen reservations added in November 1919
+    bucket: Senate critics of the treaty
+  - text: Article X as a threat to Congress's war powers
+    bucket: Senate critics of the treaty
+- id: boom-or-left-behind
+  title: Rising or struggling in the 1920s?
+  buckets:
+  - Growing in the 1920s
+  - Struggling in the 1920s
+  items:
+  - text: Car makers
+    bucket: Growing in the 1920s
+  - text: Makers of electric appliances
+    bucket: Growing in the 1920s
+  - text: Radio networks
+    bucket: Growing in the 1920s
+  - text: Movie studios
+    bucket: Growing in the 1920s
+  - text: Suburbs built for people with cars
+    bucket: Growing in the 1920s
+  - text: Installment buying
+    bucket: Growing in the 1920s
+  - text: Wheat and cotton farmers
+    bucket: Struggling in the 1920s
+  - text: Coal miners
+    bucket: Struggling in the 1920s
+  - text: Textile mills
+    bucket: Struggling in the 1920s
+  - text: Labor unions
+    bucket: Struggling in the 1920s
+  - text: Railroads, facing competition from cars
+    bucket: Struggling in the 1920s
+- id: hoover-or-roosevelt
+  title: Hoover's response or Roosevelt's?
+  buckets:
+  - Hoover
+  - Roosevelt
+  items:
+  - text: Asks business leaders to keep workers on by choice
+    bucket: Hoover
+  - text: Signs the Smoot-Hawley Tariff
+    bucket: Hoover
+  - text: Creates the Reconstruction Finance Corporation to lend to banks and railroads
+    bucket: Hoover
+  - text: Opposes early payment to the Bonus Army
+    bucket: Hoover
+  - text: Relies on private charities to feed the jobless
+    bucket: Hoover
+  - text: Closes every bank for a bank holiday
+    bucket: Roosevelt
+  - text: Explains new laws in fireside chats
+    bucket: Roosevelt
+  - text: Puts young men to work in the Civilian Conservation Corps
+    bucket: Roosevelt
+  - text: Signs the Social Security Act
+    bucket: Roosevelt
+  - text: Pays farmers to grow less
+    bucket: Roosevelt
+  - text: Tries to add justices to the Supreme Court
+    bucket: Roosevelt
+- id: relief-recovery-reform
+  title: Relief, recovery, or reform?
+  buckets:
+  - Relief
+  - Recovery
+  - Reform
+  items:
+  - text: Civilian Conservation Corps jobs for young men
+    bucket: Relief
+  - text: Works Progress Administration paychecks for people out of work
+    bucket: Relief
+  - text: Emergency federal money for state relief agencies
+    bucket: Relief
+  - text: Agricultural Adjustment Act payments to raise crop prices
+    bucket: Recovery
+  - text: National Recovery Administration codes for each industry
+    bucket: Recovery
+  - text: The Blue Eagle sign in store windows
+    bucket: Recovery
+  - text: FDIC insurance for bank deposits
+    bucket: Reform
+  - text: Glass-Steagall limits on what banks can do
+    bucket: Reform
+  - text: Securities and Exchange Commission rules for selling stock
+    bucket: Reform
+  - text: Wagner Act protection for unions
+    bucket: Reform
+  - text: Social Security pensions for later generations
+    bucket: Reform
+- id: too-little-too-much
+  title: 'Critics of the New Deal: too little or too much?'
+  buckets:
+  - It does too little
+  - It does too much
+  items:
+  - text: Huey Long's Share Our Wealth clubs
+    bucket: It does too little
+  - text: Francis Townsend's plan for older Americans
+    bucket: It does too little
+  - text: Father Coughlin's call to take over key industries
+    bucket: It does too little
+  - text: Complaints that Social Security skips farm workers
+    bucket: It does too little
+  - text: Black leaders who want a federal law against lynching
+    bucket: It does too little
+  - text: The American Liberty League
+    bucket: It does too much
+  - text: The Supreme Court in Schechter v. United States
+    bucket: It does too much
+  - text: The National Association of Manufacturers and its ads for free enterprise
+    bucket: It does too much
+  - text: Southern Democrats who join Republicans after 1937
+    bucket: It does too much
+  - text: The Conservative Manifesto of 1937
+    bucket: It does too much
+- id: stay-out-or-help
+  title: Staying out or helping the Allies?
+  buckets:
+  - Staying out of the war
+  - Helping the Allies
+  items:
+  - text: Neutrality Acts, 1935–1937
+    bucket: Staying out of the war
+  - text: Ban on loans to countries at war, 1936
+    bucket: Staying out of the war
+  - text: America First Committee
+    bucket: Staying out of the war
+  - text: Charles Lindbergh's speeches in 1941
+    bucket: Staying out of the war
+  - text: Nye Committee, 1934–1936
+    bucket: Staying out of the war
+  - text: Cash-and-carry sales of arms, 1939
+    bucket: Helping the Allies
+  - text: Destroyers for bases, 1940
+    bucket: Helping the Allies
+  - text: Roosevelt's "arsenal of democracy" speech, 1940
+    bucket: Helping the Allies
+  - text: Lend-Lease, 1941
+    bucket: Helping the Allies
+  - text: Committee to Defend America by Aiding the Allies
+    bucket: Helping the Allies
+  - text: Atlantic Charter, 1941
+    bucket: Helping the Allies
+- id: europe-or-pacific
+  title: War in Europe or war in the Pacific?
+  buckets:
+  - War in Europe
+  - War in the Pacific
+  items:
+  - text: D-Day landings
+    bucket: War in Europe
+  - text: Soviet victory at Stalingrad
+    bucket: War in Europe
+  - text: Battle of the Bulge
+    bucket: War in Europe
+  - text: Allied invasion of Italy
+    bucket: War in Europe
+  - text: U.S. troops free Dachau and Buchenwald
+    bucket: War in Europe
+  - text: Battle of Midway
+    bucket: War in the Pacific
+  - text: Firebombing of Tokyo
+    bucket: War in the Pacific
+  - text: Iwo Jima
+    bucket: War in the Pacific
+  - text: Okinawa
+    bucket: War in the Pacific
+  - text: Messages sent by Navajo code talkers
+    bucket: War in the Pacific
+  - text: Hiroshima and Nagasaki
+    bucket: War in the Pacific
+status: verified
+sources:
+- label: AP U.S. History Concept Outline (2019)
+  kind: ced
+- label: America's History for the AP Course, 10th ed., Chapter 18
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 19
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 20
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 21
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 22
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 23
+  kind: textbook
+- label: The American Yawp, Chapter 16
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 18
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/18-the-progressive-era/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 19
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/19-world-war-i-and-its-aftermath/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 20
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/20-the-new-era/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 21
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/21-the-great-depression/
+  accessed: '2026-12-19'
+- label: The American Yawp, Chapter 22
+  kind: textbook
+  url: https://www.americanyawp.com/textbook/22-world-war-ii/
+  accessed: '2026-12-19'
