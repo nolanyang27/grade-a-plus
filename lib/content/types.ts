@@ -26,7 +26,7 @@ export type Node =
   | { t: "text"; v: string }
   | { t: "p" | "h2" | "h3" | "ul" | "ol" | "li" | "strong" | "em" | "table" | "tr" | "th" | "td" | "code"; c: Node[] }
   | { t: "br" }
-  | { t: "tip" | "mistakes" | "example" | "difference" | "teacher"; title?: string; c: Node[] }
+  | { t: "example" | "difference" | "teacher"; title?: string; c: Node[] }
   | { t: "check"; q: Rich; a: Rich }
   | { t: "term"; id: string; c: Node[] }
   | { t: "figure"; src: string; alt: string; caption?: string; credit: string; license: string; width: number; height: number }

@@ -180,7 +180,7 @@ describe("unit test", () => {
     often(() => {
       for (const next of [false, true]) {
         const n = perTopic(
-          pickUnitTest(all, { a: "mastered", b: "proficient", c: "attempted" }, {}, next, 15),
+          pickUnitTest(all, { a: "mastered", b: "proficient", c: "familiar" }, {}, next, 15),
         );
         expect(Object.keys(n).sort()).toEqual(topics);
         expect(n.d!).toBeGreaterThan(n.a!);

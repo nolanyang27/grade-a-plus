@@ -5,9 +5,7 @@ import { StartCard } from "@/components/practice/start-card";
 import { Empty } from "@/components/ui/empty";
 import { requireUser } from "@/lib/auth";
 import { getCourse } from "@/lib/content";
-import { TEST_EFFECT } from "@/lib/learning/mastery";
 import { pickChallenge } from "@/lib/practice/choose";
-import { minutesFor } from "@/lib/practice/outcome";
 import { param } from "@/lib/practice/params";
 
 type Props = PageProps<"/c/[course]/challenge">;
@@ -31,8 +29,6 @@ export default async function Challenge({ params, searchParams }: Props) {
         <StartCard
           title={`${course.shortTitle} course challenge`}
           questions={size}
-          minutes={minutesFor("course_challenge", size)}
-          effect={`${course.units.length > 1 ? "Questions from every unit. " : ""}${TEST_EFFECT}`}
           input={{ kind: "course_challenge", course: course.id }}
           back={{ href: `/c/${course.id}`, label: "Back" }}
         />

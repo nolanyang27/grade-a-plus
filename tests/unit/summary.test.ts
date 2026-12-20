@@ -26,9 +26,9 @@ function say(answers: (Feedback | null)[], fields: { kind?: QuizKind; closed?: b
 }
 
 it('describes a course challenge by its real size, and one unit isn\'t "every unit"', () => {
-  expect(challengeText(30, 2)).toBe("30 questions across every unit. About 35 minutes.");
-  expect(challengeText(30, 1)).toBe("30 questions. About 35 minutes.");
-  expect(challengeText(1, 1)).toBe("1 question. About 1 minute.");
+  expect(challengeText(30, 2)).toBe("30 questions across every unit");
+  expect(challengeText(30, 1)).toBe("30 questions");
+  expect(challengeText(1, 1)).toBe("1 question");
 });
 
 describe("what the results say", () => {
@@ -67,10 +67,9 @@ describe("what the results say", () => {
 });
 
 describe("level changes in words", () => {
-  it("doesn't call a first miss a step up", () => {
-    expect(levelChange("not_started", "attempted")).toEqual({ text: "Now Attempted", up: false });
-    expect(levelChange("not_started", "familiar")).toEqual({ text: "Up to Familiar", up: true });
-    expect(levelChange("proficient", "familiar")).toEqual({ text: "Down to Familiar", up: false });
-    expect(levelChange("familiar", "familiar")).toEqual({ text: "Still Familiar", up: false });
+  it("says which way it went", () => {
+    expect(levelChange("not_started", "familiar")).toEqual({ text: "Up to Learning", up: true });
+    expect(levelChange("proficient", "familiar")).toEqual({ text: "Down to Learning", up: false });
+    expect(levelChange("familiar", "familiar")).toEqual({ text: "Still Learning", up: false });
   });
 });

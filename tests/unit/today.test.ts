@@ -56,9 +56,9 @@ const cards = (n: number, due = "2026-12-18T20:00:00Z", from = "history", unit =
 const mistakes = (n: number, from = "history") =>
   Array.from({ length: n }, (_, i) => ({ id: `${from}.u1.q${i}`, course: from, unit: `${from}.u1` }));
 const started = (id: string, unit = "u1") => ({
-  [`${id}.${unit}.t1`]: "familiar" as const,
+  [`${id}.${unit}.t1`]: "proficient" as const,
   [`${id}.${unit}.t2`]: "proficient" as const,
-  [`${id}.${unit}.t3`]: "attempted" as const,
+  [`${id}.${unit}.t3`]: "familiar" as const,
 });
 const labels = (state: HomeState, last?: string) =>
   planToday(state, outline, DAY, last).items.map((i) => `${i.done ? "done: " : ""}${i.label}`);
@@ -103,7 +103,7 @@ describe("scripted students", () => {
     expect(planToday(state, outline, DAY).items).toMatchObject([
       {
         label: "Practice 2.3 Topic",
-        detail: "You're at Attempted. Test in 5 days.",
+        detail: "You're at Learning. Test in 5 days.",
         minutes: 8,
         href: "/c/history/u2/practice?topic=t3",
         done: false,
@@ -239,7 +239,7 @@ describe("test dates", () => {
     student({ enrollments: [{ course: "history", testDate }], mastery: started("history") });
   it("a date in the past is ignored", () => expect(labels(on("2026-12-18"))).toEqual([]));
   it("today counts", () =>
-    expect(planToday(on(DAY), outline, DAY).items[0]!.detail).toBe("You're at Attempted. Test today."));
+    expect(planToday(on(DAY), outline, DAY).items[0]!.detail).toBe("You're at Learning. Test today."));
   it("tomorrow reads naturally", () =>
     expect(planToday(on("2026-12-20"), outline, DAY).items[0]!.detail).toContain("Test tomorrow."));
   it("14 days counts, 15 doesn't", () => {
@@ -342,7 +342,7 @@ describe("AP exam dates", () => {
     expect(plan("2027-04-23")[0]).toMatchObject({
       key: "practice:history",
       label: "Practice 1.3 Topic",
-      detail: "You're at Attempted. AP exam in 14 days.",
+      detail: "You're at Learning. AP exam in 14 days.",
     });
     expect(plan("2027-05-06")[0]!.detail).toContain("AP exam tomorrow.");
     expect(plan("2027-05-07")[0]!.detail).toContain("AP exam today.");

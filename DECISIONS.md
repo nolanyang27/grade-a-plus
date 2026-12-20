@@ -22,7 +22,6 @@ One line each: date, decision, why.
 - 2026-12-19: Math inside YAML text uses `\\( ... \\)`, so dollar amounts in econ questions stay dollar amounts.
 - 2026-12-19: Terms and cards have no status of their own. They go live with their topic, which holds the three recorded checks.
 - 2026-12-19: Geist loads through `next/font/google` like the other two fonts, so all three are subset and self-hosted the same way.
-- 2026-12-19: A 100% topic quiz from Not started reaches Familiar. The mastery table read literally gives Attempted, which is worse than scoring 70%.
 - 2026-12-19: `+` addresses (`name+1@bcp.org`) can't sign up. They reach one inbox, so each would be another account with its own limits.
 - 2026-12-19: A mute survives deleting the account. We keep a hash of the email and the end date until the mute ends, and nothing else.
 - 2026-12-19: Group totals leave out students who hid themselves. In a two-person group the total would reveal the other person's XP.
@@ -159,3 +158,10 @@ One line each: date, decision, why.
   up to 1420px. The top bar is 76px, between 56 and 96.
 - 2026-12-19: Nolan chose two fact checks instead of three. A verified topic needs `pass1` and `pass2`; `pass3` is optional. The 30 APUSH
   Unit 6 questions reworded during or after the second check got one more read before the unit opened, so every question has had two.
+- 2026-12-19: Units use our own topic order and numbers, starting at 1. APUSH Unit 6 went from 6.2–6.13 to 6.1–6.12, with new topic ids. No student had progress in it yet.
+- 2026-12-19: Notes are short bullets in order, with key terms inside. Exam tips, common mistakes, and "What's on the test" are gone for every course. See "Style: short notes" in CONTENT_GUIDE.md.
+- 2026-12-19: Three steps to the top: the first quiz makes a topic Learning, the next one at 70% makes it Proficient, and the unit test makes it Mastered. The site doesn't explain the rule. The database still says "familiar" for Learning, which saved a migration.
+- 2026-12-19: XP is only for things done: right answers, games, level-ups, and flashcards (2 each, once a day per card). Match's time bonus counts toward a best score but not XP.
+- 2026-12-19: No time estimates on quizzes or Today, only question counts. Reading time is to the nearest 5 minutes.
+- 2026-12-19: Signed in, the footer is gone and its links are in Settings. Signed-out pages keep it, so people can read Privacy and Terms before making an account.
+- 2026-12-19: The site is light by default, whatever the device is set to. Dark and System are in Settings.

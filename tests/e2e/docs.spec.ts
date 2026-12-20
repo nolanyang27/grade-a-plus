@@ -79,7 +79,7 @@ test("the download holds what the privacy page says, and nobody else's data", as
   expect(text).not.toContain("ZQX-ANSWER-CANARY");
   const data = JSON.parse(text);
   expect(data.account.email).toBe(student.email);
-  expect(data.profile).toMatchObject({ theme: "system", muted_until: null });
+  expect(data.profile).toMatchObject({ theme: "light", muted_until: null });
   expect(data.quiz_and_game_sessions).toHaveLength(1);
   expect(data.reports).toHaveLength(1);
   expect(text).not.toContain("resolved_by");

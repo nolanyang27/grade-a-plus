@@ -138,7 +138,7 @@ test("a whole quiz with only the keyboard, through a refresh, to results", async
   }
   // The written answer isn't part of the score: 4 of 5 graded questions.
   await expect(page.getByRole("heading", { name: "4 of 5" })).toBeVisible();
-  await expect(page.getByText("Up to Familiar")).toBeVisible();
+  await expect(page.getByText("Up to Learning")).toBeVisible();
   await expect(page.getByText(/You missed one on/)).toBeVisible();
   await expect(page.getByText("+40")).toBeVisible();
   await expectAccessible(page);
@@ -499,7 +499,7 @@ test("a 15-question test from before still opens, finishes, and makes the next o
   expect(error).toBeNull();
   // Started isn't finished.
   await page.goto(U1);
-  await expect(page.getByText("30 questions, about 40 minutes.")).toBeVisible();
+  await expect(page.getByText("30 questions", { exact: true })).toBeVisible();
 
   await page.goto(`${U1}?session=${session}`);
   await expect(page.getByText("15 of 15")).toBeVisible();
@@ -508,7 +508,7 @@ test("a 15-question test from before still opens, finishes, and makes the next o
   await expect(page.getByRole("heading", { name: "15 of 15" })).toBeVisible();
 
   await page.getByRole("link", { name: "Back to unit" }).click();
-  await expect(page.getByText("25 questions, about 33 minutes.")).toBeVisible();
+  await expect(page.getByText("25 questions", { exact: true })).toBeVisible();
   const next = await rowOf(await begin(page, `${U1}?start=test`));
   await expect(page.getByText("1 of 25")).toBeVisible();
   expect(new Set(next.item_ids).size).toBe(25);
@@ -545,7 +545,6 @@ test("one miss on a topic of four still masters it, and the miss goes to the mis
   };
 
   await page.goto(`${U1}?start=test`);
-  await expect(page.getByText(/You can miss one question on a topic with four or more\./)).toBeVisible();
   const session = await add();
   await page.goto(`${U1}?session=${session}`);
   const row = await rowOf(session);
@@ -559,7 +558,7 @@ test("one miss on a topic of four still masters it, and the miss goes to the mis
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "5 of 7" })).toBeVisible();
   await expect(page.getByText("Up to Mastered")).toBeVisible();
-  await expect(page.getByText("Down to Familiar")).toBeVisible();
+  await expect(page.getByText("Down to Learning")).toBeVisible();
   const after = { "1-1-salt-towns": "familiar", "1-2-river-compact": "mastered" };
   expect(await levelOf()).toEqual(after);
   const { data } = await admin.from("mistakes").select("question_id").eq("user_id", student.id);
@@ -578,9 +577,9 @@ test("one miss on a topic of four still masters it, and the miss goes to the mis
 test("the unit test and course challenge cover their topics", async ({ page, student }) => {
   await page.goto(U1);
   await expectAccessible(page);
-  await expect(page.getByText("30 questions, about 40 minutes.")).toBeVisible();
+  await expect(page.getByText("30 questions", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Take the test" }).click();
-  await expect(page.getByText(/^30 questions, about 40 minutes$/)).toBeVisible();
+  await expect(page.getByText("30 questions", { exact: true })).toBeVisible();
   await page.getByLabel("Show a timer").check();
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByRole("timer")).toHaveText(/^\d+:\d\d$/);
@@ -592,7 +591,7 @@ test("the unit test and course challenge cover their topics", async ({ page, stu
     expect(test.item_ids).toContain(id);
 
   await page.goto("/c/sample-course");
-  await expect(page.getByText("30 questions across every unit. About 35 minutes.")).toBeVisible();
+  await expect(page.getByText("30 questions across every unit")).toBeVisible();
   const challenge = await rowOf(await begin(page, "/c/sample-course/challenge"));
   expect(challenge.item_ids).toHaveLength(30);
   expect(new Set(challenge.item_ids.map((id) => id.split(".")[1]))).toEqual(new Set(["u1", "u2"]));

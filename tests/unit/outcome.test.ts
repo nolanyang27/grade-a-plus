@@ -28,7 +28,7 @@ describe("levels after a quiz", () => {
       "familiar",
     );
   });
-  it("only written answers: up to Familiar, never higher", () => {
+  it("only written answers: up to Learning, never higher", () => {
     expect(levelsAfter("topic_quiz", [written("t", 3, 3)], {})[0]!.to).toBe("familiar");
     expect(levelsAfter("topic_quiz", [written("t", 3, 3)], { t: "familiar" })[0]!.to).toBe("familiar");
   });
@@ -61,8 +61,8 @@ describe("levels after a quiz", () => {
   it("a question that was never answered doesn't count toward the four", () =>
     // Dealt four, but one left the site, so only three can be scored.
     expect(levelsAfter("unit_test", answers("t", 2, 1), { t: "proficient" })[0]!.to).toBe("familiar"));
-  it("a topic quiz still needs every question right to move up", () =>
-    expect(levelsAfter("topic_quiz", answers("t", 5, 1), { t: "familiar" })[0]!.to).toBe("familiar"));
+  it("a topic quiz has room for a miss", () =>
+    expect(levelsAfter("topic_quiz", answers("t", 5, 1), { t: "familiar" })[0]!.to).toBe("proficient"));
   it("never sends Mastered from a topic quiz", () => {
     expect(levelsAfter("topic_quiz", answers("t", 6, 0), { t: "mastered" })).toEqual([]);
     expect(levelsAfter("topic_quiz", answers("t", 0, 6), { t: "mastered" })[0]!.to).toBe("proficient");

@@ -58,7 +58,6 @@ export default async function TopicPage({ params }: Props) {
         {topic.number} {topic.title}
       </h1>
       {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
-      <p className="text-20 mt-5 max-w-[32em] font-serif">{topic.focus}</p>
       <div data-sections>
         {notes.map((s) => (
           <section key={s.id} className={BREAK}>
@@ -77,46 +76,14 @@ export default async function TopicPage({ params }: Props) {
             <h2 id="key_terms" className="text-20">
               Key terms
             </h2>
-            <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Key terms">
-              <table className="w-full min-w-[36rem] border-collapse">
-                <thead>
-                  <tr className="text-muted text-left">
-                    <th scope="col" className="border-b py-2 pr-5 font-normal">
-                      Term
-                    </th>
-                    <th scope="col" className="border-b py-2 pr-5 font-normal">
-                      What it is
-                    </th>
-                    <th scope="col" className="border-b py-2 font-normal">
-                      Why it matters
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {terms.map((t) => (
-                    <tr key={t.id} id={t.slug} className="align-top">
-                      <th scope="row" className="w-44 border-b py-3 pr-5 text-left font-semibold">
-                        {t.term}
-                        {t.mustKnow && (
-                          <span
-                            role="img"
-                            aria-label="Must know"
-                            title="Must know"
-                            className="bg-text ml-2 inline-block size-1.5 rounded-full align-middle"
-                          />
-                        )}
-                      </th>
-                      <td className="border-b py-3 pr-5">{t.definition}</td>
-                      <td className="text-muted border-b py-3">{t.whyItMatters}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-13 text-muted mt-2">
-              <span aria-hidden className="bg-text mr-1.5 inline-block size-1.5 rounded-full align-middle" />
-              Must know for the test
-            </p>
+            <dl className="mt-4 divide-y border-y">
+              {terms.map((t) => (
+                <div key={t.id} id={t.slug} className="grid gap-x-6 py-3 sm:grid-cols-[12rem_1fr]">
+                  <dt className="font-semibold">{t.term}</dt>
+                  <dd>{t.definition}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
         )}
         <section className={`text-13 text-muted ${BREAK}`}>
@@ -146,7 +113,7 @@ export default async function TopicPage({ params }: Props) {
           practice={
             unit.questions.some((q) => q.topicId === topic.id) ? `${base}/practice?topic=${topic.slug}` : null
           }
-          plain={`${topic.number} ${topic.title}\n${topic.focus}\n\n${topic.plain}${terms.length ? `\n\nKey terms\n${terms.map((t) => `• ${t.term}: ${t.definition}. ${t.whyItMatters}.`).join("\n")}` : ""}\n`}
+          plain={`${topic.number} ${topic.title}\n\n${topic.plain}${terms.length ? `\n\nKey terms\n${terms.map((t) => `• ${t.term}: ${t.definition}`).join("\n")}` : ""}\n`}
         />
         <ReportMistake target={topic.id} />
       </div>

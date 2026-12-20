@@ -9,9 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { plural } from "@/lib/format";
 import { sortDeck } from "@/lib/learning/cards";
-import { TEST_EFFECT } from "@/lib/learning/mastery";
 import { FIX, pickTopicQuiz, pickUnitTest } from "@/lib/practice/choose";
-import { minutesFor } from "@/lib/practice/outcome";
 import { param } from "@/lib/practice/params";
 import { finishedTest } from "@/lib/practice/session";
 import { unitState } from "@/lib/state";
@@ -60,8 +58,6 @@ export default async function Practice({ params, searchParams }: Props) {
       <StartCard
         title={`Quiz: ${topic.title}`}
         questions={quizSize(topic.id)}
-        minutes={minutesFor("topic_quiz", quizSize(topic.id))}
-        effect="70% reaches Familiar. 100% moves you up a level."
         input={{ kind: "topic_quiz", topic: topic.id }}
         back={back}
       />
@@ -69,8 +65,6 @@ export default async function Practice({ params, searchParams }: Props) {
       <StartCard
         title={`Unit ${unit.number} test`}
         questions={testSize}
-        minutes={minutesFor("unit_test", testSize)}
-        effect={TEST_EFFECT}
         input={{ kind: "unit_test", unit: unit.id }}
         back={back}
       />
@@ -78,8 +72,6 @@ export default async function Practice({ params, searchParams }: Props) {
       <StartCard
         title="Fix your mistakes"
         questions={Math.min(FIX, mistakes)}
-        minutes={minutesFor("mistakes", Math.min(FIX, mistakes))}
-        effect="Get one right and it leaves your list."
         input={{ kind: "mistakes", from: "unit", unit: unit.id }}
         back={back}
       />
@@ -126,7 +118,7 @@ export default async function Practice({ params, searchParams }: Props) {
       {testSize > 0 && (
         <Row
           title="Unit test"
-          text={`${plural(testSize, "question")}, about ${minutesFor("unit_test", testSize)} minutes. Can level topics up to Mastered.`}
+          text={plural(testSize, "question")}
           href={`${base}?start=test`}
           action="Take the test"
         />

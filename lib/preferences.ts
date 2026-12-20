@@ -6,8 +6,7 @@ import { userClient } from "@/lib/supabase/server";
 /** The server reads these before it draws a page, so a chosen theme never flashes. */
 export async function setPreferenceCookies(theme: string, reduceMotion: boolean | null) {
   const jar = await cookies();
-  if (theme === "system") jar.delete("theme");
-  else jar.set("theme", theme, cookieOptions);
+  jar.set("theme", theme, cookieOptions);
   if (reduceMotion === null) jar.delete("motion");
   else jar.set("motion", reduceMotion ? "reduce" : "full", cookieOptions);
 }
@@ -21,5 +20,5 @@ export async function restorePreferences(userId: string) {
     .select("theme, reduce_motion")
     .eq("id", userId)
     .maybeSingle();
-  await setPreferenceCookies(data?.theme ?? "system", data?.reduce_motion ?? null);
+  await setPreferenceCookies(data?.theme ?? "light", data?.reduce_motion ?? null);
 }

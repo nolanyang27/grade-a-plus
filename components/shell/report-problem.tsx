@@ -3,7 +3,7 @@ import { useState, type ComponentType } from "react";
 import { useToast } from "@/components/ui/toast";
 import type { ProblemDialogProps } from "./problem-dialog";
 
-/** Opens "Report a problem". It's on every page, so its code loads the first time it opens. */
+/** Opens "Report a problem". Its code loads the first time it opens. */
 export function useReportProblem() {
   const [ProblemDialog, setDialog] = useState<ComponentType<ProblemDialogProps>>();
   const [open, setOpen] = useState(false);
@@ -20,21 +20,4 @@ export function useReportProblem() {
     }
   };
   return { start, dialog: ProblemDialog && <ProblemDialog open={open} onClose={() => setOpen(false)} /> };
-}
-
-export function ReportProblemLink() {
-  const { start, dialog } = useReportProblem();
-  return (
-    <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => void start()}
-        className="hover:text-text inline-flex min-h-11 items-center"
-      >
-        Report a problem
-      </button>
-      {dialog}
-    </>
-  );
 }

@@ -2,10 +2,6 @@ id: u2
 number: 2
 title: "The chemistry of salt"
 subtitle: "Veldrite, brine, and energy"
-objectives:
-  - "Describe what veldrite is made of"
-  - "Predict how temperature changes a reaction rate"
-  - "Solve for concentration and heat"
 bigPicture:
   - title: "Veldrite dissolves"
     body: "Veldrite is an invented salt. In water it splits into two ions, which is why brine conducts electricity."

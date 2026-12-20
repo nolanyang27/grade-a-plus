@@ -3,9 +3,12 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { actor, BAD_INPUT, NOT_SAVED, type Failure } from "@/lib/action";
 import { findUnit } from "@/lib/content";
+import { pacificToday } from "@/lib/format";
 import { CARD_COLUMNS, rateCard, type CardRow } from "@/lib/learning/cards";
 import { rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
+
+const CARD_XP = 2;
 
 const Rating = z.object({
   card: z.string().min(1).max(160),
@@ -55,7 +58,20 @@ export async function rateFlashcard(
     const { error } = await table().insert({ ...ids, ...next });
     if (error) return error.code === "23505" ? { ok: true } : { error: NOT_SAVED };
   }
-  await rpc("count_card_review", { p_user: user.id });
+  // Once a day for each card, so rating the same one over and over doesn't add up.
+  const last = current.data?.last_review;
+  const firstToday = !last || pacificToday(new Date(last)) !== pacificToday(new Date());
+  await Promise.all([
+    rpc("count_card_review", { p_user: user.id }),
+    firstToday &&
+      rpc("award_xp", {
+        p_user: user.id,
+        p_amount: CARD_XP,
+        p_reason: "flashcard",
+        p_ref: card,
+        p_course: found.course.id,
+      }),
+  ]);
   revalidatePath("/", "layout");
   return { ok: true };
 }

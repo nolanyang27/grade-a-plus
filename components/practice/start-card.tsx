@@ -8,19 +8,15 @@ import type { StartInput } from "@/lib/practice/types";
 import { send, type Problem } from "./send";
 import { SignInLink } from "./sign-in-link";
 
-/** Shown before every quiz: how long it is, what it does, and one button. */
+/** Shown before every quiz: how many questions, and one button. */
 export function StartCard({
   title,
   questions,
-  minutes,
-  effect,
   input,
   back,
 }: {
   title: string;
   questions: number;
-  minutes: number;
-  effect: string;
   input: StartInput;
   back: { href: string; label: string };
 }) {
@@ -33,10 +29,7 @@ export function StartCard({
     <div className="min-h-[80dvh] md:min-h-[50dvh]">
       <div className="rounded-card mx-auto max-w-lg border p-6">
         <h1 className="text-20">{title}</h1>
-        <p className="mt-2">
-          {plural(questions, "question")}, about {plural(minutes, "minute")}
-        </p>
-        <p className="text-muted mt-2">{effect}</p>
+        <p className="text-muted mt-2">{plural(questions, "question")}</p>
         {input.kind === "unit_test" && (
           <label className="mt-3 flex min-h-11 items-center gap-3">
             <input

@@ -55,11 +55,15 @@ const once = <T>(list: readonly T[], text: (x: T) => string): T[] => {
   return list.filter((x) => count.get(key(x)) === 1);
 };
 
-const terms = (unit: Unit) =>
-  once(
-    once(unit.terms, (t) => t.term),
+/** Enough must-know terms to play with only those, so a round never turns on a minor detail. */
+const ENOUGH = 20;
+function terms(unit: Unit) {
+  const mustKnow = unit.terms.filter((t) => t.mustKnow);
+  return once(
+    once(mustKnow.length >= ENOUGH ? mustKnow : unit.terms, (t) => t.term),
     (t) => t.definition,
   );
+}
 
 const dateParts = (date: string) =>
   /^\d{4}-\d{2}/.test(date) ? date.split("-") : [/\d+(?=\D*$)/.exec(date)?.[0] ?? date];
@@ -70,8 +74,12 @@ function clearlyApart(a: string, b: string): boolean {
 }
 
 type Sequence = { title: string; steps: { text: string; date?: string }[] };
-function sequences(unit: Unit): Sequence[] {
-  const events = once(unit.timeline, (e) => e.label)
+/** Only one event from each date is used, so `random` gives them all a turn. */
+function sequences(unit: Unit, random: Random = () => 0.5): Sequence[] {
+  const events = shuffle(
+    once(unit.timeline, (e) => e.label),
+    random,
+  )
     .sort((a, b) => dateParts(b.date).length - dateParts(a.date).length)
     .reduce<Unit["timeline"]>(
       (kept, e) =>
@@ -158,11 +166,12 @@ export function deal(unit: Unit, game: GameId, random: Random = Math.random): Ro
     };
   }
   if (game === "order") {
-    const { title, steps } = pick(sequences(unit));
-    const chosen = shuffle(range(steps.length), random)
-      .slice(0, STEPS)
-      .sort((a, b) => a - b)
-      .map((i) => steps[i]!);
+    const { title, steps } = pick(sequences(unit, random));
+    // One from each sixth of the list, so they're spread out instead of bunched into two or three years.
+    const chosen = range(STEPS).map((i) => {
+      const [from, to] = [i, i + 1].map((x) => Math.floor((x * steps.length) / STEPS)) as [number, number];
+      return pick(steps.slice(from, to));
+    });
     let order = shuffle(range(STEPS), random);
     if (order.every((x, i) => x === i)) order = [...order.slice(1), 0];
     const items = order.map((i) => chosen[i]!);
@@ -258,11 +267,12 @@ export function finish(round: Round, given: number[], ms: number): Refusal | Gra
     const right = round.moves.filter((m) => isRight(round, m));
     const wrong = round.moves.filter((m) => !isRight(round, m));
     const bonus = right.length === PAIRS ? Math.round((40 * Math.max(0, limit - ms)) / limit) : 0;
-    const score = floor(right.length * 10 - wrong.length * 5 + bonus);
+    const points = floor(right.length * 10 - wrong.length * 5);
     const missed = range(PAIRS).filter((t) => wrong.some((m) => m.a === t) || !right.some((m) => m.a === t));
     return {
-      score,
-      worth: score,
+      score: points + bonus,
+      // XP is for pairs matched. The time bonus only counts toward a best score.
+      worth: points,
       limit: null,
       correct: right.length,
       total: PAIRS,

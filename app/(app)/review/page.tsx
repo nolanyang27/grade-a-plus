@@ -12,7 +12,6 @@ import { plural } from "@/lib/format";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
 import { FIX } from "@/lib/practice/choose";
 import { dueDeck } from "@/lib/practice/deck";
-import { minutesFor } from "@/lib/practice/outcome";
 import { param } from "@/lib/practice/params";
 import { mistakesIn } from "@/lib/practice/session";
 import { homeState } from "@/lib/state";
@@ -69,8 +68,6 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
         <StartCard
           title="Fix your mistakes"
           questions={count}
-          minutes={minutesFor("mistakes", count)}
-          effect="Get one right and it leaves your list."
           input={{ kind: "mistakes", from: "review", ...filter }}
           back={{ href: "/review", label: "Back" }}
         />

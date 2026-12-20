@@ -126,13 +126,12 @@ test("report a problem from the account menu, by keyboard, with the page it's ab
   const first = { message: "The button does nothing", page: "/c/sample-course/u1/practice" };
   expect((await saved()).data).toEqual([first]);
 
-  // The same link is at the bottom of every page.
-  const link = page.getByRole("contentinfo").getByRole("button", { name: "Report a problem" });
   const send = async (text: string) => {
     await box.fill(text);
     await dialog(page).getByRole("button", { name: "Send report" }).click();
   };
-  await link.click();
+  await menu.click();
+  await item.click();
   await send("THE BUTTON does nothing");
   await expect(dialog(page).getByRole("alert")).toHaveText("You already sent that.");
   await expect(box).toBeFocused();
@@ -143,7 +142,7 @@ test("report a problem from the account menu, by keyboard, with the page it's ab
   await expect(dialog(page).getByText("Your report was sent.")).toBeVisible();
   await expect(dialog(page).getByText(PANEL)).toBeVisible();
   await dialog(page).getByRole("button", { name: "Done" }).click();
-  await expect(link).toBeFocused();
+  await expect(menu).toBeFocused();
   expect((await saved()).data).toEqual([first, { message: HARD, page: first.page }]);
   await admin.from("feedback").delete().eq("user_id", student.id);
 });

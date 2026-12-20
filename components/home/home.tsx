@@ -38,7 +38,6 @@ function Today({
         <h2 id="today" className="text-20">
           Today
         </h2>
-        {minutes > 0 && <p className="text-muted">About {plural(minutes, "minute")}</p>}
       </div>
       {items.length > 0 && (
         <ul className="border-t">
@@ -60,7 +59,6 @@ function Today({
                   <span className={item.done ? "text-muted" : "font-semibold"}>{item.label}</span>
                   {item.detail && !item.done && <span className="text-muted block">{item.detail}</span>}
                 </span>
-                {!item.done && <span className="text-13 text-muted shrink-0">{item.minutes} min</span>}
               </Link>
             </li>
           ))}

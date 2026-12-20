@@ -3,7 +3,7 @@
   back: 'Robber barons: secret rebates, predatory pricing, and a fourth of the nation''s assets held by the top
     1 percent in 1890. Industrial statesmen: falling prices, rising average real income, and planning in place of
     chaotic competition.'
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   mustKnow: false
   sources:
   - label: America's History for the AP Course, 10th ed., Chapter 16
@@ -18,7 +18,7 @@
   front: 'Homestead and Pullman: who broke each strike?'
   back: 'Homestead (1892): Pinkerton guards failed, then the governor''s state militia took over the mill. Pullman
     (1894): a federal court order and federal troops sent by President Cleveland.'
-  topic: 6-7-labor
+  topic: 6-3-labor
   mustKnow: true
   sources:
   - label: America's History for the AP Course, 10th ed., Chapter 16
@@ -32,7 +32,7 @@
 - id: immigrants-return-share
   front: About what share of immigrants in this era went back home?
   back: Around a third, by one historian's estimate. Many had planned all along to earn money and leave.
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   mustKnow: false
   sources:
   - label: America's History for the AP Course, 10th ed., Chapter 16
@@ -41,7 +41,7 @@
 - id: who-passed-whom-1890s
   front: In which decade did arrivals from Italy and Russia first pass arrivals from Germany and Ireland?
   back: The 1890s. In the 1880s Germany and Ireland still sent almost five times as many people.
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   mustKnow: false
   sources:
   - label: Department of Homeland Security, Yearbook of Immigration Statistics 2022, Table 2
@@ -52,7 +52,7 @@
 - id: federal-limits-order
   front: 'Put the federal limits on immigration in order: contract labor ban, Page Act, Chinese Exclusion Act'
   back: Page Act (1875), Chinese Exclusion Act (1882), contract labor ban (1885)
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   mustKnow: false
   sources:
   - label: The American Yawp, Chapter 17
@@ -62,7 +62,7 @@
 - id: women-office-share
   front: How did women's share of office jobs change from 1870 to 1900?
   back: It went from about 3 percent to about 29 percent. Most of the jump came after 1880.
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   mustKnow: false
   sources:
   - label: U.S. Department of Labor, Women's Bureau, Women's Occupations Through Seven Decades (1947)
@@ -74,7 +74,7 @@
   front: Carnegie and Sumner both believed in competition. Where did they split?
   back: Carnegie said the rich had a duty to spend their extra wealth on the public. Sumner said no class owed another
     that kind of help.
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   mustKnow: true
   sources:
   - label: Andrew Carnegie, Wealth, North American Review (June 1889)

@@ -10,7 +10,6 @@ export type Section = {
 };
 type Block = { t: keyof typeof LABELS; title?: string; c: Node[] };
 const LABELS = {
-  mistakes: "Common mistakes",
   example: "Worked example",
   difference: "Know the difference",
 } as const;
@@ -41,7 +40,7 @@ export const sectionId = (label: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")}`;
 
-/** Every ## heading starts a section. So does each block at the end of the notes, such as common mistakes. */
+/** Every ## heading starts a section. So does each block at the end of the notes, such as a worked example. */
 export function topicSections(body: Node[]): Section[] {
   const sections: Section[] = [];
   const start = (kind: Section["kind"], label: string, nodes: Node[], heading?: Node[]) => {
@@ -53,7 +52,7 @@ export function topicSections(body: Node[]): Section[] {
   const ownSection = (n: Node) => isBlock(n) || n.t === "check";
   /** A block with more notes after it stays inside them. Otherwise those notes would land under its heading. */
   const ends = (from: number) => {
-    const next = body.slice(from + 1).find((n) => !ownSection(n) && n.t !== "tip" && n.t !== "teacher");
+    const next = body.slice(from + 1).find((n) => !ownSection(n) && n.t !== "teacher");
     return !next || next.t === "h2";
   };
   body.forEach((n, i) => {
@@ -70,43 +69,29 @@ export function topicSections(body: Node[]): Section[] {
   return sections;
 }
 
-export type GuideTopic = { topic: Topic; terms: Term[]; tips: Node[]; mistakes: Node[] };
+/** Each topic's main points, or the question it answers until those are written. */
+export const guideTopics = (unit: Unit): { topic: Topic; points: string[]; terms: Term[] }[] =>
+  unit.topics.map((topic) => ({
+    topic,
+    points: topic.points ?? [topic.focus],
+    terms: unit.terms.filter((t) => t.mustKnow && t.topicId === topic.id),
+  }));
 
-/** Source numbers point at a list that only the topic page has. */
-const withoutCites = (nodes: Node[]): Node[] =>
-  nodes.flatMap((n): Node[] => (n.t === "cite" ? [] : "c" in n ? [{ ...n, c: withoutCites(n.c) }] : [n]));
-
-/** The parts of each topic worth a last look before a test. The rest stays on the topic's own page. */
-export const guideTopics = (unit: Unit): GuideTopic[] =>
-  unit.topics.map((topic) => {
-    const inside = (kind: "tip" | "mistakes") =>
-      withoutCites(topic.body.flatMap((n) => (n.t === kind ? n.c : [])));
-    return {
-      topic,
-      terms: unit.terms.filter((t) => t.mustKnow && t.topicId === topic.id),
-      tips: inside("tip"),
-      mistakes: inside("mistakes"),
-    };
-  });
-
-/** 200 words a minute: a normal pace for reading to learn. */
+/** To the nearest 5, at 200 words a minute: a normal pace for reading to learn. */
 const minutes = (text: string[]) =>
-  Math.max(1, Math.round(text.join(" ").split(/\s+/).filter(Boolean).length / 200));
+  Math.max(5, Math.round(text.join(" ").split(/\s+/).filter(Boolean).length / 1000) * 5);
 
 export const topicMinutes = (topic: Topic, terms: Term[]) =>
-  minutes([topic.title, topic.focus, topic.plain, ...terms.flatMap((t) => [t.term, t.definition, t.whyItMatters])]);
+  minutes([topic.title, topic.plain, ...terms.flatMap((t) => [t.term, t.definition])]);
 
 export const guideMinutes = (unit: Unit) =>
   minutes([
     ...unit.bigPicture.flatMap((s) => [s.title, s.body]),
     ...unit.timeline.map((e) => e.label),
-    ...unit.objectives,
     ...unit.formulas.flatMap((f) => [f.name, f.note ?? ""]),
     ...guideTopics(unit).flatMap((g) => [
       g.topic.title,
-      g.topic.summary ?? g.topic.focus,
+      ...g.points,
       ...g.terms.flatMap((t) => [t.term, t.definition]),
-      textOf(g.tips),
-      textOf(g.mistakes),
     ]),
   ]);

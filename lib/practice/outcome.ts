@@ -1,4 +1,4 @@
-import { afterSelfScored, afterTopicQuiz, afterUnitTest, type MasteryMap } from "@/lib/learning/mastery";
+import { afterTopicQuiz, afterUnitTest, type MasteryMap } from "@/lib/learning/mastery";
 import type { LevelChange, QuizKind } from "./types";
 
 /** XP for a correct answer. Fixing mistakes clears them from the review list and pays nothing. */
@@ -20,14 +20,9 @@ export function levelsAfter(kind: QuizKind, outcomes: Outcome[], mastery: Master
     const auto = mine.filter((o) => !o.points);
     const right = auto.filter((o) => o.correct).length;
     const from = mastery[topic] ?? "not_started";
-    let to = from;
-    if (auto.length)
-      to =
-        kind === "topic_quiz"
-          ? afterTopicQuiz(from, right, auto.length)
-          : afterUnitTest(from, right, auto.length);
-    for (const { points } of mine)
-      if (points) to = afterSelfScored(to, points.filter(Boolean).length, points.length);
+    const after = kind === "topic_quiz" ? afterTopicQuiz : afterUnitTest;
+    // Written answers are self-scored, so on their own they only start a topic.
+    const to = auto.length ? after(from, right, auto.length) : from === "not_started" ? "familiar" : from;
     // The database refuses to write Mastered from a topic quiz, even when nothing changed.
     return kind === "topic_quiz" && to === "mastered" ? [] : [{ topic, from, to }];
   });
@@ -39,6 +34,7 @@ export function scoreOf(outcomes: Outcome[]) {
   return { correct: auto.filter((o) => o.correct).length, total: auto.length };
 }
 
+/** Only for deciding how much fits in the Today plan. Students never see it. */
 const PER_QUESTION: Record<QuizKind, number> = {
   topic_quiz: 4 / 3,
   unit_test: 4 / 3,

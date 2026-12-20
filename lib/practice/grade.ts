@@ -35,7 +35,7 @@ export function grade(
   return null;
 }
 
-/** 70% of the points counts as right, the same bar that reaches Familiar. */
+/** 70% of the points counts as right, the same bar as a topic quiz. */
 export const selfScorePassed = (points: boolean[]) =>
   points.length > 0 && points.filter(Boolean).length / points.length >= 0.7;
 
