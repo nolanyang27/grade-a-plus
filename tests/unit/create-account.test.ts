@@ -125,3 +125,17 @@ it("says the account is ready when something breaks after it was made", async ()
   fake.signIn.mockRejectedValue(new Error("down"));
   expect((await send()).error).toBe("Your account is ready, but we couldn't sign you in. Try signing in.");
 });
+
+it("answers with an error, and goes no further, when what arrives isn't a form", async () => {
+  // Anyone can call an action with any arguments, so these are what a script might send.
+  const wrong = [undefined, null, "x", 1e308, [], {}, { email: "new.person@bcp.org", next: "/courses" }];
+  for (const action of [signIn, createAccount])
+    for (const form of wrong)
+      expect(await action({ email: "" }, form as unknown as FormData)).toEqual({
+        email: "",
+        error: "Something in that didn't look right. Refresh and try again.",
+      });
+  expect(fake.allow).not.toHaveBeenCalled();
+  expect(fake.createUser).not.toHaveBeenCalled();
+  expect(fake.signIn).not.toHaveBeenCalled();
+});

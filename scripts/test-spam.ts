@@ -301,6 +301,8 @@ async function sharedNetwork() {
   const used = await inOneWindow(10 * MINUTE, 40, async () => {
     const s = await student();
     const cookie = await knownDevice(s);
+    // Getting that cookie used one of this email's ten tries. The guesses below need all ten.
+    await rows(admin.from("rate_limits").delete().eq("key", limitKey("signInEmail", s.email)).select("key"));
     const [ip, full, other] = [newIp(), newIp(), newEmail()];
     for (let i = 0; i < 50; i++) await signIn(s.email, ip);
     const stranger = await signIn(s.email, newIp(), PASSWORD);
