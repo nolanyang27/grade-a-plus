@@ -9,7 +9,8 @@ import { tooLong } from "@/lib/community/limits";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { getCourse } from "@/lib/content";
 import { pacificToday } from "@/lib/format";
-import { PAST_DATE } from "@/lib/messages";
+import { PAST_DATE, TOO_MANY_TRIES } from "@/lib/messages";
+import { cleanPassword, MAX_BYTES } from "@/lib/password";
 import { setPreferenceCookies } from "@/lib/preferences";
 import { forgetDevice } from "@/lib/known-device";
 import { allow } from "@/lib/rate-limit";
@@ -181,11 +182,23 @@ export async function dismissAnnouncement(id: number): Promise<void> {
   revalidatePath("/");
 }
 
-/** Deletes every row, then the sign-in account. Comments stay, shown as "Deleted user". */
-export async function deleteAccount(confirmation: string): Promise<Failure | void> {
+/**
+ * Deletes every row, then the sign-in account. Comments stay, shown as "Deleted user". Asks for the password, like
+ * changing it does, and shares its limit so the two can't be used for extra guesses.
+ */
+export async function deleteAccount(
+  confirmation: string,
+  typed: string,
+): Promise<(Failure & { field?: "password" }) | void> {
   const user = await actor();
   if ("error" in user) return user;
   if (confirmation !== "DELETE") return { error: "Type DELETE to confirm." };
+  if (!(await allow("changePassword", user.id))) return { error: TOO_MANY_TRIES, field: "password" };
+  const wrong = { error: "That isn't your password.", field: "password" } as const;
+  const password = cleanPassword(typed);
+  if (!password || Buffer.byteLength(password) > MAX_BYTES) return wrong;
+  const check = await (await userClient()).auth.signInWithPassword({ email: user.email, password });
+  if (check.error) return check.error.status === 400 ? wrong : { error: NOT_SAVED };
   await rpc("prepare_account_deletion", { p_user: user.id });
   const { error } = await adminClient().auth.admin.deleteUser(user.id);
   if (error)

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUser } from "@/lib/auth";
+import { SLOW_DOWN } from "@/lib/messages";
 import { allow } from "@/lib/rate-limit";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
@@ -23,11 +24,14 @@ const PAGE = 1000;
 const failed = () =>
   NextResponse.json({ error: "Something went wrong. Try again in a minute." }, { status: 500 });
 
+const tooMany = (error: string) => NextResponse.json({ error }, { status: 429 });
+
 /** Everything we hold about the signed-in student, as one JSON file. */
 export async function GET() {
   const user = await getUser();
-  if (!user || !(await allow("any", user.id)))
-    return NextResponse.json({ error: "signed_out" }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "signed_out" }, { status: 401 });
+  if (!(await allow("any", user.id))) return tooMany(SLOW_DOWN);
+  if (!(await allow("export", user.id))) return tooMany("Too many downloads. Try again in an hour.");
   const supabase = await userClient();
   const db = adminClient();
   const data: Record<string, unknown> = { account: { email: user.email } };

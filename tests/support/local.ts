@@ -12,12 +12,14 @@ const options = { auth: { persistSession: false, autoRefreshToken: false } };
 export const admin = createClient(url, process.env.SUPABASE_SECRET_KEY!, options);
 export const anon = () => createClient(url, process.env.SUPABASE_PUBLISHABLE_KEY!, options);
 
-export type TestUser = { id: string; email: string; client: SupabaseClient };
+export type TestUser = { id: string; email: string; password: string; client: SupabaseClient };
 
 export async function makeUser(name: string, profile: Record<string, unknown> = {}): Promise<TestUser> {
   const email = `test-${name}-${randomBytes(4).toString("hex")}@bcp.org`;
+  const password = randomBytes(12).toString("hex");
   const { data, error } = await admin.auth.admin.createUser({
     email,
+    password,
     email_confirm: true,
     user_metadata: { full_name: `${name} Tester` },
   });
@@ -33,7 +35,7 @@ export async function makeUser(name: string, profile: Record<string, unknown> = 
     type: "magiclink",
   });
   if (session.error) throw session.error;
-  return { id: data.user.id, email, client };
+  return { id: data.user.id, email, password, client };
 }
 
 export const removeUser = (user: TestUser) => admin.auth.admin.deleteUser(user.id);

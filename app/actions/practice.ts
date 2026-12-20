@@ -37,6 +37,8 @@ import {
 import type { Feedback, Guide, LevelChange, QuizKind, Results } from "@/lib/practice/types";
 import { mondayOf, pacificToday } from "@/lib/format";
 import { ultraOpen } from "@/lib/learning/mastery";
+import { DAY_LIMIT } from "@/lib/messages";
+import { allow } from "@/lib/rate-limit";
 import { allStars } from "@/lib/stars";
 import { courseState, unitState } from "@/lib/state";
 import { adminClient, rpc } from "@/lib/supabase/admin";
@@ -184,10 +186,12 @@ async function plan(user: User, input: z.infer<typeof Start>): Promise<Plan | nu
 
 /** Deals a quiz and returns its address. Opening that address is what loads the questions, now or after a refresh. */
 export async function startQuiz(input: z.input<typeof Start>): Promise<Failure | { href: string }> {
-  const user = await actor();
+  const user = await actor("quizStart");
   if ("error" in user) return user;
   const parsed = Start.safeParse(input);
   if (!parsed.success) return { error: BAD_INPUT };
+  // Checked after the minute's limit, so a start that was refused for going too fast doesn't use up the day.
+  if (!(await allow("quizDay", user.id))) return { error: DAY_LIMIT };
   const quiz = await plan(user, parsed.data);
   if (!quiz) return { error: BAD_INPUT };
   if (!quiz.items.length) {

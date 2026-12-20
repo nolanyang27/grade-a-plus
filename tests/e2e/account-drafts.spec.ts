@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { findUser, makeAccount, signIn, test } from "../support/account";
+import { findUser, makeAccount, PASSWORD, passwordField, signIn, test } from "../support/account";
 import { admin, expect, signInAs } from "../support/e2e";
 import { makeUser, removeUser } from "../support/local";
 
@@ -57,6 +57,7 @@ test("deleting the account leaves nothing typed behind", async ({ page, visitor 
   await page.goto("/settings");
   await page.getByRole("button", { name: "Delete my account" }).click();
   const confirm = page.getByLabel("Type DELETE to confirm");
+  await passwordField(page, "Your password").fill(PASSWORD);
   await confirm.fill("delete");
   await confirm.press("Enter");
   await expect(page.getByRole("dialog").getByRole("alert")).toHaveText("Type DELETE to confirm.");

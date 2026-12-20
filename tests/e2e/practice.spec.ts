@@ -2,6 +2,8 @@ import type { Page, Response } from "@playwright/test";
 import type { Question } from "@/lib/content/types";
 import sample from "../support/sample";
 import { admin, expect, expectAccessible, signInAs, test } from "../support/e2e";
+import { DAY_LIMIT, SLOW_DOWN } from "@/lib/messages";
+import { setCount, spend } from "../support/account";
 import { makeUser, removeUser } from "../support/local";
 
 const U1 = "/c/sample-course/u1/practice";
@@ -871,6 +873,22 @@ test("ultra hard opens once every topic is Mastered, and hands itself in when ti
   expect(new Set(data!.map((m) => m.level))).toEqual(new Set(["mastered"]));
   await page.getByRole("link", { name: "Back to unit" }).click();
   await expect(page.getByText(/Best: 1 of \d+/)).toBeVisible();
+});
+
+test("starting quizzes has a limit for the minute and for the day", async ({ page, student }) => {
+  test.setTimeout(60_000);
+  const saved = async () =>
+    (await admin.from("activity_sessions").select("id").eq("user_id", student.id)).data!.length;
+  const start = page.getByRole("button", { name: "Start" });
+  await page.goto(`${U1}?start=test`);
+  await expect(start).toBeVisible();
+  await setCount("quizDay", student.id, 200, 86_400);
+  await start.click();
+  await expect(page.getByText(DAY_LIMIT)).toBeVisible();
+  await spend("quizStart", student.id, 20, 60);
+  await start.click();
+  await expect(page.getByText(SLOW_DOWN)).toBeVisible();
+  expect(await saved()).toBe(0);
 });
 
 test("the weekly challenge is one try, and the dashboard keeps the score", async ({ page, student }) => {

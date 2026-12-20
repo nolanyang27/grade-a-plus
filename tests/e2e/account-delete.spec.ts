@@ -1,6 +1,16 @@
 import { randomUUID } from "node:crypto";
 import type { Page } from "@playwright/test";
-import { expectRefused, findUser, readSession, signUp, tabTo, test } from "../support/account";
+import {
+  expectRefused,
+  findUser,
+  PASSWORD,
+  passwordField,
+  readSession,
+  signUp,
+  spend,
+  tabTo,
+  test,
+} from "../support/account";
 import { admin, expect, expectAccessible } from "../support/e2e";
 
 const opener = (page: Page) =>
@@ -8,6 +18,7 @@ const opener = (page: Page) =>
 const dialog = (page: Page) => page.getByRole("dialog", { name: "Delete your account?" });
 const confirm = (page: Page) => dialog(page).getByRole("button", { name: "Delete my account" });
 const typed = (page: Page) => dialog(page).getByLabel("Type DELETE to confirm");
+const password = (page: Page) => passwordField(page, "Your password");
 
 test("deleting asks first, and only DELETE works", async ({ page, student }) => {
   await page.goto("/settings");
@@ -39,6 +50,10 @@ test("deleting asks first, and only DELETE works", async ({ page, student }) => 
   await page.keyboard.press("Enter");
   await confirm(page).click();
   expect(await typed(page).evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
+  await typed(page).fill("DELETE");
+  await confirm(page).click();
+  expect(await password(page).evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
+  await password(page).fill(student.password);
   for (const wrong of ["delete", "DELETE me"]) {
     await typed(page).fill(wrong);
     await confirm(page).click();
@@ -50,6 +65,28 @@ test("deleting asks first, and only DELETE works", async ({ page, student }) => 
   await opener(page).click();
   await expect(dialog(page)).toBeVisible();
   await expect(dialog(page).getByRole("alert")).toHaveCount(0);
+  expect((await admin.from("profiles").select("id").eq("id", student.id).single()).error).toBeNull();
+});
+
+test("deleting needs the right password, and only so many guesses", async ({ page, student }) => {
+  await page.goto("/settings");
+  await opener(page).click();
+  await typed(page).fill("DELETE");
+  await password(page).fill("not-their-password-9");
+  await confirm(page).click();
+  await expectRefused(password(page), "That isn't your password.");
+  await expect(typed(page)).toHaveValue("DELETE");
+  await expectAccessible(page);
+
+  // The same limit as changing a password. Once it's used up, even the right one waits.
+  await spend("changePassword", student.id, 5, 600);
+  await password(page).fill(student.password);
+  await confirm(page).click();
+  await expectRefused(password(page), "Too many tries. Wait 10 minutes and try again.");
+
+  // The account is still here, and still signed in.
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible();
   expect((await admin.from("profiles").select("id").eq("id", student.id).single()).error).toBeNull();
 });
 
@@ -163,6 +200,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
     await page.goto("/settings");
     await opener(page).click();
     await typed(page).fill("DELETE");
+    await password(page).fill(PASSWORD);
     // No error may show, even for a moment, while it's working.
     await dialog(page).evaluate((el) => {
       const note = () =>

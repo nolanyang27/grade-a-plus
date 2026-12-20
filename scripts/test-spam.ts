@@ -93,6 +93,9 @@ async function knownDevice(s: Student): Promise<string> {
   return /known=[^;]+/.exec(headers.get("set-cookie") ?? "")![0];
 }
 
+/** A topic that doesn't exist counts as a start, but saves no quiz. */
+const startNothing = (s: Student) => s.act(PRACTICE, "startQuiz", { kind: "topic_quiz", topic: "nothing" });
+
 const LIMITS: Record<string, Limit> = {
   signInEmail: {
     max: 10,
@@ -146,10 +149,40 @@ const LIMITS: Record<string, Limit> = {
   changePassword: {
     max: 5,
     window: 10 * MINUTE,
-    what: "Tries at a student's current password in Settings, 5 per 10 minutes",
-    fresh: perStudent(TOO_MANY_TRIES, (s) =>
-      s.act("/settings", "changePassword", {}, form({ current: "not-their-password-9", password: PASSWORD })),
+    what: "Tries at a student's password in Settings, to change it or delete the account, 5 per 10 minutes",
+    fresh: perStudent(TOO_MANY_TRIES, (s, i) =>
+      i % 2
+        ? s.act("/settings", "deleteAccount", "DELETE", "not-their-password-9")
+        : s.act(
+            "/settings",
+            "changePassword",
+            {},
+            form({ current: "not-their-password-9", password: PASSWORD }),
+          ),
     ),
+  },
+  quizStart: {
+    max: 20,
+    window: MINUTE,
+    what: "Quiz starts, 20 a minute",
+    fresh: perStudent(SLOW_DOWN, startNothing),
+  },
+  quizDay: {
+    max: 200,
+    window: DAY,
+    what: "Quiz starts, 200 a day",
+    fresh: async () => {
+      const s = await student();
+      // The minute's limit would answer first, so this student gets plenty of room in it for the next ten minutes.
+      const now = Math.floor(Date.now() / 60_000) * 60_000;
+      const roomy = times(12, (i) => ({
+        key: limitKey("quizStart", s.id),
+        window_start: new Date(now + (i - 1) * 60_000).toISOString(),
+        count: -1000,
+      }));
+      await rows(admin.from("rate_limits").insert(roomy).select("key"));
+      return async () => (await startNothing(s)).error !== DAY_LIMIT;
+    },
   },
   answer: {
     max: 60,
@@ -209,6 +242,15 @@ const LIMITS: Record<string, Limit> = {
     window: DAY,
     what: "Invite codes, right or wrong, 20 a day",
     fresh: perStudent(DAY_LIMIT, (s) => s.act("/groups", "joinGroup", randomCode())),
+  },
+  export: {
+    max: 5,
+    window: HOUR,
+    what: "Downloads of a student's own data, 5 an hour",
+    fresh: async () => {
+      const s = await student();
+      return async () => (await send("/api/export", { headers: { cookie: s.cookie } })).status !== 429;
+    },
   },
   any: {
     max: 300,

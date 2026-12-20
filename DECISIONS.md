@@ -35,6 +35,9 @@ One line each: date, decision, why.
   work would mislead parents.
 - 2026-12-19: All unit tabs share one loading layout.
 - 2026-12-19: Vercel's free plan allows one rate-limit rule, so it covers sign-in (`/auth/`, 20 requests a minute per IP, which is 10 sign-ins). Every other limit is enforced per student in the database.
+- 2026-12-20: A student can start 20 quizzes a minute and 200 a day, and download their data 5 times an hour. The cram plan asks for four
+  quizzes a day at most, so nobody studying should meet these. Reopening the weekly challenge counts as a start.
+- 2026-12-20: Deleting an account asks for the password, like changing it does. Both share one limit, 5 tries in 10 minutes.
 - 2026-12-19: The database cleans up after itself every night (`pg_cron`): sign-in log entries older than 7 days, ended mutes, old rate-limit counts, and accounts unused for 2 years. Those two functions can't be called with any key. Signing in, an active session, or studying all count as use.
 - 2026-12-19: `content:check` fails on a unit or topic file that isn't listed in `course.yaml` or `unit.yaml`, and on `\( \)` math. Both used to be skipped without a word.
 - 2026-12-19: Due flashcards come only from courses a student has added, so dropping a course stops its cards. Mistakes come from every course, because the spec says "across all courses" and results promise that a miss is in Review.

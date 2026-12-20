@@ -13,6 +13,7 @@ import {
 } from "@/app/actions/account";
 import { SupportPanel } from "@/components/community/support-panel";
 import { Dialog } from "@/components/ui/dialog";
+import { PasswordField } from "@/components/ui/password-field";
 import { useToast } from "@/components/ui/toast";
 import { ChangePassword } from "./change-password";
 import { ABOUT_LINKS, NOT_AFFILIATED } from "@/lib/about";
@@ -32,6 +33,9 @@ type Props = {
 };
 /** What went wrong with one field. `retry` is for changes that save on their own, with no button to press again. */
 type Trouble = { error: string; retry?: () => void };
+
+/** The password box in the delete dialog. Change password has fields called "current" and "password" on this page. */
+const DELETE_PASSWORD = "delete-password";
 
 const focusOn = (field: string) => document.getElementById(field)?.focus();
 
@@ -364,6 +368,7 @@ export function SettingsForms(props: Props) {
             className="btn btn-danger"
             onClick={() => {
               tell("confirm");
+              tell(DELETE_PASSWORD);
               setDeleting(true);
             }}
           >
@@ -372,20 +377,26 @@ export function SettingsForms(props: Props) {
         </div>
         <Dialog open={deleting} onClose={() => setDeleting(false)} title="Delete your account?">
           <form
+            onReset={(e) => e.preventDefault()}
             action={(form) =>
               start(async () => {
-                const result = await deleteAccount(String(form.get("confirm"))).catch((problem) => {
+                const result = await deleteAccount(
+                  String(form.get("confirm")),
+                  String(form.get(DELETE_PASSWORD)),
+                ).catch((problem) => {
                   try {
                     unstable_rethrow(problem);
                   } catch (redirect) {
                     clearDrafts(); // Deleting ends in a redirect, which arrives here as an error.
                     throw redirect;
                   }
-                  return { error: NOT_SAVED };
+                  return { error: NOT_SAVED, field: undefined };
                 });
                 if (!result?.error) return;
-                tell("confirm", result);
-                setRefused({ field: "confirm" });
+                const field = result.field ? DELETE_PASSWORD : "confirm";
+                tell(field === "confirm" ? DELETE_PASSWORD : "confirm");
+                tell(field, { error: result.error });
+                setRefused({ field });
               })
             }
           >
@@ -412,6 +423,12 @@ export function SettingsForms(props: Props) {
               />
             </label>
             <Problem field="confirm" trouble={troubles.confirm} />
+            <PasswordField
+              name={DELETE_PASSWORD}
+              label="Your password"
+              autoComplete="current-password"
+              error={troubles[DELETE_PASSWORD]?.error}
+            />
             <button className="btn btn-danger mt-5 w-full" disabled={pending}>
               {pending ? "Deleting" : "Delete my account"}
             </button>

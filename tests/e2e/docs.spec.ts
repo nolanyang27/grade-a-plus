@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { spend } from "../support/account";
 import { admin, expect, expectAccessible, test } from "../support/e2e";
 
 const PAGES = [
@@ -96,6 +97,17 @@ test("the download holds what the privacy page says, and nobody else's data", as
   ])
     expect(data[key], key).toEqual([]);
   expect(text.match(/[\w.+-]+@bcp\.org/g)!.every((email) => email === student.email)).toBe(true);
+});
+
+test("five downloads an hour, then a wait that isn't mistaken for being signed out", async ({
+  page,
+  student,
+}) => {
+  await spend("export", student.id, 4, 3600);
+  expect((await page.request.get("/api/export")).status()).toBe(200);
+  const refused = await page.request.get("/api/export");
+  expect(refused.status()).toBe(429);
+  expect(await refused.json()).toEqual({ error: "Too many downloads. Try again in an hour." });
 });
 
 test("a signed-out visitor can't download anything", async ({ page }) => {

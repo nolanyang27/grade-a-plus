@@ -211,6 +211,7 @@ test("deleting an account takes its class requests and problem reports with it",
   await page.goto("/settings");
   await page.getByRole("main").getByRole("button", { name: "Delete my account" }).first().click();
   await page.getByLabel("Type DELETE to confirm").fill("DELETE");
+  await page.getByLabel("Your password", { exact: true }).fill(student.password);
   await page.getByRole("dialog").getByRole("button", { name: "Delete my account" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   const left = await Promise.all([
