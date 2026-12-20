@@ -11,20 +11,50 @@ import type { Node, Rich } from "./types";
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMdx);
 
 export function mathml(tex: string, display: boolean): string {
-  return katex.renderToString(tex, { output: "mathml", displayMode: display, throwOnError: true, trust: false, strict: "error" });
+  return spaced(katex.renderToString(tex, { output: "mathml", displayMode: display, throwOnError: true, trust: false, strict: "error" }));
 }
 
-/** Turns \( ... \) in YAML text into MathML. Dollar signs stay dollar signs. */
-export function rich(text: string): Rich {
-  if (!text.includes("\\(")) return text;
-  return text
-    .split(/\\\((.+?)\\\)/s)
-    .map((part, i) => (i % 2 ? { math: mathml(part, false) } : part))
-    .filter((part) => part !== "");
+/** A function's name, such as ln, with or without something over or under it. */
+const NAME = "<mi>[a-z]{2,}</mi><mo>\u2061</mo>";
+const THIN = '<mspace width="0.1667em"/>';
+/** Browsers space MathML by rules KaTeX leaves to them, and get these wrong: |x|, (-1), and n ln n. */
+function spaced(html: string): string {
+  return (
+    html
+      .replace(/<mo stretchy="false">\u2223<\/mo>/g, '<mo stretchy="false" lspace="0" rspace="0">|</mo>')
+      .replace(/<mo fence="true">\u2223<\/mo>/g, '<mo fence="true" stretchy="true" symmetric="true" lspace="0" rspace="0">|</mo>')
+      // Primes are already raised, so as a superscript they'd be tiny and too high.
+      .replace(/<msup>(<mi>[^<]+<\/mi>)(?:<mrow>)?((?:<mo[^>]*>\u2032<\/mo>)+)(?:<\/mrow>)?<\/msup>/g, (_, base: string, marks: string) =>
+        `<mrow>${base}<mo lspace="0" rspace="0">${marks.replace(/<[^>]+>/g, "")}</mo></mrow>`,
+      )
+      // A minus sign right after another sign, such as ( or =, belongs to the number after it.
+      .replace(/(<mo[^>]*>[^<)\]!|\u2032]+<\/mo>(?:<mtext>\s*<\/mtext>)?)<mo>\u2212<\/mo>/g, '$1<mo form="prefix">\u2212</mo>')
+      .replace(new RegExp(`(</m(?:i|n|sup|sub|frac)>|\\)</mo>)(?=(?:<(?:munder|msup)><mrow>)?${NAME})`, "g"), `$1${THIN}`)
+      .replace(new RegExp(`(<(munder|msup)><mrow>${NAME}</mrow>.*?</\\2>|${NAME}(?!</mrow>))(?!<mo stretchy="false">\\()`, "g"), `$1${THIN}`)
+  );
 }
+
+/** Full-size fractions, limits, and sums inside a line, the way a test prints them. */
+const inline = (tex: string) => mathml(`\\displaystyle ${tex}`, false);
+
+/**
+ * Turns \( ... \) in YAML text into MathML in the line, and \[ ... \] into a line of its own. Dollar signs stay dollar
+ * signs. A leftover \( or \[ is an error, because students would see it as typed.
+ */
+export function rich(text: string): Rich {
+  if (!/\\[()[\]]/.test(text)) return text;
+  const parts = text.split(/(\\\(.+?\\\)|\\\[.+?\\\])/s).map((part, i) => {
+    if (i % 2) return { math: part[1] === "[" ? mathml(part.slice(2, -2), true) : inline(part.slice(2, -2)) };
+    if (/\\[()[\]]/.test(part)) throw new Error("math needs both \\( and \\), or both \\[ and \\]");
+    return part;
+  });
+  return parts.filter((part) => part !== "");
+}
+
+const texOf = (math: string) => (/<annotation[^>]*>(.*?)<\/annotation>/s.exec(math)?.[1] ?? "").replace(/^\\displaystyle /, "");
 
 export const richText = (r: Rich): string =>
-  typeof r === "string" ? r : r.map((p) => (typeof p === "string" ? p : (/<annotation[^>]*>(.*?)<\/annotation>/s.exec(p.math)?.[1] ?? ""))).join("");
+  typeof r === "string" ? r : r.map((p) => (typeof p === "string" ? p : texOf(p.math))).join("");
 
 type Jsx = { name: string | null; attributes: unknown[]; children: unknown[] };
 const CONTAINERS = { WorkedExample: "example", Difference: "difference", TeacherNote: "teacher" } as const;
@@ -78,7 +108,7 @@ export function parseMdx(
 
   const tryMath = (tex: string, display: boolean) => {
     try {
-      return mathml(tex, display);
+      return display ? mathml(tex, true) : inline(tex);
     } catch (error) {
       errors.push(`formula "${tex}": ${(error as Error).message}`);
       return "";

@@ -131,8 +131,12 @@ export function Prose({ nodes, terms }: { nodes: Node[]; terms: Term[] }) {
             className="decoration-control cursor-help text-left font-semibold underline decoration-dotted underline-offset-4"
           >
             <span className="block font-semibold">{term.term}</span>
-            <span className="mt-1 block">{term.definition}</span>
-            <span className="text-muted mt-2 block">{term.whyItMatters}</span>
+            <span className="mt-1 block">
+              <RichText value={term.definition} />
+            </span>
+            <span className="text-muted mt-2 block">
+              <RichText value={term.whyItMatters} />
+            </span>
           </Popover>
         );
       }

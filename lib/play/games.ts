@@ -1,4 +1,6 @@
 // Safe for the browser: names, rules, and the shapes a round and its result are sent in. No answers.
+import type { Rich } from "@/lib/content/types";
+
 export const GAME_IDS = ["match", "recall", "order", "sort"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export const isGame = (id: unknown): id is GameId => GAME_IDS.includes(id as GameId);
@@ -29,8 +31,8 @@ export const GAMES: Record<GameId, { title: string; rule: string; scoring?: stri
 };
 
 export type RoundView =
-  | { game: "match"; terms: string[]; definitions: string[] }
-  | { game: "recall"; questions: { definition: string; options: string[] }[] }
+  | { game: "match"; terms: string[]; definitions: Rich[] }
+  | { game: "recall"; questions: { definition: Rich; options: string[] }[] }
   | { game: "order"; title: string; items: string[] }
   | { game: "sort"; title: string; buckets: string[]; items: string[] };
 export type ViewOf<G extends GameId> = Extract<RoundView, { game: G }>;
@@ -49,7 +51,7 @@ export type Result = {
   total: number;
   misses: number;
   /** Empty for Order it, where `order` shows it instead. */
-  missed: { text: string; answer: string }[];
+  missed: { text: Rich; answer: string }[];
   /** Flashcards for what was missed. */
   cards: string[];
   /** Order it only: the real order, and where the student put each one that was out of order. */

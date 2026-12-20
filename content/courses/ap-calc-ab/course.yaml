@@ -5,6 +5,7 @@ level: AP
 exam: Calculus AB
 type: math
 description: Limits, derivatives and integrals
+image: ap-calc-ab/icon.webp
 order: 2
 units: []
 status: verified

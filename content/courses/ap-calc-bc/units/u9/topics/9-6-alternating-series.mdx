@@ -1,0 +1,85 @@
+---
+id: 9-6-alternating-series
+number: "9.6"
+title: "Alternating series and absolute convergence"
+focus: "What changes when the signs flip?"
+points:
+- "Alternating series test: the sizes \\(b_n\\) decrease and \\(b_n\\to 0\\), so \\(\\sum(-1)^n b_n\\) converges"
+- "Absolutely convergent: \\(\\sum\\lvert a_n\\rvert\\) converges too. That always means \\(\\sum a_n\\) converges"
+- "Conditionally convergent: \\(\\sum a_n\\) converges but \\(\\sum\\lvert a_n\\rvert\\) doesn't, like \\(\\sum\\frac{(-1)^{n+1}}{n}\\)"
+- "Error after stopping is at most the first term left out: \\(\\lvert s-s_n\\rvert \\le b_{n+1}\\)"
+- "The sum always sits between two partial sums in a row"
+cedRef: "Topics 10.7, 10.9–10.10"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 9.6, pp. 553–563"
+- label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: Absolute Convergence"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/AbsoluteConvergence.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: Estimating the Value of a Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/EstimatingSeries.aspx
+  accessed: "2026-12-19"
+---
+
+## Alternating series test
+
+- An <Term id="alternating-series">alternating series</Term> switches sign every term: <Formula tex="\sum(-1)^n b_n" /> with <Formula tex="b_n>0" />.
+- <Term id="alternating-series-test">Alternating series test</Term>: it converges if
+  - <Formula tex="b_{n+1}\le b_n" /> from some point on, and
+  - <Formula tex="\displaystyle\lim_{n\to\infty}b_n=0" /><Cite n="2" />
+- If <Formula tex="b_n\not\to0" />, the divergence test says it diverges.
+- Signs in disguise: <Formula tex="\cos(n\pi)=(-1)^n" />.
+
+## Absolute or conditional
+
+- <Term id="absolute-convergence">Absolutely convergent</Term>: <Formula tex="\sum\lvert a_n\rvert" /> converges.
+- <Term id="conditional-convergence">Conditionally convergent</Term>: <Formula tex="\sum a_n" /> converges, but only because the signs cancel.
+
+| | <Formula tex="\sum\lvert a_n\rvert" /> | <Formula tex="\sum a_n" /> |
+|---|---|---|
+| Absolute | converges | converges |
+| Conditional | diverges | converges |
+| Divergent | diverges | diverges |
+
+- Order of work: test <Formula tex="\sum\lvert a_n\rvert" /> first. If it converges, you're done. If not, try the alternating series test.<Cite n="3" />
+- Mixed signs that don't alternate, like <Formula tex="\sum\frac{\sin n}{n^2}" />: test <Formula tex="\sum\lvert a_n\rvert" />.
+- You can reorder an absolutely convergent series without changing its sum. Reordering a conditional one can change it.<Cite n="1" />
+- The alternating harmonic series <Formula tex="1-\frac12+\frac13-\cdots=\ln 2" /> is conditional.
+
+## Error bound
+
+- <Term id="alternating-error-bound">Alternating series error bound</Term>: if the test applies,
+
+<Formula tex="\lvert s-s_n\rvert\le b_{n+1}" />
+
+- The first term you leave out caps the error.<Cite n="4" />
+- The error has the same sign as that term. Last term added was positive: <Formula tex="s_n" /> is too big. Negative: too small.
+- "Accurate to 3 decimal places" means an error of at most <Formula tex="0.0005" />.
+
+<WorkedExample title="How many terms?">
+
+How many terms of <Formula tex="\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^3}" /> guarantee an error under <Formula tex="0.001" />?
+
+1. The sizes <Formula tex="\frac1{n^3}" /> decrease to 0, so the bound applies.
+2. Need <Formula tex="\frac1{(n+1)^3}\lt0.001" />, so <Formula tex="(n+1)^3>1000" />.
+3. <Formula tex="n+1>10" />, so <Formula tex="n=10" /> terms.
+
+</WorkedExample>
+
+<Check q="Is \(\sum\frac{(-1)^n}{\sqrt n}\) absolute or conditional?" a="Conditional. \(\frac1{\sqrt n}\) decreases to 0, but \(\sum\frac1{\sqrt n}\) diverges." />
+<Check q="\(s_4\) ends with a subtraction. Is it above or below the sum?" a="Below. The next term is positive and would carry it past the sum." />

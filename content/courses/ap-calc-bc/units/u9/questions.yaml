@@ -1,0 +1,3781 @@
+- id: ap-calc-bc.u9.q0001
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "Which sequence converges?"
+  choices:
+  - id: A
+    text: "\\(a_n=\\dfrac{(-1)^n\\,n}{n^2+1}\\)"
+    explanation: "The sizes \\(\\frac{n}{n^2+1}\\) go to 0, so the alternating terms go to 0 too."
+  - id: B
+    text: "\\(a_n=\\cos(n\\pi)\\)"
+    explanation: "This is \\((-1)^n\\), which never settles."
+  - id: C
+    text: "\\(a_n=\\dfrac{n^2}{n+1}\\)"
+    explanation: "The top has the higher power, so the terms grow without bound."
+  - id: D
+    text: "\\(a_n=\\dfrac{(-1)^n\\,n}{n+1}\\)"
+    explanation: "The sizes go to 1, so the terms jump between values near 1 and near \\(-1\\)."
+  answer: A
+  terms: [convergent-sequence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0002
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "What is \\(\\lim_{n\\to\\infty}\\left(1+\\frac{3}{2n}\\right)^{n}\\)?"
+  choices:
+  - id: A
+    text: "\\(e^{2/3}\\)"
+    explanation: "This flips \\(k\\). The fraction is \\(\\frac{3/2}{n}\\), so \\(k=\\frac32\\)."
+  - id: B
+    text: "\\(e^{3/2}\\)"
+    explanation: "\\(\\left(1+\\frac kn\\right)^n\\to e^k\\) with \\(k=\\frac32\\)."
+  - id: C
+    text: "\\(1\\)"
+    explanation: "The base goes to 1, but the power grows at the same time. \\(1^\\infty\\) isn't automatically 1."
+  - id: D
+    text: "\\(e^{3}\\)"
+    explanation: "This ignores the 2 on the bottom."
+  answer: B
+  terms: [convergent-sequence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0003
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "The sequence \\(a_1=2\\), \\(\\;a_{n+1}=\\frac12\\left(a_n+\\frac{10}{a_n}\\right)\\) converges. What is its limit?"
+  choices:
+  - id: A
+    text: "\\(\\sqrt{10}\\)"
+    explanation: "Put \\(L\\) in for both terms: \\(L=\\frac12\\left(L+\\frac{10}{L}\\right)\\), so \\(2L^2=L^2+10\\) and \\(L=\\sqrt{10}\\). Every term is positive, so it isn't \\(-\\sqrt{10}\\)."
+  - id: B
+    text: "\\(5\\)"
+    explanation: "This comes from \\(L=\\frac{10}{2}\\), which ignores the first \\(L\\) inside the parentheses."
+  - id: C
+    text: "\\(\\sqrt{5}\\)"
+    explanation: "\\(L=\\frac12\\left(L+\\frac{10}{L}\\right)\\) gives \\(2L^2=L^2+10\\), so \\(L^2=10\\), not 5."
+  - id: D
+    text: "\\(10\\)"
+    explanation: "\\(L^2=10\\), so this stops before the square root."
+  answer: A
+  terms: [sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0004
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "Which list puts the sequences in order from slowest to fastest growing as \\(n\\to\\infty\\)?"
+  choices:
+  - id: A
+    text: "\\((\\ln n)^{5},\\;\\; n^{2},\\;\\; n!,\\;\\; 1.1^{n}\\)"
+    explanation: "\\(n!\\) multiplies by bigger and bigger numbers, so it passes any fixed base."
+  - id: B
+    text: "\\(n^{2},\\;\\; (\\ln n)^{5},\\;\\; 1.1^{n},\\;\\; n!\\)"
+    explanation: "Raising \\(\\ln n\\) to the 5th doesn't help it catch a power of \\(n\\) in the long run."
+  - id: C
+    text: "\\((\\ln n)^{5},\\;\\; 1.1^{n},\\;\\; n^{2},\\;\\; n!\\)"
+    explanation: "\\(1.1^n\\) starts slowly, but every exponential with base over 1 passes every power."
+  - id: D
+    text: "\\((\\ln n)^{5},\\;\\; n^{2},\\;\\; 1.1^{n},\\;\\; n!\\)"
+    explanation: "Any power of \\(\\ln n\\) loses to any positive power of \\(n\\), which loses to any exponential with base over 1, which loses to \\(n!\\)."
+  answer: D
+  terms: [sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0005
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "Let \\(a_n=\\dfrac{\\ln(n^2+1)}{\\ln(3n)}\\). What is \\(\\lim_{n\\to\\infty}a_n\\)?"
+  choices:
+  - id: A
+    text: "\\(0\\)"
+    explanation: "The bottom does grow, but so does the top, at twice the rate."
+  - id: B
+    text: "\\(\\infty\\)"
+    explanation: "\\(n^2+1\\) beats \\(3n\\), but taking logs turns the extra power into a factor of 2."
+  - id: C
+    text: "\\(2\\)"
+    explanation: "L'Hôpital on \\(\\frac{\\ln(x^2+1)}{\\ln(3x)}\\) gives \\(\\frac{2x/(x^2+1)}{1/x}=\\frac{2x^2}{x^2+1}\\to2\\)."
+  - id: D
+    text: "\\(\\frac23\\)"
+    explanation: "The 3 sits inside a log, so it only adds \\(\\ln 3\\). It doesn't divide the limit."
+  answer: C
+  terms: [convergent-sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0006
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "A student wants to show that \\(a_n=\\dfrac{5+3\\sin n}{n}\\) converges. Which inequality sets up the squeeze theorem?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{-1}{n}\\le a_n\\le\\dfrac{1}{n}\\)"
+    explanation: "These bound \\(\\frac{\\sin n}{n}\\), not the whole term. At \\(n=1\\), \\(a_1\\) is far above 1."
+  - id: B
+    text: "\\(\\dfrac{2}{n}\\le a_n\\le\\dfrac{8}{n}\\)"
+    explanation: "\\(-1\\le\\sin n\\le1\\) gives \\(2\\le5+3\\sin n\\le8\\). Both ends go to 0."
+  - id: C
+    text: "\\(\\dfrac{5}{n}\\le a_n\\le\\dfrac{8}{n}\\)"
+    explanation: "\\(\\sin n\\) can be negative, so \\(a_n\\) can drop below \\(\\frac5n\\)."
+  - id: D
+    text: "\\(2\\le a_n\\le8\\)"
+    explanation: "These bound the top only. They also don't share a limit, so they squeeze nothing."
+  answer: B
+  terms: [squeeze-theorem]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0007
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "A sequence has \\(a_n>0\\) and \\(\\dfrac{a_{n+1}}{a_n}=\\dfrac{n+2}{2n+1}\\) for all \\(n\\ge1\\). Which statement must be true?"
+  choices:
+  - id: A
+    text: "It converges to \\(\\frac12\\), because the ratio goes to \\(\\frac12\\)"
+    explanation: "\\(\\frac12\\) is the limit of the ratio, not of the terms. Halving each time sends the terms to 0."
+  - id: B
+    text: "It converges, because it never increases and is bounded below by 0"
+    explanation: "\\(\\frac{n+2}{2n+1}\\le1\\) for \\(n\\ge1\\), so the terms never go up. Positive terms give a floor of 0, so the monotone convergence theorem applies."
+  - id: C
+    text: "It may diverge, because being monotone is not enough"
+    explanation: "Monotone alone isn't enough, but this one is bounded too."
+  - id: D
+    text: "It diverges, because the ratio never reaches 0"
+    explanation: "The ratio doesn't need to reach 0. A ratio under 1 already makes the terms shrink."
+  answer: B
+  terms: [monotone-sequence, monotone-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0008
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "For which values of \\(r\\) does \\(a_n=\\dfrac{r^n+3}{r^n-3}\\) converge to \\(-1\\)?"
+  choices:
+  - id: A
+    text: "\\(\\lvert r\\rvert>1\\) only"
+    explanation: "Here \\(r^n\\) takes over the top and bottom, so the limit is \\(1\\)."
+  - id: B
+    text: "\\(\\lvert r\\rvert\\lt1\\) only"
+    explanation: "When \\(\\lvert r\\rvert\\lt1\\), \\(r^n\\to0\\) and the limit is \\(\\frac{3}{-3}=-1\\). When \\(\\lvert r\\rvert>1\\), divide by \\(r^n\\) and the limit is 1."
+  - id: C
+    text: "\\(-1\\le r\\le1\\)"
+    explanation: "At \\(r=1\\) every term is \\(\\frac{4}{-2}=-2\\). At \\(r=-1\\) the terms jump between \\(-2\\) and \\(-\\frac12\\)."
+  - id: D
+    text: "All \\(r\\) where \\(r^n\\ne3\\)"
+    explanation: "The limit depends on whether \\(r^n\\) dies out or takes over."
+  answer: B
+  terms: [convergent-sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0009
+  topic: 9-1-sequences
+  kind: numeric
+  prompt: "Find \\(\\lim_{n\\to\\infty}\\left(\\sqrt{n^2+7n}-n\\right)\\)."
+  numeric:
+    value: 3.5
+    tolerance: 0.01
+  explanation: "Multiply by the conjugate: \\(\\frac{7n}{\\sqrt{n^2+7n}+n}\\). Divide by \\(n\\): \\(\\frac{7}{\\sqrt{1+7/n}+1}\\to\\frac72=3.5\\)."
+  terms: [convergent-sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0010
+  topic: 9-1-sequences
+  kind: numeric
+  prompt: "The sequence \\(a_1=1\\), \\(\\;a_{n+1}=\\sqrt{12+a_n}\\) is increasing and bounded above. Find its limit."
+  numeric:
+    value: 4
+    tolerance: 0.001
+  explanation: "\\(L=\\sqrt{12+L}\\) gives \\(L^2-L-12=0\\), so \\((L-4)(L+3)=0\\). The terms are positive, so \\(L=4\\)."
+  terms: [monotone-convergence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0011
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "\\(f\\) is differentiable, \\(f(0)=0\\), and \\(f'(0)=4\\). What is \\(\\lim_{n\\to\\infty} n\\,f\\!\\left(\\frac1n\\right)\\)?"
+  choices:
+  - id: A
+    text: "\\(4\\)"
+    explanation: "Let \\(h=\\frac1n\\). The limit is \\(\\lim_{h\\to0}\\frac{f(h)-f(0)}{h}\\), which is the definition of \\(f'(0)\\)."
+  - id: B
+    text: "\\(\\frac14\\)"
+    explanation: "This flips the ratio. \\(n\\,f\\left(\\frac1n\\right)\\) is \\(\\frac{f(h)}{h}\\), not \\(\\frac{h}{f(h)}\\)."
+  - id: C
+    text: "It doesn't exist"
+    explanation: "\\(\\infty\\cdot0\\) needs more work. Rewriting it as a difference quotient gives a number."
+  - id: D
+    text: "\\(0\\)"
+    explanation: "\\(f\\left(\\frac1n\\right)\\to0\\), but it's multiplied by \\(n\\), which grows just as fast."
+  answer: A
+  terms: [convergent-sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0012
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "Starting at \\(n=1\\), which rule gives \\(-\\dfrac32,\\;\\dfrac54,\\;-\\dfrac78,\\;\\dfrac{9}{16},\\dots\\), and what is its limit?"
+  choices:
+  - id: A
+    text: "\\(a_n=(-1)^{n+1}\\dfrac{2n+1}{2^n}\\), limit 0"
+    explanation: "At \\(n=1\\) this gives \\(+\\frac32\\). The signs are backward."
+  - id: B
+    text: "\\(a_n=(-1)^n\\dfrac{2n+1}{2^n}\\), limit 0"
+    explanation: "The tops are odd numbers from 3, the bottoms are powers of 2, and the sign starts negative. \\(2^n\\) outgrows \\(2n+1\\)."
+  - id: C
+    text: "\\(a_n=(-1)^n\\dfrac{2n+1}{2n}\\), no limit"
+    explanation: "This matches the first two terms, but the third would be \\(-\\frac76\\)."
+  - id: D
+    text: "\\(a_n=(-1)^n\\dfrac{2n-1}{2^n}\\), limit 0"
+    explanation: "At \\(n=1\\) the top is 1, not 3."
+  answer: B
+  terms: [sequence, convergent-sequence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0013
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "\\(f\\) is continuous and \\(a_n=f(n)\\) for every positive integer \\(n\\). Which is always true?"
+  choices:
+  - id: A
+    text: "If \\(f(x)\\to5\\) as \\(x\\to\\infty\\), then \\(a_n\\to5\\)"
+    explanation: "The terms are points on the graph, so they go wherever the whole graph goes."
+  - id: B
+    text: "If \\(a_n\\) is increasing, then \\(f\\) is increasing"
+    explanation: "\\(f\\) can dip between integers and still be higher at each one."
+  - id: C
+    text: "If \\(f(x)\\) has no limit as \\(x\\to\\infty\\), then \\(a_n\\) diverges"
+    explanation: "\\(f(x)=\\sin(\\pi x)\\) has no limit, yet \\(a_n=0\\) for every \\(n\\)."
+  - id: D
+    text: "If \\(a_n\\to5\\), then \\(f(x)\\to5\\) as \\(x\\to\\infty\\)"
+    explanation: "\\(f(x)=5+\\sin(\\pi x)\\) equals 5 at every integer but never settles."
+  answer: A
+  terms: [sequence, convergent-sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0014
+  topic: 9-1-sequences
+  kind: mcq
+  prompt: "What is \\(\\displaystyle\\lim_{n\\to\\infty}\\frac1n\\left(\\sqrt{\\frac1n}+\\sqrt{\\frac2n}+\\cdots+\\sqrt{\\frac nn}\\right)\\)?"
+  choices:
+  - id: A
+    text: "\\(0\\)"
+    explanation: "Each piece goes to 0, but there are \\(n\\) of them, so you can't take the limit one piece at a time."
+  - id: B
+    text: "\\(\\dfrac12\\)"
+    explanation: "That's \\(\\int_0^1x\\,dx\\). The square root changes the area."
+  - id: C
+    text: "\\(\\dfrac23\\)"
+    explanation: "It's a right Riemann sum for \\(\\int_0^1\\sqrt x\\,dx=\\frac23\\), with width \\(\\frac1n\\)."
+  - id: D
+    text: "\\(1\\)"
+    explanation: "Every square root is at most 1, so 1 is a ceiling, not the limit."
+  answer: C
+  terms: [convergent-sequence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0015
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "What is \\(\\sum_{n=1}^{\\infty}\\dfrac{2^{n+1}}{5^{n}}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{10}{3}\\)"
+    explanation: "This uses 2 as the first term, which is the \\(n=0\\) term. The sum starts at \\(n=1\\)."
+  - id: B
+    text: "\\(\\dfrac23\\)"
+    explanation: "This is \\(\\sum\\left(\\frac25\\right)^n\\) from \\(n=1\\). The extra factor of 2 got lost."
+  - id: C
+    text: "\\(\\dfrac53\\)"
+    explanation: "This is \\(\\frac{1}{1-2/5}\\), with a first term of 1."
+  - id: D
+    text: "\\(\\dfrac43\\)"
+    explanation: "The first term is \\(\\frac45\\) and \\(r=\\frac25\\), so the sum is \\(\\frac{4/5}{3/5}=\\frac43\\)."
+  answer: D
+  terms: [geometric-series, common-ratio]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0016
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "The partial sums of \\(\\sum_{n=1}^{\\infty}a_n\\) are \\(s_n=\\dfrac{3n-1}{n+2}\\). Which is true?"
+  choices:
+  - id: A
+    text: "The series converges to 0, and \\(a_n\\to3\\)"
+    explanation: "This swaps the two limits."
+  - id: B
+    text: "The series diverges, because \\(s_n\\not\\to0\\)"
+    explanation: "The divergence test is about \\(a_n\\). Partial sums can go to any number."
+  - id: C
+    text: "The series converges to 3, and \\(a_n\\to0\\)"
+    explanation: "The sum is \\(\\lim s_n=3\\). A convergent series must have terms that go to 0."
+  - id: D
+    text: "The series converges to 3, and \\(a_n\\to3\\)"
+    explanation: "\\(s_n\\to3\\), not \\(a_n\\). Terms near 3 would make the total grow forever."
+  answer: C
+  terms: [partial-sum, infinite-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0017
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "The partial sums of \\(\\sum_{n=1}^{\\infty}a_n\\) are \\(s_n=\\dfrac{n}{2n+1}\\). What is \\(a_5\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{1}{143}\\)"
+    explanation: "This is \\(s_6-s_5\\), which gives \\(a_6\\)."
+  - id: B
+    text: "\\(\\dfrac12\\)"
+    explanation: "This is the sum of the whole series."
+  - id: C
+    text: "\\(\\dfrac{5}{11}\\)"
+    explanation: "This is \\(s_5\\), the total of the first five terms."
+  - id: D
+    text: "\\(\\dfrac{1}{99}\\)"
+    explanation: "\\(a_5=s_5-s_4=\\frac{5}{11}-\\frac{4}{9}=\\frac{45-44}{99}\\)."
+  answer: D
+  terms: [partial-sum]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0018
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "For which \\(x\\) does \\(\\sum_{n=0}^{\\infty}\\left(\\dfrac{x-1}{3}\\right)^n\\) converge, and to what?"
+  choices:
+  - id: A
+    text: "\\(-2\\le x\\le4\\), sum \\(\\dfrac{1}{4-x}\\)"
+    explanation: "At both ends \\(\\lvert r\\rvert=1\\), which diverges. The sum also lost its factor of 3."
+  - id: B
+    text: "\\(-2\\lt x\\lt4\\), sum \\(\\dfrac{3}{2-x}\\)"
+    explanation: "\\(3-(x-1)=4-x\\). The minus sign has to reach the 1 as well."
+  - id: C
+    text: "\\(-3\\lt x\\lt3\\), sum \\(\\dfrac{3}{4-x}\\)"
+    explanation: "The inequality is \\(\\lvert x-1\\rvert\\lt3\\), so the interval is centered at 1."
+  - id: D
+    text: "\\(-2\\lt x\\lt4\\), sum \\(\\dfrac{3}{4-x}\\)"
+    explanation: "Need \\(\\left\\lvert\\frac{x-1}{3}\\right\\rvert\\lt1\\), so \\(-2\\lt x\\lt4\\). The sum is \\(\\frac{1}{1-\\frac{x-1}{3}}=\\frac{3}{3-(x-1)}\\)."
+  answer: D
+  terms: [geometric-series, common-ratio]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0019
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "What is \\(\\sum_{n=2}^{\\infty}\\dfrac{2}{n^2-1}\\)?"
+  choices:
+  - id: A
+    text: "It diverges"
+    explanation: "It behaves like \\(\\frac{2}{n^2}\\), a convergent \\(p\\)-series."
+  - id: B
+    text: "\\(1\\)"
+    explanation: "With a gap of 2, both \\(1\\) and \\(\\frac12\\) are left. This keeps only the first."
+  - id: C
+    text: "\\(\\dfrac32\\)"
+    explanation: "\\(\\frac{2}{n^2-1}=\\frac{1}{n-1}-\\frac{1}{n+1}\\). The gap is 2, so two front terms survive: \\(1+\\frac12\\)."
+  - id: D
+    text: "\\(\\dfrac34\\)"
+    explanation: "This is \\(\\sum\\frac{1}{n^2-1}\\). The 2 on top doubles it."
+  answer: C
+  terms: [telescoping-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0020
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "What is \\(\\sum_{n=1}^{\\infty}\\ln\\!\\left(\\dfrac{n+1}{n}\\right)\\)?"
+  choices:
+  - id: A
+    text: "\\(\\ln2\\)"
+    explanation: "This is only the first term."
+  - id: B
+    text: "\\(0\\)"
+    explanation: "The terms go to \\(\\ln1=0\\). The running total doesn't."
+  - id: C
+    text: "\\(1\\)"
+    explanation: "Telescoping leaves \\(\\ln(n+1)-\\ln1\\). That has no finite limit."
+  - id: D
+    text: "It diverges"
+    explanation: "It telescopes: \\(\\ln(n+1)-\\ln n\\) gives \\(s_n=\\ln(n+1)\\), which grows without bound."
+  answer: D
+  terms: [telescoping-series, partial-sum]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0021
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "A ball is dropped from 12 feet. Each bounce reaches \\(\\frac34\\) of the height before it. How far does it travel in all, up and down?"
+  choices:
+  - id: A
+    text: "84 feet"
+    explanation: "The first drop is 12. Every later height is covered twice: \\(2\\cdot\\frac{12(3/4)}{1-3/4}=72\\). Total: \\(84\\)."
+  - id: B
+    text: "48 feet"
+    explanation: "This is \\(\\frac{12}{1-3/4}\\). It counts each height once, but the ball goes up and comes back down."
+  - id: C
+    text: "96 feet"
+    explanation: "This doubles everything, including the first drop, which only goes down."
+  - id: D
+    text: "72 feet"
+    explanation: "These are the bounces alone. Add the first 12-foot drop."
+  answer: A
+  terms: [geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0022
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "\\(\\sum_{n=1}^{\\infty}a_n\\) converges to 5 and \\(\\sum_{n=1}^{\\infty}b_n\\) diverges. Which must be true?"
+  choices:
+  - id: A
+    text: "\\(\\lim_{n\\to\\infty}a_n=5\\)"
+    explanation: "The partial sums go to 5. The terms go to 0."
+  - id: B
+    text: "\\(\\sum_{n=1}^{\\infty}(a_n+b_n)\\) diverges"
+    explanation: "If it converged, subtracting the convergent \\(\\sum a_n\\) would make \\(\\sum b_n\\) converge, and it doesn't."
+  - id: C
+    text: "\\(\\lim_{n\\to\\infty}b_n\\neq0\\)"
+    explanation: "Not always. \\(\\sum\\frac1n\\) diverges and its terms go to 0."
+  - id: D
+    text: "\\(\\sum_{n=1}^{\\infty}a_nb_n\\) diverges"
+    explanation: "Not always. If \\(a_n\\) is a multiple of \\(\\frac{1}{n^2}\\) and \\(b_n=\\frac1n\\), the product is a multiple of \\(\\frac{1}{n^3}\\)."
+  answer: B
+  terms: [infinite-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0023
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "Which fraction equals \\(0.4272727\\ldots\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{37}{55}\\)"
+    explanation: "This adds \\(\\frac{3}{11}\\) to \\(\\frac25\\). The repeating part starts one place later, so it's \\(\\frac{3}{110}\\)."
+  - id: B
+    text: "\\(\\dfrac{47}{110}\\)"
+    explanation: "\\(0.4+\\frac{0.027}{1-0.01}=\\frac25+\\frac{3}{110}=\\frac{47}{110}\\)."
+  - id: C
+    text: "\\(\\dfrac{427}{999}\\)"
+    explanation: "This is \\(0.427427\\ldots\\), where the 4 repeats too."
+  - id: D
+    text: "\\(\\dfrac{3}{11}\\)"
+    explanation: "This is \\(0.272727\\ldots\\), without the 4 in front."
+  answer: B
+  terms: [geometric-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0024
+  topic: 9-2-geometric-and-telescoping
+  kind: numeric
+  prompt: "Find \\(\\sum_{n=0}^{\\infty}\\dfrac{3^n+(-2)^n}{6^n}\\)."
+  numeric:
+    value: 2.75
+    tolerance: 0.005
+  explanation: "Split it into two geometric series: \\(\\frac{1}{1-\\frac12}+\\frac{1}{1+\\frac13}=2+\\frac34=\\frac{11}{4}\\)."
+  terms: [geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0025
+  topic: 9-2-geometric-and-telescoping
+  kind: numeric
+  prompt: "\\(\\sum_{n=0}^{\\infty}a\\,r^n=12\\) and \\(\\sum_{n=0}^{\\infty}a\\,r^{2n}=8\\), where \\(\\lvert r\\rvert\\lt1\\). Find \\(r\\)."
+  numeric:
+    value: 0.5
+    tolerance: 0.001
+  explanation: "\\(\\frac{a}{1-r}=12\\) and \\(\\frac{a}{(1-r)(1+r)}=8\\). Divide: \\(1+r=\\frac{12}{8}\\), so \\(r=\\frac12\\) (and \\(a=6\\))."
+  terms: [geometric-series, common-ratio]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0026
+  topic: 9-2-geometric-and-telescoping
+  kind: numeric
+  prompt: "Find \\(\\sum_{n=1}^{\\infty}\\left(\\arctan(n+1)-\\arctan n\\right)\\), to three decimal places."
+  numeric:
+    value: 0.785
+    tolerance: 0.001
+  explanation: "It telescopes: \\(s_n=\\arctan(n+1)-\\arctan1\\to\\frac{\\pi}{2}-\\frac{\\pi}{4}=\\frac{\\pi}{4}\\approx0.785\\)."
+  terms: [telescoping-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0027
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "What is \\(\\sum_{n=1}^{\\infty}2^{3n}\\,9^{1-n}\\)?"
+  choices:
+  - id: A
+    text: "81"
+    explanation: "This uses 9 as the first term. At \\(n=1\\) the term is \\(8\\cdot9^0=8\\)."
+  - id: B
+    text: "9"
+    explanation: "This is \\(\\frac{1}{1-r}\\). The top has to be the first term, 8."
+  - id: C
+    text: "It diverges"
+    explanation: "The powers of 8 grow, but the powers of 9 shrink faster: \\(r=\\frac89\\)."
+  - id: D
+    text: "72"
+    explanation: "It's \\(9\\sum_{n=1}^{\\infty}\\left(\\frac89\\right)^n\\). The first term is 8 and \\(r=\\frac89\\), so the sum is \\(\\frac{8}{1/9}=72\\)."
+  answer: D
+  terms: [geometric-series, common-ratio]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0028
+  topic: 9-2-geometric-and-telescoping
+  kind: mcq
+  prompt: "For \\(x>0\\), let \\(f(x)=\\sum_{n=0}^{\\infty}e^{-nx}\\). What is \\(\\displaystyle\\int_{\\ln2}^{\\ln4}f(x)\\,dx\\)?"
+  choices:
+  - id: A
+    text: "\\(\\ln2\\)"
+    explanation: "That's the integral of 1, the \\(n=0\\) term alone."
+  - id: B
+    text: "\\(\\ln3\\)"
+    explanation: "The series is geometric with \\(r=e^{-x}\\), so \\(f(x)=\\frac{1}{1-e^{-x}}=\\frac{e^x}{e^x-1}\\). Then \\(\\Big[\\ln(e^x-1)\\Big]_{\\ln2}^{\\ln4}=\\ln3-\\ln1\\)."
+  - id: C
+    text: "\\(\\ln\\dfrac32\\)"
+    explanation: "This leaves out the \\(n=0\\) term, which adds \\(\\ln2\\)."
+  - id: D
+    text: "\\(-\\dfrac23\\)"
+    explanation: "This is \\(f(\\ln4)-f(\\ln2)\\). You need an antiderivative of \\(f\\) first."
+  answer: B
+  terms: [geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0029
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "Which series can the divergence test prove diverges?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{1}{\\sqrt n}\\)"
+    explanation: "This does diverge, as a \\(p\\)-series. Its terms go to 0, so the divergence test is silent."
+  - id: B
+    text: "\\(\\sum\\dfrac{n}{2^n}\\)"
+    explanation: "The terms go to 0, and this one converges."
+  - id: C
+    text: "\\(\\sum\\dfrac{1}{n\\ln n}\\)"
+    explanation: "This diverges by the integral test. Its terms go to 0."
+  - id: D
+    text: "\\(\\sum\\left(1-\\dfrac2n\\right)^n\\)"
+    explanation: "The terms go to \\(e^{-2}\\), which isn't 0."
+  answer: D
+  terms: [divergence-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0030
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "For which \\(p\\) does \\(\\sum_{n=1}^{\\infty}\\dfrac{\\sqrt n}{n^{p}}\\) converge?"
+  choices:
+  - id: A
+    text: "\\(p>1\\)"
+    explanation: "This ignores the \\(\\sqrt n\\) on top, which weakens the power by \\(\\frac12\\)."
+  - id: B
+    text: "\\(p>\\dfrac12\\)"
+    explanation: "This adds \\(\\frac12\\) to the power. Dividing subtracts it."
+  - id: C
+    text: "\\(p\\ge\\dfrac32\\)"
+    explanation: "At \\(p=\\frac32\\) it becomes the harmonic series, which diverges."
+  - id: D
+    text: "\\(p>\\dfrac32\\)"
+    explanation: "The term is \\(\\frac{1}{n^{p-1/2}}\\). It needs \\(p-\\frac12>1\\)."
+  answer: D
+  terms: [p-series, harmonic-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0031
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "For which values of \\(p\\) does \\(\\sum_{n=2}^{\\infty}\\dfrac{1}{n\\,(\\ln n)^{2p-1}}\\) converge?"
+  choices:
+  - id: A
+    text: "\\(p>\\dfrac12\\)"
+    explanation: "This makes the power positive. It has to be greater than 1."
+  - id: B
+    text: "\\(p>1\\)"
+    explanation: "With \\(u=\\ln x\\) the integral becomes \\(\\int\\frac{du}{u^{2p-1}}\\), which converges when \\(2p-1>1\\)."
+  - id: C
+    text: "No value of \\(p\\)"
+    explanation: "\\(\\sum\\frac{1}{n\\ln n}\\) diverges, but a bigger power on \\(\\ln n\\) is enough to fix it."
+  - id: D
+    text: "\\(p>2\\)"
+    explanation: "This solves \\(2p-1>3\\). The cutoff for the power is 1."
+  answer: B
+  terms: [integral-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0032
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "\\(f\\) is positive, continuous, and decreasing for \\(x\\ge1\\), with \\(a_n=f(n)\\) and \\(\\int_1^{\\infty}f(x)\\,dx=6\\). Which must be true?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=1}^{\\infty}a_n\\) may diverge, because 6 only bounds the area"
+    explanation: "A finite integral forces convergence when \\(f\\) is positive, continuous, and decreasing."
+  - id: B
+    text: "\\(\\sum_{n=1}^{\\infty}a_n\\) converges, and its sum is exactly 6"
+    explanation: "The integral shares the series's fate, not its value."
+  - id: C
+    text: "\\(\\sum_{n=1}^{\\infty}a_n\\) converges, and its sum is more than 6"
+    explanation: "The integral test gives convergence. Left rectangles of width 1 sit above a decreasing curve, so the sum is larger than the area."
+  - id: D
+    text: "\\(\\sum_{n=1}^{\\infty}a_n\\) converges, and its sum is less than 6"
+    explanation: "This has the rectangles under the curve. Starting the sum at \\(n=2\\) would do that."
+  answer: C
+  terms: [integral-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0033
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "Why can't the integral test be used on \\(\\sum_{n=1}^{\\infty}\\dfrac{2+\\sin(\\pi n)}{n^2}\\) with \\(f(x)=\\dfrac{2+\\sin(\\pi x)}{x^2}\\)?"
+  choices:
+  - id: A
+    text: "\\(f\\) takes negative values"
+    explanation: "\\(2+\\sin(\\pi x)\\) is always at least 1, so \\(f\\) is positive."
+  - id: B
+    text: "\\(f(n)\\) doesn't equal the \\(n\\)th term"
+    explanation: "It does. The trouble is what \\(f\\) does between whole numbers."
+  - id: C
+    text: "\\(f\\) isn't decreasing on any interval \\([N,\\infty)\\)"
+    explanation: "The slope is \\(\\frac{\\pi\\cos(\\pi x)}{x^2}-\\frac{2(2+\\sin\\pi x)}{x^3}\\). For large \\(x\\) the first part wins, and it keeps changing sign."
+  - id: D
+    text: "\\(f\\) isn't continuous for \\(x\\ge1\\)"
+    explanation: "The only trouble spot is \\(x=0\\), which is outside the interval."
+  answer: C
+  terms: [integral-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0034
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "The sum of \\(\\sum_{n=1}^{\\infty}\\dfrac{1}{n^3}\\) is estimated with \\(s_{10}\\). What does the integral test say about the remainder \\(R_{10}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{1}{200}\\le R_{10}\\le\\dfrac{1}{162}\\)"
+    explanation: "This uses \\(N=10\\) and \\(N=9\\). The bounds start at \\(n\\) and \\(n+1\\)."
+  - id: B
+    text: "\\(0\\le R_{10}\\le\\dfrac{1}{1331}\\)"
+    explanation: "\\(\\frac{1}{11^3}\\) is the first term left out. That caps the error only for alternating series."
+  - id: C
+    text: "\\(\\dfrac{1}{242}\\le R_{10}\\le\\dfrac{1}{200}\\)"
+    explanation: "\\(\\int_N^\\infty x^{-3}dx=\\frac{1}{2N^2}\\). Use \\(N=11\\) for the low end and \\(N=10\\) for the high end."
+  - id: D
+    text: "\\(\\dfrac{1}{121}\\le R_{10}\\le\\dfrac{1}{100}\\)"
+    explanation: "The antiderivative of \\(x^{-3}\\) brings a factor of \\(\\frac12\\)."
+  answer: C
+  terms: [remainder, integral-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0035
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "Which series diverges?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=1}^{\\infty}\\dfrac{1}{n^{0.99}}\\)"
+    explanation: "It's a \\(p\\)-series with \\(p=0.99\\le1\\)."
+  - id: B
+    text: "\\(\\sum_{n=1}^{\\infty}\\dfrac{1}{n^{1.01}}\\)"
+    explanation: "\\(p=1.01\\) is over 1, so it converges, very slowly."
+  - id: C
+    text: "\\(\\sum_{n=1}^{\\infty}0.99^{\\,n}\\)"
+    explanation: "This is geometric with \\(r=0.99\\), so it converges to 99."
+  - id: D
+    text: "\\(\\sum_{n=1}^{\\infty}n^{-\\pi/3}\\)"
+    explanation: "\\(\\frac\\pi3\\approx1.047\\), which is over 1."
+  answer: A
+  terms: [p-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0036
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "\\(\\sum_{n=1}^{\\infty}a_n\\) has positive terms and \\(\\lim_{n\\to\\infty}n\\,a_n=3\\). What can you conclude?"
+  choices:
+  - id: A
+    text: "It converges to 3, because \\(n\\,a_n\\to3\\)"
+    explanation: "That limit compares the terms with \\(\\frac1n\\). It isn't the sum."
+  - id: B
+    text: "It diverges, because it behaves like \\(\\sum\\frac3n\\)"
+    explanation: "\\(\\lim\\frac{a_n}{1/n}=3\\) is positive and finite, and the harmonic series diverges."
+  - id: C
+    text: "It converges, because \\(a_n\\to0\\)"
+    explanation: "The terms do go to 0, but that never proves convergence."
+  - id: D
+    text: "Nothing, because \\(\\lim a_n\\) isn't given"
+    explanation: "\\(n\\,a_n\\to3\\) forces \\(a_n\\approx\\frac3n\\), which is plenty."
+  answer: B
+  terms: [harmonic-series, limit-comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0037
+  topic: 9-3-integral-test-and-p-series
+  kind: numeric
+  prompt: "\\(\\int_n^{\\infty}\\frac{1}{x^2}\\,dx\\) is an upper bound for the error when \\(s_n\\) estimates \\(\\sum_{k=1}^{\\infty}\\frac{1}{k^2}\\). What is the smallest whole number \\(n\\) that makes this bound at most \\(0.02\\)?"
+  numeric:
+    value: 50
+    tolerance: 0
+  explanation: "\\(\\int_n^\\infty x^{-2}dx=\\frac1n\\). Set \\(\\frac1n\\le0.02\\), so \\(n\\ge50\\)."
+  terms: [remainder]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0038
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "For \\(a>0\\), when does \\(\\sum_{n=1}^{\\infty}a^{\\ln n}\\) converge?"
+  choices:
+  - id: A
+    text: "\\(a\\lt e\\)"
+    explanation: "\\(n^{\\ln a}\\) needs a power below \\(-1\\). At \\(a=2\\) the terms grow."
+  - id: B
+    text: "\\(a\\le\\dfrac1e\\)"
+    explanation: "At \\(a=\\frac1e\\) the series is \\(\\sum\\frac1n\\), which diverges."
+  - id: C
+    text: "\\(a\\lt1\\)"
+    explanation: "This treats it as geometric. The exponent is \\(\\ln n\\), which grows much more slowly than \\(n\\)."
+  - id: D
+    text: "\\(a\\lt\\dfrac1e\\)"
+    explanation: "\\(a^{\\ln n}=e^{\\ln a\\,\\ln n}=n^{\\ln a}\\). That's a \\(p\\)-series with \\(p=-\\ln a\\), so \\(\\ln a\\lt-1\\)."
+  answer: D
+  terms: [p-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0039
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "Region \\(A\\) lies under \\(y=\\frac1x\\) for \\(x\\ge1\\). Region \\(B\\) is the solid made by spinning \\(A\\) about the \\(x\\)-axis. Which series does the integral test pair with the volume of \\(B\\), and what does that say about the volume?"
+  choices:
+  - id: A
+    text: "\\(\\pi\\sum\\frac1n\\), so the volume is infinite"
+    explanation: "That matches the area of \\(A\\). Disks square the radius."
+  - id: B
+    text: "\\(2\\pi\\sum\\frac1n\\), so the volume is infinite"
+    explanation: "This uses the circumference \\(2\\pi r\\). Disks use the area \\(\\pi r^2\\)."
+  - id: C
+    text: "\\(\\pi\\sum\\frac{1}{n^2}\\), so the volume is infinite"
+    explanation: "The series is right, but \\(p=2>1\\) converges."
+  - id: D
+    text: "\\(\\pi\\sum\\frac{1}{n^2}\\), so the volume is finite"
+    explanation: "Volume is \\(\\pi\\int_1^\\infty\\frac{1}{x^2}dx=\\pi\\). The matching \\(p\\)-series has \\(p=2\\)."
+  answer: D
+  terms: [p-series, integral-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0040
+  topic: 9-3-integral-test-and-p-series
+  kind: mcq
+  prompt: "\\(f\\) is positive, continuous, and strictly decreasing for \\(x\\ge1\\). Which order is correct?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=2}^{5}f(n)\\;\\lt\\;\\int_1^5f(x)\\,dx\\;\\lt\\;\\sum_{n=1}^{4}f(n)\\)"
+    explanation: "The right-endpoint rectangles on \\([1,5]\\) fit under the curve, and the left-endpoint ones stick out above it."
+  - id: B
+    text: "\\(\\sum_{n=2}^{5}f(n)\\;\\lt\\;\\sum_{n=1}^{4}f(n)\\;\\lt\\;\\int_1^5f(x)\\,dx\\)"
+    explanation: "Each \\(f(n)\\) in the second sum is the greatest height on \\([n,n+1]\\), so that sum is over the area."
+  - id: C
+    text: "\\(\\int_1^5f(x)\\,dx\\;\\lt\\;\\sum_{n=2}^{5}f(n)\\;\\lt\\;\\sum_{n=1}^{4}f(n)\\)"
+    explanation: "Each \\(f(n)\\) in the first sum is the lowest height on \\([n-1,n]\\), so that sum is under the area."
+  - id: D
+    text: "\\(\\sum_{n=1}^{4}f(n)\\;\\lt\\;\\int_1^5f(x)\\,dx\\;\\lt\\;\\sum_{n=2}^{5}f(n)\\)"
+    explanation: "This is the order for an increasing function."
+  answer: A
+  terms: [integral-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0041
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "Which comparison proves that \\(\\sum_{n=1}^{\\infty}\\dfrac{1}{3^n+n}\\) converges?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{1}{3^n+n}\\lt\\dfrac{1}{3^n}\\), and \\(\\sum\\dfrac{1}{3^n}\\) converges"
+    explanation: "A positive series that stays below a convergent one converges."
+  - id: B
+    text: "\\(\\dfrac{1}{3^n+n}\\lt\\dfrac1n\\), and \\(\\sum\\dfrac1n\\) diverges"
+    explanation: "True, but smaller than a divergent series proves nothing."
+  - id: C
+    text: "\\(\\dfrac{1}{3^n+n}>\\dfrac{1}{3^n}\\), and \\(\\sum\\dfrac{1}{3^n}\\) converges"
+    explanation: "The inequality is backward. Adding \\(n\\) to the bottom makes the fraction smaller."
+  - id: D
+    text: "\\(\\dfrac{1}{3^n+n}\\ge\\dfrac{1}{4^n}\\), and \\(\\sum\\dfrac{1}{4^n}\\) converges"
+    explanation: "Larger than a convergent series proves nothing."
+  answer: A
+  terms: [comparison-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0042
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "To decide \\(\\sum\\dfrac{4n^2-n}{\\sqrt{n^7+3}}\\) by limit comparison, which \\(b_n\\) works, and what happens?"
+  choices:
+  - id: A
+    text: "\\(b_n=\\dfrac{1}{n^{3/2}}\\), so it converges"
+    explanation: "Dominant terms: \\(\\frac{4n^2}{n^{7/2}}=\\frac{4}{n^{3/2}}\\). The limit is 4 and \\(p=\\frac32>1\\)."
+  - id: B
+    text: "\\(b_n=\\dfrac{1}{n^{7/2}}\\), so it converges"
+    explanation: "This drops the \\(n^2\\) on top."
+  - id: C
+    text: "\\(b_n=\\dfrac{1}{\\sqrt n}\\), so it diverges"
+    explanation: "\\(\\frac72-2=\\frac32\\), not \\(\\frac12\\)."
+  - id: D
+    text: "\\(b_n=\\dfrac{1}{n^{5}}\\), so it converges"
+    explanation: "This uses \\(n^7\\) without the square root. The limit against \\(\\frac1{n^5}\\) is infinite."
+  answer: A
+  terms: [limit-comparison-test, dominant-term]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0043
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "Which series converges?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\sin\\!\\left(\\dfrac{1}{n^2}\\right)\\)"
+    explanation: "\\(\\lim\\frac{\\sin(1/n^2)}{1/n^2}=1\\), and \\(\\sum\\frac{1}{n^2}\\) converges."
+  - id: B
+    text: "\\(\\sum n\\sin\\!\\left(\\dfrac{1}{n^2}\\right)\\)"
+    explanation: "This behaves like \\(n\\cdot\\frac{1}{n^2}=\\frac1n\\), which diverges."
+  - id: C
+    text: "\\(\\sum\\sin\\!\\left(\\dfrac1n\\right)\\)"
+    explanation: "This behaves like \\(\\frac1n\\), which diverges."
+  - id: D
+    text: "\\(\\sum\\cos\\!\\left(\\dfrac{1}{n^2}\\right)\\)"
+    explanation: "The terms go to \\(\\cos0=1\\), not 0."
+  answer: A
+  terms: [limit-comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0044
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "Suppose \\(0\\lt a_n\\lt b_n\\lt c_n\\) for all \\(n\\). Which information settles whether \\(\\sum b_n\\) converges?"
+  choices:
+  - id: A
+    text: "\\(\\sum a_n\\) converges"
+    explanation: "Larger than a convergent series could go either way."
+  - id: B
+    text: "\\(\\sum a_n\\) diverges"
+    explanation: "\\(b_n\\) is larger than a divergent positive series, so \\(\\sum b_n\\) diverges."
+  - id: C
+    text: "\\(\\sum c_n\\) diverges"
+    explanation: "Smaller than a divergent series could go either way."
+  - id: D
+    text: "\\(\\lim c_n=0\\)"
+    explanation: "That forces \\(b_n\\to0\\), which is needed for convergence but never enough."
+  answer: B
+  terms: [comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0045
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "Does \\(\\sum_{n=1}^{\\infty}\\dfrac{\\ln n}{n^{3/2}}\\) converge?"
+  choices:
+  - id: A
+    text: "Yes. Eventually \\(\\ln n\\lt n^{1/4}\\), so compare with \\(\\sum\\frac{1}{n^{5/4}}\\)"
+    explanation: "\\(\\ln n\\) loses to any positive power of \\(n\\). That leaves \\(\\frac{n^{1/4}}{n^{3/2}}=\\frac{1}{n^{5/4}}\\) with \\(p>1\\)."
+  - id: B
+    text: "No. \\(\\ln n>1\\) eventually, so compare with \\(\\sum\\frac{1}{n^{3/2}}\\)"
+    explanation: "That's larger than a convergent series, which proves nothing."
+  - id: C
+    text: "Yes. \\(\\ln n\\lt n\\), so compare with \\(\\sum\\frac{1}{n^{1/2}}\\)"
+    explanation: "The inequality is true, but \\(\\sum\\frac{1}{\\sqrt n}\\) diverges, so it proves nothing."
+  - id: D
+    text: "No. \\(\\ln n\\) grows without bound, so the terms can't go to 0"
+    explanation: "\\(n^{3/2}\\) grows much faster, so the terms do go to 0."
+  answer: A
+  terms: [comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0046
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "\\(a_n>0\\) and \\(\\sum a_n\\) converges. Which series must also converge?"
+  choices:
+  - id: A
+    text: "\\(\\sum a_n^2\\)"
+    explanation: "\\(a_n\\to0\\), so eventually \\(a_n\\lt1\\) and \\(a_n^2\\lt a_n\\). Direct comparison finishes it."
+  - id: B
+    text: "\\(\\sum\\dfrac{1}{a_n}\\)"
+    explanation: "\\(a_n\\to0\\), so \\(\\frac{1}{a_n}\\) grows without bound."
+  - id: C
+    text: "\\(\\sum n\\,a_n\\)"
+    explanation: "\\(a_n=\\frac{1}{n^2}\\) gives \\(\\sum\\frac1n\\) again."
+  - id: D
+    text: "\\(\\sum\\sqrt{a_n}\\)"
+    explanation: "Roots make small numbers bigger. \\(a_n=\\frac{1}{n^2}\\) gives \\(\\sum\\frac1n\\)."
+  answer: A
+  terms: [comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0047
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "For which \\(k\\) does \\(\\sum_{n=1}^{\\infty}\\dfrac{n^k+2}{n^5+n}\\) converge? Assume \\(k>0\\)."
+  choices:
+  - id: A
+    text: "\\(0\\lt k\\lt4\\)"
+    explanation: "It behaves like \\(\\frac{1}{n^{5-k}}\\), so \\(5-k>1\\)."
+  - id: B
+    text: "All \\(k>0\\)"
+    explanation: "For \\(k\\ge5\\) the terms don't even go to 0."
+  - id: C
+    text: "\\(0\\lt k\\lt5\\)"
+    explanation: "This only makes the terms go to 0. The power on the bottom has to win by more than 1."
+  - id: D
+    text: "\\(0\\lt k\\le4\\)"
+    explanation: "At \\(k=4\\) it behaves like \\(\\frac1n\\), which diverges."
+  answer: A
+  terms: [limit-comparison-test, dominant-term]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0048
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "A student writes: “\\(\\dfrac{1}{n^2-3}>\\dfrac{1}{n^2}\\) for \\(n\\ge2\\), and \\(\\sum\\dfrac{1}{n^2}\\) converges, so \\(\\sum\\dfrac{1}{n^2-3}\\) converges by direct comparison.” What is wrong?"
+  choices:
+  - id: A
+    text: "The terms are negative for some \\(n\\ge2\\)"
+    explanation: "At \\(n=2\\) the bottom is already 1, so every term is positive."
+  - id: B
+    text: "The series actually diverges"
+    explanation: "The conclusion is right: the limit against \\(\\frac{1}{n^2}\\) is 1. Only the reason fails."
+  - id: C
+    text: "The inequality itself is false for \\(n\\ge2\\)"
+    explanation: "It's true. A smaller positive bottom makes a larger fraction."
+  - id: D
+    text: "The inequality points the wrong way for that test"
+    explanation: "Being larger than a convergent series proves nothing. The series does converge, by limit comparison with \\(\\frac{1}{n^2}\\)."
+  answer: D
+  terms: [comparison-test, limit-comparison-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0049
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "Which is true about \\(\\sum_{n=1}^{\\infty}\\dfrac{2^n+n^3}{3^n-n}\\)?"
+  choices:
+  - id: A
+    text: "It diverges, because \\(n^3\\) grows without bound"
+    explanation: "The top grows, but the bottom grows much faster."
+  - id: B
+    text: "It converges, by limit comparison with \\(\\left(\\frac23\\right)^n\\)"
+    explanation: "Exponentials beat powers, so the dominant terms are \\(\\frac{2^n}{3^n}\\). The limit is 1 and \\(r=\\frac23\\)."
+  - id: C
+    text: "It diverges, by limit comparison with \\(\\frac{1}{n}\\)"
+    explanation: "The limit against \\(\\frac1n\\) is 0, because the terms shrink exponentially."
+  - id: D
+    text: "It converges, by limit comparison with \\(\\frac{n^3}{3^n}\\)"
+    explanation: "\\(2^n\\) beats \\(n^3\\), so the limit against this one is infinite."
+  answer: B
+  terms: [dominant-term, geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0050
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "\\(a_n>0\\) and \\(\\lim_{n\\to\\infty}\\dfrac{a_n}{b_n}=0\\), where \\(\\sum b_n\\) is a convergent series of positive terms. What follows?"
+  choices:
+  - id: A
+    text: "\\(\\sum a_n\\) converges"
+    explanation: "Eventually \\(\\frac{a_n}{b_n}\\lt1\\), so \\(a_n\\lt b_n\\). Direct comparison does the rest."
+  - id: B
+    text: "Nothing, because the limit isn't positive"
+    explanation: "The standard test needs a positive limit, but a limit of 0 still works when \\(\\sum b_n\\) converges."
+  - id: C
+    text: "\\(\\sum a_n\\) diverges"
+    explanation: "A limit of 0 means \\(a_n\\) is much smaller than \\(b_n\\), which helps it converge."
+  - id: D
+    text: "\\(\\sum a_n=0\\)"
+    explanation: "The terms are positive, so the sum is too."
+  answer: A
+  terms: [limit-comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0051
+  topic: 9-4-comparison-tests
+  kind: numeric
+  prompt: "What is the smallest whole number \\(p\\) for which \\(\\sum_{n=1}^{\\infty}\\dfrac{\\sqrt{n^3+2n}}{n^{p}+1}\\) converges?"
+  numeric:
+    value: 3
+    tolerance: 0
+  explanation: "It behaves like \\(\\frac{n^{3/2}}{n^p}=\\frac{1}{n^{p-3/2}}\\). Need \\(p-\\frac32>1\\), so \\(p>\\frac52\\). The smallest whole number is 3."
+  terms: [dominant-term, p-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0052
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "A student writes: “\\(-\\dfrac1n\\le\\dfrac{1}{n^2}\\) for all \\(n\\ge1\\), and \\(\\sum\\dfrac{1}{n^2}\\) converges, so \\(\\sum\\left(-\\dfrac1n\\right)\\) converges.” What is wrong?"
+  choices:
+  - id: A
+    text: "The test needs terms \\(\\ge0\\)"
+    explanation: "Being below a convergent series only helps if 0 is the floor. \\(\\sum\\left(-\\frac1n\\right)\\) drops without bound."
+  - id: B
+    text: "The inequality is false for large \\(n\\)"
+    explanation: "A negative number is less than a positive one, so it's true."
+  - id: C
+    text: "\\(\\sum\\dfrac{1}{n^2}\\) diverges"
+    explanation: "It's a \\(p\\)-series with \\(p=2\\), so it converges."
+  - id: D
+    text: "Nothing. The series does converge"
+    explanation: "\\(\\sum\\left(-\\frac1n\\right)\\) is the harmonic series times \\(-1\\), so it diverges."
+  answer: A
+  terms: [comparison-test, harmonic-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0053
+  topic: 9-4-comparison-tests
+  kind: mcq
+  prompt: "\\(a_n\\) and \\(b_n\\) are positive and \\(\\lim_{n\\to\\infty}\\dfrac{a_n}{b_n}=1\\). What does that tell you?"
+  choices:
+  - id: A
+    text: "\\(\\sum a_n=\\sum b_n\\)"
+    explanation: "The terms are close far out, but the sums can differ."
+  - id: B
+    text: "\\(\\sum a_n\\) and \\(\\sum b_n\\) both converge or both diverge"
+    explanation: "The limit is positive and finite, which is all the limit comparison test asks for."
+  - id: C
+    text: "Nothing, because the limit is 1"
+    explanation: "That's the ratio test, which compares a series with itself."
+  - id: D
+    text: "Both series converge"
+    explanation: "With \\(a_n=\\frac1n\\) and \\(b_n=\\frac{1}{n+1}\\) the limit is 1 and both diverge."
+  answer: B
+  terms: [limit-comparison-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0054
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "The ratio test is used on \\(\\sum_{n=1}^{\\infty}\\dfrac{n^3}{4^n}\\). What are \\(L\\) and the conclusion?"
+  choices:
+  - id: A
+    text: "\\(L=\\dfrac14\\), converges"
+    explanation: "\\(\\frac{(n+1)^3}{4^{n+1}}\\cdot\\frac{4^n}{n^3}=\\frac14\\left(\\frac{n+1}{n}\\right)^3\\to\\frac14\\)."
+  - id: B
+    text: "\\(L=4\\), diverges"
+    explanation: "The ratio is upside down. It's the next term over this one."
+  - id: C
+    text: "\\(L=\\dfrac34\\), converges"
+    explanation: "The power on \\(n\\) doesn't reach the limit. \\(\\left(\\frac{n+1}{n}\\right)^3\\to1\\)."
+  - id: D
+    text: "\\(L=1\\), no conclusion"
+    explanation: "The \\(n^3\\) part goes to 1, but the \\(4^n\\) part gives \\(\\frac14\\)."
+  answer: A
+  terms: [ratio-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0055
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "What is \\(\\lim_{n\\to\\infty}\\left\\lvert\\dfrac{a_{n+1}}{a_n}\\right\\rvert\\) for \\(a_n=\\dfrac{(2n)!}{(n!)^2}\\)?"
+  choices:
+  - id: A
+    text: "\\(2\\)"
+    explanation: "\\((2n+2)!\\) has two new factors, not one: \\((2n+2)(2n+1)\\)."
+  - id: B
+    text: "\\(\\infty\\)"
+    explanation: "\\((n!)^2\\) on the bottom grows too. The leading terms leave a finite number."
+  - id: C
+    text: "\\(1\\)"
+    explanation: "Every piece here is a factorial, and factorials don't cancel to 1."
+  - id: D
+    text: "\\(4\\)"
+    explanation: "\\(\\frac{(2n+2)(2n+1)}{(n+1)^2}\\to\\frac{4n^2}{n^2}=4\\), so \\(\\sum a_n\\) diverges."
+  answer: D
+  terms: [factorial, ratio-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0056
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "For which series does the ratio test give no answer?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{\\sqrt n}{n^2+5}\\)"
+    explanation: "Only powers of \\(n\\), so \\(L=1\\). Compare with \\(\\frac{1}{n^{3/2}}\\) instead."
+  - id: B
+    text: "\\(\\sum\\dfrac{5^n}{n!}\\)"
+    explanation: "\\(L=\\lim\\frac{5}{n+1}=0\\), so it converges."
+  - id: C
+    text: "\\(\\sum\\dfrac{n!}{100^n}\\)"
+    explanation: "\\(L=\\lim\\frac{n+1}{100}=\\infty\\), so it diverges."
+  - id: D
+    text: "\\(\\sum\\dfrac{n^5}{2^n}\\)"
+    explanation: "\\(L=\\frac12\\), so it converges."
+  answer: A
+  terms: [ratio-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0057
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "For which \\(k>0\\) does \\(\\sum_{n=1}^{\\infty}\\dfrac{k^n\\,n!}{n^n}\\) converge by the ratio test?"
+  choices:
+  - id: A
+    text: "\\(k\\lt1\\)"
+    explanation: "This ignores how much \\(n^n\\) outgrows \\(n!\\). That gives extra room."
+  - id: B
+    text: "\\(k\\lt\\dfrac1e\\)"
+    explanation: "\\(\\left(\\frac{n}{n+1}\\right)^n\\to\\frac1e\\), so the condition is \\(\\frac ke\\lt1\\)."
+  - id: C
+    text: "\\(k\\lt e\\)"
+    explanation: "The ratio is \\(k\\left(\\frac{n}{n+1}\\right)^n\\to\\frac ke\\). It needs to be under 1."
+  - id: D
+    text: "All \\(k>0\\)"
+    explanation: "At \\(k=3\\), \\(\\frac3e>1\\) and the series diverges."
+  answer: C
+  terms: [ratio-test, factorial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0058
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "\\(\\sum a_n\\) has \\(a_1=2\\) and \\(a_{n+1}=\\dfrac{3n+1}{5n-2}\\,a_n\\). Which is true?"
+  choices:
+  - id: A
+    text: "It diverges, because the first ratio is \\(\\dfrac43\\)"
+    explanation: "Only the limit matters. Early terms can't change whether it converges."
+  - id: B
+    text: "The ratio test gives no answer, because the ratio keeps changing"
+    explanation: "The ratio test is made for changing ratios. It only needs their limit."
+  - id: C
+    text: "It converges to \\(\\dfrac{2}{1-\\frac35}=5\\)"
+    explanation: "The ratio isn't constant, so this isn't a geometric series."
+  - id: D
+    text: "It converges, because the ratio goes to \\(\\dfrac35\\)"
+    explanation: "The recursion hands you \\(\\frac{a_{n+1}}{a_n}\\). Its limit is \\(\\frac35\\lt1\\)."
+  answer: D
+  terms: [ratio-test, common-ratio]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0059
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "Which test finishes \\(\\sum_{n=1}^{\\infty}\\left(\\dfrac{3n^2+1}{4n^2-n}\\right)^{n}\\) fastest, and what does it show?"
+  choices:
+  - id: A
+    text: "Root test: \\(L=\\dfrac34\\), diverges"
+    explanation: "\\(L\\lt1\\) means converges."
+  - id: B
+    text: "Root test: \\(L=1\\), no conclusion"
+    explanation: "\\(L\\) is the limit of the base here, which is \\(\\frac34\\)."
+  - id: C
+    text: "Divergence test: the terms go to \\(\\dfrac34\\), diverges"
+    explanation: "The base goes to \\(\\frac34\\). Raised to the \\(n\\), the terms go to 0."
+  - id: D
+    text: "Root test: \\(L=\\dfrac34\\), converges"
+    explanation: "The \\(n\\)th root removes the power and leaves \\(\\frac{3n^2+1}{4n^2-n}\\to\\frac34\\)."
+  answer: D
+  terms: [root-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0060
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "Let \\(a_n=\\dfrac{1\\cdot3\\cdot5\\cdots(2n-1)}{3^n\\,n!}\\). What does the ratio test show about \\(\\sum a_n\\)?"
+  choices:
+  - id: A
+    text: "\\(L=0\\), converges"
+    explanation: "This cancels the \\(n!\\) but misses that the product of odds grows too."
+  - id: B
+    text: "\\(L=2\\), diverges"
+    explanation: "This leaves out the 3 from \\(3^{n+1}\\)."
+  - id: C
+    text: "\\(L=\\dfrac23\\), converges"
+    explanation: "The next term adds a factor of \\(2n+1\\) on top and \\(3(n+1)\\) on the bottom: \\(\\frac{2n+1}{3n+3}\\to\\frac23\\)."
+  - id: D
+    text: "\\(L=\\dfrac13\\), converges"
+    explanation: "This drops a 2. The ratio is \\(\\frac{2n+1}{3(n+1)}\\), which goes to \\(\\frac23\\)."
+  answer: C
+  terms: [ratio-test, factorial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0061
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "\\(\\lim_{n\\to\\infty}\\left\\lvert\\dfrac{a_{n+1}}{a_n}\\right\\rvert=\\dfrac12\\). What is the limit of the same ratio for \\(b_n=n^2\\,3^n a_n\\), and what happens to \\(\\sum b_n\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac16\\), converges"
+    explanation: "\\(3^n\\) is multiplied, not divided."
+  - id: B
+    text: "\\(\\dfrac92\\), diverges"
+    explanation: "This squares the 3. The square is on \\(n\\), whose ratio goes to 1."
+  - id: C
+    text: "\\(\\dfrac32\\), diverges"
+    explanation: "\\(n^2\\) adds a factor that goes to 1 and \\(3^n\\) adds 3: \\(1\\cdot3\\cdot\\frac12\\)."
+  - id: D
+    text: "\\(\\dfrac12\\), converges"
+    explanation: "The \\(3^n\\) multiplies every ratio by 3."
+  answer: C
+  terms: [ratio-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0062
+  topic: 9-5-ratio-and-root-tests
+  kind: mcq
+  prompt: "Which equals \\(\\dfrac{(n+2)!}{n!}\\)?"
+  choices:
+  - id: A
+    text: "\\((n+2)\\,n\\)"
+    explanation: "The factor after \\(n+2\\) is \\(n+1\\)."
+  - id: B
+    text: "\\(n+2\\)"
+    explanation: "\\((n+2)!\\) is two steps past \\(n!\\), so two factors are left."
+  - id: C
+    text: "\\(2!\\)"
+    explanation: "Factorials don't subtract like that."
+  - id: D
+    text: "\\((n+2)(n+1)\\)"
+    explanation: "\\((n+2)!=(n+2)(n+1)\\,n!\\), and the \\(n!\\) cancels."
+  answer: D
+  terms: [factorial]
+  difficulty: 1
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0063
+  topic: 9-5-ratio-and-root-tests
+  kind: numeric
+  prompt: "For what positive value of \\(c\\) does the ratio test give \\(L=1\\) for \\(\\sum_{n=1}^{\\infty}\\dfrac{(n!)^2\\,c^n}{(2n)!}\\)?"
+  numeric:
+    value: 4
+    tolerance: 0
+  explanation: "The ratio is \\(\\frac{(n+1)^2c}{(2n+2)(2n+1)}\\to\\frac c4\\). Set it equal to 1."
+  terms: [ratio-test, factorial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0064
+  topic: 9-5-ratio-and-root-tests
+  kind: numeric
+  prompt: "Find \\(L=\\lim_{n\\to\\infty}\\sqrt[n]{\\dfrac{n^4\\,2^{3n}}{11^{n}}}\\), to three decimal places."
+  numeric:
+    value: 0.727
+    tolerance: 0.001
+  explanation: "\\(\\sqrt[n]{n^4}\\to1\\) and \\(2^{3n}=8^n\\), so \\(L=\\frac{8}{11}\\approx0.727\\). The series converges."
+  terms: [root-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0065
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "Which series converges conditionally?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\left(-\\dfrac13\\right)^n\\)"
+    explanation: "\\(\\sum\\left(\\frac13\\right)^n\\) converges, so this is absolute."
+  - id: B
+    text: "\\(\\sum\\dfrac{(-1)^n}{n^3}\\)"
+    explanation: "Without the signs, \\(p=3\\) converges. That's absolute."
+  - id: C
+    text: "\\(\\sum\\dfrac{(-1)^n}{\\sqrt[3]{n}}\\)"
+    explanation: "\\(\\frac{1}{\\sqrt[3]n}\\) decreases to 0, so it converges. Without the signs it's a \\(p\\)-series with \\(p=\\frac13\\), which diverges."
+  - id: D
+    text: "\\(\\sum\\dfrac{(-1)^n\\,n}{3n+1}\\)"
+    explanation: "The sizes go to \\(\\frac13\\), not 0, so it diverges."
+  answer: C
+  terms: [conditional-convergence, alternating-series-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0066
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "For which \\(p\\ge0\\) does \\(\\sum_{n=2}^{\\infty}\\dfrac{(-1)^n}{n\\,(\\ln n)^p}\\) converge conditionally?"
+  choices:
+  - id: A
+    text: "\\(0\\lt p\\lt1\\)"
+    explanation: "\\(p=0\\) gives the alternating harmonic series and \\(p=1\\) gives \\(\\frac{1}{n\\ln n}\\). Both are conditional."
+  - id: B
+    text: "All \\(p\\ge0\\)"
+    explanation: "It converges for all of them, but for \\(p>1\\) the convergence is absolute."
+  - id: C
+    text: "\\(p>1\\)"
+    explanation: "There \\(\\sum\\frac{1}{n(\\ln n)^p}\\) converges, so it's absolute."
+  - id: D
+    text: "\\(0\\le p\\le1\\)"
+    explanation: "For every \\(p\\ge0\\) the sizes decrease to 0 eventually, so it converges. \\(\\sum\\frac{1}{n(\\ln n)^p}\\) diverges exactly when \\(p\\le1\\)."
+  answer: D
+  terms: [conditional-convergence, absolute-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0067
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "\\(S=\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n^2+1}\\) is estimated with \\(s_4\\). Which is the best statement about the error?"
+  choices:
+  - id: A
+    text: "\\(\\lvert S-s_4\\rvert\\le\\dfrac{1}{17}\\), and \\(s_4\\) is too large"
+    explanation: "Both parts are off: use the 5th term, and it's positive."
+  - id: B
+    text: "\\(\\lvert S-s_4\\rvert\\le\\dfrac{1}{26}\\), and \\(s_4\\) is too large"
+    explanation: "The fourth term was subtracted, which leaves the partial sum low."
+  - id: C
+    text: "\\(\\lvert S-s_4\\rvert\\le\\dfrac{1}{17}\\), and \\(s_4\\) is too small"
+    explanation: "\\(\\frac{1}{17}\\) is the last term used. The bound is the next one."
+  - id: D
+    text: "\\(\\lvert S-s_4\\rvert\\le\\dfrac{1}{26}\\), and \\(s_4\\) is too small"
+    explanation: "The first term left out is \\(+\\frac{1}{5^2+1}=\\frac{1}{26}\\). It's positive, so \\(s_4\\) is below \\(S\\)."
+  answer: D
+  terms: [alternating-error-bound]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0068
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "\\(\\sum_{n=1}^{\\infty}a_n\\) converges conditionally. Which must be true?"
+  choices:
+  - id: A
+    text: "\\(\\sum a_n^2\\) diverges and \\(a_n\\to0\\)"
+    explanation: "Not always. For \\(a_n=\\frac{(-1)^n}{n}\\), \\(\\sum\\frac{1}{n^2}\\) converges."
+  - id: B
+    text: "\\(\\sum\\lvert a_n\\rvert\\) converges and \\(a_n\\to0\\)"
+    explanation: "That would make it absolute."
+  - id: C
+    text: "\\(\\sum\\lvert a_n\\rvert\\) diverges and \\(a_n\\not\\to0\\)"
+    explanation: "If the terms didn't go to 0, the series would diverge."
+  - id: D
+    text: "\\(\\sum\\lvert a_n\\rvert\\) diverges and \\(a_n\\to0\\)"
+    explanation: "Conditional means the sizes alone diverge. The series still converges, so its terms go to 0."
+  answer: D
+  terms: [conditional-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0069
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "Why does the alternating series test fail for \\(\\sum(-1)^n b_n\\) when \\(b_n=\\frac1n\\) for odd \\(n\\) and \\(b_n=\\frac{1}{n^2}\\) for even \\(n\\)?"
+  choices:
+  - id: A
+    text: "\\(b_n\\) is negative for even \\(n\\)"
+    explanation: "\\(\\frac{1}{n^2}\\) is positive. The sign comes from \\((-1)^n\\)."
+  - id: B
+    text: "\\(b_n\\to0\\), but the sizes don't decrease"
+    explanation: "\\(b_4=\\frac1{16}\\) and \\(b_5=\\frac15\\), so the sizes keep going up and down. In fact, the odd terms add up without limit, so it diverges."
+  - id: C
+    text: "The signs don't alternate"
+    explanation: "Every \\(b_n\\) is positive, so \\((-1)^n b_n\\) does alternate."
+  - id: D
+    text: "The sizes decrease, but \\(b_n\\not\\to0\\)"
+    explanation: "Both \\(\\frac1n\\) and \\(\\frac1{n^2}\\) go to 0."
+  answer: B
+  terms: [alternating-series-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0070
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "What is true about \\(\\sum_{n=1}^{\\infty}\\dfrac{\\cos(n\\pi)}{\\sqrt{n^2+n}}\\)?"
+  choices:
+  - id: A
+    text: "It converges absolutely"
+    explanation: "The sizes behave like \\(\\frac1n\\), and \\(\\sum\\frac1n\\) diverges."
+  - id: B
+    text: "It converges conditionally"
+    explanation: "\\(\\cos(n\\pi)=(-1)^n\\) and the sizes decrease to 0. Without signs it behaves like \\(\\frac1n\\), which diverges."
+  - id: C
+    text: "It diverges by limit comparison with \\(\\frac1n\\)"
+    explanation: "Limit comparison needs positive terms. It only shows that \\(\\sum\\lvert a_n\\rvert\\) diverges."
+  - id: D
+    text: "It diverges by the divergence test"
+    explanation: "\\(\\frac{1}{\\sqrt{n^2+n}}\\to0\\), so that test says nothing."
+  answer: B
+  terms: [alternating-series, conditional-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0071
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "\\(\\sum_{n=1}^{\\infty}(-1)^{n+1}b_n\\) meets the conditions of the alternating series test, with \\(s_7=2.31\\) and \\(s_8=2.25\\). Which could be the sum?"
+  choices:
+  - id: A
+    text: "\\(2.19\\)"
+    explanation: "This subtracts another \\(0.06\\). The next term is added."
+  - id: B
+    text: "\\(2.24\\)"
+    explanation: "The sum can't fall below \\(s_8\\), because the 9th term comes back up and later ones are smaller."
+  - id: C
+    text: "\\(2.32\\)"
+    explanation: "\\(s_7\\) is already too big. The sum is below it."
+  - id: D
+    text: "\\(2.28\\)"
+    explanation: "The sum lies between any two partial sums in a row, so it's between \\(2.25\\) and \\(2.31\\)."
+  answer: D
+  terms: [alternating-series, partial-sum]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0072
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "Which is absolutely convergent?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{\\sin n}{n^2}\\)"
+    explanation: "\\(\\left\\lvert\\frac{\\sin n}{n^2}\\right\\rvert\\le\\frac{1}{n^2}\\), so \\(\\sum\\lvert a_n\\rvert\\) converges by comparison."
+  - id: B
+    text: "\\(\\sum\\dfrac{(-1)^n}{n}\\)"
+    explanation: "This converges, but \\(\\sum\\frac1n\\) doesn't. It's conditional."
+  - id: C
+    text: "\\(\\sum\\dfrac{(-1)^n\\ln n}{n}\\)"
+    explanation: "This converges, but \\(\\frac{\\ln n}{n}>\\frac1n\\) for \\(n\\ge3\\), so it isn't absolute."
+  - id: D
+    text: "\\(\\sum\\dfrac{(-1)^n\\,n}{n+5}\\)"
+    explanation: "The sizes go to 1, so it diverges."
+  answer: A
+  terms: [absolute-convergence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0073
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "\\(f(1)=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n}{(2n+1)!}\\). What is the fewest nonzero terms that guarantee an error under \\(\\frac{1}{1000}\\)?"
+  choices:
+  - id: A
+    text: "7"
+    explanation: "\\(7!>1000\\), but the factorials skip by twos: the 4th term already has \\(7!\\)."
+  - id: B
+    text: "4"
+    explanation: "This works, but three terms already do."
+  - id: C
+    text: "3"
+    explanation: "The sizes are \\(1,\\frac16,\\frac1{120},\\frac1{5040}\\). After three terms the bound is \\(\\frac1{5040}\\), which is small enough. After two it's \\(\\frac{1}{120}\\)."
+  - id: D
+    text: "2"
+    explanation: "The first term left out would be \\(\\frac{1}{120}\\), which is too big."
+  answer: C
+  terms: [alternating-error-bound, factorial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0074
+  topic: 9-6-alternating-series
+  kind: numeric
+  prompt: "\\(s_n\\) estimates \\(\\sum_{k=1}^{\\infty}\\dfrac{(-1)^{k+1}}{\\sqrt{k}}\\). What is the smallest \\(n\\) that makes the alternating series error bound at most \\(0.01\\)?"
+  numeric:
+    value: 9999
+    tolerance: 0
+  explanation: "Need \\(\\frac{1}{\\sqrt{n+1}}\\le0.01\\), so \\(n+1\\ge10{,}000\\) and \\(n=9999\\). Conditional convergence can be very slow."
+  terms: [alternating-error-bound]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0075
+  topic: 9-6-alternating-series
+  kind: numeric
+  prompt: "The first three terms are used to estimate \\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n!}\\). What is the alternating series error bound, to three decimal places?"
+  numeric:
+    value: 0.042
+    tolerance: 0.001
+  explanation: "The first term left out is \\(\\frac{1}{4!}=\\frac{1}{24}\\approx0.042\\). (The estimate is \\(1-\\frac12+\\frac16=\\frac23\\).)"
+  terms: [alternating-error-bound]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0076
+  topic: 9-6-alternating-series
+  kind: numeric
+  prompt: "Use the alternating series error bound. How many terms of \\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}}{n^4}\\) guarantee an error of at most \\(0.0005\\)?"
+  numeric:
+    value: 6
+    tolerance: 0
+  explanation: "Need \\(\\frac{1}{(n+1)^4}\\le0.0005\\), so \\((n+1)^4\\ge2000\\). \\(6^4=1296\\) is too small and \\(7^4=2401\\) works, so \\(n=6\\)."
+  terms: [alternating-error-bound]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0077
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "Which series keeps the same sum however you reorder its terms?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n}{n}\\)"
+    explanation: "The sizes form the harmonic series, so this is only conditional."
+  - id: B
+    text: "\\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n}{\\sqrt n}\\)"
+    explanation: "\\(\\sum\\frac{1}{\\sqrt n}\\) diverges, so this is only conditional."
+  - id: C
+    text: "\\(\\sum_{n=2}^{\\infty}\\dfrac{(-1)^n}{\\ln n}\\)"
+    explanation: "\\(\\frac{1}{\\ln n}>\\frac1n\\), so the sizes diverge. This is only conditional."
+  - id: D
+    text: "\\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n}{n\\sqrt n}\\)"
+    explanation: "Only absolute convergence guarantees that. Here \\(\\sum\\frac{1}{n^{3/2}}\\) converges."
+  answer: D
+  terms: [absolute-convergence, conditional-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0078
+  topic: 9-6-alternating-series
+  kind: mcq
+  prompt: "For which \\(p\\) does \\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n\\,n}{n^p+1}\\) converge conditionally?"
+  choices:
+  - id: A
+    text: "\\(1\\lt p\\le2\\)"
+    explanation: "The sizes act like \\(\\frac{1}{n^{p-1}}\\). They go to 0 when \\(p>1\\), and their sum diverges when \\(p-1\\le1\\)."
+  - id: B
+    text: "\\(p>2\\)"
+    explanation: "There \\(\\sum\\frac{n}{n^p+1}\\) converges, so it's absolute."
+  - id: C
+    text: "\\(0\\lt p\\le1\\)"
+    explanation: "Then the sizes don't go to 0, so the series diverges. \\(0\\lt p\\le1\\) is the conditional range for \\(\\sum\\frac{(-1)^n}{n^p}\\), not for this one."
+  - id: D
+    text: "\\(1\\lt p\\lt2\\)"
+    explanation: "At \\(p=2\\) the sizes are \\(\\frac{n}{n^2+1}\\), whose sum diverges. That's still conditional."
+  answer: A
+  terms: [conditional-convergence, alternating-series-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0079
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "Which pairing of series and test settles the question?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{1}{\\sqrt n+1}\\) with direct comparison to \\(\\frac{1}{\\sqrt n}\\)"
+    explanation: "It's smaller than a divergent series. Use limit comparison."
+  - id: B
+    text: "\\(\\sum\\dfrac{n}{n^3+1}\\) with the ratio test"
+    explanation: "Only powers of \\(n\\), so \\(L=1\\) and there's no answer."
+  - id: C
+    text: "\\(\\sum\\dfrac{n!}{(2n)!}\\) with the ratio test"
+    explanation: "\\(L=\\lim\\frac{n+1}{(2n+2)(2n+1)}=0\\), so it converges."
+  - id: D
+    text: "\\(\\sum\\dfrac{1}{n+3}\\) with the divergence test"
+    explanation: "The terms go to 0, so this test is silent."
+  answer: C
+  terms: [ratio-test, divergence-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0080
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "How many of these converge? \\(\\;\\sum\\dfrac{1}{n\\sqrt n},\\;\\; \\sum\\dfrac{3^n}{2^n+n^2},\\;\\; \\sum\\dfrac{(-1)^n}{\\ln(n+1)},\\;\\; \\sum\\dfrac{n}{e^{n}}\\)"
+  choices:
+  - id: A
+    text: "2"
+    explanation: "Check the alternating one: \\(\\frac{1}{\\ln(n+1)}\\) decreases to 0, which is all it needs."
+  - id: B
+    text: "3"
+    explanation: "The first is \\(p=\\frac32\\). The third passes the alternating series test. The fourth has \\(L=\\frac1e\\). The second has terms that grow like \\(\\left(\\frac32\\right)^n\\)."
+  - id: C
+    text: "1"
+    explanation: "The third and one more also converge. Slowly shrinking sizes are fine in an alternating series."
+  - id: D
+    text: "4"
+    explanation: "\\(\\frac{3^n}{2^n+n^2}\\) grows without bound, so that one diverges."
+  answer: B
+  terms: [p-series, alternating-series-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0081
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "Which series diverges?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{1}{n^{1+1/n}}\\)"
+    explanation: "It's \\(\\frac{1}{n\\cdot n^{1/n}}\\) and \\(n^{1/n}\\to1\\). Limit comparison with \\(\\frac1n\\) gives 1."
+  - id: B
+    text: "\\(\\sum\\dfrac{n^{50}}{1.5^n}\\)"
+    explanation: "\\(L=\\frac{1}{1.5}\\lt1\\). Exponentials win, even against \\(n^{50}\\)."
+  - id: C
+    text: "\\(\\sum\\dfrac{\\ln n}{n^2}\\)"
+    explanation: "Eventually \\(\\ln n\\lt\\sqrt n\\), so it's under \\(\\frac{1}{n^{3/2}}\\) and converges."
+  - id: D
+    text: "\\(\\sum\\dfrac{1}{n(\\ln n)^2}\\)"
+    explanation: "By the integral test, \\(\\int\\frac{du}{u^2}\\) converges."
+  answer: A
+  terms: [harmonic-series, limit-comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0082
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "Which single test is enough to classify \\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n\\,(n+2)}{n^3-n+5}\\) as absolute, conditional, or divergent?"
+  choices:
+  - id: A
+    text: "Ratio test on the series as given"
+    explanation: "Only powers of \\(n\\), so \\(L=1\\)."
+  - id: B
+    text: "Limit comparison of \\(\\frac{n+2}{n^3-n+5}\\) with \\(\\frac{1}{n^2}\\)"
+    explanation: "Testing the sizes first can finish it at once. The limit is 1 and \\(p=2\\), so it converges absolutely."
+  - id: C
+    text: "Divergence test on \\(\\frac{n+2}{n^3-n+5}\\)"
+    explanation: "The terms go to 0, so it says nothing."
+  - id: D
+    text: "Alternating series test on the series as given"
+    explanation: "That would show convergence but not whether it's absolute, so you'd still need a second test."
+  answer: B
+  terms: [absolute-convergence, limit-comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0083
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "Which statement about \\(\\sum\\left(1-\\cos\\dfrac1n\\right)\\) is correct?"
+  choices:
+  - id: A
+    text: "It diverges, because \\(1-\\cos\\frac1n\\) behaves like \\(\\frac1n\\)"
+    explanation: "That's true of \\(\\sin\\frac1n\\). Cosine's first change is the squared term."
+  - id: B
+    text: "It converges, because its terms go to 0"
+    explanation: "The conclusion is right, but that reason is never enough."
+  - id: C
+    text: "It diverges, because \\(\\cos\\frac1n\\) goes to 1"
+    explanation: "The term is \\(1\\) minus that, which goes to 0."
+  - id: D
+    text: "It converges, because \\(1-\\cos\\frac1n\\) behaves like \\(\\frac{1}{2n^2}\\)"
+    explanation: "\\(\\cos x=1-\\frac{x^2}{2}+\\cdots\\), so \\(1-\\cos\\frac1n\\approx\\frac{1}{2n^2}\\). Limit comparison with \\(\\frac{1}{n^2}\\) gives \\(\\frac12\\)."
+  answer: D
+  terms: [limit-comparison-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0084
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "\\(\\sum_{n=1}^{\\infty}\\dfrac{n^{k}}{(n+1)!}\\): for which positive integers \\(k\\) does it converge?"
+  choices:
+  - id: A
+    text: "Only \\(k\\lt n\\)"
+    explanation: "\\(k\\) is fixed while \\(n\\) goes to infinity, so \\(n\\) passes it."
+  - id: B
+    text: "None of them"
+    explanation: "A factorial beats every power of \\(n\\), so the terms shrink very fast."
+  - id: C
+    text: "All of them"
+    explanation: "The ratio is \\(\\left(\\frac{n+1}{n}\\right)^k\\frac{1}{n+2}\\to0\\) for any fixed \\(k\\)."
+  - id: D
+    text: "Only \\(k=1\\)"
+    explanation: "\\(k=1\\) does telescope neatly, but bigger powers also lose to \\((n+1)!\\)."
+  answer: C
+  terms: [ratio-test, factorial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0085
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "Let \\(a_n=\\displaystyle\\int_n^{n+1}\\frac{dx}{x^2}\\). What is \\(\\sum_{n=1}^{\\infty}a_n\\)?"
+  choices:
+  - id: A
+    text: "It diverges"
+    explanation: "The improper integral of \\(\\frac{1}{x^2}\\) from 1 is finite."
+  - id: B
+    text: "\\(\\dfrac{\\pi^2}{6}\\)"
+    explanation: "That's \\(\\sum\\frac{1}{n^2}\\). Here each term is an area, which is a bit smaller."
+  - id: C
+    text: "\\(1\\)"
+    explanation: "The integrals join end to end: \\(\\int_1^\\infty\\frac{dx}{x^2}=1\\). Same thing: \\(a_n=\\frac1n-\\frac{1}{n+1}\\) telescopes."
+  - id: D
+    text: "\\(\\dfrac12\\)"
+    explanation: "This is only \\(a_1\\)."
+  answer: C
+  terms: [telescoping-series, infinite-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0086
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "Which series needs a test other than the divergence test to show that it diverges?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{2^n}{n^2}\\)"
+    explanation: "The terms grow without bound, so the divergence test is enough."
+  - id: B
+    text: "\\(\\sum n\\sin\\dfrac1n\\)"
+    explanation: "The terms go to 1, because \\(\\frac{\\sin x}{x}\\to1\\)."
+  - id: C
+    text: "\\(\\sum\\dfrac{n}{n^2+1}\\)"
+    explanation: "The terms go to 0. Limit comparison with \\(\\frac1n\\) shows it diverges."
+  - id: D
+    text: "\\(\\sum\\dfrac{n^2}{n^2+1}\\)"
+    explanation: "The terms go to 1, so the divergence test is enough."
+  answer: C
+  terms: [divergence-test, limit-comparison-test]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0087
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "\\(\\sum a_n\\) and \\(\\sum b_n\\) both have positive terms and both diverge. Which is possible?"
+  choices:
+  - id: A
+    text: "\\(\\sum 5a_n\\) converges"
+    explanation: "A constant factor never changes whether a series converges."
+  - id: B
+    text: "\\(\\sum(a_n+b_n)\\) converges"
+    explanation: "\\(a_n+b_n>a_n\\), so it's larger than a divergent positive series."
+  - id: C
+    text: "\\(\\sum_{n=100}^{\\infty}a_n\\) converges"
+    explanation: "Dropping 99 terms never changes whether a series converges."
+  - id: D
+    text: "\\(\\sum a_nb_n\\) converges"
+    explanation: "Take \\(a_n=b_n=\\frac1n\\). Both diverge, and \\(\\sum\\frac{1}{n^2}\\) converges."
+  answer: D
+  terms: [infinite-series, harmonic-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0088
+  topic: 9-7-choosing-a-test
+  kind: mcq
+  prompt: "\\(\\displaystyle\\sum_{n=1}^{\\infty}\\left(\\frac{n}{n+2}\\right)^{n^2}\\): what does the right test show?"
+  choices:
+  - id: A
+    text: "It diverges, because \\(\\frac{n}{n+2}\\to1\\)"
+    explanation: "The base goes to 1, but the power \\(n^2\\) drives the terms to 0."
+  - id: B
+    text: "It converges, because the root test gives \\(L=e^{-2}\\)"
+    explanation: "\\(\\sqrt[n]{a_n}=\\left(\\frac{n}{n+2}\\right)^{n}=\\frac{1}{(1+2/n)^n}\\to e^{-2}\\lt1\\)."
+  - id: C
+    text: "No conclusion, because the root test gives \\(L=1\\)"
+    explanation: "Taking the \\(n\\)th root of a power of \\(n^2\\) leaves a power of \\(n\\), not 1."
+  - id: D
+    text: "It diverges, because the terms go to \\(e^{-2}\\)"
+    explanation: "That's the limit of \\(\\sqrt[n]{a_n}\\). The terms themselves behave like \\(e^{-2n}\\)."
+  answer: B
+  terms: [root-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.6, pp. 531–563"
+  - label: "Paul's Online Notes, Calculus II: Strategy for Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0089
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "What is the third-degree Taylor polynomial for \\(f(x)=\\ln x\\) centered at \\(x=1\\)?"
+  choices:
+  - id: A
+    text: "\\((x-1)-\\dfrac{(x-1)^2}{2}+\\dfrac{(x-1)^3}{3}\\)"
+    explanation: "\\(f(1)=0\\), \\(f'(1)=1\\), \\(f''(1)=-1\\), \\(f'''(1)=2\\). Divide by \\(1!\\), \\(2!\\), \\(3!\\)."
+  - id: B
+    text: "\\((x-1)-(x-1)^2+2(x-1)^3\\)"
+    explanation: "These are the derivatives without dividing by \\(n!\\)."
+  - id: C
+    text: "\\(x-\\dfrac{x^2}{2}+\\dfrac{x^3}{3}\\)"
+    explanation: "This is \\(\\ln(1+x)\\) centered at 0."
+  - id: D
+    text: "\\((x-1)-\\dfrac{(x-1)^2}{2}+\\dfrac{(x-1)^3}{6}\\)"
+    explanation: "\\(\\frac{f'''(1)}{3!}=\\frac26=\\frac13\\). The 2 got dropped."
+  answer: A
+  terms: [taylor-polynomial, center]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0090
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "\\(P_4(x)=3-2(x-1)^2+5(x-1)^3-\\dfrac{(x-1)^4}{6}\\) is the 4th-degree Taylor polynomial for \\(f\\) at \\(x=1\\). Which is true?"
+  choices:
+  - id: A
+    text: "\\(f\\) has a relative minimum at \\(x=1\\), and \\(f^{(4)}(1)=-4\\)"
+    explanation: "The squared coefficient is negative, so the graph is concave down."
+  - id: B
+    text: "\\(f\\) has a point of inflection at \\(x=1\\), and \\(f'''(1)=30\\)"
+    explanation: "\\(f'''(1)=30\\) is right, but \\(f''(1)=-4\\neq0\\), so it isn't an inflection point."
+  - id: C
+    text: "\\(f\\) has a relative maximum at \\(x=1\\), and \\(f^{(4)}(1)=-4\\)"
+    explanation: "No \\((x-1)\\) term means \\(f'(1)=0\\). \\(f''(1)=2!(-2)=-4\\lt0\\), so it's a max. \\(f^{(4)}(1)=4!\\left(-\\frac16\\right)=-4\\)."
+  - id: D
+    text: "\\(f\\) has a relative maximum at \\(x=1\\), and \\(f^{(4)}(1)=-\\frac16\\)"
+    explanation: "\\(-\\frac16\\) is the coefficient. Multiply by \\(4!\\)."
+  answer: C
+  terms: [taylor-coefficient, taylor-polynomial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0091
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "\\(f(0)=2\\), \\(f'(0)=-3\\), \\(f''(0)=4\\). Let \\(g(x)=f(2x)\\). What is the second-degree Maclaurin polynomial for \\(g\\)?"
+  choices:
+  - id: A
+    text: "\\(2-6x+4x^2\\)"
+    explanation: "This doubles the \\(x^2\\) term once. Putting in \\(2x\\) gives \\(2(2x)^2=8x^2\\)."
+  - id: B
+    text: "\\(2-6x+8x^2\\)"
+    explanation: "\\(f\\) has \\(2-3x+2x^2\\). Replace \\(x\\) with \\(2x\\): \\(2-6x+2(4x^2)\\)."
+  - id: C
+    text: "\\(2-6x+16x^2\\)"
+    explanation: "\\(g''(0)=4\\cdot4=16\\), but the coefficient is \\(\\frac{16}{2!}\\)."
+  - id: D
+    text: "\\(2-3x+2x^2\\)"
+    explanation: "This is the polynomial for \\(f\\)."
+  answer: B
+  terms: [maclaurin-polynomial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0092
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "\\(\\lvert f^{(4)}(x)\\rvert\\le12\\) for \\(2\\le x\\le2.5\\). What does the Lagrange error bound give for using \\(P_3\\) centered at 2 to estimate \\(f(2.5)\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{1}{8}\\)"
+    explanation: "This uses \\(3!\\) with the 4th power. Both should match \\(n+1\\)."
+  - id: B
+    text: "\\(\\dfrac{1}{32}\\)"
+    explanation: "\\(\\frac{12}{4!}(0.5)^4=\\frac12\\cdot\\frac1{16}\\)."
+  - id: C
+    text: "\\(\\dfrac{3}{4}\\)"
+    explanation: "This forgets to divide by \\(4!\\)."
+  - id: D
+    text: "\\(\\dfrac{1}{4}\\)"
+    explanation: "This uses \\(\\frac{12}{3!}(0.5)^3\\). The bound uses the next power and factorial, \\(n+1=4\\)."
+  answer: B
+  terms: [lagrange-error-bound]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0093
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "The graph of \\(f\\) passes through \\((0,1)\\), is increasing there, and is concave down there. Which could be \\(P_2\\) centered at 0?"
+  choices:
+  - id: A
+    text: "\\(-1+2x-3x^2\\)"
+    explanation: "This passes through \\((0,-1)\\)."
+  - id: B
+    text: "\\(1+2x-3x^2\\)"
+    explanation: "\\(f(0)=1\\), \\(f'(0)=2>0\\), and \\(f''(0)=2(-3)\\lt0\\)."
+  - id: C
+    text: "\\(1+2x+3x^2\\)"
+    explanation: "The positive \\(x^2\\) coefficient means concave up."
+  - id: D
+    text: "\\(1-2x-3x^2\\)"
+    explanation: "The \\(x\\) coefficient is \\(f'(0)\\), so this one is decreasing at 0."
+  answer: B
+  terms: [maclaurin-polynomial, taylor-coefficient]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0094
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "You estimate \\(\\cos(0.5)\\) with the Maclaurin polynomial \\(1-\\dfrac{x^2}{2}\\). Which is the smallest bound the Lagrange formula can give with \\(M=1\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{(0.5)^4}{4!}\\)"
+    explanation: "There is no \\(x^3\\) term, so this polynomial is also \\(P_3\\). Use \\(n+1=4\\) with \\(M=1\\). The alternating bound agrees."
+  - id: B
+    text: "\\(\\dfrac{(0.5)^3}{3!}\\)"
+    explanation: "This is a true bound, but not the tightest. The \\(x^3\\) coefficient is 0, so you can go one further."
+  - id: C
+    text: "\\(\\dfrac{(0.5)^4}{4}\\)"
+    explanation: "The bottom is \\(4!=24\\), not 4. This is true but six times too big."
+  - id: D
+    text: "\\(\\dfrac{(0.5)^2}{2!}\\)"
+    explanation: "This is the size of the last term used, not the next one."
+  answer: A
+  terms: [lagrange-error-bound, maclaurin-polynomial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0095
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "\\(\\dfrac{dy}{dx}=x+y^2\\) and \\(y(0)=1\\). What is the second-degree Maclaurin polynomial for \\(y\\)?"
+  choices:
+  - id: A
+    text: "\\(1+x+\\dfrac12x^2\\)"
+    explanation: "The derivative of \\(y^2\\) is \\(2yy'\\), which adds 2 at \\(x=0\\)."
+  - id: B
+    text: "\\(1+x+3x^2\\)"
+    explanation: "\\(y''(0)=3\\), but it still has to be divided by \\(2!\\)."
+  - id: C
+    text: "\\(1+x+x^2\\)"
+    explanation: "This uses \\(y''(0)=2\\) and misses the 1 that comes from differentiating \\(x\\)."
+  - id: D
+    text: "\\(1+x+\\dfrac32x^2\\)"
+    explanation: "\\(y'(0)=0+1=1\\). \\(y''=1+2yy'\\), so \\(y''(0)=3\\). The coefficient is \\(\\frac{3}{2!}\\)."
+  answer: D
+  terms: [maclaurin-polynomial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0096
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "How does \\(P_1\\) at \\(x=a\\) compare with \\(f\\) near \\(a\\) when \\(f''(x)>0\\) around \\(a\\)?"
+  choices:
+  - id: A
+    text: "\\(P_1(x)\\lt f(x)\\) for \\(x\\) near \\(a\\), \\(x\\neq a\\)"
+    explanation: "\\(P_1\\) is the tangent line, and a concave-up graph sits above its tangent lines."
+  - id: B
+    text: "\\(P_1(x)\\lt f(x)\\) only for \\(x>a\\)"
+    explanation: "The tangent line is below the curve on both sides."
+  - id: C
+    text: "\\(P_1(x)>f(x)\\) for \\(x\\) near \\(a\\), \\(x\\neq a\\)"
+    explanation: "That happens when \\(f\\) is concave down."
+  - id: D
+    text: "\\(P_1(x)=f(x)\\) for \\(x\\) near \\(a\\)"
+    explanation: "They match in value and slope at \\(a\\) itself, then separate."
+  answer: A
+  terms: [taylor-polynomial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0097
+  topic: 9-8-taylor-polynomials
+  kind: numeric
+  prompt: "The coefficient of \\((x-3)^5\\) in the Taylor series for \\(f\\) at \\(x=3\\) is \\(\\dfrac{1}{40}\\). Find \\(f^{(5)}(3)\\)."
+  numeric:
+    value: 3
+    tolerance: 0
+  explanation: "\\(f^{(5)}(3)=5!\\cdot\\frac{1}{40}=\\frac{120}{40}=3\\)."
+  terms: [taylor-coefficient]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0098
+  topic: 9-8-taylor-polynomials
+  kind: numeric
+  prompt: "What is the smallest degree \\(n\\) for which the Lagrange error bound with \\(M=3\\) guarantees that \\(P_n(1)\\) is within \\(0.001\\) of \\(e\\), using \\(f(x)=e^x\\) centered at 0?"
+  numeric:
+    value: 6
+    tolerance: 0
+  explanation: "Need \\(\\frac{3}{(n+1)!}\\lt0.001\\), so \\((n+1)!>3000\\). \\(6!=720\\) is too small and \\(7!=5040\\) works, so \\(n+1=7\\) and \\(n=6\\)."
+  terms: [lagrange-error-bound]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0099
+  topic: 9-8-taylor-polynomials
+  kind: numeric
+  prompt: "\\(f(x)=\\displaystyle\\int_0^x g(t)\\,dt\\), and the Maclaurin series for \\(g\\) starts \\(4+6x-9x^2+\\cdots\\). Use the third-degree Maclaurin polynomial for \\(f\\) to estimate \\(f(0.5)\\)."
+  numeric:
+    value: 2.375
+    tolerance: 0.005
+  explanation: "Integrate: \\(P_3(x)=4x+3x^2-3x^3\\). At \\(0.5\\): \\(2+0.75-0.375=2.375\\)."
+  terms: [maclaurin-polynomial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0100
+  topic: 9-8-taylor-polynomials
+  kind: numeric
+  prompt: "Use the second-degree Taylor polynomial for \\(f(x)=\\sqrt x\\) centered at 9 to estimate \\(\\sqrt{9.6}\\), to four decimal places."
+  numeric:
+    value: 3.0983
+    tolerance: 0.00015
+  explanation: "\\(f(9)=3\\), \\(f'(9)=\\frac16\\), \\(f''(9)=-\\frac{1}{108}\\). So \\(3+\\frac{0.6}{6}-\\frac{(0.6)^2}{216}=3.1-0.00167\\approx3.0983\\)."
+  terms: [taylor-polynomial, center]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0101
+  topic: 9-8-taylor-polynomials
+  kind: mcq
+  prompt: "\\(P_2(x)=x-\\dfrac{x^2}{2}\\) estimates \\(\\ln(1.3)\\) from \\(f(x)=\\ln(1+x)\\). What does the Lagrange error bound give with the smallest \\(M\\) that works?"
+  choices:
+  - id: A
+    text: "\\(0.009\\)"
+    explanation: "\\(f'''(x)=\\frac{2}{(1+x)^3}\\) is biggest at \\(x=0\\), so \\(M=2\\). The bound is \\(\\frac{2}{3!}(0.3)^3=0.009\\)."
+  - id: B
+    text: "\\(0.054\\)"
+    explanation: "This leaves out the \\(3!\\) on the bottom."
+  - id: C
+    text: "\\(0.045\\)"
+    explanation: "This is \\(\\frac{(0.3)^2}{2}\\), the size of the last term used."
+  - id: D
+    text: "\\(0.0041\\)"
+    explanation: "This takes \\(M\\) at \\(x=0.3\\), but \\(f'''\\) is decreasing, so that isn't a cap on the interval."
+  answer: A
+  terms: [lagrange-error-bound]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0102
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "What is the interval of convergence of \\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^n(x+1)^n}{n\\,2^n}\\)?"
+  choices:
+  - id: A
+    text: "\\((-3,1)\\)"
+    explanation: "The ratio test can't decide the ends. \\(x=1\\) gives the alternating harmonic series."
+  - id: B
+    text: "\\([-3,1)\\)"
+    explanation: "The ends are swapped. At \\(x=-3\\), \\((-1)^n(-2)^n=2^n\\), so all the signs turn positive."
+  - id: C
+    text: "\\((-3,1]\\)"
+    explanation: "\\(\\lvert x+1\\rvert\\lt2\\). At \\(x=1\\) it's \\(\\sum\\frac{(-1)^n}{n}\\), which converges. At \\(x=-3\\) it's \\(\\sum\\frac1n\\), which diverges."
+  - id: D
+    text: "\\((-1,3]\\)"
+    explanation: "\\(x+1=x-(-1)\\), so the center is \\(-1\\), not 1."
+  answer: C
+  terms: [interval-of-convergence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0103
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "\\(\\sum_{n=0}^{\\infty}c_n(x-3)^n\\) converges at \\(x=-1\\). Which must be true?"
+  choices:
+  - id: A
+    text: "It diverges at \\(x=8\\)"
+    explanation: "\\(R\\) is at least 4, but it could be much bigger."
+  - id: B
+    text: "Its radius of convergence is 4"
+    explanation: "\\(R\\ge4\\). Converging at one point doesn't make that point an endpoint."
+  - id: C
+    text: "It converges at \\(x=6\\)"
+    explanation: "\\(-1\\) is 4 from the center, so \\(R\\ge4\\). \\(6\\) is only 3 away, which is inside."
+  - id: D
+    text: "It converges at \\(x=7\\)"
+    explanation: "\\(7\\) is exactly 4 away. If \\(R=4\\), the two ends can act differently."
+  answer: C
+  terms: [power-series, radius-of-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0104
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "What is the radius of convergence of \\(\\sum_{n=0}^{\\infty}\\dfrac{(2x-5)^{2n}}{16^n}\\)?"
+  choices:
+  - id: A
+    text: "\\(4\\)"
+    explanation: "\\(\\lvert2x-5\\rvert\\lt4\\) still has a 2 in front of \\(x\\). Divide by it."
+  - id: B
+    text: "\\(16\\)"
+    explanation: "The power is \\(2n\\), so take a square root first."
+  - id: C
+    text: "\\(2\\)"
+    explanation: "\\(\\frac{(2x-5)^2}{16}\\lt1\\) gives \\(\\lvert2x-5\\rvert\\lt4\\), so \\(\\left\\lvert x-\\frac52\\right\\rvert\\lt2\\)."
+  - id: D
+    text: "\\(8\\)"
+    explanation: "This takes \\(\\frac{16}{2}\\) without the square root."
+  answer: C
+  terms: [radius-of-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0105
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "\\(\\sum c_nx^n\\) has radius of convergence 6. What is the radius for \\(\\sum c_n\\dfrac{x^{2n}}{4^n}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{\\sqrt6}{2}\\)"
+    explanation: "The 4 is on the bottom, so it makes the interval wider, not narrower."
+  - id: B
+    text: "\\(24\\)"
+    explanation: "\\(x^2\\lt24\\). Take the square root."
+  - id: C
+    text: "\\(3\\)"
+    explanation: "This is \\(\\frac{6}{2}\\). Solve \\(\\frac{x^2}{4}\\lt6\\) step by step."
+  - id: D
+    text: "\\(2\\sqrt6\\)"
+    explanation: "The old inside is replaced by \\(\\frac{x^2}{4}\\). Need \\(\\frac{x^2}{4}\\lt6\\), so \\(\\lvert x\\rvert\\lt\\sqrt{24}\\)."
+  answer: D
+  terms: [radius-of-convergence, power-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0106
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "Which power series converges at both ends of its interval?"
+  choices:
+  - id: A
+    text: "\\(\\sum\\dfrac{x^n}{n^2\\,5^n}\\)"
+    explanation: "At \\(x=\\pm5\\) the sizes are \\(\\frac{1}{n^2}\\), so both ends converge absolutely."
+  - id: B
+    text: "\\(\\sum\\dfrac{x^n}{5^n}\\)"
+    explanation: "At \\(x=\\pm5\\) the terms are \\(\\pm1\\), which don't go to 0."
+  - id: C
+    text: "\\(\\sum\\dfrac{x^n}{n\\,5^n}\\)"
+    explanation: "At \\(x=5\\) it's the harmonic series."
+  - id: D
+    text: "\\(\\sum\\dfrac{n\\,x^n}{5^n}\\)"
+    explanation: "At both ends the sizes are \\(n\\), which grow."
+  answer: A
+  terms: [interval-of-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0107
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "For which \\(x\\) does \\(\\sum_{n=1}^{\\infty}\\dfrac{n!\\,(x-4)^n}{10^n}\\) converge?"
+  choices:
+  - id: A
+    text: "\\(-6\\lt x\\lt14\\)"
+    explanation: "This treats it as geometric and ignores \\(n!\\)."
+  - id: B
+    text: "No value of \\(x\\)"
+    explanation: "A power series always converges at its center."
+  - id: C
+    text: "\\(x=4\\) only"
+    explanation: "The ratio is \\(\\frac{(n+1)\\lvert x-4\\rvert}{10}\\), which grows without bound unless \\(x=4\\)."
+  - id: D
+    text: "All real \\(x\\)"
+    explanation: "That happens when \\(n!\\) is on the bottom."
+  answer: C
+  terms: [radius-of-convergence, center]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0108
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "The interval of convergence of \\(\\sum c_n(x-a)^n\\) is \\((-2,8]\\). What are \\(a\\) and \\(R\\), and what happens at \\(x=8\\)?"
+  choices:
+  - id: A
+    text: "\\(a=3\\), \\(R=5\\), and it converges absolutely at 8"
+    explanation: "The sizes at both ends match, so absolute convergence at 8 would force convergence at \\(-2\\)."
+  - id: B
+    text: "\\(a=3\\), \\(R=5\\), and it converges conditionally at 8"
+    explanation: "The center is the midpoint. If it converged absolutely at 8, the same sizes at \\(x=-2\\) would converge too, and they don't."
+  - id: C
+    text: "\\(a=5\\), \\(R=3\\), and it converges conditionally at 8"
+    explanation: "The midpoint of \\(-2\\) and \\(8\\) is 3."
+  - id: D
+    text: "\\(a=3\\), \\(R=10\\), and it converges conditionally at 8"
+    explanation: "10 is the full width. The radius is half."
+  answer: B
+  terms: [center, interval-of-convergence, conditional-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0109
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "Find the interval of convergence of \\(\\sum_{n=2}^{\\infty}\\dfrac{x^n}{\\ln n}\\)."
+  choices:
+  - id: A
+    text: "\\((-1,1)\\)"
+    explanation: "At \\(x=-1\\) the alternating series test applies, so that end is in."
+  - id: B
+    text: "\\((-e,e)\\)"
+    explanation: "\\(\\ln n\\) changes too slowly to move the radius: \\(\\frac{\\ln n}{\\ln(n+1)}\\to1\\)."
+  - id: C
+    text: "\\([-1,1)\\)"
+    explanation: "\\(R=1\\). At \\(x=1\\), \\(\\frac{1}{\\ln n}>\\frac1n\\), so it diverges. At \\(x=-1\\), the sizes decrease to 0, so it converges."
+  - id: D
+    text: "\\([-1,1]\\)"
+    explanation: "At \\(x=1\\) the terms are larger than \\(\\frac1n\\), so that end is out."
+  answer: C
+  terms: [interval-of-convergence, alternating-series-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0110
+  topic: 9-9-power-series
+  kind: numeric
+  prompt: "Find the radius of convergence of \\(\\sum_{n=1}^{\\infty}\\dfrac{(3n)!}{(n!)^3}x^n\\). Give it as a decimal to three places."
+  numeric:
+    value: 0.037
+    tolerance: 0.0005
+  explanation: "The ratio is \\(\\frac{(3n+3)(3n+2)(3n+1)}{(n+1)^3}\\lvert x\\rvert\\to27\\lvert x\\rvert\\), so \\(R=\\frac{1}{27}\\approx0.037\\)."
+  terms: [radius-of-convergence, factorial]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0111
+  topic: 9-9-power-series
+  kind: numeric
+  prompt: "How many integers \\(x\\) are in the interval of convergence of \\(\\sum_{n=1}^{\\infty}\\dfrac{(x-2)^n}{\\sqrt n\\;4^n}\\)?"
+  numeric:
+    value: 8
+    tolerance: 0
+  explanation: "\\(\\lvert x-2\\rvert\\lt4\\) gives \\(-2\\lt x\\lt6\\). At \\(x=6\\), \\(\\sum\\frac{1}{\\sqrt n}\\) diverges. At \\(x=-2\\), \\(\\sum\\frac{(-1)^n}{\\sqrt n}\\) converges. So \\([-2,6)\\): the whole-number values \\(-2\\) to \\(5\\), which is 8."
+  terms: [interval-of-convergence]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0112
+  topic: 9-9-power-series
+  kind: mcq
+  prompt: "What is the interval of convergence of \\(\\sum_{n=1}^{\\infty}\\dfrac{n\\,(x-1)^n}{4^n(n^2+1)}\\)?"
+  choices:
+  - id: A
+    text: "\\((-3,5)\\)"
+    explanation: "The left end works by the alternating series test."
+  - id: B
+    text: "\\([-3,5)\\)"
+    explanation: "\\(L=\\frac{\\lvert x-1\\rvert}{4}\\), so \\(R=4\\). At \\(x=5\\), \\(\\sum\\frac{n}{n^2+1}\\) diverges. At \\(x=-3\\), the signs alternate and the sizes decrease to 0."
+  - id: C
+    text: "\\([-5,3)\\)"
+    explanation: "The center is 1, so the interval has to be 4 on each side of 1."
+  - id: D
+    text: "\\([-3,5]\\)"
+    explanation: "At \\(x=5\\) the series acts like \\(\\sum\\frac1n\\), which diverges."
+  answer: B
+  terms: [interval-of-convergence, ratio-test]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0113
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "What is the Maclaurin series for \\(x\\sin(2x)\\)?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n2^{2n+1}x^{2n+2}}{(2n+1)!}\\)"
+    explanation: "Put \\(2x\\) into the sine series, then multiply by \\(x\\), which adds 1 to each power."
+  - id: B
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n2^{2n+1}x^{2n+1}}{(2n+1)!}\\)"
+    explanation: "This is \\(\\sin(2x)\\) without the extra \\(x\\)."
+  - id: C
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n2\\,x^{2n+2}}{(2n+1)!}\\)"
+    explanation: "The whole \\(2x\\) is raised to \\(2n+1\\), so the 2 is as well."
+  - id: D
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n2^{2n}x^{2n+1}}{(2n)!}\\)"
+    explanation: "This is \\(x\\cos(2x)\\)."
+  answer: A
+  terms: [maclaurin-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0114
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "What is the Taylor series for \\(f(x)=\\dfrac1x\\) centered at \\(x=2\\)?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n(x-2)^n}{n!\\,2^{n+1}}\\)"
+    explanation: "\\(f^{(n)}(2)\\) already has an \\(n!\\) on top, and it cancels the one below."
+  - id: B
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n(x-2)^n}{2^{n+1}}\\)"
+    explanation: "\\(\\frac{1}{2+(x-2)}=\\frac{1/2}{1+\\frac{x-2}{2}}\\), which is geometric with \\(r=-\\frac{x-2}{2}\\)."
+  - id: C
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n(x-2)^n}{2^{n}}\\)"
+    explanation: "The first term should be \\(f(2)=\\frac12\\). This starts at 1."
+  - id: D
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(x-2)^n}{2^{n+1}}\\)"
+    explanation: "The ratio is negative: \\(\\frac1x\\) is decreasing at 2."
+  answer: B
+  terms: [taylor-series, geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0115
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "What is \\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n\\,\\pi^{2n+1}}{4^{2n+1}(2n+1)!}\\)?"
+  choices:
+  - id: A
+    text: "\\(0\\)"
+    explanation: "\\(\\sin\\pi=0\\), but each \\(\\pi\\) is divided by 4."
+  - id: B
+    text: "\\(\\dfrac{\\sqrt2}{2}\\)"
+    explanation: "It's the sine series at \\(x=\\frac\\pi4\\)."
+  - id: C
+    text: "\\(1\\)"
+    explanation: "That would be \\(\\tan\\frac\\pi4\\) or \\(\\sin\\frac\\pi2\\). The inside here is \\(\\frac\\pi4\\)."
+  - id: D
+    text: "\\(e^{-\\pi/4}\\)"
+    explanation: "The exponential series uses every power, not only odd ones."
+  answer: B
+  terms: [maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0116
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "\\(f(x)=\\dfrac{x}{1+x^3}\\). What is \\(f^{(7)}(0)\\)?"
+  choices:
+  - id: A
+    text: "\\(-7!\\)"
+    explanation: "The signs go \\(+,-,+\\) for \\(x\\), \\(x^4\\), \\(x^7\\)."
+  - id: B
+    text: "\\(7!\\)"
+    explanation: "\\(f(x)=x-x^4+x^7-\\cdots\\). The coefficient of \\(x^7\\) is 1, so \\(f^{(7)}(0)=7!\\cdot1\\)."
+  - id: C
+    text: "\\(1\\)"
+    explanation: "That's the coefficient. Multiply by \\(7!\\)."
+  - id: D
+    text: "\\(0\\)"
+    explanation: "\\(x^7\\) does show up: \\(1+3+3=7\\)."
+  answer: B
+  terms: [taylor-coefficient, maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0117
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "For which \\(x\\) does the Maclaurin series for \\(\\ln(1+3x)\\) converge?"
+  choices:
+  - id: A
+    text: "\\(-\\dfrac13\\lt x\\le\\dfrac13\\)"
+    explanation: "The \\(\\ln(1+u)\\) series needs \\(-1\\lt u\\le1\\). Here \\(u=3x\\)."
+  - id: B
+    text: "\\(-1\\lt x\\le1\\)"
+    explanation: "This is the interval for \\(\\ln(1+x)\\). Substituting changes it."
+  - id: C
+    text: "\\(-\\dfrac13\\le x\\le\\dfrac13\\)"
+    explanation: "At \\(x=-\\frac13\\) you'd have \\(\\ln0\\), and the series becomes \\(-\\sum\\frac1n\\)."
+  - id: D
+    text: "\\(-3\\lt x\\le3\\)"
+    explanation: "Solve \\(-1\\lt3x\\le1\\) by dividing by 3."
+  answer: A
+  terms: [interval-of-convergence, maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0118
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "What are the first three nonzero terms of the Maclaurin series for \\(e^{x}\\cos x\\)?"
+  choices:
+  - id: A
+    text: "\\(1-\\dfrac{x^2}{2}+\\dfrac{x^3}{6}\\)"
+    explanation: "This takes pieces of each series instead of multiplying them."
+  - id: B
+    text: "\\(1+x+\\dfrac{x^2}{2}\\)"
+    explanation: "This is only \\(e^x\\). Cosine's \\(-\\frac{x^2}{2}\\) cancels the last term."
+  - id: C
+    text: "\\(1+x-\\dfrac{x^3}{3}\\)"
+    explanation: "Multiply \\(\\left(1+x+\\frac{x^2}{2}+\\frac{x^3}{6}\\right)\\left(1-\\frac{x^2}{2}\\right)\\). The \\(x^2\\) terms cancel. For \\(x^3\\): \\(\\frac16-\\frac12=-\\frac13\\)."
+  - id: D
+    text: "\\(1+x+\\dfrac{x^3}{6}\\)"
+    explanation: "The \\(x\\cdot\\left(-\\frac{x^2}{2}\\right)\\) product also gives an \\(x^3\\)."
+  answer: C
+  terms: [maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0119
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "Use the binomial series. What is the coefficient of \\(x^2\\) in \\(\\dfrac{1}{\\sqrt{1+4x}}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac38\\)"
+    explanation: "This is the coefficient before replacing \\(x\\) with \\(4x\\)."
+  - id: B
+    text: "\\(\\dfrac32\\)"
+    explanation: "The 4 gets squared: \\((4x)^2=16x^2\\)."
+  - id: C
+    text: "\\(6\\)"
+    explanation: "\\(m=-\\frac12\\): \\(\\frac{(-\\frac12)(-\\frac32)}{2!}(4x)^2=\\frac38\\cdot16x^2=6x^2\\)."
+  - id: D
+    text: "\\(-2\\)"
+    explanation: "This is the coefficient of \\(x\\)."
+  answer: C
+  terms: [binomial-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0120
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "The Maclaurin series for \\(f\\) is \\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}\\,n\\,x^n}{3^n}\\). Which rational function equals \\(f(x)\\) for \\(\\lvert x\\rvert\\lt3\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{x}{3+x}\\)"
+    explanation: "This is \\(\\sum\\frac{(-1)^{n+1}x^n}{3^n}\\), without the \\(n\\) on top."
+  - id: B
+    text: "\\(\\dfrac{-3x}{(3+x)^2}\\)"
+    explanation: "The first term of the series is \\(+\\frac x3\\), so \\(f\\) is positive just right of 0."
+  - id: C
+    text: "\\(\\dfrac{3x}{(3+x)^2}\\)"
+    explanation: "\\(\\sum nu^n=\\frac{u}{(1-u)^2}\\) with \\(u=-\\frac x3\\) gives \\(\\frac{-x/3}{(1+x/3)^2}=\\frac{-3x}{(3+x)^2}\\). The extra \\(-1\\) flips the sign."
+  - id: D
+    text: "\\(\\dfrac{3x}{(3-x)^2}\\)"
+    explanation: "This one's series has no sign changes."
+  answer: C
+  terms: [power-series, term-by-term]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0121
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "Which statement about the Maclaurin series for an even function \\(f\\) is true?"
+  choices:
+  - id: A
+    text: "All its even-power coefficients are 0"
+    explanation: "That describes an odd function such as \\(\\sin x\\)."
+  - id: B
+    text: "All its odd-power coefficients are 0"
+    explanation: "\\(f(-x)=f(x)\\) forces \\(c_n(-1)^n=c_n\\), so \\(c_n=0\\) when \\(n\\) is odd."
+  - id: C
+    text: "Its signs must alternate"
+    explanation: "\\(\\cos x\\) alternates, but \\(\\frac{1}{1-x^2}=1+x^2+x^4+\\cdots\\) is even and doesn't."
+  - id: D
+    text: "It converges for every \\(x\\)"
+    explanation: "\\(\\frac{1}{1-x^2}\\) is even, and its series only works for \\(\\lvert x\\rvert\\lt1\\)."
+  answer: B
+  terms: [maclaurin-series]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0122
+  topic: 9-10-taylor-series
+  kind: numeric
+  prompt: "Find the sum of \\(\\sum_{n=2}^{\\infty}\\dfrac{(\\ln3)^n}{n!}\\), to three decimal places."
+  numeric:
+    value: 0.901
+    tolerance: 0.001
+  explanation: "The full series is \\(e^{\\ln3}=3\\). Take away the \\(n=0\\) and \\(n=1\\) terms: \\(3-1-\\ln3\\approx0.901\\)."
+  terms: [maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0123
+  topic: 9-10-taylor-series
+  kind: numeric
+  prompt: "\\(f(x)=\\cos(x^2)\\). Find \\(f^{(8)}(0)\\)."
+  numeric:
+    value: 1680
+    tolerance: 0
+  explanation: "\\(\\cos(x^2)=1-\\frac{x^4}{2!}+\\frac{x^8}{4!}-\\cdots\\), so \\(f^{(8)}(0)=\\frac{8!}{4!}=1680\\)."
+  terms: [taylor-coefficient, maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0124
+  topic: 9-10-taylor-series
+  kind: numeric
+  prompt: "Find the coefficient of \\((x-1)^3\\) in the Taylor series for \\(f(x)=x^4\\) centered at \\(x=1\\)."
+  numeric:
+    value: 4
+    tolerance: 0
+  explanation: "\\(f'''(x)=24x\\), so \\(f'''(1)=24\\) and the coefficient is \\(\\frac{24}{3!}=4\\)."
+  terms: [taylor-series, center]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0125
+  topic: 9-10-taylor-series
+  kind: mcq
+  prompt: "What is the coefficient of \\(x^3\\) in the Maclaurin series for \\(\\dfrac{3}{(1-x)(1+2x)}\\)?"
+  choices:
+  - id: A
+    text: "\\(-7\\)"
+    explanation: "This drops the 2 on top of \\(\\frac{2}{1+2x}\\)."
+  - id: B
+    text: "\\(-15\\)"
+    explanation: "Partial fractions: \\(\\frac{1}{1-x}+\\frac{2}{1+2x}\\). The \\(x^3\\) coefficients are \\(1\\) and \\(2(-2)^3=-16\\)."
+  - id: C
+    text: "\\(17\\)"
+    explanation: "This misses a sign. \\(1+2x=1-(-2x)\\), so \\(r=-2x\\)."
+  - id: D
+    text: "\\(-24\\)"
+    explanation: "This is \\(3(-2)^3\\). Every term of \\(\\frac{1}{1-x}\\) adds to the \\(x^3\\) coefficient, not only the first."
+  answer: B
+  terms: [maclaurin-series, geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0126
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "\\(f(x)=\\sum_{n=1}^{\\infty}\\dfrac{x^n}{n^2}\\). What is the interval of convergence of the series for \\(f'(x)\\)?"
+  choices:
+  - id: A
+    text: "\\([-1,1)\\)"
+    explanation: "\\(f'(x)=\\sum\\frac{x^{n-1}}{n}\\) keeps \\(R=1\\). At \\(x=1\\) it's harmonic. At \\(x=-1\\) it alternates and converges."
+  - id: B
+    text: "\\((-1,1)\\)"
+    explanation: "At \\(x=-1\\) the series is \\(\\sum\\frac{(-1)^{n-1}}{n}\\), which converges."
+  - id: C
+    text: "\\((-1,1]\\)"
+    explanation: "The ends are swapped. \\(x=1\\) gives \\(\\sum\\frac1n\\)."
+  - id: D
+    text: "\\([-1,1]\\)"
+    explanation: "That's the interval for \\(f\\). The derivative loses the end at \\(x=1\\)."
+  answer: A
+  terms: [term-by-term, interval-of-convergence]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0127
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "Which series equals \\(\\displaystyle\\int_0^x\\frac{\\sin t}{t}\\,dt\\)?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n\\,2n\\,x^{2n-1}}{(2n+1)!}\\)"
+    explanation: "This differentiates instead of integrating."
+  - id: B
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{(2n+1)!}\\)"
+    explanation: "This is \\(\\frac{\\sin x}{x}\\), before integrating."
+  - id: C
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+2}}{(2n+2)!}\\)"
+    explanation: "This is \\(\\int_0^x\\sin t\\,dt=1-\\cos x\\). The \\(\\frac1t\\) got lost."
+  - id: D
+    text: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)(2n+1)!}\\)"
+    explanation: "\\(\\frac{\\sin t}{t}=\\sum\\frac{(-1)^nt^{2n}}{(2n+1)!}\\). Integrating adds 1 to the power and divides by \\(2n+1\\)."
+  answer: D
+  terms: [term-by-term]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0128
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "What is \\(\\displaystyle\\lim_{x\\to0}\\frac{e^{x^2}-1-x^2}{x^2(1-\\cos x)}\\)?"
+  choices:
+  - id: A
+    text: "\\(1\\)"
+    explanation: "Top: \\(\\frac{x^4}{2}+\\cdots\\). Bottom: \\(x^2\\left(\\frac{x^2}{2}-\\cdots\\right)=\\frac{x^4}{2}-\\cdots\\). The ratio goes to 1."
+  - id: B
+    text: "\\(2\\)"
+    explanation: "This treats the top as \\(x^4\\). It's \\(\\frac{(x^2)^2}{2!}\\)."
+  - id: C
+    text: "\\(\\dfrac12\\)"
+    explanation: "The top gives \\(\\frac12\\), but the bottom has a \\(\\frac12\\) as well."
+  - id: D
+    text: "\\(0\\)"
+    explanation: "The top and bottom both shrink like \\(x^4\\), so neither wins."
+  answer: A
+  terms: [maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0129
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "What is \\(\\sum_{n=1}^{\\infty}\\dfrac{n}{3^n}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac32\\)"
+    explanation: "This is \\(\\frac{1}{1-1/3}\\), the plain geometric sum from \\(n=0\\)."
+  - id: B
+    text: "\\(\\dfrac12\\)"
+    explanation: "This is \\(\\sum\\frac{1}{3^n}\\), without the \\(n\\)."
+  - id: C
+    text: "\\(\\dfrac34\\)"
+    explanation: "Differentiate \\(\\sum x^n=\\frac{1}{1-x}\\) and multiply by \\(x\\): \\(\\sum nx^n=\\frac{x}{(1-x)^2}\\). At \\(\\frac13\\): \\(\\frac{1/3}{4/9}\\)."
+  - id: D
+    text: "\\(\\dfrac94\\)"
+    explanation: "This is \\(\\frac{1}{(1-x)^2}\\), which equals \\(\\sum nx^{n-1}\\). Multiply by \\(x\\)."
+  answer: C
+  terms: [term-by-term, geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0130
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "Which series equals \\(\\dfrac{1}{(1+x)^2}\\) for \\(\\lvert x\\rvert\\lt1\\)?"
+  choices:
+  - id: A
+    text: "\\(\\sum_{n=0}^{\\infty}(-1)^{n+1}(n+1)x^n\\)"
+    explanation: "This starts at \\(-1\\), but \\(f(0)=1\\). The minus sign from the derivative got dropped."
+  - id: B
+    text: "\\(\\sum_{n=0}^{\\infty}(-1)^nx^{2n}\\)"
+    explanation: "This is \\(\\frac{1}{1+x^2}\\). Squaring the bottom isn't the same as squaring \\(x\\)."
+  - id: C
+    text: "\\(\\sum_{n=0}^{\\infty}(-1)^n\\,n\\,x^n\\)"
+    explanation: "This starts at 0, so the index is off by one."
+  - id: D
+    text: "\\(\\sum_{n=0}^{\\infty}(-1)^n(n+1)x^n\\)"
+    explanation: "\\(\\frac{1}{(1+x)^2}=-\\frac{d}{dx}\\left(\\frac{1}{1+x}\\right)=-\\sum_{n=1}^{\\infty}(-1)^nnx^{n-1}=1-2x+3x^2-\\cdots\\)"
+  answer: D
+  terms: [term-by-term, binomial-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0131
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "\\(f(x)=\\sum_{n=0}^{\\infty}\\dfrac{x^{2n}}{n!\\,2^n}\\). Which differential equation does \\(f\\) satisfy?"
+  choices:
+  - id: A
+    text: "\\(f'(x)=f(x)\\)"
+    explanation: "That's \\(e^x\\), which has every power of \\(x\\) in it."
+  - id: B
+    text: "\\(f'(x)=x\\,f(x)\\)"
+    explanation: "\\(f(x)=e^{x^2/2}\\). Term by term, \\(f'(x)=\\sum_{n=1}^{\\infty}\\frac{x^{2n-1}}{(n-1)!\\,2^{n-1}}=x\\,f(x)\\)."
+  - id: C
+    text: "\\(f''(x)=-f(x)\\)"
+    explanation: "That's for sine and cosine, whose series alternate."
+  - id: D
+    text: "\\(f'(x)=2x\\,f(x)\\)"
+    explanation: "That's \\(e^{x^2}\\). The \\(2^n\\) on the bottom makes the exponent \\(\\frac{x^2}{2}\\)."
+  answer: B
+  terms: [term-by-term, power-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0132
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "A particle moves along a line with velocity \\(v(t)=\\sin(t^2)\\) and starts at \\(x(0)=2\\). What are the first three nonzero terms of the Maclaurin series for its position?"
+  choices:
+  - id: A
+    text: "\\(2+t^2-\\dfrac{t^6}{6}\\)"
+    explanation: "This adds 2 to the velocity instead of integrating it."
+  - id: B
+    text: "\\(2+2t-t^5\\)"
+    explanation: "This differentiates. Position is the integral of velocity."
+  - id: C
+    text: "\\(2+\\dfrac{t^3}{3}-\\dfrac{t^7}{42}\\)"
+    explanation: "\\(\\sin(t^2)=t^2-\\frac{t^6}{6}+\\cdots\\). Integrate, and the constant is \\(x(0)=2\\)."
+  - id: D
+    text: "\\(2+\\dfrac{t^3}{3}-\\dfrac{t^7}{7}\\)"
+    explanation: "The \\(\\frac{1}{3!}\\) from the sine series got lost: \\(\\frac{1}{6\\cdot7}=\\frac1{42}\\)."
+  answer: C
+  terms: [term-by-term, maclaurin-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0133
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "\\(g(x)=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{2n+1}\\). What is \\(g'\\!\\left(\\dfrac12\\right)\\)?"
+  choices:
+  - id: A
+    text: "\\(\\arctan\\dfrac12\\)"
+    explanation: "That's \\(g\\left(\\frac12\\right)\\). The question asks for the derivative."
+  - id: B
+    text: "\\(\\dfrac43\\)"
+    explanation: "This is \\(\\frac{1}{1-x^2}\\). The signs alternate, so the bottom is \\(1+x^2\\)."
+  - id: C
+    text: "\\(\\dfrac23\\)"
+    explanation: "This is \\(\\frac{1}{1+x}\\). The powers go up by 2."
+  - id: D
+    text: "\\(\\dfrac45\\)"
+    explanation: "\\(g'(x)=\\sum(-1)^nx^{2n}=\\frac{1}{1+x^2}\\). At \\(\\frac12\\): \\(\\frac{1}{5/4}\\)."
+  answer: D
+  terms: [term-by-term, geometric-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0134
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "Starting from \\(\\ln(1+x)=\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}x^n}{n}\\), what is \\(\\sum_{n=1}^{\\infty}\\dfrac{1}{n\\,2^n}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\ln\\dfrac32\\)"
+    explanation: "This uses \\(x=\\frac12\\), which keeps the signs alternating."
+  - id: B
+    text: "\\(1\\)"
+    explanation: "This is \\(\\sum\\frac{1}{2^n}\\), without the \\(n\\) on the bottom."
+  - id: C
+    text: "\\(\\ln2\\)"
+    explanation: "Use \\(x=-\\frac12\\): \\(\\ln\\frac12=\\sum\\frac{(-1)^{n+1}(-1)^n}{n2^n}=-\\sum\\frac{1}{n2^n}\\), so the sum is \\(-\\ln\\frac12\\)."
+  - id: D
+    text: "\\(-\\ln2\\)"
+    explanation: "Every term is positive, so the sum is too."
+  answer: C
+  terms: [maclaurin-series, power-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0135
+  topic: 9-11-calculus-with-power-series
+  kind: numeric
+  prompt: "Use the first two nonzero terms of a series to estimate \\(\\displaystyle\\int_0^{1}x\\,e^{-x^3}\\,dx\\)."
+  numeric:
+    value: 0.3
+    tolerance: 0.0005
+  explanation: "\\(xe^{-x^3}=x-x^4+\\frac{x^7}{2}-\\cdots\\). Integrate from 0 to 1: \\(\\frac12-\\frac15=0.3\\)."
+  terms: [term-by-term]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0136
+  topic: 9-11-calculus-with-power-series
+  kind: numeric
+  prompt: "The estimate \\(\\displaystyle\\int_0^{1}\\cos(x^2)\\,dx\\approx1-\\frac1{10}\\) uses two terms of a series. What does the alternating series error bound give, to four decimal places?"
+  numeric:
+    value: 0.0046
+    tolerance: 0.0001
+  explanation: "\\(\\cos(x^2)=1-\\frac{x^4}{2}+\\frac{x^8}{24}-\\cdots\\). The next term integrates to \\(\\frac{1}{24\\cdot9}=\\frac{1}{216}\\approx0.0046\\)."
+  terms: [alternating-error-bound, term-by-term]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0137
+  topic: 9-11-calculus-with-power-series
+  kind: numeric
+  prompt: "\\(f(0)=1\\), \\(f'(0)=2\\), and \\(f''(x)=3f(x)\\) for all \\(x\\). Find the coefficient of \\(x^3\\) in the Maclaurin series for \\(f\\)."
+  numeric:
+    value: 1
+    tolerance: 0
+  explanation: "\\(f'''(x)=3f'(x)\\), so \\(f'''(0)=6\\). The coefficient is \\(\\frac{6}{3!}=1\\)."
+  terms: [taylor-coefficient]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0138
+  topic: 9-11-calculus-with-power-series
+  kind: mcq
+  prompt: "The series for \\(f\\) is \\(\\sum_{n=0}^{\\infty}c_nx^n\\), and its interval of convergence is \\((-4,4]\\). What do you know about the series for \\(f'\\)?"
+  choices:
+  - id: A
+    text: "Its radius is less than 4, because each term gains a factor of \\(n\\)"
+    explanation: "\\(\\sqrt[n]{n}\\to1\\), so the extra \\(n\\) doesn't change the radius."
+  - id: B
+    text: "Its radius is more than 4, because each power drops by 1"
+    explanation: "Dropping a power doesn't change the limit in the ratio test."
+  - id: C
+    text: "Its interval is also \\((-4,4]\\)"
+    explanation: "The radius carries over, but convergence at \\(x=4\\) might not."
+  - id: D
+    text: "Its radius is 4, but both ends need a new check"
+    explanation: "Differentiating never changes the radius. It can lose an endpoint."
+  answer: D
+  terms: [radius-of-convergence, term-by-term]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
+- id: ap-calc-bc.u9.q0139
+  topic: 9-11-calculus-with-power-series
+  kind: numeric
+  prompt: "Start from \\(\\dfrac{1}{1-x}=\\sum_{n=0}^{\\infty}x^n\\) to find \\(\\sum_{n=1}^{\\infty}\\dfrac{n^2}{2^n}\\)."
+  numeric:
+    value: 6
+    tolerance: 0.001
+  explanation: "Differentiate and multiply by \\(x\\): \\(\\frac{x}{(1-x)^2}=\\sum nx^n\\). Do it again: \\(\\frac{x(1+x)}{(1-x)^3}=\\sum n^2x^n\\). At \\(x=\\frac12\\) that's \\(\\frac{3/4}{1/8}=6\\)."
+  terms: [term-by-term, power-series]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"

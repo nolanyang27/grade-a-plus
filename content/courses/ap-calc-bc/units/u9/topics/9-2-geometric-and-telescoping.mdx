@@ -1,0 +1,83 @@
+---
+id: 9-2-geometric-and-telescoping
+number: "9.2"
+title: "Geometric and telescoping series"
+focus: "When does adding forever give a finite number, and what number is it?"
+points:
+- "A series converges when its partial sums \\(s_n\\) have a finite limit. That limit is the sum"
+- "Geometric: \\(\\sum_{n=0}^{\\infty} ar^n = \\frac{a}{1-r}\\) when \\(\\lvert r\\rvert \\lt 1\\), and it diverges otherwise"
+- "When \\(\\lvert r\\rvert\\lt1\\), the sum is (first term)/(1 − ratio), wherever the index starts"
+- "Telescoping: split with partial fractions, cancel the middle, then take the limit of what is left"
+- "You get a term back from the partial sums: \\(a_n = s_n - s_{n-1}\\)"
+cedRef: "Topics 10.1–10.2"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Sections 9.3–9.4, pp. 531–541"
+- label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: Special Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/Series_Special.aspx
+  accessed: "2026-12-19"
+---
+
+## Partial sums
+
+- An <Term id="infinite-series">infinite series</Term> adds every term of a sequence: <Formula tex="\sum_{n=1}^{\infty} a_n" />.
+- The <Term id="partial-sum">nth partial sum</Term> stops early:
+
+<Formula tex="s_n=a_1+a_2+\cdots+a_n" />
+
+<Formula tex="\sum_{n=1}^{\infty}a_n=\lim_{n\to\infty}s_n" />
+
+- If <Formula tex="s_n" /> has a finite limit, the series converges to it. If not, it diverges.<Cite n="1" />
+- Two different sequences: <Formula tex="a_n" /> is what you add, <Formula tex="s_n" /> is the running total.
+- Going backward: <Formula tex="a_n=s_n-s_{n-1}" /> for <Formula tex="n\ge 2" />.
+
+## Geometric series
+
+- A <Term id="geometric-series">geometric series</Term> multiplies by the same <Term id="common-ratio">ratio</Term> <Formula tex="r" /> each time.
+
+<Formula tex="\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}\quad\text{if }\lvert r\rvert \lt 1" />
+
+- If <Formula tex="\lvert r\rvert\ge 1" /> (and <Formula tex="a\neq0" />), it diverges.
+- For any starting index: <Formula tex="\dfrac{\text{first term}}{1-r}" />. Plug in the first <Formula tex="n" /> to get that term.
+- Rewrite to find <Formula tex="r" />: <Formula tex="\dfrac{2^{n+1}}{5^{n}}=2\left(\dfrac25\right)^n" /> and <Formula tex="2^{3n}\,9^{1-n}=9\left(\dfrac89\right)^n" />.
+- With <Formula tex="x" /> inside <Formula tex="r" />, solve <Formula tex="\lvert r\rvert\lt1" /> for <Formula tex="x" />. The sum is then a function of <Formula tex="x" />.
+- Repeating decimals are geometric: <Formula tex="0.2727\ldots=\dfrac{0.27}{1-0.01}=\dfrac{3}{11}" />.
+
+## Telescoping series
+
+- In a <Term id="telescoping-series">telescoping series</Term>, nearly everything in <Formula tex="s_n" /> cancels.
+- Split the term with partial fractions, write out a few rows, and see what survives.
+- A gap of 1 leaves one front term. A gap of 2 leaves two.<Cite n="3" />
+
+## Combining series
+
+- Convergent series add, subtract, and take constant multiples.
+- Convergent + divergent = divergent. Divergent + divergent could be either.
+- Dropping a few terms at the start changes the sum, never whether it converges.<Cite n="1" />
+
+<WorkedExample title="A gap of 2">
+
+Find <Formula tex="\sum_{n=1}^{\infty}\frac{1}{n(n+2)}" />.
+
+1. Partial fractions: <Formula tex="\frac{1}{n(n+2)}=\frac12\left(\frac1n-\frac1{n+2}\right)" />
+2. Write it out: <Formula tex="s_n=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)" />
+3. Let <Formula tex="n\to\infty" />: <Formula tex="\frac12\cdot\frac32=\frac34" />
+
+</WorkedExample>
+
+<Check q="Find \(\sum_{n=2}^{\infty} 3\left(\frac12\right)^n\)." a="The first term is \(\frac34\) and \(r=\frac12\), so the sum is \(\frac{3/4}{1/2}=\frac32\)." />
+<Check q="If \(s_n=\frac{2n}{n+3}\), what does the series converge to?" a="\(\lim s_n=2\). The terms themselves go to 0." />

@@ -25,6 +25,12 @@ export function oddsOfAtLeast(hits: number, tries: number): number {
   return odds;
 }
 
+/** About how long a choice looks on screen. TeX is much longer than the math it draws. */
+const looks = (text: string) =>
+  text.replace(/\\[([](.+?)\\[)\]]/gs, (_, tex: string) =>
+    tex.replace(/\\(left|right|displaystyle|,|;|!)/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\s]/g, ""),
+  ).length;
+
 const short = (id: string) => id.split(".").at(-1)!;
 
 /** `problems` fail a verified AP or Honors unit. `hints` are only ever warnings. */
@@ -37,10 +43,10 @@ export function checkBank(
   const hints: string[] = [];
 
   const mcqs = questions.flatMap((q) => {
-    const right = q.choices?.find((c) => c.id === q.answer)?.text.length;
+    const right = q.choices?.find((c) => c.id === q.answer)?.text;
     if (q.kind !== "mcq" || q.choices?.length !== 4 || !right) return [];
-    const wrong = Math.max(...q.choices.filter((c) => c.id !== q.answer).map((c) => c.text.length));
-    return [{ id: short(q.id), answer: q.answer!, right, wrong }];
+    const wrong = Math.max(...q.choices.filter((c) => c.id !== q.answer).map((c) => looks(c.text)));
+    return [{ id: short(q.id), answer: q.answer!, right: looks(right), wrong }];
   });
   const n = mcqs.length;
   const tooMany = (hits: number) => oddsOfAtLeast(hits, n) < LUCK;

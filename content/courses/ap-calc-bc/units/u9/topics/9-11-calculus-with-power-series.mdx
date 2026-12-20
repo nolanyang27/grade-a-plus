@@ -1,0 +1,81 @@
+---
+id: 9-11-calculus-with-power-series
+number: "9.11"
+title: "Calculus with power series"
+focus: "What can you do with a series once you have it?"
+points:
+- "Differentiate and integrate a power series one term at a time"
+- "The radius \\(R\\) stays the same. The endpoints can change, so recheck them"
+- "Integrating \\(\\frac{1}{1+x}\\) gives \\(\\ln(1+x)\\). Integrating \\(\\frac{1}{1+x^2}\\) gives \\(\\arctan x\\)"
+- "Series handle integrals with no elementary antiderivative, like \\(\\int e^{-x^2}\\,dx\\)"
+- "In a limit, swap in the first few terms and cancel"
+cedRef: "Topic 10.15"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 9.10, pp. 591–602"
+- label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: Applications of Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeriesApps.aspx
+  accessed: "2026-12-19"
+---
+
+## Term by term
+
+- Inside the radius, <Term id="term-by-term">work term by term</Term>:
+
+<Formula tex="\frac{d}{dx}\sum_{n=0}^{\infty}c_nx^n=\sum_{n=1}^{\infty}nc_nx^{n-1}" />
+
+<Formula tex="\int\sum_{n=0}^{\infty}c_nx^n\,dx=C+\sum_{n=0}^{\infty}\frac{c_nx^{n+1}}{n+1}" />
+
+- <Formula tex="R" /> doesn't change. A derivative can lose an endpoint, and an integral can gain one.<Cite n="1" />
+- The constant term drops out of a derivative, so the index starts at 1.
+- Find <Formula tex="C" /> by plugging in the center.
+
+## New series from old
+
+- Differentiate <Formula tex="\dfrac{1}{1-x}" />: <Formula tex="\dfrac{1}{(1-x)^2}=\sum_{n=1}^{\infty}nx^{n-1}" />
+- <Formula tex="\ln(1+x)=\displaystyle\int_0^x\frac{dt}{1+t}" /> and <Formula tex="\arctan x=\displaystyle\int_0^x\frac{dt}{1+t^2}" /><Cite n="2" />
+
+## Integrals you can't do by hand
+
+- <Formula tex="e^{-x^2}" />, <Formula tex="\sin(x^2)" />, and <Formula tex="\dfrac{\sin x}{x}" /> have no elementary antiderivative.
+- Write the series, integrate each term, and plug in. The answer usually alternates, so the first term left out bounds the error.
+
+## Limits
+
+- Swap in the first few nonzero terms, then cancel the power of <Formula tex="x" />:
+
+<Formula tex="\lim_{x\to0}\frac{x-\sin x}{x^3}=\lim_{x\to0}\frac{\frac{x^3}{3!}-\cdots}{x^3}=\frac16" />
+
+- Keep enough terms to survive the cancelling.
+
+## Differential equations
+
+- Given <Formula tex="\dfrac{dy}{dx}" /> and a point, differentiate again for <Formula tex="y''" /> and <Formula tex="y'''" />. Those values build the Taylor polynomial.
+
+<WorkedExample title="An integral by series">
+
+Estimate <Formula tex="\int_0^{1/2}e^{-x^2}\,dx" /> with two nonzero terms, and bound the error.
+
+1. <Formula tex="e^{-x^2}=1-x^2+\frac{x^4}{2!}-\cdots" />
+2. Integrate: <Formula tex="x-\frac{x^3}{3}+\frac{x^5}{10}-\cdots" /> from <Formula tex="0" /> to <Formula tex="\frac12" />
+3. Two terms: <Formula tex="\frac12-\frac1{24}=\frac{11}{24}\approx0.4583" />
+4. Error at most the next term: <Formula tex="\frac{1}{10\cdot2^5}=\frac1{320}" />
+
+</WorkedExample>
+
+<Check q="Find \(\sum_{n=1}^{\infty}\frac{n}{2^{n-1}}\)." a="\(\frac{1}{(1-x)^2}\) at \(x=\frac12\) is 4." />
+<Check q="Find \(\lim_{x\to0}\frac{1-\cos x}{x^2}\) with series." a="\(\frac{x^2/2-\cdots}{x^2}\to\frac12\)" />

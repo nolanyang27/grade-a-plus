@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LearnFrame } from "@/components/learn/frame";
+import { RichText } from "@/components/learn/prose";
 import { Timeline } from "@/components/learn/timeline";
 import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
@@ -57,7 +58,9 @@ export default async function StudyGuide({ params }: Props) {
                   </span>
                   <div>
                     <h3 className="text-17">{s.title}</h3>
-                    <p className={`mt-1 ${SERIF}`}>{s.body}</p>
+                    <p className={`mt-1 ${SERIF}`}>
+                      <RichText value={s.body} />
+                    </p>
                   </div>
                 </li>
               ))}
@@ -88,8 +91,10 @@ export default async function StudyGuide({ params }: Props) {
               <ul
                 className={`marker:text-muted mt-3 list-disc space-y-1.5 pl-5 print:mt-2 print:space-y-1 ${SERIF}`}
               >
-                {points.map((point) => (
-                  <li key={point}>{point}</li>
+                {points.map((point, i) => (
+                  <li key={i}>
+                    <RichText value={point} />
+                  </li>
                 ))}
               </ul>
               {terms.length > 0 && (
@@ -100,7 +105,9 @@ export default async function StudyGuide({ params }: Props) {
                       className="grid break-inside-avoid gap-x-6 sm:grid-cols-[10rem_1fr] print:grid-cols-[10rem_1fr] print:gap-x-3"
                     >
                       <dt className="font-semibold">{t.term}</dt>
-                      <dd>{t.definition}</dd>
+                      <dd>
+                        <RichText value={t.definition} />
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -118,7 +125,11 @@ export default async function StudyGuide({ params }: Props) {
                     <dt className="font-semibold">{f.name}</dt>
                     <dd>
                       <span className="text-17" dangerouslySetInnerHTML={{ __html: f.html }} />
-                      {f.note && <span className="text-13 text-muted block">{f.note}</span>}
+                      {f.note && (
+                        <span className="text-13 text-muted block">
+                          <RichText value={f.note} />
+                        </span>
+                      )}
                     </dd>
                   </div>
                 ))}

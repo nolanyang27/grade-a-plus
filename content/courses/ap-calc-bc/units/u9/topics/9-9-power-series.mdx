@@ -1,0 +1,83 @@
+---
+id: 9-9-power-series
+number: "9.9"
+title: "Power series"
+focus: "For which x does an endless polynomial make sense?"
+points:
+- "A power series \\(\\sum c_n(x-a)^n\\) converges at its center, everywhere, or within a radius \\(R\\) of the center"
+- "Use the ratio test, set \\(L \\lt 1\\), and solve for \\(\\lvert x-a\\rvert \\lt R\\)"
+- "The ratio test says nothing at the endpoints, so test each one by itself"
+- "When \\(R\\) is finite, the center is the midpoint of the interval"
+- "\\(R=0\\) means only the center works. \\(R=\\infty\\) means every \\(x\\) works"
+cedRef: "Topic 10.13"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 9.8, pp. 573–582"
+- label: "Paul's Online Notes, Calculus II: Power Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+  accessed: "2026-12-19"
+---
+
+## What it is
+
+- A <Term id="power-series">power series</Term> is a polynomial that never ends:
+
+<Formula tex="\sum_{n=0}^{\infty}c_n(x-a)^n=c_0+c_1(x-a)+c_2(x-a)^2+\cdots" />
+
+- Each <Formula tex="x" /> gives a different series of numbers. Some converge and some don't.
+
+## Radius of convergence
+
+- The <Term id="radius-of-convergence">radius of convergence</Term> <Formula tex="R" /> is how far from the center you can go.<Cite n="1" />
+
+| Case | Converges for | <Formula tex="R" /> |
+|---|---|---|
+| Only the center | <Formula tex="x=a" /> | <Formula tex="0" /> |
+| A band | <Formula tex="\lvert x-a\rvert \lt R" /> | <Formula tex="R" /> |
+| Everywhere | all <Formula tex="x" /> | <Formula tex="\infty" /> |
+
+- Inside the radius it converges absolutely. Outside it diverges. Either end could go either way.
+
+## Interval of convergence
+
+- The <Term id="interval-of-convergence">interval of convergence</Term> is every <Formula tex="x" /> that works, with the endpoints checked.
+
+1. Ratio test on <Formula tex="\lvert c_n(x-a)^n\rvert" />.
+2. Set <Formula tex="L\lt1" /> and get <Formula tex="\lvert x-a\rvert \lt R" />.
+3. Plug in <Formula tex="x=a-R" /> and <Formula tex="x=a+R" />. Use other tests on each.
+4. Write the interval with the right brackets.<Cite n="2" />
+
+- At the ends, the ratio test always gives 1. That's why they need a different test.
+- With <Formula tex="x^{2n}" />, the limit has <Formula tex="x^2" /> in it. <Formula tex="\frac{x^2}{3}\lt1" /> gives <Formula tex="R=\sqrt3" />, not 3.
+- Common endpoint results: <Formula tex="\sum\frac{1}{n}" /> out, <Formula tex="\sum\frac{(-1)^n}{n}" /> in, <Formula tex="\sum\frac{1}{n^2}" /> in both ways.
+- With <Formula tex="(2x-6)^n" />, factor first: <Formula tex="2^n(x-3)^n" />. The center is 3, not 6.
+
+## Using one known point
+
+- If a series centered at 2 converges at <Formula tex="x=5" />, then <Formula tex="R\ge3" />. It must converge for <Formula tex="-1\lt x\le 5" />.
+- If it diverges at <Formula tex="x=7" />, then <Formula tex="R\le5" />. It must diverge for <Formula tex="x>7" /> and <Formula tex="x\lt-3" />.
+
+<WorkedExample title="Interval with endpoints">
+
+Find the interval for <Formula tex="\sum_{n=1}^{\infty}\frac{(x-2)^n}{n\,3^n}" />.
+
+1. The ratio cancels to <Formula tex="\frac{\lvert x-2\rvert}{3}\cdot\frac{n}{n+1}" />, so <Formula tex="L=\frac{\lvert x-2\rvert}{3}" />.
+2. <Formula tex="L\lt1" /> gives <Formula tex="\lvert x-2\rvert\lt3" />, so <Formula tex="-1\lt x\lt5" />.
+3. <Formula tex="x=5" />: <Formula tex="\sum\frac1n" /> diverges.
+4. <Formula tex="x=-1" />: <Formula tex="\sum\frac{(-1)^n}{n}" /> converges.
+5. Interval: <Formula tex="[-1,5)" />
+
+</WorkedExample>
+
+<Check q="What is \(R\) for \(\sum n!\,x^n\)?" a="0. The ratio is \((n+1)\lvert x\rvert\), which grows without bound unless \(x=0\)." />
+<Check q="What is \(R\) for \(\sum\frac{x^{2n}}{9^n}\)?" a="3. \(L=\frac{x^2}{9}\lt1\) gives \(\lvert x\rvert\lt3\)." />
