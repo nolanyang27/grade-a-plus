@@ -6,5 +6,7 @@ exam: Calculus BC
 type: math
 description: Everything in AB, plus series and parametric functions
 order: 3
-units: []
+image: ap-calc-bc/icon.webp
+units:
+- u9
 status: verified
