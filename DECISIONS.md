@@ -165,3 +165,6 @@ One line each: date, decision, why.
 - 2026-12-19: No time estimates on quizzes or Today, only question counts. Reading time is to the nearest 5 minutes.
 - 2026-12-19: Signed in, the footer is gone and its links are in Settings. Signed-out pages keep it, so people can read Privacy and Terms before making an account.
 - 2026-12-19: The site is light by default, whatever the device is set to. Dark and System are in Settings.
+- 2026-12-19: Only a clear "no" from Supabase signs a student out. When it's busy or down, `proxy.ts` tries a few times, then answers 503
+  at the same address and leaves the cookies alone. Before this, "too many requests" deleted the session for good, and a short outage
+  sent signed-in students to sign-in.

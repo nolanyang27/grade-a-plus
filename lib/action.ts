@@ -1,8 +1,9 @@
 import "server-only";
 import { getUser, type User } from "@/lib/auth";
-import { DAY_LIMIT, SIGNED_OUT, SLOW_DOWN } from "@/lib/messages";
+import { DAY_LIMIT, NOT_SAVED, SIGNED_OUT, SLOW_DOWN } from "@/lib/messages";
 import { allow, isDaily } from "@/lib/rate-limit";
 import { userClient } from "@/lib/supabase/server";
+import { isTemporary } from "@/lib/supabase/session";
 
 export { BAD_INPUT, NOT_SAVED, SIGNED_OUT, SLOW_DOWN } from "@/lib/messages";
 
@@ -18,7 +19,8 @@ export async function actorAnd<T>(
   read: (id: string) => Promise<T> | T,
 ): Promise<{ user: User; value: T } | Failure> {
   // Checks the token's signature here, without a call, so the id is safe to use before the profile arrives.
-  const { data } = await (await userClient()).auth.getClaims();
+  const { data, error } = await (await userClient()).auth.getClaims();
+  if (isTemporary(error)) return { error: NOT_SAVED };
   const id = data?.claims.sub;
   if (!id) return { error: SIGNED_OUT };
   const [user, any, own, value] = await Promise.all([

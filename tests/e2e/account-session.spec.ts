@@ -188,3 +188,44 @@ test("signing in on a second device doesn't sign out the first", async ({
     await second.close();
   }
 });
+
+test("a refresh whose answer never arrived doesn't sign the student out", async ({ page, student }) => {
+  test.setTimeout(60_000);
+  await page.goto("/settings");
+  await expireAccess(page.context());
+  const before = await page.context().cookies();
+  // The server trades in the refresh token, but the browser never hears about it, as when a reload is cut off.
+  await page.goto("/settings");
+  await page.context().clearCookies();
+  await page.context().addCookies(before);
+  // Past the 10 seconds in which Supabase forgives using one twice.
+  await page.waitForTimeout(12_000);
+  await page.reload();
+  await expect(heading(page, "Settings")).toBeVisible();
+  expect((await readSession(page.context()))!.user.id).toBe(student.id);
+});
+
+test("closing the browser and opening it again keeps the student signed in", async ({
+  page,
+  visitor,
+  browser,
+  baseURL,
+}) => {
+  await makeAccount(visitor.email);
+  await signIn(page, visitor.email);
+  await expect(page).toHaveURL(/:\d+\/$/);
+  const saved = await page.context().storageState();
+  // Cookies without an end date are the ones a browser forgets when it closes.
+  const kept = { ...saved, cookies: saved.cookies.filter((c) => c.expires > 0) };
+  const reopened = await browser.newContext({ baseURL, storageState: kept });
+  try {
+    const tab = await reopened.newPage();
+    await tab.goto("/courses");
+    await expect(tab).toHaveURL(/\/courses$/);
+    await tab.reload();
+    await expect(tab).toHaveURL(/\/courses$/);
+    expect((await readSession(reopened))!.user.email).toBe(visitor.email);
+  } finally {
+    await reopened.close();
+  }
+});
