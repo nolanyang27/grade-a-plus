@@ -674,6 +674,57 @@ test("flashcard filters narrow the deck", async ({ page, student }) => {
   expect(student.id).toBeTruthy();
 });
 
+test("starred cards: on both sides, saved, and their own deck", async ({ page, student }) => {
+  const stars = async () =>
+    (await admin.from("stars").select("kind, item_id, unit_id, course_id").eq("user_id", student.id)).data!;
+  const star = page.getByRole("button", { name: "Star", exact: true });
+  await page.goto(`${U1}/flashcards`);
+  await page.getByLabel("Starred").check();
+  await expect(page.getByText("No cards match.")).toBeVisible();
+  await page.getByLabel("Starred").uncheck();
+  await page.getByRole("button", { name: "Start" }).click();
+
+  await expect(star).toHaveAttribute("aria-pressed", "false");
+  await star.click();
+  await expect(star).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Show the other side" })).toBeVisible();
+  await expectAccessible(page);
+  await expect.poll(stars).toHaveLength(1);
+  const [saved] = await stars();
+  expect(saved).toMatchObject({ unit_id: "sample-course.u1", course_id: "sample-course" });
+
+  // The same star on the back. Off, then on again with the keyboard.
+  await page.getByRole("button", { name: "Show the other side" }).click();
+  await expect(star).toHaveAttribute("aria-pressed", "true");
+  await star.click();
+  await expect.poll(stars).toHaveLength(0);
+  await star.press("Space");
+  await expect(star).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(stars).toEqual([saved]);
+
+  // Rated, so it isn't due for days. It's still in the starred deck.
+  await page.keyboard.press("3");
+  await expect(page.getByText(/^2 of \d+$/)).toBeVisible();
+  await expect(star).toHaveAttribute("aria-pressed", "false");
+  await expect
+    .poll(async () => (await admin.from("card_state").select("reps").eq("user_id", student.id)).data)
+    .toEqual([{ reps: 1 }]);
+  await page.goto(`${U1}/flashcards`);
+  await page.getByLabel("Starred").check();
+  await expect(page.getByText("1 card, about 1 minute")).toBeVisible();
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByText("1 of 1")).toBeVisible();
+  await expect(star).toHaveAttribute("aria-pressed", "true");
+
+  // A star that doesn't save goes back to how it was.
+  await page.route("**/flashcards*", (route) =>
+    route.request().headers()["next-action"] ? route.fulfill({ status: 500, body: "" }) : route.continue(),
+  );
+  await star.click();
+  await expect(star).toHaveAttribute("aria-pressed", "true");
+  expect(await stars()).toEqual([saved]);
+});
+
 /** Rates every card left in the sitting, and stops early if the screen changes. */
 async function rateAll(page: Page, most: number) {
   let rated = 0;
@@ -752,4 +803,101 @@ test("signing out in another tab stops the cards and the quiz, and offers sign-i
   await context.addCookies(cookies);
   await page.goto(address);
   await expect(page.getByRole("textbox")).toHaveValue("Lanterns went dark.");
+});
+
+test("a starred question shows up in Review, and can be practiced", async ({ page, student }) => {
+  const session = await begin(page, `${U1}?topic=1-1-salt-towns`);
+  const star = page.getByRole("button", { name: "Star", exact: true });
+  await star.click();
+  await expect(star).toHaveAttribute("aria-pressed", "true");
+  const stars = () => admin.from("stars").select("kind, item_id").eq("user_id", student.id);
+  const row = await rowOf(session);
+  await expect
+    .poll(async () => (await stars()).data)
+    .toEqual([{ kind: "question", item_id: row.item_ids[0] }]);
+
+  await page.goto("/review");
+  await expect(page.getByText("0 flashcards, 1 question")).toBeVisible();
+  await expect(page.getByText(plain(questions.get(row.item_ids[0]!)!.prompt))).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole("link", { name: "Practice questions" }).click();
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page).toHaveURL(/\/review\?session=/);
+  await expect(page.getByText("1 of 1")).toBeVisible();
+  await star.click();
+  await expect.poll(async () => (await stars()).data).toEqual([]);
+});
+
+const masterUnit = async (user: { id: string }) => {
+  const unit = sample.units[0]!;
+  const { error } = await admin.from("topic_mastery").insert(
+    unit.topics.map((t) => ({
+      user_id: user.id,
+      topic_id: t.id,
+      unit_id: unit.id,
+      course_id: "sample-course",
+      level: "mastered",
+    })),
+  );
+  expect(error).toBeNull();
+};
+
+test("ultra hard opens once every topic is Mastered, and hands itself in when time runs out", async ({
+  page,
+  student,
+}) => {
+  await page.goto(U1);
+  await expect(page.getByText("Opens when every topic is Mastered")).toBeVisible();
+  await page.goto(`${U1}?start=ultra`);
+  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+
+  await masterUnit(student);
+  await page.goto(U1);
+  await page.getByRole("link", { name: "Try it" }).click();
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByRole("timer", { name: "Time left" })).toBeVisible();
+  const session = new URL(page.url()).searchParams.get("session")!;
+  const row = await rowOf(session);
+  await answerByKey(page, row, true);
+  await expect(page.getByText(/^Correct\. \+25 XP/)).toBeVisible();
+
+  const soon = new Date(Date.now() + 3000).toISOString();
+  await admin.from("activity_sessions").update({ expires_at: soon }).eq("id", session);
+  await page.reload();
+  await expect(page.getByText(/^Time ran out with \d+ questions? left\.$/)).toBeVisible({ timeout: 15_000 });
+  await expectAccessible(page);
+  expect((await rowOf(session)).finished_at).not.toBeNull();
+  const { data } = await admin.from("topic_mastery").select("level").eq("user_id", student.id);
+  expect(new Set(data!.map((m) => m.level))).toEqual(new Set(["mastered"]));
+  await page.getByRole("link", { name: "Back to unit" }).click();
+  await expect(page.getByText(/Best: 1 of \d+/)).toBeVisible();
+});
+
+test("the weekly challenge is one try, and the dashboard keeps the score", async ({ page, student }) => {
+  await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });
+  await page.goto("/");
+  const weekly = page.getByRole("region", { name: "Weekly challenge" });
+  await expect(weekly).toContainText("10 questions, 20 XP each");
+  await weekly.getByRole("link").click();
+  await expect(page.getByText("One try. New questions Monday.")).toBeVisible();
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByText("1 of 10")).toBeVisible();
+  const url = page.url();
+  // Coming back opens the same one.
+  await page.goto("/c/sample-course/weekly");
+  await expect(page).toHaveURL(url);
+  const row = await rowOf(new URL(url).searchParams.get("session")!);
+  await page.goto("/");
+  await expect(weekly).toContainText("Not finished");
+  await page.goto(url);
+  for (let i = 0; i < 10; i++) {
+    await expect(page.getByText(`${i + 1} of 10`)).toBeVisible();
+    await answerByKey(page, row, true);
+    await page.getByRole("button", { name: i === 9 ? "See results" : "Next" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "10 of 10" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /again|new quiz/i })).toHaveCount(0);
+  await page.getByRole("link", { name: "Back to dashboard" }).click();
+  await expect(weekly).toContainText("10 of 10");
+  await expect(page.getByText("1 day off left")).toBeVisible();
 });

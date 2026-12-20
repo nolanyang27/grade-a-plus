@@ -7,10 +7,13 @@ import { Progress } from "@/components/ui/progress";
 import type { User } from "@/lib/auth";
 import { getCourses } from "@/lib/content";
 import type { Course } from "@/lib/content/types";
-import { duration, pacificToday, plural, shortDate } from "@/lib/format";
+import { duration, mondayOf, pacificToday, plural, shortDate } from "@/lib/format";
 import { upcoming } from "@/lib/learning/exam";
+import { studyNext } from "@/lib/learning/next";
 import { progressOf } from "@/lib/learning/mastery";
 import { currentUnit, greeting, outlineOf, planToday, type TodayPlan } from "@/lib/learning/today";
+import { pickWeekly, WEEKLY } from "@/lib/practice/choose";
+import { XP } from "@/lib/practice/outcome";
 import { homeState, type HomeState } from "@/lib/state";
 import { Announcement } from "./announcement";
 import { weekRank } from "./rank";
@@ -88,6 +91,56 @@ function Today({
       )}
     </section>
   );
+}
+
+/** A short list of links under a heading. */
+function Lines({
+  id,
+  title,
+  items,
+}: {
+  id: string;
+  title: string;
+  items: { id: string; label: string; detail: string; href: string }[];
+}) {
+  if (!items.length) return null;
+  return (
+    <section aria-labelledby={id} className="mt-10">
+      <h2 id={id} className="text-17">
+        {title}
+      </h2>
+      <ul className="mt-3 divide-y border-y">
+        {items.map((item) => (
+          <li key={item.id}>
+            <Link href={item.href} className="hover:bg-surface flex min-h-14 items-center gap-4 py-2">
+              <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
+              <span className="text-muted shrink-0">{item.detail}</span>
+              <ChevronRight size={18} strokeWidth={1.5} aria-hidden className="text-muted shrink-0" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function weeklyLines(courses: Course[], state: HomeState) {
+  const monday = mondayOf(pacificToday());
+  return courses.flatMap((c) => {
+    const questions = pickWeekly(
+      c.id,
+      c.units.flatMap((u) => u.questions),
+      monday,
+    );
+    if (questions.length < WEEKLY) return [];
+    const mine = state.weekly.find((w) => w.ref === `${c.id}:${monday}`);
+    const detail = !mine
+      ? `${plural(WEEKLY, "question")}, ${XP.weekly} XP each`
+      : mine.done
+        ? `${mine.score} of ${mine.total}`
+        : "Not finished";
+    return { id: c.id, label: c.title, detail, href: `/c/${c.id}/weekly` };
+  });
 }
 
 function Continue({ place, courses }: { place: User["lastPlace"]; courses: Course[] }) {
@@ -200,7 +253,10 @@ export async function Home({ user }: { user: User }) {
   const [courses, state] = await Promise.all([getCourses(user.isAdmin), homeState()]);
   const place = user.visible ? await weekRank(user.id, state.weekXp) : null;
   const mine = state.enrollments.flatMap((e) => courses.find((c) => c.id === e.course) ?? []);
-  const plan = planToday(state, courses.map(outlineOf), pacificToday(), user.lastPlace?.unit);
+  const outline = courses.map(outlineOf);
+  const plan = planToday(state, outline, pacificToday(), user.lastPlace?.unit);
+  const listed = new Set(plan.items.flatMap((i) => i.topics ?? []));
+  const next = studyNext(state, outline, listed, user.lastPlace?.unit);
   return (
     <div className="page">
       <h1 id="greeting" tabIndex={-1} className="text-28 outline-none">
@@ -209,6 +265,8 @@ export async function Home({ user }: { user: User }) {
       {state.announcement && <Announcement key={state.announcement.id} {...state.announcement} />}
       <Today plan={plan} hasCourses={mine.length > 0} anyCourses={courses.length > 0} />
       <Continue place={user.lastPlace} courses={courses} />
+      <Lines id="next" title="What to study next" items={next} />
+      <Lines id="weekly" title="Weekly challenge" items={weeklyLines(mine, state)} />
       <MyCourses courses={mine} state={state} lastUnit={user.lastPlace?.unit} />
       <section aria-labelledby="week" className="mt-10">
         <h2 id="week" className="text-17">
@@ -225,7 +283,14 @@ export async function Home({ user }: { user: User }) {
               "–"
             )}
           </Stat>
-          <Stat name="Streak">{plural(state.streak, "day")}</Stat>
+          <Stat name="Streak">
+            {plural(state.streak, "day")}
+            {state.streak > 0 && (
+              <span className="text-13 text-muted block font-sans">
+                {state.dayOff ? "Day off used" : "1 day off left"}
+              </span>
+            )}
+          </Stat>
           <Stat name="Time studied">{duration(state.weekSeconds)}</Stat>
         </dl>
       </section>

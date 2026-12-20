@@ -32,6 +32,22 @@ export const shortDate = (day: string) =>
     timeZone: "UTC",
   });
 
+/** The Monday of the week a date is in. */
+export function mondayOf(day: string): string {
+  const date = new Date(`${day}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
+
+/** "Mon, May 3" */
+export const weekdayDate = (day: string) =>
+  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
 /** "Monday, May 3" */
 export const longDate = (day: string) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {

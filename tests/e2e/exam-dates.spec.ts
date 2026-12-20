@@ -68,3 +68,46 @@ test("a student who typed in the exam date sees it once", async ({ page, student
   await expect(page.getByText(/AP exam: Monday, May 4/)).toBeVisible();
   await expect(page.getByText("next test")).toHaveCount(0);
 });
+
+test("pick a test date, get a plan, and Today says the same", async ({ page, student }) => {
+  await enroll(student, null);
+  await page.goto(`/c/${COURSE}`);
+  const plan = page.getByRole("region", { name: "Cram plan" });
+  await expect(plan).toContainText("Pick your test date to get a plan for each day.");
+  await expect(plan.locator("ol")).toHaveCount(0);
+  await plan.getByLabel("Test date").fill(day(5));
+  await expect(page.getByText("Test date saved.")).toBeVisible();
+  await expect(plan.locator("ol > li")).toHaveCount(5);
+
+  const set = async (date: string) => {
+    const { error } = await admin.from("enrollments").update({ test_date: date }).eq("user_id", student.id);
+    if (error) throw error;
+  };
+  await set(day(15));
+  await page.goto(`/c/${COURSE}`);
+  await expect(page.getByText("next test")).toBeVisible();
+  await expect(plan).toContainText("Your plan shows up two weeks before.");
+
+  // Four new topics need two quizzes each, so two a day for four days, then the unit test.
+  await set(day(5));
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Practice 2 topics Test in 5 days\./ }).click();
+  await expect(page).toHaveURL(`/c/${COURSE}#plan`);
+  const days = plan.locator("ol > li");
+  await expect(days).toHaveCount(5);
+  await expect(plan.locator("[aria-current=date]")).toHaveText(/^Today1\.1 The salt towns.*1\.2/);
+  await expect(days.last()).toContainText("Unit test");
+  await expectAccessible(page);
+  const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  expect(width[0]).toBeLessThanOrEqual(width[1]!);
+  await days.first().getByRole("link").first().click();
+  await expect(page).toHaveURL(`/c/${COURSE}/u1/practice?topic=1-1-salt-towns`);
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
+
+  await set(day(1));
+  await page.goto(`/c/${COURSE}`);
+  await expect(days).toHaveText(["TodayUnit test"]);
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Take the Unit 1 test Test tomorrow\./ }).click();
+  await expect(page.getByRole("heading", { name: "Unit 1 test" })).toBeVisible();
+});

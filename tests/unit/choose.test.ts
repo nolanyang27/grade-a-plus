@@ -5,7 +5,9 @@ import {
   choiceOrders,
   pickChallenge,
   pickTopicQuiz,
+  pickUltra,
   pickUnitTest,
+  pickWeekly,
   type Seen,
 } from "@/lib/practice/choose";
 
@@ -279,4 +281,42 @@ it("shuffles choices for multiple choice only, and keeps all four", () => {
   expect(Object.keys(orders)).toHaveLength(200);
   expect(Object.values(orders).every((o) => [...o].sort().join("") === "ABCD")).toBe(true);
   expect(new Set(Object.values(orders)).size).toBeGreaterThan(15);
+});
+
+describe("ultra hard mode", () => {
+  it("is the hardest twenty, with easier ones only to fill it", () =>
+    often(() => {
+      expect(levels(pickUltra(mixed("t", 30), {}))).toEqual([0, 0, 20]);
+      expect(levels(pickUltra(mixed("t", 12), {}))).toEqual([0, 8, 12]);
+    }));
+  it("leaves out written answers and starts with new questions", () => {
+    const hard = make("t", 30, "mcq", 3);
+    const picked = pickUltra([...hard, ...make("t", 5, "frq", 3)], seenAs(hard.slice(0, 10), true));
+    expect(picked.map((q) => q.id).sort()).toEqual(
+      hard
+        .slice(10)
+        .map((q) => q.id)
+        .sort(),
+    );
+  });
+});
+
+describe("the weekly challenge", () => {
+  const pool = [...mixed("a", 10), ...make("b", 5, "frq")];
+  const ids = (monday: string, course = "c", questions = pool) =>
+    pickWeekly(course, questions, monday).map((q) => q.id);
+  it("is the same ten for everyone all week, whatever order the questions come in", () => {
+    expect(ids("2026-12-14")).toHaveLength(10);
+    expect(ids("2026-12-14", "c", [...pool].reverse())).toEqual(ids("2026-12-14"));
+  });
+  it("repeats nothing until every question has had a turn, and skips the easiest and written ones", () => {
+    const two = [...ids("2026-12-14"), ...ids("2026-12-21")];
+    expect(new Set(two).size).toBe(20);
+    expect(two.some((id) => id.includes("mcq1") || id.includes("frq"))).toBe(false);
+  });
+  it("is different in each course", () => expect(ids("2026-12-14", "d")).not.toEqual(ids("2026-12-14")));
+  it("is short when the course is", () => {
+    expect(pickWeekly("c", make("a", 3), "2026-12-14")).toHaveLength(3);
+    expect(pickWeekly("c", [], "2026-12-14")).toEqual([]);
+  });
 });

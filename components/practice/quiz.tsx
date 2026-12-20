@@ -15,11 +15,12 @@ import { Answered, letter, ModelAnswer, Stimulus, WrittenAnswer } from "./questi
 import { ResultsScreen } from "./results";
 import { isControl, isTyping, send, type Problem } from "./send";
 import { SignInLink } from "./sign-in-link";
+import { StarButton, useStars } from "./star";
 
 type Props = {
   view: QuizView;
   back: { href: string; label: string };
-  again: string;
+  again: string | null;
   timer: boolean;
   /** Unit pages count study time themselves. The challenge and Review need it here. */
   countTime: boolean;
@@ -34,7 +35,33 @@ function Clock({ from }: { from: number }) {
   }, [from]);
   return (
     <span role="timer" aria-label="Time" className="num">
-      {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+      {clock(seconds)}
+    </span>
+  );
+}
+
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/** Counts down, and calls `onEnd` once when it reaches zero. */
+function Countdown({ from, onEnd }: { from: number; onEnd: () => void }) {
+  const [left, setLeft] = useState(from);
+  const end = useEffectEvent(onEnd);
+  useEffect(() => {
+    // The clock on the wall, not performance.now, which stops while a laptop sleeps.
+    const until = Date.now() + from * 1000;
+    const tick = () => {
+      const now = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+      setLeft(now);
+      if (now > 0) return;
+      clearInterval(timer);
+      end();
+    };
+    const timer = setInterval(tick, 500);
+    return () => clearInterval(timer);
+  }, [from]);
+  return (
+    <span role="timer" aria-label="Time left" className={`num ${left <= 60 ? "text-danger" : "text-text"}`}>
+      {clock(left)}
     </span>
   );
 }
@@ -73,6 +100,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
   // Not a transition: that would stay pending until the refreshed page arrives, and swallow a quick next key.
   const [pending, setPending] = useState(false);
   const toast = useToast();
+  const stars = useStars("question", loaded.starred);
   const prompt = useRef<HTMLHeadingElement>(null);
   const status = useRef<HTMLParagraphElement>(null);
 
@@ -122,20 +150,28 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
     await save();
     setPending(false);
   };
+  const finish = async () => {
+    const done = await send(
+      () => finishQuiz(view.id),
+      () => setWaiting(true),
+    );
+    setWaiting(false);
+    if ("error" in done) return setProblem(done);
+    setResults({ value: done.results, fresh: true });
+    scrollTo({ top: 0 });
+    const up = done.results.levels.filter((l) => levelChange(l.from, l.to).up);
+    if (up.length === 1) toast(`${up[0]!.topic.replace(/^\S+ /, "")} is now ${LEVEL_LABEL[up[0]!.to]}.`);
+    else if (up.length) toast(`${up.length} topics moved up a level.`);
+  };
+  const timeUp = async () => {
+    setPending(true);
+    await finish();
+    setPending(false);
+  };
   const save = async () => {
     setProblem(null);
     const onWait = () => setWaiting(true);
-    if (f) {
-      const done = await send(() => finishQuiz(view.id), onWait);
-      setWaiting(false);
-      if ("error" in done) return setProblem(done);
-      setResults({ value: done.results, fresh: true });
-      scrollTo({ top: 0 });
-      const up = done.results.levels.filter((l) => levelChange(l.from, l.to).up);
-      if (up.length === 1) toast(`${up[0]!.topic.replace(/^\S+ /, "")} is now ${LEVEL_LABEL[up[0]!.to]}.`);
-      else if (up.length) toast(`${up.length} topics moved up a level.`);
-      return;
-    }
+    if (f) return finish();
     const ids = { session: view.id, question: q.id };
     const answer: Answer =
       q.kind === "mcq" ? { choice: choice! } : q.kind === "numeric" ? { value: typed } : { text: typed };
@@ -169,21 +205,30 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
 
   if (results)
     return (
-      <ResultsScreen view={view} results={results.value} fresh={results.fresh} back={back} again={again} />
+      <ResultsScreen
+        view={view}
+        results={results.value}
+        fresh={results.fresh}
+        back={back}
+        again={again}
+        stars={stars}
+      />
     );
 
   return (
     <section aria-label={view.title} className="scroll-mt-(--below-header)">
       {countTime && <StudyTimer unit={q.unit} />}
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h1 className="text-15 text-muted min-w-0 font-normal">{view.title}</h1>
-        <p className="text-muted flex shrink-0 gap-4">
+        <div className="text-muted flex shrink-0 items-center gap-4">
           <span>
             <span className="num text-text">{index + 1}</span> of{" "}
             <span className="num text-text">{view.items.length}</span>
           </span>
           {timer && <Clock from={loaded.elapsed} />}
-        </p>
+          {loaded.left !== null && <Countdown from={loaded.left} onEnd={() => void timeUp()} />}
+          <StarButton on={stars.has(q.id)} onClick={() => stars.toggle(q.id)} className="-ml-2 sm:-mr-2" />
+        </div>
       </div>
       <div className="mt-2">
         <Progress value={((index + (f ? 1 : 0)) / view.items.length) * 100} label="Quiz progress" />
@@ -255,7 +300,7 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
                   See what you answered
                 </button>
               )}
-              {problem.over && (
+              {problem.over && again && (
                 <Link href={again} className="btn btn-primary">
                   Start a new quiz
                 </Link>

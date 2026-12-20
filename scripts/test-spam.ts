@@ -173,6 +173,14 @@ const LIMITS: Record<string, Limit> = {
         : s.act(PLAY, "finishGame", { session: NOWHERE, answer: [] }),
     ),
   },
+  star: {
+    max: 60,
+    window: MINUTE,
+    what: "Stars, 60 a minute",
+    fresh: perStudent(SLOW_DOWN, (s) =>
+      s.act(PRACTICE, "setStar", { kind: "card", id: "nothing", on: true }),
+    ),
+  },
   vote: {
     max: 60,
     window: MINUTE,

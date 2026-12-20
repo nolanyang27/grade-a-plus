@@ -1,0 +1,97 @@
+thesis: Victor makes a life and refuses to care for it. The novel asks what makers owe what they make, and whether the creature was born a monster or turned into one by being rejected.
+columns: [At the start, By the end]
+changes:
+- [Victor, "Loved, ambitious, sure he'll be thanked", "Alone, living only for revenge"]
+- [The creature, "Gentle, curious, hungry for love", "A killer who hates what he has done"]
+- [Walton, "Wants glory at any cost", "Listens to his crew and turns back"]
+- [Who has power, "Victor, the maker", "The creature, who tells Victor to obey"]
+- [Knowledge, "A light Victor hopes will bless the world", "A danger when no one takes responsibility"]
+- [Home, "Safe and full of family", "Empty. Of his family, only Ernest is left"]
+sections:
+- title: How it's told
+  points:
+  - "**Three layers**: Walton writes letters, Victor talks to Walton, the creature talks to Victor"
+  - "**No neutral voice**: each teller wants something from the listener"
+  - "**Effect**: we hear the creature speak well after Victor has called him a monster"
+  - "**Foreshadowing**: Victor keeps hinting at ruin before it comes"
+- title: Shape of the story
+  points:
+  - "**Frame opens**: Walton, stuck in the ice, rescues Victor"
+  - "**Making**: Victor's childhood, studies, and secret work"
+  - "**Running**: he leaves the creature, and William and Justine die"
+  - "**The creature's side**: the cottage, the books, the rejection"
+  - "**Broken promise**: no companion, so Clerval and Elizabeth die"
+  - "**Chase, then the frame closes**: both end in the Arctic"
+- title: Ambition
+  points:
+  - "**Pattern**: big dream → secrecy → cut off from people → harm to others"
+  - "**Victor's mistake** is less wanting knowledge than never asking what he'd owe"
+  - "**Walton** is the same kind of man with a chance to stop"
+  - "**Prometheus** in the subtitle: a maker who shapes people and steals fire"
+- title: Responsibility
+  points:
+  - "**Victor calls himself the murderer** but never tells the court"
+  - "**Silence repeats**: Justine, Clerval, and Elizabeth are all in danger he doesn't explain"
+  - "**The creature's claim**: a maker has a duty to what he makes"
+  - "**Shared blame**: rejection explains the killings. Does it excuse them?"
+- title: Nature or nurture
+  points:
+  - "**Starts kind**: gathers wood for the family, saves a drowning girl"
+  - "**Learns cruelty** from how people treat him"
+  - "**Each rejection is worse**: Victor, villagers, Felix, the man with the gun"
+  - "**His own words**: he was good, and misery changed him"
+- title: Looks and judgment
+  points:
+  - "**People see his face first** and stop listening"
+  - "**The blind De Lacey** judges his words, not his face"
+  - "**Justine** is also judged by how things look"
+  - "**Even Victor** pities his words, then is sickened by the sight of him"
+- title: Being alone
+  points:
+  - "**Everyone wants a listener**: Walton a friend, the creature a companion"
+  - "**Victor chooses it**, and the creature is forced into it"
+  - "**Loneliness turns into rage**, so he takes away Victor's people one by one"
+- title: Victor and the creature as doubles
+  points:
+  - "**Each destroys what the other loves**"
+  - "**Both** are alone, want revenge, and compare themselves to Satan"
+  - "**Chasing** each other becomes their only bond"
+  - "**Foils**: Clerval is who Victor used to be"
+- title: Nature
+  points:
+  - "**The sublime**: huge mountains and ice that feel beautiful and frightening"
+  - "**Heals Victor for a while**, never for good"
+  - "**Weather matches mood**: rain and storms come with the creature"
+  - "**Ice** at both ends of the book: cut off, stuck, no way forward"
+- title: Symbols to track
+  points:
+  - "**Light and fire**: discovery that also burns"
+  - "**Lightning**: power that destroys, then shows Victor the creature"
+  - "**Books**: they teach the creature to feel and to see what he lacks"
+  - "***Paradise Lost***: is he Adam, or Satan?"
+- title: Women in the novel
+  points:
+  - "**Elizabeth** is given to Victor as a present, and he thinks of her as his"
+  - "**Caroline, Justine, and Elizabeth** suffer for others' choices or illness"
+  - "**Safie** is the contrast: she defies her father and picks her own life"
+  - "**The female creature** is destroyed partly for what she might choose"
+- title: Justice and society
+  points:
+  - "**Courts fail**: Justine is innocent, and Safie's father is condemned unfairly"
+  - "**Helping costs**: the De Laceys lose everything for doing right"
+  - "**The creature learns** that people are valued for birth and money"
+- title: Romantic and Gothic
+  points:
+  - "**Romantic**: strong feeling, wild nature, nature as a cure"
+  - "**Gothic**: graves, secrets, stormy nights, dread"
+  - "**Science**: Victor moves from old alchemy to modern chemistry"
+- title: Turning it into an essay
+  points:
+  - "**Name the teller** and what they want before you quote"
+  - "**Claim a change**, not a trait: \"rejection turns him\" beats \"he is evil\""
+  - "**Pair characters**: Victor and Walton, Victor and Clerval, the creature and Safie"
+  - "**Tie a device to a meaning**: the frame, a foil, an allusion, the sublime"
+status: verified
+checks:
+  pass1: { by: Claude, at: 2026-12-19 }
+  pass2: { by: "Claude, separate checking session", at: 2026-12-19 }

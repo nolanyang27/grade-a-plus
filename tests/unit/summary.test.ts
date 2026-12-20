@@ -14,6 +14,7 @@ const written = (correct: boolean): Feedback => ({
 function say(answers: (Feedback | null)[], fields: { kind?: QuizKind; closed?: boolean } = {}) {
   const view: QuizView = {
     ...{ id: "s", kind: "topic_quiz", title: "", guides: {}, elapsed: 0, closed: false, results: null },
+    ...{ left: null, starred: [] },
     ...fields,
     items: answers.map((a, i) => ({ id: `q${i}`, unit: "u", kind: a?.kind ?? "numeric", prompt: "" })),
     answers: Object.fromEntries(answers.flatMap((a, i) => (a ? [[`q${i}`, a]] : []))),
@@ -72,4 +73,11 @@ describe("level changes in words", () => {
     expect(levelChange("proficient", "familiar")).toEqual({ text: "Down to Learning", up: false });
     expect(levelChange("familiar", "familiar")).toEqual({ text: "Still Learning", up: false });
   });
+});
+
+it("says how far they got when time runs out, and that a week is over", () => {
+  expect(say([graded(true), null, null], { kind: "ultra" })).toBe("Time ran out with 2 questions left.");
+  expect(say([graded(true), null], { kind: "weekly", closed: true })).toBe(
+    "That week is over. You answered 1 of 2.",
+  );
 });

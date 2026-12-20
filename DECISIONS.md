@@ -173,3 +173,15 @@ One line each: date, decision, why.
   reading, so it wasn't used.
 - 2026-12-19: A topic number that starts with a word gets a colon after it ("Chapter 5: The creature wakes").
 - 2026-12-19: Nolan's Shakespeare picture is the AP Lit course picture. The portrait under the words is the Chandos portrait, long in the public domain.
+- 2026-12-19: Cram plan: the course page spreads topics over the days until the test, weakest first, four quizzes a day at most, with the
+  unit test the day before. It shows up two weeks out. Today on the dashboard reads the same plan. Nothing is stored, so a missed day
+  spreads over the days left.
+- 2026-12-19: "What to study next" lists up to three topics at Learning, or at Proficient with mistakes to fix, then new ones. It leaves out
+  what Today already lists.
+- 2026-12-19: Ultra hard opens when every topic in a unit is Mastered: the 20 hardest questions at 45 seconds each on one clock. It pays more XP
+  and never moves a level, so trying it can't cost a student anything.
+- 2026-12-19: The weekly challenge is ten harder questions per course, the same for everyone, one try, new each Monday (California time). Questions
+  come from one fixed order, so none repeats until all have been used. Adding questions to a course changes that order.
+- 2026-12-19: A streak survives one missed day a week, Monday to Sunday. Days off aren't counted in it.
+- 2026-12-19: Stars cover flashcards and questions, up to 500. They're in Review, and practicing them pays no XP.
+- 2026-12-19: Each unit can have a cheat sheet (`cheatsheet.yaml`): one printed letter page about how things changed and why, with no images.

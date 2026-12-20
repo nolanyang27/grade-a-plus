@@ -1,0 +1,106 @@
+thesis: Industry made the country far richer and tied it into one market. Owners gained much of the wealth and power, while workers, farmers, and reformers spent the period fighting over whether government should step in.
+columns: [Around 1865, By 1898]
+changes:
+- [Work, "Skilled trades, small shops, hopes of owning one", "Wage work, split into small tasks in big factories"]
+- [Business, Many small local firms, "Trusts and holding companies selling nationwide"]
+- [West, "Native nations, bison, open range", "Reservations, railroads, farms, mines, fenced land"]
+- [South, "Slavery ends, Black men soon win the vote", "Sharecropping, Jim Crow, votes taken away"]
+- [Immigrants, "Mostly from northern and western Europe", "More and more from southern and eastern Europe"]
+- [Government, "Land and bonds for railroads, few rules", "Pro-business, with weak rules for railroads and trusts"]
+sections:
+- title: Why industry took off
+  points:
+  - "**Railroads** link local markets into one national market: 35,000 miles (1865) to 167,000 (1890)"
+  - "**Cheap steel** (Bessemer process) goes into rails, then tall buildings"
+  - "**Telegraph** lets firms trade across the country the same day"
+  - "**Government help**: land, bonds, high tariffs"
+  - "**Plenty of workers**: immigrants and people leaving farms"
+- title: How business got big
+  points:
+  - "**Economies of scale**: the more you make, the less each one costs"
+  - "**Vertical**: own every step (Swift). **Horizontal**: buy out rivals (Rockefeller)"
+  - "**Pools → trusts → holding companies**, each a tighter way to end competition"
+  - "**Managers** now run firms for owners, and ads and brands sell everywhere"
+  - "**Wealth gap**: the richest 1 percent own about a fourth of assets (1890)"
+- title: How people defended or attacked wealth
+  points:
+  - "**Social Darwinism**: the fittest rise, so don't help the poor (Sumner)"
+  - "**Gospel of Wealth**: the rich should spend fortunes on the public (Carnegie)"
+  - "**Social Gospel**: churches should fix poverty"
+  - "**Henry George**: tax land value. **Bellamy**: the nation as only employer"
+  - "**Socialists**: public or worker ownership"
+- title: Labor
+  points:
+  - "**Better and worse**: prices fall so real wages rise, but hours are long, jobs are dangerous, and layoffs are common"
+  - "**Knights of Labor**: almost everyone, big reforms. **AFL**: skilled workers, pay and hours"
+  - "**Pattern**: pay cut or attack on a union → strike → troops or courts back owners (1877, Homestead 1892, Pullman 1894)"
+  - "**Haymarket** (1886) ties unions to radicals in the public's mind"
+  - "**Owners' tools**: replacements, Pinkertons, blacklists, injunctions"
+- title: The West
+  points:
+  - "**Federal push**: Homestead Act and Pacific Railway Act (1862)"
+  - "**Who really got land**: mostly railroads, speculators, and companies"
+  - "**Big money replaces the lone settler**: mining firms, bonanza farms, and fenced ranches"
+  - "**Mexican Americans** lose land to newcomers, courts, and threats"
+  - "**Turner** (1893) says the frontier shaped democracy, but leaves out Native people"
+- title: American Indians
+  points:
+  - "**Pattern**: treaty → settlers want the land → treaty broken → war → reservation"
+  - "**Bison destroyed**, so Plains nations depend on rations"
+  - "**Policy shifts** from keeping tribes apart to breaking them up: Dawes Act (1887), boarding schools"
+  - "**Indian-owned land**: 138 million acres (1887) to 48 million (1934)"
+  - "**Resistance**: Little Bighorn (1876), Ghost Dance. Cultures survive"
+- title: Farmers
+  points:
+  - "**The trap**: machines → bigger harvests → lower prices → same debt"
+  - "**Whom they blame**: railroads, banks, middlemen"
+  - "**They organize**: Grange → Farmers' Alliances → Populists"
+  - "**They want**: public railroads, free silver, an income tax"
+  - "**Race** divides them, and southern Democrats use it"
+- title: The New South
+  points:
+  - "**Promise**: factories and modern farms (Grady). **Reality**: mostly farming, often in debt"
+  - "**Sharecropping and crop liens** keep families owing year after year"
+  - "**Votes taken away** from 1890 by poll taxes and literacy tests that never name race"
+  - "**Segregation** grows as the Court steps back: Civil Rights Cases (1883), *Plessy* (1896)"
+  - "**Responses**: Wells fights lynching openly, Washington puts jobs first"
+- title: Immigrants and cities
+  points:
+  - "**Push**: poverty, pogroms. **Pull**: factory jobs, family already here"
+  - "**Cities split by class**: trolley suburbs for some, tenements for others"
+  - "**Enclaves, parishes, and aid societies** help people keep old ways and adjust"
+  - "**Machines** trade jobs and help for votes: corrupt, but useful to the poor"
+  - "**Settlement houses** such as Hull House help and Americanize"
+- title: Nativism
+  points:
+  - "**Fears**: lower pay, Catholics, radicals, race, corrupt cities"
+  - "**Targets shift**: Chinese workers (Exclusion Act, 1882), then Catholics, then southern and eastern Europeans"
+  - "**Limits**: literacy test vetoed (1897), and *Wong Kim Ark* (1898) protects citizenship by birth"
+- title: Middle class and culture
+  points:
+  - "**White-collar jobs** grow with big firms, and women enter offices"
+  - "**Spending and free time**: department stores, catalogs, baseball, vaudeville"
+  - "**More school**, though college stays rare"
+  - "**Realism**: writers and photographers show ordinary and poor lives (Riis)"
+- title: Women and reform
+  points:
+  - "**Two arguments for the vote**: equal rights (Stanton) and protecting the home (Willard)"
+  - "**Temperance** brings many women into politics"
+  - "**Split, then unite**: divided in 1869, NAWSA in 1890"
+  - "**Black women's clubs** build their own movement: \"Lifting as we climb\""
+- title: Government
+  points:
+  - "**Laissez-faire for the poor, help for business**: land grants and tariffs, no aid"
+  - "**States regulate, then can't**: *Munn* (1877) → *Wabash* (1886) → Interstate Commerce Act (1887)"
+  - "**Sherman Antitrust Act** (1890) is weak at first: *E. C. Knight* (1895)"
+  - "**Courts** usually side with business"
+- title: Politics
+  points:
+  - "**Close elections, high turnout**, fought over tariffs and money"
+  - "**Spoils → merit**: Garfield is shot (1881) → Pendleton Act (1883)"
+  - "**Gold or silver**: gold keeps money scarce, and silver would raise prices and ease debt"
+  - "**1896**: McKinley and gold beat Bryan. Populists fade, but their ideas return"
+status: verified
+checks:
+  pass1: { by: Claude, at: 2026-12-19 }
+  pass2: { by: "Claude, separate checking session", at: 2026-12-19 }

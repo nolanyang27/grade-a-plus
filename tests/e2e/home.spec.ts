@@ -196,7 +196,7 @@ test.describe("home", () => {
     await expect(week).toContainText("XP0Rank–Streak0 daysTime studied0m");
     await busyStudent(student);
     await page.goto("/");
-    await expect(week).toContainText(/XP60Rank#\d+Streak1 dayTime studied25m/);
+    await expect(week).toContainText(/XP60Rank#\d+Streak1 day1 day off leftTime studied25m/);
     const courses = page.getByRole("region", { name: "My courses" });
     await expect(courses).toContainText("Unit 1: Salt and union");
     await expect(courses).toContainText("13%");
@@ -225,6 +225,11 @@ test.describe("home", () => {
     // They studied unit 1, then only opened unit 2.
     const last = { course: COURSE, unit: `${COURSE}.u2`, tab: "community" };
     await admin.from("profiles").update({ last_place: last }).eq("id", student.id);
+    // Far enough off that the plan is one topic a day.
+    await admin
+      .from("enrollments")
+      .update({ test_date: day(14) })
+      .eq("user_id", student.id);
     await page.goto("/");
     await expect(page.getByText("Sample · Unit 2 · Community")).toBeVisible();
     await expect(today(page).getByRole("link", { name: /^Practice 2\.1/ })).toBeVisible();

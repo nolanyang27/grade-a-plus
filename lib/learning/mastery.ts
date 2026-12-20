@@ -32,6 +32,15 @@ export function afterUnitTest(level: Level, correct: number, total: number): Lev
   return step(level, total - correct <= (total >= MISS_FROM ? 1 : 0) ? 1 : -1);
 }
 
+/** Ultra hard mode opens once every topic with questions is Mastered. */
+export function ultraOpen(
+  unit: { topics: { id: string }[]; questions: { topicId: string }[] },
+  mastery: MasteryMap,
+): boolean {
+  const topics = unit.topics.filter((t) => unit.questions.some((q) => q.topicId === t.id));
+  return topics.length > 0 && topics.every((t) => mastery[t.id] === "mastered");
+}
+
 export function progressOf(topicIds: string[], mastery: MasteryMap) {
   const proficient = topicIds.filter((id) => isProficient(mastery[id])).length;
   return {

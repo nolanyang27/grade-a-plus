@@ -12,11 +12,14 @@ import { SignInLink } from "./sign-in-link";
 export function StartCard({
   title,
   questions,
+  note,
   input,
   back,
 }: {
   title: string;
   questions: number;
+  /** One short line of rules. */
+  note?: string;
   input: StartInput;
   back: { href: string; label: string };
 }) {
@@ -30,6 +33,7 @@ export function StartCard({
       <div className="rounded-card mx-auto max-w-lg border p-6">
         <h1 className="text-20">{title}</h1>
         <p className="text-muted mt-2">{plural(questions, "question")}</p>
+        {note && <p className="text-muted mt-1">{note}</p>}
         {input.kind === "unit_test" && (
           <label className="mt-3 flex min-h-11 items-center gap-3">
             <input

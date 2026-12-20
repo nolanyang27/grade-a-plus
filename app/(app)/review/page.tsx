@@ -10,10 +10,11 @@ import { requireUser } from "@/lib/auth";
 import { findUnit, getCourses } from "@/lib/content";
 import { plural, topicName } from "@/lib/format";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
-import { FIX } from "@/lib/practice/choose";
-import { dueDeck } from "@/lib/practice/deck";
+import { FIX, STARRED } from "@/lib/practice/choose";
+import { dueDeck, starredDeck } from "@/lib/practice/deck";
 import { param } from "@/lib/practice/params";
-import { mistakesIn } from "@/lib/practice/session";
+import { mistakesIn, questions } from "@/lib/practice/session";
+import { allStars } from "@/lib/stars";
 import { homeState } from "@/lib/state";
 
 export const metadata: Metadata = { title: "Review" };
@@ -50,6 +51,36 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
       </div>
     );
   }
+
+  const [cards, starred] = await Promise.all([
+    starredDeck(user),
+    allStars("question").then((ids) => questions(user, ids)),
+  ]);
+  if (param(search, "start") === "starred-cards")
+    return (
+      <div className="page">
+        <Flashcards
+          title="Starred flashcards"
+          cards={cards}
+          empty="No starred flashcards."
+          sitting={SITTING}
+          secondsPerCard={SECONDS_PER_CARD}
+          back={back}
+          countTime
+        />
+      </div>
+    );
+  if (param(search, "start") === "starred" && starred.length)
+    return (
+      <div className="page">
+        <StartCard
+          title="Starred questions"
+          questions={Math.min(STARRED, starred.length)}
+          input={{ kind: "starred" }}
+          back={{ href: "/review", label: "Back" }}
+        />
+      </div>
+    );
 
   const [all, home, courses] = await Promise.all([
     mistakesIn(user, {}),
@@ -148,6 +179,44 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
               {all.length ? "No mistakes left here." : "No mistakes yet."}
             </Empty>
           </div>
+        )}
+      </section>
+      <section className="mt-12">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div>
+            <h2 className="text-20">Starred</h2>
+            <p className="text-muted mt-1">
+              {cards.length + starred.length
+                ? `${plural(cards.length, "flashcard")}, ${plural(starred.length, "question")}`
+                : "Star a flashcard or question to find it here."}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 empty:hidden">
+            {cards.length > 0 && (
+              <Link href="/review?start=starred-cards" className="btn">
+                Study cards
+              </Link>
+            )}
+            {starred.length > 0 && (
+              <Link href="/review?start=starred" className="btn">
+                Practice questions
+              </Link>
+            )}
+          </div>
+        </div>
+        {starred.length > 0 && (
+          <ul className="mt-4 divide-y border-y">
+            {starred.slice(0, SHOWN).map((m) => (
+              <li key={m.question.id} className="py-3">
+                <p>
+                  <RichText value={m.question.prompt} />
+                </p>
+                <p className="text-13 text-muted mt-0.5">
+                  {m.course.shortTitle}, {topicName(m.topic)}
+                </p>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
       <section className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

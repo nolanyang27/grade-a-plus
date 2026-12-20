@@ -42,7 +42,8 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Your study activity</strong>: the answers you give, quiz and game scores, mistakes,
-          flashcards, topics you&apos;ve reviewed, and XP. This is how the site tracks your progress.
+          flashcards, what you star, topics you&apos;ve reviewed, and XP. This is how the site tracks your
+          progress.
         </li>
         <li>
           <strong>Time studied</strong> in each unit, by day. The timer runs only while the page is open and

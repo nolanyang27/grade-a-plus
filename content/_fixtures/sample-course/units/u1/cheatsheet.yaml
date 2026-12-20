@@ -1,0 +1,23 @@
+thesis: Salt brought six towns together on one river, then workers forced them to share power.
+columns: [In 1702, In 1791]
+changes:
+- [Towns, Six rivals, One country]
+- [River, Many tolls, One toll]
+- [Workers, No vote, They vote]
+sections:
+- title: Salt
+  points: ["**Springs** keep fish through winter", "Families settle near them"]
+- title: The river
+  points: ["**Tolls** rise until trade stops", "One toll after 1734"]
+- title: Councils
+  points: ["They ran the springs", "They wrote the compact"]
+- title: Workers
+  points: ["Left out of the compact", "**Strike** for nine days"]
+- title: The vote
+  points: ["Won after the strike", "First used in 1769"]
+- title: Union
+  points: ["The charter joins six towns", "It took *sixty* years"]
+status: verified
+checks:
+  pass1: { by: Fixture, at: 2026-12-01 }
+  pass2: { by: Fixture, at: 2026-12-01 }

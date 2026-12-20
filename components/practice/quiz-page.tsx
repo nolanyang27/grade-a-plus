@@ -6,17 +6,30 @@ import { loadQuiz } from "@/lib/practice/session";
 import type { QuizKind, QuizView } from "@/lib/practice/types";
 import { Quiz } from "./quiz";
 
-/** Ids look like "apush.u5.5-3", so the address of a topic, unit, or course is in the id. */
-function links(kind: QuizKind, ref: string, onReview: boolean) {
+type Links = { again: string | null; back: { href: string; label: string } };
+
+/**
+ * Ids look like "apush.u5.5-3", so the address of a topic, unit, or course is in the id. The weekly challenge is one
+ * try, so there's no `again`.
+ */
+function links(kind: QuizKind, ref: string, onReview: boolean): Links {
+  const review = { href: "/review", label: "Back to review" };
+  if (kind === "weekly") return { again: null, back: { href: "/", label: "Back to dashboard" } };
+  if (kind === "starred") return { again: "/review?start=starred", back: review };
   const [course, unit, topic] = ref.split(".");
   if (kind === "course_challenge")
     return { again: `/c/${course}/challenge`, back: { href: `/c/${course}`, label: "Back to course" } };
   if (onReview) {
     const filter = ref === "all" ? "" : `&${unit ? "unit" : "course"}=${ref}`;
-    return { again: `/review?start=mistakes${filter}`, back: { href: "/review", label: "Back to review" } };
+    return { again: `/review?start=mistakes${filter}`, back: review };
   }
   const base = `/c/${course}/${unit}/practice`;
-  const start = { topic_quiz: `topic=${topic}`, unit_test: "start=test", mistakes: "start=mistakes" }[kind];
+  const start = {
+    topic_quiz: `topic=${topic}`,
+    unit_test: "start=test",
+    mistakes: "start=mistakes",
+    ultra: "start=ultra",
+  }[kind];
   return { again: `${base}?${start}`, back: { href: base, label: "Back to unit" } };
 }
 
@@ -30,10 +43,10 @@ export async function QuizPage({
   user: User;
   session: string;
   timer?: boolean;
-  place: "unit" | "challenge" | "review";
+  place: "unit" | "challenge" | "review" | "weekly";
 }) {
   const quiz = z.uuid().safeParse(session).success ? await loadQuiz(user, session) : null;
-  const home = { unit: "?", challenge: "?", review: "/review" }[place];
+  const home = { unit: "?", challenge: "?", review: "/review", weekly: "?" }[place];
   if (!quiz)
     return (
       <Message href={home} action="Start a new quiz">
@@ -42,16 +55,21 @@ export async function QuizPage({
     );
   const { ref, ...view } = quiz;
   const { again, back } = links(view.kind, ref, place === "review");
+  const fresh = again ? { href: again, action: "Start a new quiz" } : { href: back.href, action: back.label };
   if (!view.items.length)
     return (
-      <Message href={again} action="Start a new quiz">
-        We&apos;ve updated the questions in this quiz, so it can&apos;t be finished. Start a new quiz instead.
+      <Message {...fresh}>
+        We&apos;ve updated the questions in this quiz, so it can&apos;t be finished.
       </Message>
     );
   if (view.closed && !Object.keys(view.answers).length)
     return (
-      <Message href={again} action="Start a new quiz">
-        This quiz closed after a day, before you answered anything.
+      <Message {...fresh}>
+        {view.kind === "ultra"
+          ? "Time ran out before you answered anything."
+          : view.kind === "weekly"
+            ? "That week's challenge is over."
+            : "This quiz closed after a day, before you answered anything."}
       </Message>
     );
   return (

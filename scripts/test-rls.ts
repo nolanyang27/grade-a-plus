@@ -122,6 +122,7 @@ try {
     ],
     ["mistakes", { user_id: b.id, question_id: "q1", unit_id: "c.u", course_id: "c" }],
     ["card_state", { user_id: b.id, card_id: "k", unit_id: "c.u", course_id: "c" }],
+    ["stars", { user_id: b.id, kind: "card", item_id: "k", unit_id: "c.u", course_id: "c" }],
     ["xp_events", { user_id: b.id, amount: 10, reason: "t", course_id: "c" }],
     ["xp_events", { user_id: hidden.id, amount: 90, reason: "t", course_id: "c" }],
     [
@@ -237,6 +238,7 @@ try {
     ["comments", { course_id: "c", unit_id: "u", kind: "tip", body: "x" }],
     ["reports", { target_id: "t", kind: "typo" }],
     ["feedback", { message: "x" }],
+    ["stars", { kind: "card", item_id: "z", unit_id: "u", course_id: "c" }],
     ["class_request_votes", { request_id: 1, name: "AP Latin" }],
   ];
   for (const [t, row] of serverOnly)
@@ -244,6 +246,62 @@ try {
       `A can't insert own ${t} directly`,
       !!(await a.client.from(t).insert({ user_id: a.id, ...row })).error,
     );
+  const stars = b.client.from("stars");
+  check("B can read their own stars", (await stars.select("item_id")).data?.length === 1);
+  check(
+    "B can't change own stars directly",
+    !!(await stars.update({ item_id: "z" }).eq("user_id", b.id)).error,
+  );
+  const star = (item: string, on: boolean) =>
+    admin.rpc("set_star", {
+      ...{ p_user: b.id, p_kind: "question", p_item: item, p_unit: "c.u", p_course: "c", p_on: on },
+    });
+  const starCount = async () =>
+    (await admin.from("stars").select("item_id").eq("user_id", b.id).eq("kind", "question")).data!.length;
+  await Promise.all([star("q1", true), star("q1", true)]);
+  check("starring twice saves one star", (await starCount()) === 1);
+  await star("q1", false);
+  check("a star comes off", (await starCount()) === 0);
+  sql(`insert into public.stars (user_id, kind, item_id, unit_id, course_id)
+    select '${b.id}', 'question', 'x' || n, 'c.u', 'c' from generate_series(1, 499) n`);
+  check("star 501 is refused", (await star("q2", true)).data === false && (await starCount()) === 499);
+  check("a star already there still saves at the limit", (await star("x1", true)).data === true);
+  sql(`delete from public.stars where user_id = '${b.id}' and kind = 'question'`);
+
+  // Last week is over, so its days can't move while this runs. Every day since then has some studying.
+  const streak = async (missed: number[]) => {
+    sql(`delete from public.daily_activity where user_id = '${hidden.id}'`);
+    sql(`insert into public.daily_activity (user_id, day, activities)
+      select '${hidden.id}', d::date, 1 from generate_series(date_trunc('week', public.pacific_today()) - interval '7 days',
+        public.pacific_today() - 1, interval '1 day') d
+      where d::date - (date_trunc('week', public.pacific_today()) - interval '7 days')::date <> all ('{${missed.join()}}'::int[])`);
+    return (await admin.rpc("streak_state", { p_user: hidden.id })).data as {
+      streak: number;
+      day_off: boolean;
+    };
+  };
+  const whole = await streak([]);
+  const thisWeek = whole.streak - 7;
+  check(
+    "a streak counts each day, and today isn't missed yet",
+    thisWeek >= 0 && thisWeek <= 6 && !whole.day_off,
+  );
+  check("one missed day a week doesn't end a streak", (await streak([2])).streak === 6 + thisWeek);
+  check("a second missed day ends it", (await streak([2, 4])).streak === 2 + thisWeek);
+  check("last week's day off isn't this week's", !(await streak([6])).day_off);
+  sql(`delete from public.daily_activity where user_id = '${hidden.id}'`);
+  const none = (await admin.rpc("streak_state", { p_user: hidden.id })).data as { streak: number };
+  check("no studying is no streak", none.streak === 0);
+
+  const weekly = { user_id: b.id, kind: "weekly", ref: "c:2026-12-14", expires_at: now };
+  const firstTry = await admin.from("activity_sessions").insert(weekly).select("id").single();
+  check("a student can start a weekly challenge", !firstTry.error);
+  check(
+    "a week's challenge can't be started twice",
+    (await admin.from("activity_sessions").insert(weekly)).error?.code === "23505",
+  );
+  await admin.from("activity_sessions").delete().eq("id", firstTry.data!.id);
+  check("B can't remove own stars directly", !!(await stars.delete().eq("user_id", b.id)).error);
   for (const change of [
     { role: "admin" },
     { muted_until: null },

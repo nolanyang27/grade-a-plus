@@ -10,6 +10,8 @@ const course = (id: string, title: string): OutlineCourse => ({
   units: ["u1", "u2"].map((slug, i) => ({
     id: `${id}.${slug}`,
     slug,
+    number: i + 1,
+    test: 20,
     cards: new Set(Array.from({ length: 60 }, (_, n) => `${id}.${slug}.card.${n}`)),
     questions: new Set(Array.from({ length: 20 }, (_, n) => `${id}.${slug}.q${n}`)),
     topics: [1, 2, 3].map((n) => ({
@@ -17,6 +19,7 @@ const course = (id: string, title: string): OutlineCourse => ({
       slug: `t${n}`,
       title: `${i + 1}.${n} Topic`,
       quiz: 6,
+      questions: new Set([`${id}.${slug}.q${n}`]),
     })),
   })),
 });
@@ -38,6 +41,8 @@ const empty: HomeState = {
   weekXp: 0,
   weekSeconds: 0,
   streak: 0,
+  dayOff: false,
+  weekly: [],
   announcement: null,
 };
 const student = (over: Partial<HomeState>): HomeState => ({
@@ -75,6 +80,7 @@ describe("scripted students", () => {
           minutes: 10,
           href: "/c/history/u1/learn/t1",
           done: false,
+          topics: ["history.u1.t1"],
         },
       ],
     });
@@ -130,7 +136,7 @@ describe("scripted students", () => {
     expect(labels(cardsDone)).toEqual(["done: Review 10 flashcards", "Practice 1.3 Topic"]);
     const allDone = {
       ...cardsDone,
-      mastery: { ...before.mastery, "history.u1.t3": "familiar" as const },
+      mastery: { ...before.mastery, "history.u1.t3": "proficient" as const },
       doneToday: [{ kind: "topic_quiz", ref: "history.u1.t3" }],
     };
     expect(labels(allDone)).toEqual(["done: Review 10 flashcards", "done: Practice 1.3 Topic"]);
@@ -173,7 +179,7 @@ describe("scripted students", () => {
   it("Learn stays off the list when there was already something to do", () => {
     const read = { reviewed: ["history.u1.t1"], reviewedToday: ["history.u1.t1"] };
     expect(labels(student({ ...read, cards: cards(5) }))).toEqual(["Review 5 flashcards"]);
-    const test = student({ ...read, enrollments: [{ course: "history", testDate: "2026-12-22" }] });
+    const test = student({ ...read, enrollments: [{ course: "history", testDate: "2026-12-30" }] });
     expect(labels(test)).toEqual(["Practice 1.1 Topic"]);
   });
 
@@ -189,7 +195,7 @@ describe("scripted students", () => {
 
   it("finished practice survives a second quiz, a new unit, and a pile of new cards", () => {
     const state = student({
-      enrollments: [{ course: "history", testDate: "2026-12-22" }],
+      enrollments: [{ course: "history", testDate: "2026-12-30" }],
       doneToday: [{ kind: "topic_quiz", ref: "history.u1.t3" }],
     });
     expect(labels(state)).toEqual(["done: Practice 1.3 Topic"]);
@@ -214,14 +220,12 @@ describe("limits", () => {
   it("leaves out mistakes under 3", () => {
     expect(labels(student({ cards: cards(1), mistakes: mistakes(2) }))).toEqual(["Review 1 flashcard"]);
   });
-  it("stops at about 25 minutes", () => {
-    const state = student({
-      enrollments: [{ course: "history", testDate: "2026-12-21" }],
-      cards: cards(30),
-      mistakes: mistakes(8),
-      mastery: started("history"),
-    });
-    expect(labels(state)).toHaveLength(2);
+  it("stops at about 25 minutes, but never leaves out practice for a test", () => {
+    const state = student({ cards: cards(30), mistakes: mistakes(8) });
+    const test = [{ course: "history", testDate: "2026-12-20" }];
+    const review = ["Review 30 flashcards", "Fix 5 questions from your mistakes"];
+    expect(labels(state)).toEqual(review);
+    expect(labels({ ...state, enrollments: test })).toEqual([...review, "Take the Unit 1 test"]);
   });
   it("never lists more than 4", () => {
     const many = ["a", "b", "c", "d", "e"].map((id) => course(id, id));
@@ -241,7 +245,11 @@ describe("test dates", () => {
   it("today counts", () =>
     expect(planToday(on(DAY), outline, DAY).items[0]!.detail).toBe("You're at Learning. Test today."));
   it("tomorrow reads naturally", () =>
-    expect(planToday(on("2026-12-20"), outline, DAY).items[0]!.detail).toContain("Test tomorrow."));
+    expect(planToday(on("2026-12-20"), outline, DAY).items[0]).toMatchObject({
+      label: "Take the Unit 1 test",
+      detail: "Test tomorrow.",
+      href: "/c/history/u1/practice?start=test",
+    }));
   it("14 days counts, 15 doesn't", () => {
     expect(labels(on("2027-01-02"))).toHaveLength(1);
     expect(labels(on("2027-01-03"))).toHaveLength(0);
@@ -250,7 +258,7 @@ describe("test dates", () => {
     const state = student({
       enrollments: [
         { course: "history", testDate: "2026-12-30" },
-        { course: "bio", testDate: "2026-12-22" },
+        { course: "bio", testDate: "2026-12-29" },
       ],
     });
     expect(planToday(state, outline, DAY).items.map((i) => i.href)).toEqual([
@@ -260,7 +268,7 @@ describe("test dates", () => {
   });
   it("ties on level go to the topic practiced longest ago", () => {
     const state = student({
-      enrollments: [{ course: "history", testDate: "2026-12-22" }],
+      enrollments: [{ course: "history", testDate: "2026-12-23" }],
       mastery: { "history.u1.t1": "familiar", "history.u1.t2": "familiar", "history.u1.t3": "familiar" },
       practicedAt: {
         "history.u1.t1": "2026-12-18T00:00:00Z",
@@ -273,7 +281,7 @@ describe("test dates", () => {
   it("skips topics that have no quiz questions", () => {
     const bare = course("history", "History");
     bare.units[0]!.topics[0]!.quiz = 0;
-    const state = student({ enrollments: [{ course: "history", testDate: "2026-12-22" }] });
+    const state = student({ enrollments: [{ course: "history", testDate: "2026-12-30" }] });
     expect(planToday(state, [bare], DAY).items[0]!.label).toBe("Practice 1.2 Topic");
   });
 });
@@ -316,7 +324,7 @@ it("Learn follows the unit they used last, across courses", () => {
   });
   expect(planToday(state, outline, DAY, "bio.u2").items[0]!.href).toBe("/c/bio/u2/learn/t1");
   // Practice follows it too, so Today and Continue never name two units of one course.
-  const test = { ...state, enrollments: [{ course: "history", testDate: "2026-12-22" }] };
+  const test = { ...state, enrollments: [{ course: "history", testDate: "2026-12-30" }] };
   expect(planToday(test, outline, DAY, "history.u2").items[0]!.href).toBe("/c/history/u2/practice?topic=t1");
   expect(currentUnit(history, state, "history.u2")!.id).toBe("history.u2");
   expect(currentUnit(history, state, "bio.u2")!.id).toBe("history.u1");

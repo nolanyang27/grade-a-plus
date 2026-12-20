@@ -29,6 +29,7 @@ content/courses/<course-id>/
     questions.yaml
     frq.yaml               optional
     cards.yaml             optional
+    cheatsheet.yaml        optional
     topics/
       <topic-id>.mdx       one per topic
 public/content/<course-id>/   images, if you have any
@@ -409,6 +410,28 @@ Flashcards beyond the key terms, such as formulas and dates. Don't repeat a term
 Most of the deck should be key terms. The check warns you when more than a quarter of it comes from this file.
 
 `front` is up to 300 characters and `back` up to 500. `mustKnow` is optional here and means no if you leave it out.
+
+## cheatsheet.yaml (optional)
+
+One printed letter page for the whole unit. It's about how things changed and why, not a list of events. Take every claim from
+the unit's own checked topics, and record two checks.
+
+```yaml
+thesis: "Salt brought six towns together on one river, then workers forced them to share power."
+columns: ["In 1702", "In 1791"]
+changes:
+  - ["River", "Many tolls", "One toll"]
+sections:
+  - title: "Workers"
+    points: ["**Left out** of the compact", "**Strike** for nine days, then win the vote"]
+status: verified
+checks:
+  pass1: { by: "Claude", at: 2026-12-19 }
+  pass2: { by: "Claude, separate checking session", at: 2026-12-19 }
+```
+
+Use 3 to 7 changes and 12 to 14 sections of 3 to 5 points. `**Bold**` and `*italics*` work in points. Print it and check that it
+fills one page and no more.
 
 ## questions.yaml
 

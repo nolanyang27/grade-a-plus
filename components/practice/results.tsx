@@ -5,6 +5,7 @@ import { MasteryIcon } from "@/components/ui/mastery";
 import { levelChange, summary } from "@/lib/practice/summary";
 import type { QuizView, Results } from "@/lib/practice/types";
 import { Answered } from "./question";
+import { StarButton, type useStars } from "./star";
 
 export function ResultsScreen({
   view,
@@ -12,12 +13,14 @@ export function ResultsScreen({
   fresh,
   back,
   again,
+  stars,
 }: {
   view: QuizView;
   results: Results;
   fresh: boolean;
   back: { href: string; label: string };
-  again: string;
+  again: string | null;
+  stars: ReturnType<typeof useStars>;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -77,8 +80,8 @@ export function ResultsScreen({
           <h3 className="text-17">Look these over</h3>
           <ul className="mt-2 divide-y border-y">
             {missed.map((q) => (
-              <li key={q.id}>
-                <details>
+              <li key={q.id} className="flex items-start gap-2">
+                <details className="min-w-0 flex-1">
                   <summary className="min-h-11 py-3">
                     <RichText value={q.prompt} />
                   </summary>
@@ -86,6 +89,7 @@ export function ResultsScreen({
                     <Answered q={q} f={view.answers[q.id]!} />
                   </div>
                 </details>
+                <StarButton on={stars.has(q.id)} onClick={() => stars.toggle(q.id)} />
               </li>
             ))}
           </ul>
@@ -93,10 +97,12 @@ export function ResultsScreen({
       )}
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={again} className="btn btn-primary">
-          {view.closed ? "Start a new quiz" : "Practice again"}
-        </Link>
-        <Link href={back.href} className="btn">
+        {again && (
+          <Link href={again} className="btn btn-primary">
+            {view.closed ? "Start a new quiz" : view.kind === "ultra" ? "Try again" : "Practice again"}
+          </Link>
+        )}
+        <Link href={back.href} className={again ? "btn" : "btn btn-primary"}>
           {back.label}
         </Link>
       </div>
