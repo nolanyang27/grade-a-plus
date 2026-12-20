@@ -2848,6 +2848,37 @@
     url: https://www.americanyawp.com/textbook/17-New-Lives/
     accessed: '2026-12-19'
   status: verified
+- id: apush.u6.q0424
+  topic: 6-6-new-south
+  kind: mcq
+  prompt: Homer Plessy argued that Louisiana's separate rail cars broke the 14th Amendment. What did the Supreme Court say in 1896?
+  choices:
+  - id: A
+    text: The amendment protected voting rights, not travel
+    explanation: The 14th Amendment promises equal protection of the laws. The 15th Amendment is the one about voting.
+  - id: B
+    text: The amendment limited private owners, not states
+    explanation: This is backward. In the Civil Rights Cases (1883) the Court said the amendment limited states, not private owners.
+  - id: C
+    text: Separate cars were allowed if they were equal
+    explanation: The Court said separation alone didn't make anyone unequal. In practice, the places set aside for Black southerners were worse.
+  - id: D
+    text: Separate cars were allowed only until 1954
+    explanation: The Court set no end date. It was a later Court, in Brown v. Board of Education (1954), that rejected segregated schools.
+  answer: C
+  skill: Contextualization
+  terms:
+  - plessy-v-ferguson
+  difficulty: 2
+  status: verified
+  sources:
+  - label: National Archives, Plessy v. Ferguson (1896)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/plessy-v-ferguson
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1578
 - id: apush.u6.q0501
   topic: 6-1-technology
   kind: mcq
@@ -4167,102 +4198,6 @@
     locator: The Rise of Inequality
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
-- id: apush.u6.q0608
-  topic: 6-2-big-business
-  kind: mcq
-  stimulus:
-    type: text
-    content: '"Whether they will or no, Americans must now begin to look outward. The growing production of the
-      country demands it. An increasing volume of public sentiment demands it. The position of the United States,
-      between the two Old Worlds and the two great oceans, makes the same claim . . . ."'
-    source:
-      label: Alfred Thayer Mahan, "The United States Looking Outward" (1890)
-      kind: primary
-      url: https://www.gutenberg.org/ebooks/15749
-      accessed: 2026-12-19
-  prompt: Mahan's claim about "the growing production of the country" reflects which belief held by many business
-    leaders?
-  choices:
-  - id: A
-    text: American industry would fail unless it moved its factories to Asia
-    explanation: Some firms opened plants overseas, but leaders wanted to sell American goods in Asia, not move
-      there.
-  - id: B
-    text: American industry could not keep up with demand, so imports had to grow
-    explanation: Mahan does look abroad, but because the country makes so much, not because it makes too little.
-  - id: C
-    text: American industry should serve home buyers first and avoid foreign trade
-    explanation: This is the inward view that Mahan argues against.
-  - id: D
-    text: American industry needed more buyers than the home market could give it
-    explanation: High-volume factories had to keep selling. Leaders feared that home demand would not be enough.
-  answer: D
-  skill: Contextualization
-  difficulty: 2
-  terms:
-  - foreign-markets
-  status: verified
-  sources:
-  - label: Alfred Thayer Mahan, "The United States Looking Outward" (1890)
-    kind: primary
-    url: https://www.gutenberg.org/ebooks/15749
-    accessed: 2026-12-19
-  - label: The American Yawp, Chapter 15
-    kind: textbook
-    locator: The March of Capital
-    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
-    accessed: 2026-12-19
-  - label: The American Yawp, Chapter 16
-    kind: textbook
-    locator: Patterns of Foreign Interventions
-    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
-    accessed: 2026-12-19
-- id: apush.u6.q0609
-  topic: 6-2-big-business
-  kind: mcq
-  stimulus:
-    type: text
-    content: '"Whether they will or no, Americans must now begin to look outward. The growing production of the
-      country demands it. An increasing volume of public sentiment demands it. The position of the United States,
-      between the two Old Worlds and the two great oceans, makes the same claim . . . ."'
-    source:
-      label: Alfred Thayer Mahan, "The United States Looking Outward" (1890)
-      kind: primary
-      url: https://www.gutenberg.org/ebooks/15749
-      accessed: 2026-12-19
-  prompt: Which fact would most complicate a claim that Asian markets were already vital to the American economy
-    when Mahan wrote?
-  choices:
-  - id: A
-    text: Missionaries had gone to China and Hawaii along with merchants
-    explanation: Missionaries show other reasons for contact, but they say nothing about how much trade there was.
-  - id: B
-    text: Trade with Asia was a small part of all American foreign trade
-    explanation: The hope of Asian markets shaped policy more than the trade itself did.
-  - id: C
-    text: Trade with China had been going on for about a century by then
-    explanation: American ships had sailed to China since 1784. A long history fits the claim and does not weaken
-      it.
-  - id: D
-    text: Sugar companies had gained great power over the Hawaiian islands
-    explanation: This shows American business interest in the Pacific, which supports the claim more than it weakens
-      it.
-  answer: B
-  skill: Argumentation
-  difficulty: 2
-  terms:
-  - foreign-markets
-  status: verified
-  sources:
-  - label: The American Yawp, Chapter 16
-    kind: textbook
-    locator: Patterns of Foreign Interventions
-    url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
-    accessed: 2026-12-19
-  - label: Alfred Thayer Mahan, "The United States Looking Outward" (1890)
-    kind: primary
-    url: https://www.gutenberg.org/ebooks/15749
-    accessed: 2026-12-19
 - id: apush.u6.q0610
   topic: 6-2-big-business
   kind: mcq
@@ -4792,6 +4727,38 @@
   - label: AP U.S. History Concept Outline (2019)
     kind: ced
     locator: KC-6.2.I.E
+- id: apush.u6.q0625
+  topic: 6-2-big-business
+  kind: mcq
+  prompt: Why did Andrew Carnegie buy into coal, iron mines, and a railroad instead of only building more steel mills?
+  choices:
+  - id: A
+    text: He could force rival steel companies to merge with his own
+    explanation: Buying out rivals is horizontal integration. Mines and railroads are other stages of making steel, not rival mills.
+  - id: B
+    text: He could supply his mills without paying other owners a profit
+    explanation: This is vertical integration. Owning each step cut out the suppliers' profits, so his steel cost less to make.
+  - id: C
+    text: He could keep workers at his mills from forming a union
+    explanation: Carnegie's company did fight the union at Homestead, but owning mines and a railroad was about costs and supply.
+  - id: D
+    text: He could get the free public land that went to mine owners
+    explanation: Congress gave public land to railroads that built across the West. That wasn't why a steel maker bought mines.
+  answer: B
+  skill: Causation
+  terms:
+  - andrew-carnegie
+  - vertical-integration
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1486
+  - label: Encyclopedia.com, Andrew Carnegie
+    kind: reference
+    url: https://www.encyclopedia.com/people/social-sciences-and-law/business-leaders/andrew-carnegie
+    accessed: '2026-12-19'
 - id: apush.u6.q0701
   topic: 6-3-labor
   kind: mcq
@@ -8385,6 +8352,43 @@
     kind: primary
     url: https://billofrightsinstitute.org/activities/handout-d-selections-from-henry-cabot-lodges-speech-in-the-senate-march-16-1896/
     accessed: '2026-12-19'
+- id: apush.u6.q0930
+  topic: 6-8-nativism
+  kind: mcq
+  prompt: How did federal policy toward Chinese immigration change between 1868 and 1882?
+  choices:
+  - id: A
+    text: It went from opening the way to shutting out laborers
+    explanation: The Burlingame Treaty (1868) made it easier to come. The Chinese Exclusion Act (1882) barred Chinese laborers for ten years.
+  - id: B
+    text: It went from shutting out laborers to opening the way
+    explanation: The two steps are in the wrong order. The treaty came first, and the ban came fourteen years later.
+  - id: C
+    text: It went from a reading test to a full ban on arrivals
+    explanation: Cleveland vetoed a reading test in 1897, after the 1882 ban. It was aimed mainly at southern
+      and eastern Europeans.
+  - id: D
+    text: It went from barring merchants to barring only women
+    explanation: Merchants could still come after 1882. The Page Act (1875) was used to keep out Chinese women before the wider ban.
+  answer: A
+  skill: Continuity and change
+  terms:
+  - burlingame-treaty
+  - chinese-exclusion-act
+  difficulty: 2
+  status: verified
+  sources:
+  - label: U.S. Department of State, The Burlingame-Seward Treaty, 1868
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/burlingame-seward-treaty
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1514-1516
+  - label: Grover Cleveland, Veto Message, March 2, 1897
+    kind: primary
+    url: https://www.presidency.ucsb.edu/documents/veto-message-31
+    accessed: '2026-12-19'
 - id: apush.u6.q1001
   topic: 6-9-middle-class
   kind: mcq
@@ -9737,8 +9741,8 @@
       locator: Chapter 5
       url: https://www.gutenberg.org/ebooks/624
       accessed: '2026-12-19'
-  prompt: In the novel, this change happens without violence once the public supports it. How would a Marxist member
-    of the Socialist Labor Party most likely have responded?
+  prompt: In the novel, this change happens without violence once the public supports it. How would a socialist
+    who followed Karl Marx most likely have responded?
   choices:
   - id: A
     text: By rejecting the passage because any national government would oppress workers
@@ -9750,16 +9754,15 @@
       and owners, so a peaceful change that everyone welcomed would have seemed unlikely to them.
   - id: C
     text: By accepting the peaceful change but opposing the public ownership of industry
-    explanation: This reverses the two positions. Ending private ownership of industry was the party's main goal,
+    explanation: This reverses the two positions. Marxists wanted to end private ownership of industry,
       and the peaceful path was the part a Marxist would doubt.
   - id: D
     text: By rejecting the passage because unions should bargain for wages and not for power
     explanation: That was the approach of the American Federation of Labor, which sought better pay and hours within
-      capitalism. The Socialist Labor Party wanted to replace the system.
+      capitalism. Marxists wanted to replace the system.
   answer: B
   skill: Comparison
   terms:
-  - socialist-labor-party
   - edward-bellamy
   - socialism
   difficulty: 3
@@ -9770,10 +9773,10 @@
     locator: Chapter 5
     url: https://www.gutenberg.org/ebooks/624
     accessed: '2026-12-19'
-  - label: New York University, Tamiment Library, Socialist Labor Party records
-    kind: reference
-    locator: historical note
-    url: https://findingaids.library.nyu.edu/tamwag/pe_028/all
+  - label: The American Yawp, Chapter 15
+    kind: textbook
+    locator: American Radicalism
+    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
   - label: The American Yawp, Chapter 15
     kind: textbook
@@ -10480,52 +10483,6 @@
   - label: AP U.S. History Concept Outline (2019)
     kind: ced
     locator: KC-6.3.I.C
-- id: apush.u6.q1120
-  topic: 6-10-reform
-  kind: mcq
-  prompt: In the 1890s a mill agrees to higher pay and shorter hours. Which organization would have been most likely
-    to object that the deal changed too little because the mill still had a private owner?
-  choices:
-  - id: A
-    text: The Populist Party
-    explanation: Populists did call for public ownership, which makes this close. But they meant railroads, telegraphs
-      and telephones, not mills.
-  - id: B
-    text: The American Federation of Labor
-    explanation: This was the best-known voice for skilled workers at the time, but better pay and hours were its
-      main goals. It accepted private ownership.
-  - id: C
-    text: The Woman's Christian Temperance Union
-    explanation: Its leader supported an eight-hour day and called herself a Christian Socialist. But most members
-      didn't follow her that far, and the group's main target was alcohol.
-  - id: D
-    text: The Socialist Labor Party
-    explanation: It was a Marxist party that wanted to end private ownership of industry. A better contract left
-      that in place.
-  answer: D
-  skill: Comparison
-  terms:
-  - socialist-labor-party
-  difficulty: 2
-  status: verified
-  sources:
-  - label: New York University, Tamiment Library, Socialist Labor Party records
-    kind: reference
-    locator: historical note
-    url: https://findingaids.library.nyu.edu/tamwag/pe_028/all
-    accessed: '2026-12-19'
-  - label: The American Yawp, Chapter 15
-    kind: textbook
-    locator: The Labor Movement
-    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
-    accessed: '2026-12-19'
-  - label: America's History for the AP Course, 10th ed., Chapter 17
-    kind: textbook
-    locator: p. 1604
-  - label: Populist Party Platform (1892)
-    kind: primary
-    url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
-    accessed: '2026-12-19'
 - id: apush.u6.q1121
   topic: 6-10-reform
   kind: mcq
@@ -10756,6 +10713,65 @@
   - label: America's History for the AP Course, 10th ed., Chapter 16
     kind: textbook
     locator: pp. 1523-1524
+- id: apush.u6.q1127
+  topic: 6-10-reform
+  kind: mcq
+  prompt: In the 1890s a club in the General Federation of Women's Clubs studies factory smoke in its city. How would its members most likely have defended this work?
+  choices:
+  - id: A
+    text: Women have the same abilities as men and need no special reason
+    explanation: This is close to Elizabeth Cady Stanton's equal rights argument. Most clubs used an argument based on motherhood.
+  - id: B
+    text: Poor people are unfit, so studying their lives shows why they fail
+    explanation: This is closer to Social Darwinism. The clubs studied city problems in order to fix them.
+  - id: C
+    text: Factories would close if women stopped buying the goods they made
+    explanation: A boycott is a way to put pressure on a company. It isn't how clubs explained why women belonged in public life.
+  - id: D
+    text: Mothers care for their families, so they should care for the city too
+    explanation: This is maternalism. It let women take part in public life without openly challenging ideas about their role at home.
+  answer: D
+  skill: Argumentation
+  terms:
+  - general-federation-of-womens-clubs
+  - maternalism
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1602
+- id: apush.u6.q1128
+  topic: 6-10-reform
+  kind: mcq
+  prompt: What did Mark Twain's Huckleberry Finn (1884) have in common with Hamlin Garland's stories of farm debt?
+  choices:
+  - id: A
+    text: Both imagined a future nation where no one was poor
+    explanation: That describes Edward Bellamy's Looking Backward (1888).
+  - id: B
+    text: Both praised settlers as heroes who built the country
+    explanation: Realists were reacting against heroic stories like these.
+  - id: C
+    text: Both used fiction to show what was wrong in America
+    explanation: Twain attacked slavery and racism, and Garland showed farmers trapped by debt.
+  - id: D
+    text: Both were written to win women the right to vote
+    explanation: Suffrage groups had their own speeches and papers. Neither writer is known in these works for that cause.
+  answer: C
+  skill: Comparison
+  terms:
+  - realism
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1568-1569
+  - label: Mark Twain, Adventures of Huckleberry Finn (1884)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/76
+    accessed: '2026-12-19'
 - id: apush.u6.q1201
   topic: 6-11-government
   kind: mcq
@@ -10824,8 +10840,8 @@
   choices:
   - id: A
     text: opposed federal action to help the unemployed during economic downturns.
-    explanation: Both held that relief wasn't the national government's job. The outline links laissez-faire thinking
-      to this opposition during downturns.
+    explanation: Both held that relief wasn't the national government's job. Believers in laissez-faire
+      said the same thing during downturns.
   - id: B
     text: supported state laws because they limited the rates charged to farmers.
     explanation: Granger laws used government power to help farmers. The excerpt argues against using it for aid,
@@ -11165,7 +11181,7 @@
       93 seats, and many observers blamed the tariff.
   - id: D
     text: Republicans dropped protection from their platform before the next elections.
-    explanation: They did the opposite. In 1896 the party still called protection and reciprocity twin policies.
+    explanation: They did the opposite. The party was still campaigning for high tariffs in 1896.
   answer: C
   skill: Causation
   terms:
@@ -11181,103 +11197,6 @@
   - label: America's History for the AP Course, 10th ed., Chapter 19
     kind: textbook
     locator: pp. 1727-1728
-  - label: Republican Party Platform of 1896
-    kind: primary
-    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
-    accessed: '2026-12-19'
-- id: apush.u6.q1210
-  topic: 6-11-government
-  kind: mcq
-  stimulus:
-    type: text
-    content: Protection and Reciprocity are twin measures of American policy and go hand in hand…. Protection for
-      what we produce; free admission for the necessaries of life which we do not produce; reciprocal agreement
-      of mutual interests, which gain open markets for us in return for our open markets for others. Protection
-      builds up domestic industry and trade and secures our own market for ourselves; reciprocity builds up foreign
-      trade and finds an outlet for our surplus.
-    source:
-      label: Republican Party Platform of 1896
-      kind: primary
-      url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
-      accessed: '2026-12-19'
-  prompt: Which economic concern best explains why the platform paired high tariffs with trade agreements?
-  choices:
-  - id: A
-    text: American farms and factories were producing more than buyers at home could use.
-    explanation: The platform wants an "outlet for our surplus." Protection kept the home market for American sellers,
-      and agreements opened foreign markets for what was left over.
-  - id: B
-    text: American factories were falling behind Europe's in the use of new machinery.
-    explanation: The excerpt never mentions machinery. Its worry is finding more buyers for what Americans already
-      make.
-  - id: C
-    text: American banks were losing gold because foreign investors sold their holdings.
-    explanation: Gold did leave the Treasury in the 1890s, but that was a currency problem. This part of the platform
-      is about trade.
-  - id: D
-    text: American consumers were paying higher prices because of taxes on imported goods.
-    explanation: This was the Democrats' complaint, and it was a real one. The platform responds to producers looking
-      for customers, not to the cost of living.
-  answer: A
-  skill: Causation
-  terms:
-  - reciprocity
-  difficulty: 2
-  status: verified
-  sources:
-  - label: Republican Party Platform of 1896
-    kind: primary
-    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
-    accessed: '2026-12-19'
-  - label: AP U.S. History Concept Outline (2019)
-    kind: ced
-    locator: KC-6.1.I.E
-- id: apush.u6.q1211
-  topic: 6-11-government
-  kind: mcq
-  stimulus:
-    type: text
-    content: Protection and Reciprocity are twin measures of American policy and go hand in hand…. Protection for
-      what we produce; free admission for the necessaries of life which we do not produce; reciprocal agreement
-      of mutual interests, which gain open markets for us in return for our open markets for others. Protection
-      builds up domestic industry and trade and secures our own market for ourselves; reciprocity builds up foreign
-      trade and finds an outlet for our surplus.
-    source:
-      label: Republican Party Platform of 1896
-      kind: primary
-      url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
-      accessed: '2026-12-19'
-  prompt: Alfred Thayer Mahan shared the goal described in the excerpt. He would most likely have said that the
-    platform left out the need for
-  choices:
-  - id: A
-    text: a system of private trusts to manage American exports.
-    explanation: Large firms did look abroad for buyers, but Mahan's plan depended on ships, a navy and bases. He
-      didn't ask for trusts.
-  - id: B
-    text: a strong navy and overseas bases to protect American trade.
-    explanation: Mahan thought foreign markets were necessary too. He believed a country could count on them only
-      if merchant ships were guarded by a battle fleet with places to refuel.
-  - id: C
-    text: a promise to govern the nations that bought American goods.
-    explanation: Mahan wanted bases and access to markets, which is close. Direct rule over trading partners wasn't
-      required by that plan.
-  - id: D
-    text: a treaty that ended all taxes on goods traded in the Americas.
-    explanation: The platform itself supports partial agreements. Full free trade was not Mahan's point, and Republicans
-      rejected it.
-  answer: B
-  skill: Comparison
-  terms:
-  - alfred-thayer-mahan
-  - reciprocity
-  difficulty: 2
-  status: verified
-  sources:
-  - label: U.S. Department of State, Office of the Historian, Mahan's The Influence of Sea Power upon History
-    kind: reference
-    url: https://history.state.gov/milestones/1866-1898/mahan
-    accessed: '2026-12-19'
   - label: Republican Party Platform of 1896
     kind: primary
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
@@ -11624,79 +11543,6 @@
     locator: The Rise of Inequality
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
-- id: apush.u6.q1220
-  topic: 6-11-government
-  kind: mcq
-  prompt: In 1891 the United States lets in one country's sugar without a tax, and that country lowers its taxes
-    on American flour. Which policy does this show?
-  choices:
-  - id: A
-    text: Laissez-faire
-    explanation: Both governments are making a deal about trade. A hands-off policy would leave trade alone.
-  - id: B
-    text: A federal subsidy
-    explanation: A subsidy is help the government gives to a business, such as land for railroads. Nothing here
-      is paid to a company.
-  - id: C
-    text: A protective tariff
-    explanation: The two went together in Republican plans, so they are easy to mix up. But a protective tariff
-      raises the price of foreign goods instead of letting them in.
-  - id: D
-    text: Reciprocity
-    explanation: Each side lowers taxes on some of the other's goods. The McKinley Tariff gave the president power
-      to make such deals.
-  answer: D
-  skill: Contextualization
-  terms:
-  - reciprocity
-  - mckinley-tariff
-  difficulty: 1
-  status: verified
-  sources:
-  - label: U.S. House of Representatives, History, Art & Archives, The McKinley Tariff of 1890
-    kind: reference
-    url: https://history.house.gov/Historical-Highlights/1851-1900/The-McKinley-Tariff-of-1890/
-    accessed: '2026-12-19'
-  - label: Republican Party Platform of 1896
-    kind: primary
-    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
-    accessed: '2026-12-19'
-- id: apush.u6.q1221
-  topic: 6-11-government
-  kind: mcq
-  prompt: James G. Blaine and Alfred Thayer Mahan both wanted Americans to sell more abroad. What most clearly set
-    Mahan's plan apart?
-  choices:
-  - id: A
-    text: He thought factories would soon make more than Americans could buy.
-    explanation: Mahan did believe this, but the search for buyers is what the two men shared. It doesn't separate
-      them.
-  - id: B
-    text: He thought trade would be safe only with a battle fleet and bases overseas.
-    explanation: Blaine worked mostly through diplomacy, such as closer ties and trade deals with Latin America.
-      Mahan argued that sea power had to come with the trade.
-  - id: C
-    text: He thought Latin American countries should sign treaties to lower tariffs.
-    explanation: This is closer to Blaine, who pushed for trade agreements in the Americas.
-  - id: D
-    text: He thought the country should keep foreign goods out and rely on itself.
-    explanation: Both men looked outward. Mahan wanted more foreign trade, not less.
-  answer: B
-  skill: Comparison
-  terms:
-  - alfred-thayer-mahan
-  - reciprocity
-  difficulty: 3
-  status: verified
-  sources:
-  - label: U.S. Department of State, Office of the Historian, Mahan's The Influence of Sea Power upon History
-    kind: reference
-    url: https://history.state.gov/milestones/1866-1898/mahan
-    accessed: '2026-12-19'
-  - label: U.S. Department of State, Office of the Historian, James G. Blaine and Pan Americanism
-    kind: reference
-    url: https://history.state.gov/milestones/1866-1898/blaine
-    accessed: '2026-12-19'
 - id: apush.u6.q1222
   topic: 6-11-government
   kind: mcq
@@ -11734,40 +11580,6 @@
   - label: National Archives, Sherman Anti-Trust Act (1890)
     kind: reference
     url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
-    accessed: '2026-12-19'
-- id: apush.u6.q1223
-  topic: 6-11-government
-  kind: mcq
-  prompt: What was new about the McKinley Tariff compared with most earlier protective tariffs?
-  choices:
-  - id: A
-    text: It won over southern and western farmers who had long opposed high duties.
-    explanation: Many farmers kept opposing it, and Republicans lost the House that fall.
-  - id: B
-    text: It made foreign goods more expensive so that Americans would buy at home.
-    explanation: The law did this, but so did every protective tariff. It isn't what was new.
-  - id: C
-    text: It was written mainly to raise money during a shortage in the Treasury.
-    explanation: The Treasury had surpluses in the 1880s. Protection was the main purpose of the law.
-  - id: D
-    text: It let the president change duties to open markets in other countries.
-    explanation: The law raised rates at home but also gave the president power to make trade agreements. It joined
-      protection to the search for buyers abroad.
-  answer: D
-  skill: Comparison
-  terms:
-  - mckinley-tariff
-  - protective-tariff
-  difficulty: 3
-  status: verified
-  sources:
-  - label: U.S. House of Representatives, History, Art & Archives, The McKinley Tariff of 1890
-    kind: reference
-    url: https://history.house.gov/Historical-Highlights/1851-1900/The-McKinley-Tariff-of-1890/
-    accessed: '2026-12-19'
-  - label: Grover Cleveland, Third Annual Message to Congress (1887)
-    kind: primary
-    url: https://www.presidency.ucsb.edu/documents/third-annual-message-first-term
     accessed: '2026-12-19'
 - id: apush.u6.q1224
   topic: 6-11-government
@@ -11810,6 +11622,111 @@
   - label: Grover Cleveland, Third Annual Message to Congress (1887)
     kind: primary
     url: https://www.presidency.ucsb.edu/documents/third-annual-message-first-term
+    accessed: '2026-12-19'
+- id: apush.u6.q1225
+  topic: 6-11-government
+  kind: mcq
+  prompt: Supporters of laissez-faire quoted Adam Smith, who said competition keeps an economy healthy. Which development of the late 1800s most weakens their use of his idea?
+  choices:
+  - id: A
+    text: Trusts and mergers left some industries with few rivals
+    explanation: Smith's argument depends on competition. Once one trust controlled most of an industry, the market was no longer free in that way.
+  - id: B
+    text: Steel and oil got cheaper as factories made more of them
+    explanation: This fits their argument. They could say that free markets had brought lower prices.
+  - id: C
+    text: New immigrants took many of the jobs in mills and mines
+    explanation: This shows where workers came from. It says nothing about whether companies had to compete.
+  - id: D
+    text: Both parties won enough votes to keep elections very close
+    explanation: Close elections shaped politics, but they don't test Smith's idea about markets.
+  answer: A
+  skill: Argumentation
+  terms:
+  - laissez-faire
+  difficulty: 3
+  status: verified
+  sources:
+  - label: Encyclopedia.com, Laissez-Faire
+    kind: reference
+    url: https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/economics-terms-and-concepts/laissez-faire
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: pp. 1485-1489
+- id: apush.u6.q1226
+  topic: 6-11-government
+  kind: mcq
+  stimulus:
+    type: text
+    content: I say that you ought to get rich, and it is your duty to get rich. . . . [L]et us remember there is not
+      a poor person in the United States who was not made poor by his own shortcomings, or by the shortcomings of
+      some one else.
+    source:
+      label: Russell H. Conwell, Acres of Diamonds
+      kind: primary
+      url: https://www.gutenberg.org/ebooks/368
+      accessed: '2026-12-19'
+  prompt: Which group would most likely have objected to what this passage says about poverty?
+  choices:
+  - id: A
+    text: Social Darwinists, who said the fittest rise to the top
+    explanation: They would mostly agree. They also thought people's own qualities explained who was rich and who was poor.
+  - id: B
+    text: Social Gospel ministers, who blamed unfair conditions
+    explanation: They said churches should fix the conditions that made people poor, not only tell individuals to do better.
+  - id: C
+    text: Factory owners, who said their wealth came from hard work
+    explanation: They would like this passage, because it treats wealth as something a person earns.
+  - id: D
+    text: Supporters of laissez-faire, who opposed federal relief
+    explanation: If poverty comes from personal faults, government aid looks useless. That fits their view.
+  answer: B
+  skill: Comparison
+  terms:
+  - laissez-faire
+  - social-gospel
+  difficulty: 2
+  status: verified
+  sources:
+  - label: Russell H. Conwell, Acres of Diamonds
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/368
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: pp. 1565-1566
+- id: apush.u6.q1227
+  topic: 6-11-government
+  kind: mcq
+  prompt: What did the purchase of Alaska (1867) and the overthrow of Hawaii's queen (1893) have in common?
+  choices:
+  - id: A
+    text: Each was a Populist plan to find new buyers for wheat
+    explanation: The Populists didn't exist in 1867, and their main demands were about railroads, silver, and an income tax.
+  - id: B
+    text: Each ended a war that the United States had just won
+    explanation: Russia sold Alaska in a peaceful deal, and the queen was overthrown in a coup.
+  - id: C
+    text: Each opened new land to families under the Homestead Act
+    explanation: The Homestead Act gave out public land mostly in the West. Neither event was about farms for settlers.
+  - id: D
+    text: Each gave Americans a stronger position in the Pacific
+    explanation: Alaska added American territory on the northern Pacific. In Hawaii, Americans tied to the sugar business took power.
+  answer: D
+  skill: Comparison
+  terms:
+  - foreign-markets
+  difficulty: 2
+  status: verified
+  sources:
+  - label: U.S. Department of State, Office of the Historian, Purchase of Alaska, 1867
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/alaska-purchase
+    accessed: '2026-12-19'
+  - label: National Archives, The 1897 Petition Against the Annexation of Hawaii
+    kind: reference
+    url: https://www.archives.gov/education/lessons/hawaii-petition
     accessed: '2026-12-19'
 - id: apush.u6.q1301
   topic: 6-12-politics
@@ -12087,9 +12004,9 @@
   prompt: In the election of 1884, Republicans who strongly agreed with Curtis were most likely to
   choices:
   - id: A
-    text: vote for James G. Blaine because he had opposed Conkling's Stalwarts.
-    explanation: Blaine did lead the rival faction, so this seems logical. But reformers left the party over Blaine
-      himself, because they thought he was tied to scandal.
+    text: vote for James G. Blaine because he had promised to clean up politics.
+    explanation: Blaine was their own party's candidate, so this seems logical. But reformers left over Blaine himself,
+      because they thought he was tied to scandal.
   - id: B
     text: vote for the Democrat Grover Cleveland as the more honest candidate.
     explanation: These voters were called Mugwumps. They thought their own party's nominee, James G. Blaine, was
@@ -12104,114 +12021,15 @@
   skill: Contextualization
   terms:
   - mugwumps
-  - stalwarts-and-half-breeds
   difficulty: 3
   status: verified
   sources:
   - label: America's History for the AP Course, 10th ed., Chapter 19
     kind: textbook
     locator: p. 1724
-  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
-    kind: reference
-    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
-    accessed: '2026-12-19'
   - label: George William Curtis, "The Spoils System and the Progress of Civil Service Reform" (1881)
     kind: primary
     locator: American Eloquence, vol. 4
-    url: https://www.gutenberg.org/ebooks/15394
-    accessed: '2026-12-19'
-- id: apush.u6.q1307
-  topic: 6-12-politics
-  kind: mcq
-  prompt: Which statement best explains how the rivalry between Stalwarts and Half-Breeds helped bring about civil
-    service reform?
-  choices:
-  - id: A
-    text: It split the party so badly that Democrats won the presidency and passed reform.
-    explanation: Republicans won in 1880, and a Republican president signed the act in 1883. Cleveland didn't win
-      until 1884.
-  - id: B
-    text: It gave the reform wing enough seats in Congress to end patronage on its own.
-    explanation: Half-Breeds were more open to reform, so this is close. But neither faction had the votes to end
-      patronage alone, and Congress acted only after the public was shocked by the murder.
-  - id: C
-    text: It made federal jobs the center of a conflict that ended in a president's murder.
-    explanation: The factions fought over patronage. Garfield became president as a compromise and then clashed
-      with the Stalwarts over a New York post. Guiteau shot him in the name of the Stalwarts, and reformers used
-      the shock to press for change.
-  - id: D
-    text: It led Stalwart leaders to propose exams as a way to keep rivals out of office.
-    explanation: Stalwarts defended patronage. One of them, Chester Arthur, did sign the law, but as president after
-      Garfield's death.
-  answer: C
-  skill: Causation
-  terms:
-  - stalwarts-and-half-breeds
-  - garfields-assassination
-  - spoils-system
-  difficulty: 2
-  status: verified
-  sources:
-  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
-    kind: reference
-    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
-    accessed: '2026-12-19'
-  - label: National Archives, Pendleton Act (1883)
-    kind: reference
-    url: https://www.archives.gov/milestone-documents/pendleton-act
-    accessed: '2026-12-19'
-  - label: America's History for the AP Course, 10th ed., Chapter 19
-    kind: textbook
-    locator: p. 1723
-- id: apush.u6.q1308
-  topic: 6-12-politics
-  kind: mcq
-  stimulus:
-    type: text
-    content: You can, if you choose, cheapen the dollar under your power to coin money, and thus enable a debtor
-      to pay his debts with fewer grains of silver or gold, under the pretext that gold or silver has risen in value,
-      but in this way you would destroy all forms of credit and make it impossible for nations or individuals to
-      borrow money for a period of time. It is a species of repudiation.
-    caption: Repudiation means refusing to pay a debt.
-    source:
-      label: Senator John Sherman, speech on silver coinage (June 5, 1890)
-      kind: primary
-      locator: American Eloquence, vol. 4
-      url: https://www.gutenberg.org/ebooks/15394
-      accessed: '2026-12-19'
-  prompt: The month after this speech, Congress passed a silver law that carried Sherman's name. Which statement
-    best explains how he could support it and still hold the view in the excerpt?
-  choices:
-  - id: A
-    text: It added silver purchases but stopped short of unlimited coinage.
-    explanation: Sherman feared a cheap dollar. The 1890 law had the Treasury buy a fixed amount of silver each
-      month, which gave silver supporters something while avoiding the free coinage he opposed.
-  - id: B
-    text: It ended the silver purchases that Congress had approved in 1878.
-    explanation: The law did replace the 1878 one. But it increased the amount of silver the government bought.
-  - id: C
-    text: It let debtors choose to repay their loans in gold or in silver coin.
-    explanation: That would have been the kind of repudiation Sherman warned about. The law was about Treasury purchases,
-      not private debts.
-  - id: D
-    text: It replaced silver dollars with paper money that had no metal backing.
-    explanation: The law did create new Treasury notes, so this is close. But they could be exchanged for gold or
-      silver coin.
-  answer: A
-  skill: Contextualization
-  terms:
-  - sherman-silver-purchase-act
-  - free-silver
-  difficulty: 3
-  status: verified
-  sources:
-  - label: Senator John Sherman, speech on silver coinage (June 5, 1890)
-    kind: primary
-    locator: American Eloquence, vol. 4
-    url: https://www.gutenberg.org/ebooks/15394
-    accessed: '2026-12-19'
-  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
-    kind: reference
     url: https://www.gutenberg.org/ebooks/15394
     accessed: '2026-12-19'
 - id: apush.u6.q1309
@@ -12324,42 +12142,6 @@
     locator: American Eloquence, vol. 4
     url: https://www.gutenberg.org/ebooks/15394
     accessed: '2026-12-19'
-- id: apush.u6.q1311
-  topic: 6-12-politics
-  kind: mcq
-  prompt: The Bland-Allison Act (1878) and the Sherman Silver Purchase Act (1890) are best understood together as
-  choices:
-  - id: A
-    text: compromises that bought limited silver without giving debtors free coinage.
-    explanation: Both laws had the Treasury buy a set amount of silver each month. Neither let people turn unlimited
-      silver into coins, so the pressure for free silver kept building.
-  - id: B
-    text: steps by which Congress moved the country onto a strict gold standard.
-    explanation: The direction is wrong. Both laws added silver to the money system, and supporters of gold opposed
-      them.
-  - id: C
-    text: victories for farmers that raised crop prices until the Panic of 1893.
-    explanation: Silver supporters did claim progress, but prices kept falling. That is why they went on asking
-      for unlimited coinage.
-  - id: D
-    text: concessions that western mining states won in return for lower tariffs.
-    explanation: Mining states did gain from silver purchases. But 1890 was also the year Congress raised tariffs
-      sharply.
-  answer: A
-  skill: Comparison
-  terms:
-  - bland-allison-act
-  - sherman-silver-purchase-act
-  difficulty: 2
-  status: verified
-  sources:
-  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
-    kind: reference
-    url: https://www.gutenberg.org/ebooks/15394
-    accessed: '2026-12-19'
-  - label: America's History for the AP Course, 10th ed., Chapter 19
-    kind: textbook
-    locator: p. 1734
 - id: apush.u6.q1312
   topic: 6-12-politics
   kind: mcq
@@ -12738,71 +12520,6 @@
     kind: reference
     url: https://www.archives.gov/milestone-documents/pendleton-act
     accessed: '2026-12-19'
-- id: apush.u6.q1320
-  topic: 6-12-politics
-  kind: mcq
-  prompt: In 1881 Senator Roscoe Conkling resigned to protest the president's choice for a top job at the New York
-    Customs House. Which group did he lead?
-  choices:
-  - id: A
-    text: The Mugwumps
-    explanation: They were also Republicans fighting over party and jobs, but they wanted reform, and they appeared
-      in 1884.
-  - id: B
-    text: The Stalwarts
-    explanation: Conkling's faction defended patronage, and the Customs House was its greatest prize.
-  - id: C
-    text: Tammany Hall
-    explanation: It was the other power in New York politics built on jobs. But it was a Democratic city organization.
-  - id: D
-    text: The Half-Breeds
-    explanation: They were the rival Republican faction, led by James G. Blaine. Garfield's choice pleased them.
-  answer: B
-  skill: Contextualization
-  terms:
-  - stalwarts-and-half-breeds
-  difficulty: 2
-  status: verified
-  sources:
-  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
-    kind: reference
-    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
-    accessed: '2026-12-19'
-  - label: America's History for the AP Course, 10th ed., Chapter 19
-    kind: textbook
-    locator: p. 1724
-- id: apush.u6.q1321
-  topic: 6-12-politics
-  kind: mcq
-  prompt: A Treasury official in 1885 buys $2 million worth of silver each month and has it made into dollars. Which
-    law is he carrying out?
-  choices:
-  - id: A
-    text: The Bland-Allison Act
-    explanation: The 1878 law required $2 million to $4 million in silver purchases a month for coins, and the Treasury
-      usually bought the minimum.
-  - id: B
-    text: The Pendleton Act
-    explanation: This 1883 law was in force, but it was about exams for federal jobs.
-  - id: C
-    text: The Coinage Act of 1873
-    explanation: This law did the opposite. It stopped the minting of standard silver dollars.
-  - id: D
-    text: The Sherman Silver Purchase Act
-    explanation: This law also had the Treasury buy silver every month. But it passed in 1890, and it bought a set
-      number of ounces and paid with Treasury notes.
-  answer: A
-  skill: Contextualization
-  terms:
-  - bland-allison-act
-  - crime-of-1873
-  difficulty: 3
-  status: verified
-  sources:
-  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
-    kind: reference
-    url: https://www.gutenberg.org/ebooks/15394
-    accessed: '2026-12-19'
 - id: apush.u6.q1322
   topic: 6-12-politics
   kind: mcq
@@ -12871,42 +12588,6 @@
   - label: Republican Party Platform of 1876
     kind: primary
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1876
-    accessed: '2026-12-19'
-- id: apush.u6.q1324
-  topic: 6-12-politics
-  kind: mcq
-  prompt: Why did many people find it surprising that President Chester Arthur signed the Pendleton Act?
-  choices:
-  - id: A
-    text: He had vetoed an earlier civil service bill in the months after Garfield died.
-    explanation: There was no such veto. The Pendleton Act was the reform bill Congress passed after Garfield's
-      death, and Arthur signed it.
-  - id: B
-    text: He had risen in politics through the patronage that the law began to limit.
-    explanation: Arthur was Conkling's ally and had run the New York Customs House until President Hayes fired him
-      in 1878. Garfield's murder changed what the public would accept.
-  - id: C
-    text: He had led the faction of his party that wanted to nominate James G. Blaine.
-    explanation: Blaine led the Half-Breeds. Arthur was a Stalwart, put on the ticket to balance Garfield.
-  - id: D
-    text: He had promised voters during the 1880 campaign that he would block reform.
-    explanation: Arthur ran for vice president in 1880 to please the Stalwarts, so this seems possible. The surprise
-      came from his career, not from a campaign promise.
-  answer: B
-  skill: Contextualization
-  terms:
-  - pendleton-act
-  - garfields-assassination
-  difficulty: 2
-  status: verified
-  sources:
-  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
-    kind: reference
-    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
-    accessed: '2026-12-19'
-  - label: National Archives, Pendleton Act (1883)
-    kind: reference
-    url: https://www.archives.gov/milestone-documents/pendleton-act
     accessed: '2026-12-19'
 - id: apush.u6.q1325
   topic: 6-12-politics
@@ -13013,4 +12694,127 @@
   - label: Democratic Party Platform of 1896
     kind: primary
     url: https://www.presidency.ucsb.edu/documents/1896-democratic-party-platform
+    accessed: '2026-12-19'
+- id: apush.u6.q1328
+  topic: 6-12-politics
+  kind: mcq
+  prompt: Why did Congress often get little done in the 1870s and 1880s?
+  choices:
+  - id: A
+    text: Third parties held most of the seats in the Senate
+    explanation: Third parties such as the Greenback-Labor Party won some votes, but Republicans and Democrats held nearly all the seats.
+  - id: B
+    text: Low turnout left members unsure what voters wanted
+    explanation: Turnout was very high. About 75 to 82 percent of voters took part in presidential elections.
+  - id: C
+    text: The two parties often split control and kept trading it
+    explanation: Majorities were thin, and one party often held the House while the other held the Senate. Either side could block the other.
+  - id: D
+    text: The Supreme Court struck down most laws it passed
+    explanation: The Court did weaken some laws in the 1890s, but that isn't why bills failed to pass in these years.
+  answer: C
+  skill: Causation
+  terms: []
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1711-1712
+  - label: 'Miller Center, James A. Garfield: The American Franchise'
+    kind: reference
+    url: https://millercenter.org/president/garfield/the-american-franchise
+    accessed: '2026-12-19'
+- id: apush.u6.q1329
+  topic: 6-12-politics
+  kind: mcq
+  prompt: A Tammany leader learns where the city will build next, buys the land first, and sells it at a profit. What did George Plunkitt call money made this way?
+  choices:
+  - id: A
+    text: The spoils system
+    explanation: This means giving government jobs to loyal party workers. Here the leader is making money on land.
+  - id: B
+    text: '"Honest graft"'
+    explanation: Plunkitt said he didn't need bribes, because an insider could profit just by knowing where and when to buy.
+  - id: C
+    text: The single tax
+    explanation: This was Henry George's plan to tax the value of land. It would have taken this kind of gain away.
+  - id: D
+    text: '"Home Protection"'
+    explanation: This was Frances Willard's slogan linking temperance to votes for women.
+  answer: B
+  skill: Contextualization
+  terms:
+  - political-machine
+  - tammany-hall
+  difficulty: 1
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 18
+    kind: textbook
+    locator: p. 1660
+- id: apush.u6.q1330
+  topic: 6-12-politics
+  kind: mcq
+  prompt: Why did the Crédit Mobilier story shock the public in 1872?
+  choices:
+  - id: A
+    text: Railroad insiders got rich while congressmen held cheap shares
+    explanation: The same people ran the Union Pacific and the company it paid to build the line. Cheap shares helped keep Congress friendly.
+  - id: B
+    text: A city boss was caught overpaying for a grand new courthouse
+    explanation: That was Boss Tweed's scandal in New York City, which broke a year earlier.
+  - id: C
+    text: An angry man shot the president after he was refused a job
+    explanation: That was Garfield's assassination in 1881. It led to civil service reform.
+  - id: D
+    text: Railroads were secretly giving one oil company lower rates
+    explanation: Those were Standard Oil's rebates. They hurt rival refiners but weren't a bribery scandal in Congress.
+  answer: A
+  skill: Contextualization
+  terms:
+  - credit-mobilier
+  difficulty: 2
+  status: verified
+  sources:
+  - label: U.S. House of Representatives, History, Art & Archives, The Crédit Mobilier Scandal
+    kind: reference
+    url: https://history.house.gov/Historical-Highlights/1851-1900/The-Credit-Mobilier-scandal/
+    accessed: '2026-12-19'
+  - label: U.S. Senate, Expulsion Case of James W. Patterson (1873)
+    kind: reference
+    url: https://www.senate.gov/about/powers-procedures/expulsion/064JamesPatterson_expulsion.htm
+    accessed: '2026-12-19'
+- id: apush.u6.q1331
+  topic: 6-12-politics
+  kind: mcq
+  prompt: How did President Garfield's murder in 1881 help bring about the Pendleton Act?
+  choices:
+  - id: A
+    text: It put a Democrat in office who had promised reform
+    explanation: Garfield's vice president, also a Republican, took over. Democrats didn't win the presidency until 1884.
+  - id: B
+    text: It proved that exams for federal jobs had not worked
+    explanation: The order is wrong. Exams for some federal jobs came after the murder, with the Pendleton Act.
+  - id: C
+    text: It left the Republicans too divided to block the bill
+    explanation: Republicans did fight over jobs, but the act passed because the public was angry, not because one party fell apart.
+  - id: D
+    text: It turned people against handing out jobs as rewards
+    explanation: The killer thought he was owed a job. Reformers blamed the spoils system, and Congress acted in 1883.
+  answer: D
+  skill: Causation
+  terms:
+  - garfields-assassination
+  - pendleton-act
+  - spoils-system
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: p. 1723
+  - label: National Archives, Pendleton Act (1883)
+    kind: reference
+    url: https://www.archives.gov/milestone-documents/pendleton-act
     accessed: '2026-12-19'
