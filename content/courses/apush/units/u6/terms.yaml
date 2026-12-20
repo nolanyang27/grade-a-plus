@@ -1082,7 +1082,7 @@
   term: Gilded Age
   definition: The late nineteenth century in America, named for an 1873 novel that mocked a shiny surface over greed
     and corruption
-  whyItMatters: 'Use it to set the scene: fast industrial growth and huge fortunes next to poverty, low wages, and
+  whyItMatters: 'It sums up the period: fast industrial growth and huge fortunes next to poverty, low wages, and
     dishonest politics.'
   topic: 6-2-big-business
   mustKnow: true
@@ -1243,8 +1243,8 @@
     accessed: 2026-12-19
 - id: andrew-carnegie
   term: Andrew Carnegie
-  definition: A Scottish immigrant who led the American steel industry by using new technology and watching costs
-    closely
+  definition: A Scottish immigrant who led the American steel industry by using new technology, watching costs
+    closely, and owning mines and transport
   whyItMatters: 'He stands for both sides of the age: cheaper steel and big gifts, but also the crushing of the
     union at Homestead in 1892.'
   topic: 6-2-big-business
@@ -1254,6 +1254,10 @@
   - label: America's History for the AP Course, 10th ed., Chapter 16
     kind: textbook
     locator: pp. 1477–1478, 1482
+  - label: Encyclopedia.com, Andrew Carnegie
+    kind: reference
+    url: https://www.encyclopedia.com/people/social-sciences-and-law/business-leaders/andrew-carnegie
+    accessed: '2026-12-19'
 - id: john-d-rockefeller
   term: John D. Rockefeller
   definition: The Cleveland businessman who built Standard Oil with rail rebates, mergers with squeezed rivals,
@@ -1324,8 +1328,7 @@
   term: Search for foreign markets
   definition: The push by business and government leaders to sell goods and control resources in Latin America,
     Asia, and the Pacific
-  whyItMatters: Heavy output at home made leaders look abroad, which links industrial growth to overseas expansion
-    from 1898 on.
+  whyItMatters: Heavy output at home made leaders look abroad for more buyers and raw materials.
   topic: 6-2-big-business
   mustKnow: false
   kind: concept
@@ -1754,8 +1757,8 @@
   term: Push and pull factors
   definition: The conditions that drive people out of a home country, such as poverty or persecution, and the ones
     that draw them to a new place, such as jobs.
-  whyItMatters: AP questions ask you to explain migration, not just describe it. Name one of each, and remember
-    that industrial work was the biggest draw to the United States.
+  whyItMatters: They explain why millions of people moved at the same time. Industrial work was the biggest draw
+    to the United States.
   topic: 6-7-immigration
   mustKnow: true
   kind: concept
@@ -2019,6 +2022,22 @@
   - label: America's History for the AP Course, 10th ed., Chapter 16
     kind: textbook
     locator: p. 1516
+- id: burlingame-treaty
+  term: Burlingame Treaty
+  definition: An 1868 agreement between the United States and China that gave Chinese people the right to
+    immigrate.
+  whyItMatters: It shows how fast policy changed. Fourteen years later, Congress barred Chinese laborers.
+  topic: 6-8-nativism
+  mustKnow: false
+  kind: law
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 16
+    kind: textbook
+    locator: p. 1514
+  - label: U.S. Department of State, The Burlingame-Seward Treaty, 1868
+    kind: reference
+    url: https://history.state.gov/milestones/1866-1898/burlingame-seward-treaty
+    accessed: '2026-12-19'
 - id: page-act
   term: Page Act
   definition: An 1875 law that banned bringing in convicts, Asian workers forced to come, and women brought for
@@ -2125,8 +2144,8 @@
   term: Literacy test for immigrants
   definition: A plan, passed by Congress in the 1890s and vetoed by Grover Cleveland in 1897, to turn away most
     adults who couldn't read.
-  whyItMatters: It looked neutral but was meant to cut arrivals from southern and eastern Europe. Don't mix it up
-    with the tests southern states used to stop Black men from voting.
+  whyItMatters: It looked neutral but was meant to cut arrivals from southern and eastern Europe. It is separate
+    from the tests southern states used to stop Black men from voting.
   topic: 6-8-nativism
   mustKnow: false
   kind: law
@@ -2147,8 +2166,8 @@
   term: Americanization
   definition: The push to get immigrants to speak English and take on the customs and values of native-born, mostly
     Protestant, Americans.
-  whyItMatters: The outline wants you to see a two-way process. Immigrants took what was useful, kept what mattered
-    to them, and worked out compromises.
+  whyItMatters: Change went both ways. Immigrants took what was useful, kept what mattered to them, and worked
+    out compromises.
   topic: 6-8-nativism
   mustKnow: false
   kind: concept
@@ -2195,8 +2214,8 @@
   term: Jane Addams
   definition: The middle-class reformer who started Hull House with Ellen Gates Starr and argued that rich and poor
     both gained from living as neighbors.
-  whyItMatters: She is the outline's own example of women who took on reform work. Use her as evidence for reform
-    in cities and for women's wider roles.
+  whyItMatters: She showed how educated women could take on city problems, and Hull House became the best-known
+    settlement house in the country.
   topic: 6-8-nativism
   mustKnow: true
   kind: person
@@ -2236,8 +2255,8 @@
   term: William Graham Sumner
   definition: The Yale professor who argued in What Social Classes Owe to Each Other (1883) that reform forces hard-working
     people to pay for others.
-  whyItMatters: He was the best-known American champion of Social Darwinism. Pair him with critic Lester Frank Ward,
-    who said people progress by protecting the weak.
+  whyItMatters: He was the best-known American champion of Social Darwinism. His critic Lester Frank Ward said
+    people progress by protecting the weak.
   topic: 6-8-nativism
   mustKnow: false
   kind: person
@@ -2469,8 +2488,8 @@
   term: Gospel of Wealth
   definition: Andrew Carnegie's 1889 argument that the rich earned their fortunes but must use the extra for the
     public good during their lives.
-  whyItMatters: It defended inequality and asked for giving at the same time. Compare it with Social Darwinists,
-    who said nobody owed the poor anything.
+  whyItMatters: It defended inequality and asked for giving at the same time. Social Darwinists, by contrast,
+    said nobody owed the poor anything.
   topic: 6-9-middle-class
   mustKnow: true
   kind: concept
@@ -2522,7 +2541,7 @@
   definition: A Protestant reform movement which taught that Christians must fix poverty and unfair working conditions,
     not only save individual souls.
   whyItMatters: It turned churches toward labor and city problems and gave a religious answer to the idea that poverty
-    was the poor person's own fault. The outline names its advocates among the critics of the industrial order.
+    was the poor person's own fault.
   topic: 6-10-reform
   mustKnow: true
   kind: concept
@@ -2563,8 +2582,8 @@
   term: Edward Bellamy
   definition: The novelist whose Looking Backward (1888) imagined Boston in the year 2000, after the nation had
     peacefully taken over all industry.
-  whyItMatters: The outline's utopians are people like him. Instead of breaking up big business, he pictured the
-    public owning it, and some of his readers joined the Populists.
+  whyItMatters: Instead of breaking up big business, he pictured the public owning it, and some of his readers
+    joined the Populists.
   topic: 6-10-reform
   mustKnow: false
   kind: person
@@ -2602,28 +2621,6 @@
   - label: AP U.S. History Concept Outline (2019)
     kind: ced
     locator: KC-6.3.I.C
-- id: socialist-labor-party
-  term: Socialist Labor Party
-  definition: A small Marxist political party, started by workers in the 1870s, that wanted to end private ownership
-    of industry.
-  whyItMatters: It shows that radical ideas had an organized party in the Gilded Age, well before the larger Socialist
-    Party of America formed in 1901.
-  topic: 6-10-reform
-  mustKnow: false
-  kind: other
-  aliases:
-  - SLP
-  sources:
-  - label: New York University, Tamiment Library, Socialist Labor Party records
-    kind: reference
-    locator: historical note
-    url: https://findingaids.library.nyu.edu/tamwag/pe_028/all
-    accessed: '2026-12-19'
-  - label: The American Yawp, Chapter 15
-    kind: textbook
-    locator: American Radicalism
-    url: https://www.americanyawp.com/textbook/15-capital-and-labor/
-    accessed: '2026-12-19'
 - id: wctu
   term: Woman's Christian Temperance Union (WCTU)
   definition: The national women's organization founded in 1874 to fight alcohol, which grew to work on prisons,
@@ -2750,6 +2747,21 @@
   - label: America's History for the AP Course, 10th ed., Chapter 17
     kind: textbook
     locator: p. 1602
+- id: general-federation-of-womens-clubs
+  term: General Federation of Women's Clubs
+  definition: A national group formed in 1890 to join local clubs whose members looked into dirty air, dangerous
+    jobs, and slums.
+  whyItMatters: It showed how many middle-class women wanted a say in public life. Members defended the work as
+    part of their duty as mothers.
+  topic: 6-10-reform
+  mustKnow: false
+  kind: other
+  aliases:
+  - GFWC
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 17
+    kind: textbook
+    locator: p. 1602
 - id: national-association-of-colored-women
   term: National Association of Colored Women (NACW)
   definition: The national union of Black women's clubs formed in 1896, with Mary Church Terrell as its first president.
@@ -2800,8 +2812,8 @@
   term: Realism
   definition: A movement in literature and art that showed ordinary life accurately, including its hardships, instead
     of making it look ideal.
-  whyItMatters: Writers such as William Dean Howells, Hamlin Garland and Stephen Crane gave readers evidence of
-    farm debt and city poverty. That makes art part of the period's social criticism.
+  whyItMatters: Writers such as Hamlin Garland, Stephen Crane and Mark Twain showed readers farm debt, city
+    poverty and racism. That makes art part of the period's social criticism.
   topic: 6-10-reform
   mustKnow: false
   kind: concept
@@ -2936,10 +2948,10 @@
     locator: KC-6.3.II.A
 - id: mckinley-tariff
   term: McKinley Tariff
-  definition: The Republican law that raised import taxes to some of the highest levels yet and let the president
-    make trade deals with other countries.
+  definition: The 1890 Republican law that raised import taxes to an average of almost 50 percent on
+    many products.
   whyItMatters: Voters blamed it for higher prices and Republicans lost the House that fall. It also shows the government
-    protecting the home market while looking for buyers abroad.
+    helping manufacturers while farmers paid more for what they bought.
   topic: 6-11-government
   mustKnow: false
   kind: law
@@ -2953,10 +2965,10 @@
     locator: pp. 1727-1728
 - id: federal-land-grants
   term: Federal land grants to railroads
-  definition: Public land that Congress gave companies to pay for building lines across the West, about 175 million
-    acres in all.
-  whyItMatters: This is the clearest sign that the government wasn't really hands-off. The outline says subsidies
-    for transportation and communication opened new markets.
+  definition: Public land that Congress gave companies to pay for building new lines, more than 175 million acres
+    from 1850 to 1871.
+  whyItMatters: This is the clearest sign that the government wasn't really hands-off. The land helped
+    pay for lines that opened new markets.
   topic: 6-11-government
   mustKnow: false
   kind: term
@@ -3023,53 +3035,12 @@
   - label: America's History for the AP Course, 10th ed., Chapter 19
     kind: textbook
     locator: p. 1746
-- id: reciprocity
-  term: Reciprocity
-  definition: A trade agreement in which two countries lower taxes on some of each other's goods.
-  whyItMatters: Republicans paired it with high tariffs to find foreign buyers for farm and factory surpluses, especially
-    in Latin America. It connects domestic policy to the search for markets abroad.
-  topic: 6-11-government
-  mustKnow: false
-  kind: concept
-  sources:
-  - label: Republican Party Platform of 1896
-    kind: primary
-    url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
-    accessed: '2026-12-19'
-  - label: U.S. House of Representatives, History, Art & Archives, The McKinley Tariff of 1890
-    kind: reference
-    url: https://history.house.gov/Historical-Highlights/1851-1900/The-McKinley-Tariff-of-1890/
-    accessed: '2026-12-19'
-  - label: U.S. Department of State, Office of the Historian, James G. Blaine and Pan Americanism
-    kind: reference
-    url: https://history.state.gov/milestones/1866-1898/blaine
-    accessed: '2026-12-19'
-  - label: AP U.S. History Concept Outline (2019)
-    kind: ced
-    locator: KC-6.1.I.E
-- id: alfred-thayer-mahan
-  term: Alfred Thayer Mahan
-  definition: The naval officer whose The Influence of Sea Power upon History (1890) said a nation needs merchant
-    ships, a strong navy and overseas bases.
-  whyItMatters: He argued that American industry would soon make more than Americans could buy. His ideas gave policymakers
-    a plan for reaching markets in Asia and Latin America.
-  topic: 6-11-government
-  mustKnow: false
-  kind: person
-  sources:
-  - label: U.S. Department of State, Office of the Historian, Mahan's The Influence of Sea Power upon History
-    kind: reference
-    url: https://history.state.gov/milestones/1866-1898/mahan
-    accessed: '2026-12-19'
-  - label: AP U.S. History Concept Outline (2019)
-    kind: ced
-    locator: KC-6.1.I.E
 - id: waving-the-bloody-shirt
   term: Waving the bloody shirt
   definition: Reminding voters of the Civil War dead to win elections, as Republicans did when they called Democrats
     the party of rebellion.
-  whyItMatters: It kept old loyalties strong and let parties avoid newer economic questions. The outline says parties
-    appealed to lingering divisions from the Civil War.
+  whyItMatters: It kept old loyalties strong and let parties avoid newer economic questions. It worked
+    because the war still divided voters.
   topic: 6-12-politics
   mustKnow: false
   kind: term
@@ -3169,19 +3140,25 @@
   - label: America's History for the AP Course, 10th ed., Chapter 19
     kind: textbook
     locator: p. 1723
-- id: stalwarts-and-half-breeds
-  term: Stalwarts and Half-Breeds
-  definition: Two rival Republican factions around 1880, led by Roscoe Conkling and James G. Blaine, that fought
-    over who controlled federal jobs.
-  whyItMatters: Their rivalry gave the party a compromise candidate, James Garfield, in 1880. Stalwarts defended
-    patronage, while Half-Breeds were more open to civil service reform.
+- id: credit-mobilier
+  term: Crédit Mobilier
+  definition: The company that Union Pacific insiders used to overcharge for building the railroad, while members
+    of Congress got cheap shares.
+  whyItMatters: The scandal broke in 1872 and showed how federal aid to business could lead to corruption. It
+    reached the vice president, Schuyler Colfax.
   topic: 6-12-politics
   mustKnow: false
-  kind: other
+  kind: event
+  aliases:
+  - Credit Mobilier
   sources:
-  - label: National Park Service, Stalwarts, Half-Breeds, and Political Assassination
+  - label: U.S. House of Representatives, History, Art & Archives, The Crédit Mobilier Scandal
     kind: reference
-    url: https://www.nps.gov/articles/000/stalwarts-half-breeds-and-political-assassination.htm
+    url: https://history.house.gov/Historical-Highlights/1851-1900/The-Credit-Mobilier-scandal/
+    accessed: '2026-12-19'
+  - label: U.S. Senate, Expulsion Case of James W. Patterson (1873)
+    kind: reference
+    url: https://www.senate.gov/about/powers-procedures/expulsion/064JamesPatterson_expulsion.htm
     accessed: '2026-12-19'
 - id: garfields-assassination
   term: Garfield's assassination
@@ -3288,42 +3265,6 @@
   - label: America's History for the AP Course, 10th ed., Chapter 19
     kind: textbook
     locator: p. 1734
-- id: bland-allison-act
-  term: Bland-Allison Act
-  definition: The law, passed over President Hayes's veto, that had the Treasury buy and coin $2 million to $4 million
-    of silver a month.
-  whyItMatters: It was a compromise. It brought back some silver money but not unlimited coinage, so the fight over
-    currency went on.
-  topic: 6-12-politics
-  mustKnow: false
-  kind: law
-  sources:
-  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
-    kind: reference
-    url: https://www.gutenberg.org/ebooks/15394
-    accessed: '2026-12-19'
-- id: sherman-silver-purchase-act
-  term: Sherman Silver Purchase Act
-  definition: The law that had the Treasury buy 4.5 million ounces of silver each month. Congress repealed it in
-    1893.
-  whyItMatters: President Cleveland blamed it for draining the gold reserve during the Panic of 1893. Its repeal
-    split the Democrats and opened the way for Bryan.
-  topic: 6-12-politics
-  mustKnow: false
-  kind: law
-  sources:
-  - label: American Eloquence, vol. 4 (1897), notes on the silver debates
-    kind: reference
-    url: https://www.gutenberg.org/ebooks/15394
-    accessed: '2026-12-19'
-  - label: Grover Cleveland, Special Session Message (August 8, 1893)
-    kind: primary
-    url: https://millercenter.org/the-presidency/presidential-speeches/august-8-1893-special-session-message
-    accessed: '2026-12-19'
-  - label: 'Miller Center, Grover Cleveland: Domestic Affairs'
-    kind: reference
-    url: https://millercenter.org/president/cleveland/domestic-affairs
-    accessed: '2026-12-19'
 - id: greenback-labor-party
   term: Greenback-Labor Party
   definition: The 1870s party that wanted more paper money, limits on corporations and an eight-hour day.

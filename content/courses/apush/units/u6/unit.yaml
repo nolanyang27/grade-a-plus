@@ -226,8 +226,8 @@ processes:
   topic: 6-12-politics
   steps:
   - Winning parties hand out federal jobs to loyal workers
-  - Stalwarts and Half-Breeds fight over who controls the jobs
-  - Garfield wins in 1880 as a compromise candidate
+  - Republican leaders fight over who controls the jobs
+  - James Garfield, a Republican, wins the presidency in 1880
   - Guiteau, who expected a job, shoots Garfield in 1881
   - Congress passes the Pendleton Act in 1883
 - id: alliance-to-bryan
@@ -361,7 +361,7 @@ categories:
     bucket: Tax or share private wealth
   - text: Edward Bellamy's nation as the only employer
     bucket: Public ownership of industry
-  - text: The Socialist Labor Party's goal for factories
+  - text: Socialists' goal for factories
     bucket: Public ownership of industry
   - text: Marxists' answer to the conflict between classes
     bucket: Public ownership of industry
