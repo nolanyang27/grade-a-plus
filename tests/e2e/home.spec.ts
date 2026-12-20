@@ -196,7 +196,7 @@ test.describe("home", () => {
     await expect(week).toContainText("XP0Rank–Streak0 daysTime studied0m");
     await busyStudent(student);
     await page.goto("/");
-    await expect(week).toContainText(/XP60Rank#\d+Streak1 dayTime studied25m/);
+    await expect(week).toContainText(/XP60Rank#\d+Streak1 day1 day off leftTime studied25m/);
     const courses = page.getByRole("region", { name: "My courses" });
     await expect(courses).toContainText("Unit 1: Salt and union");
     await expect(courses).toContainText("13%");

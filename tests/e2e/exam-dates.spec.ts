@@ -95,7 +95,7 @@ test("pick a test date, get a plan, and Today says the same", async ({ page, stu
   await expect(page).toHaveURL(`/c/${COURSE}#plan`);
   const days = plan.locator("ol > li");
   await expect(days).toHaveCount(5);
-  await expect(plan.locator("[aria-current=date]")).toHaveText(/^Today1\.1 Salt Towns.*1\.2/i);
+  await expect(plan.locator("[aria-current=date]")).toHaveText(/^Today1\.1 The salt towns.*1\.2/);
   await expect(days.last()).toContainText("Unit test");
   await expectAccessible(page);
   const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
