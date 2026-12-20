@@ -141,7 +141,7 @@ export default async function CoursePage({ params }: Props) {
                       : "Pick your test date to get a plan for each day."}
               </p>
             </div>
-            <TestDate key={test} course={course.id} date={test} today={today} />
+            <TestDate course={course.id} date={test} today={today} />
           </div>
           {plan && plan.daysLeft > 0 && <TestPlanList course={course.id} plan={plan} />}
         </section>

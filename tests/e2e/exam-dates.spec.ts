@@ -75,7 +75,7 @@ test("pick a test date, get a plan, and Today says the same", async ({ page, stu
   const plan = page.getByRole("region", { name: "Cram plan" });
   await expect(plan).toContainText("Pick your test date to get a plan for each day.");
   await expect(plan.locator("ol")).toHaveCount(0);
-  await plan.getByLabel("Test date").fill(day(5));
+  await plan.locator("input").fill(day(5));
   await expect(page.getByText("Test date saved.")).toBeVisible();
   await expect(plan.locator("ol > li")).toHaveCount(5);
 
@@ -110,4 +110,37 @@ test("pick a test date, get a plan, and Today says the same", async ({ page, stu
   await page.goto("/");
   await page.getByRole("link", { name: /^Take the Unit 1 test Test tomorrow\./ }).click();
   await expect(page.getByRole("heading", { name: "Unit 1 test" })).toBeVisible();
+});
+
+test("a test date can be cleared, and a picker that fills in today doesn't save it", async ({
+  page,
+  student,
+}) => {
+  await enroll(student, null);
+  await page.goto(`/c/${COURSE}`);
+  const plan = page.getByRole("region", { name: "Cram plan" });
+  const field = plan.locator("input");
+  const clear = plan.getByRole("button", { name: "Clear" });
+  const saved = async () =>
+    (await admin.from("enrollments").select("test_date").eq("user_id", student.id).single()).data!.test_date;
+  await expect(clear).toHaveCount(0);
+
+  // What an iPhone does when the picker opens. Then they choose the real day.
+  await field.focus();
+  await field.fill(day(0));
+  await page.waitForTimeout(500);
+  expect(await saved()).toBeNull();
+  await field.fill(day(5));
+  await expect(page.getByText("Test date saved.")).toBeVisible();
+  await expect(plan.locator("ol > li")).toHaveCount(5);
+  expect(await saved()).toBe(day(5));
+
+  await clear.click();
+  await expect(page.getByText("Test date cleared.")).toBeVisible();
+  await expect(field).toHaveValue("");
+  await expect(field).not.toBeFocused();
+  await expect(clear).toHaveCount(0);
+  await expect(plan).toContainText("Pick your test date to get a plan for each day.");
+  expect(await saved()).toBeNull();
+  await expectAccessible(page);
 });
