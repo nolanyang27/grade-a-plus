@@ -79,7 +79,7 @@ test("a class that's here already, and a message that needs an answer, aren't se
   student,
 }) => {
   await page.goto("/courses");
-  const title = (await page.getByRole("main").getByRole("heading", { level: 2 }).first().innerText()).trim();
+  const title = (await page.getByRole("main").getByRole("heading", { level: 3 }).first().innerText()).trim();
   await request(page, title.toUpperCase());
   await expect(name(page)).toHaveAccessibleDescription(`${title} is already on this page.`);
   await request(page, "123");
