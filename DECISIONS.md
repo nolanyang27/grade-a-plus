@@ -185,3 +185,5 @@ One line each: date, decision, why.
 - 2026-12-19: A streak survives one missed day a week, Monday to Sunday. Days off aren't counted in it.
 - 2026-12-19: Stars cover flashcards and questions, up to 500. They're in Review, and practicing them pays no XP.
 - 2026-12-19: Each unit can have a cheat sheet (`cheatsheet.yaml`): one printed letter page about how things changed and why, with no images.
+- 2026-12-19: The course challenge is called "Practice test" on screen. Its address and its name in the database stay the same, so old
+  links and saved quizzes still work. On a course page the study guide comes first, then the practice test, then the cram plan.

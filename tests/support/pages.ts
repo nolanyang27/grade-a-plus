@@ -123,9 +123,9 @@ export const PAGES: Visit[] = [
     title: `Community · ${inUnit(unit.number)}`,
   },
   {
-    name: "course challenge",
+    name: "practice test",
     path: `${course}/challenge`,
-    title: `Course challenge · ${sample.shortTitle} · Grade A+`,
+    title: `Practice test · ${sample.shortTitle} · Grade A+`,
   },
   {
     name: "review",
