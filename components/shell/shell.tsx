@@ -9,7 +9,7 @@ import { ReportProblemLink } from "./report-problem";
 import { ThemeToggle } from "./theme-toggle";
 
 export const Wordmark = () => (
-  <span className="text-20 md:text-[1.625rem] font-semibold tracking-tight whitespace-nowrap">
+  <span className="text-20 font-semibold tracking-tight whitespace-nowrap md:text-[1.625rem]">
     Grade A<span className="text-accent">+</span>
   </span>
 );
