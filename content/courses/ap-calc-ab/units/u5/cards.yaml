@@ -1,0 +1,100 @@
+- id: "power-rule"
+  front: "\\(\\int x^n\\,dx\\)"
+  back: "\\(\\frac{x^{n+1}}{n+1}+C\\), for \\(n\\ne-1\\). For \\(n=-1\\): \\(\\ln\\lvert x\\rvert+C\\)"
+  topic: "5-2-indefinite-integrals"
+  mustKnow: true
+  sources:
+  - label: "Paul's Online Notes, Calculus I: Computing Indefinite Integrals"
+    kind: "web"
+    url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingIndefiniteIntegrals.aspx"
+    accessed: "2026-12-20"
+- id: "trig-basics"
+  front: "\\(\\int\\sin x\\,dx\\) and \\(\\int\\cos x\\,dx\\)"
+  back: "\\(-\\cos x+C\\) and \\(\\sin x+C\\)"
+  topic: "5-2-indefinite-integrals"
+  mustKnow: true
+  sources:
+  - label: "Paul's Online Notes, Calculus I: Computing Indefinite Integrals"
+    kind: "web"
+    url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingIndefiniteIntegrals.aspx"
+    accessed: "2026-12-20"
+- id: "inverse-trig"
+  front: "\\(\\int\\frac{dx}{1+x^2}\\) and \\(\\int\\frac{dx}{\\sqrt{1-x^2}}\\)"
+  back: "\\(\\tan^{-1}x+C\\) and \\(\\sin^{-1}x+C\\)"
+  topic: "5-2-indefinite-integrals"
+  mustKnow: true
+  sources:
+  - label: "Paul's Online Notes, Calculus I: Computing Indefinite Integrals"
+    kind: "web"
+    url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingIndefiniteIntegrals.aspx"
+    accessed: "2026-12-20"
+- id: "tan-integral"
+  front: "\\(\\int\\tan x\\,dx\\)"
+  back: "\\(\\ln\\lvert\\sec x\\rvert+C\\), from \\(u=\\cos x\\)"
+  topic: "5-3-substitution"
+  mustKnow: false
+  sources:
+  - label: "Paul's Online Notes, Calculus I: More Substitution Rule"
+    kind: "web"
+    url: "https://tutorial.math.lamar.edu/classes/calcI/SubstitutionRuleIndefinitePtII.aspx"
+    accessed: "2026-12-20"
+- id: "sum-formulas"
+  front: "\\(\\sum_{i=1}^{n}i\\) and \\(\\sum_{i=1}^{n}i^2\\)"
+  back: "\\(\\frac{n(n+1)}{2}\\) and \\(\\frac{n(n+1)(2n+1)}{6}\\)"
+  topic: "5-4-riemann-sums"
+  mustKnow: false
+  sources:
+  - label: "OpenStax Calculus Volume 1, 5.1 Approximating Areas"
+    kind: "web"
+    url: "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas"
+    accessed: "2026-12-20"
+- id: "trap-formula"
+  front: "Trapezoidal sum with equal widths"
+  back: "\\(\\frac{\\Delta x}{2}\\left[f(x_0)+2f(x_1)+\\cdots+2f(x_{n-1})+f(x_n)\\right]\\)"
+  topic: "5-4-riemann-sums"
+  mustKnow: true
+  sources:
+  - label: "OpenStax Calculus Volume 2, 3.6 Numerical Integration"
+    kind: "web"
+    url: "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+    accessed: "2026-12-20"
+- id: "chain-ftc"
+  front: "\\(\\frac{d}{dx}\\int_a^{u(x)}f(t)\\,dt\\)"
+  back: "\\(f(u(x))\\,u'(x)\\)"
+  topic: "5-6-fundamental-theorem"
+  mustKnow: true
+  sources:
+  - label: "Paul's Online Notes, Calculus I: Definition of the Definite Integral"
+    kind: "web"
+    url: "https://tutorial.math.lamar.edu/classes/calcI/DefnOfDefiniteIntegral.aspx"
+    accessed: "2026-12-20"
+- id: "start-plus-change"
+  front: "Value of F at b, from its value at a and its rate"
+  back: "\\(F(b)=F(a)+\\int_a^bF'(x)\\,dx\\)"
+  topic: "5-6-fundamental-theorem"
+  mustKnow: true
+  sources:
+  - label: "OpenStax Calculus Volume 1, 5.4 Integration Formulas and the Net Change Theorem"
+    kind: "web"
+    url: "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+    accessed: "2026-12-20"
+- id: "speeding-up"
+  front: "When is a moving object speeding up?"
+  back: "When \\(v\\) and \\(a\\) have the same sign"
+  topic: "5-7-motion"
+  mustKnow: true
+  sources:
+  - label: "OpenStax College Physics 2e, 2.4 Acceleration"
+    kind: "web"
+    url: "https://openstax.org/books/college-physics-2e/pages/2-4-acceleration"
+    accessed: "2026-12-20"
+- id: "symmetry-rule"
+  front: "\\(\\int_{-a}^{a}f(x)\\,dx\\) when \\(f\\) is odd, and when it's even"
+  back: "0, and \\(2\\int_0^af(x)\\,dx\\)"
+  topic: "5-9-definite-substitution"
+  mustKnow: true
+  sources:
+  - label: "Paul's Online Notes, Calculus I: Computing Definite Integrals"
+    kind: "web"
+    url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingDefiniteIntegrals.aspx"
+    accessed: "2026-12-20"

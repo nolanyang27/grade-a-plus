@@ -1,0 +1,85 @@
+---
+id: "5-1-area-problem"
+number: "5.1"
+title: "The area problem and accumulation"
+focus: "How does the area under a rate's graph tell you how much something changed?"
+points:
+- "Constant rate times time is the area of a rectangle under the rate's graph"
+- "For any rate, the area under its graph is the accumulated change"
+- "Area below the axis is a decrease and counts as negative"
+- "Amount at the end is the amount at the start plus the net change"
+- "Units of the area are rate units times time units"
+cedRef: "Topic 6.1"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Area Problem"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/AreaProblem.aspx"
+  accessed: "2026-12-20"
+- label: "OpenStax Calculus Volume 1, 5.4 Integration Formulas and the Net Change Theorem"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+  accessed: "2026-12-20"
+- label: "College Board, 2024 Chief Reader Report, AP Calculus"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+  accessed: "2026-12-20"
+---
+
+## Rate times time
+
+- A rate says how fast an amount changes: liters per minute, feet per second, people per hour.
+- Constant rate: amount = rate × time. 4 liters per minute for 3 minutes is 12 liters.
+- On a graph of a constant rate against time, that product is the area of a rectangle.
+- When the rate changes, the amount still equals the area under the rate graph. This is <Term id="accumulation">accumulation</Term>.<Cite n="2" />
+
+## The area problem
+
+- The <Term id="area-problem">area problem</Term>: find the area between the graph of <Formula tex="f\ge0" /> and the x-axis from <Formula tex="x=a" /> to <Formula tex="x=b" />.
+- There is no area formula for a curved top, so split <Formula tex="[a,b]" /> into thin strips and treat each one as a rectangle.<Cite n="1" />
+- Each strip: height from the function, width <Formula tex="\Delta x" />. Add the strips for an estimate.
+- Thinner strips give a better estimate. The exact area is the limit as the number of strips goes to infinity.<Cite n="1" />
+
+## Net change
+
+- Area under a rate graph is the <Term id="net-change">net change</Term> in the amount, not the amount itself.
+- Rate below the axis means the amount is falling. That area counts as negative.<Cite n="1" />
+- To get the amount at the end, add the net change to the starting amount:
+
+<Formula tex="\text{amount at end}=\text{amount at start}+\text{net change}" />
+
+
+## Units
+
+- Units of the area = rate units × time units. Gallons per hour × hours = gallons.
+- The rate's units have the amount on top. That tells you what the area counts.
+- Reading a table, divide units for a rate of change and multiply them for an accumulation.<Cite n="3" />
+
+<Flow title="From a rate to an amount">
+
+1. Graph the rate against time.
+2. Find the area between the graph and the axis, with area below the axis counted as negative.
+3. Add that net change to the starting amount.
+
+</Flow>
+
+<WorkedExample title="Water in a tank">
+
+A tank holds 50 L at 8:00. Water flows in at 6 L/min for 10 minutes, then drains at 4 L/min for 5 minutes. How much is in the tank at 8:15?
+
+1. In: <Formula tex="6\cdot10=60" /> L. This area is above the axis.
+2. Out: <Formula tex="4\cdot5=20" /> L. This area is below the axis.
+3. Net change: <Formula tex="60-20=40" /> L.
+4. Amount: <Formula tex="50+40=90" /> L.
+
+</WorkedExample>
+
+<Check q="A rate is measured in miles per hour and time in hours. What does the area under the graph measure?" a="Miles: the net change in distance." />
+<Check q="A rate graph is below the axis from \(t=2\) to \(t=5\). What is happening to the amount there?" a="It is decreasing, because the rate is negative." />

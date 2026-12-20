@@ -1,0 +1,85 @@
+---
+id: "5-10-functions-defined-by-integrals"
+number: "5.10"
+title: "Logarithms and other functions defined by integrals"
+focus: "How can an integral define a new function?"
+points:
+- "\\(F(x)=\\int_a^xf(t)\\,dt\\) has \\(F(a)=0\\), \\(F'=f\\), and \\(F''=f'\\), even without a formula"
+- "\\(\\ln x=\\int_1^x\\frac1t\\,dt\\) for \\(x>0\\)"
+- "That definition gives \\(\\frac{d}{dx}\\ln x=\\frac1x\\) and the log rules"
+- "\\(e\\) is the number where that area equals 1, and \\(e^x\\) is the inverse of \\(\\ln x\\)"
+cedRef: "Topic 6.4"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "OpenStax Calculus Volume 1, 6.7 Integrals, Exponential Functions, and Logarithms"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/6-7-integrals-exponential-functions-and-logarithms"
+  accessed: "2026-12-20"
+- label: "OpenStax Calculus Volume 1, 5.3 The Fundamental Theorem of Calculus"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Definition of the Definite Integral"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/DefnOfDefiniteIntegral.aspx"
+  accessed: "2026-12-20"
+---
+
+## A function with no formula
+
+- FTC Part 1 makes a function out of any continuous <Formula tex="f" />:
+
+<Formula tex="F(x)=\int_a^x f(t)\,dt" />
+
+- You can study <Formula tex="F" /> without a formula for it. You know <Formula tex="F(a)=0" />, <Formula tex="F'(x)=f(x)" />, and <Formula tex="F''(x)=f'(x)" />.<Cite n="2" />
+- <Formula tex="\int_0^xe^{-t^2}\,dt" /> is 0 at 0 and always increasing, since <Formula tex="e^{-x^2}>0" />.
+- Its tangent line at a point comes straight from the FTC. Slope <Formula tex="f(x_0)" />, height <Formula tex="F(x_0)" />.
+
+## The natural log as an integral
+
+- One way to define the <Term id="natural-log-integral">natural logarithm</Term> is as an area:<Cite n="1" />
+
+<Formula tex="\ln x=\int_1^x\frac1t\,dt,\qquad x>0" />
+
+- For <Formula tex="x>1" /> it's the area under <Formula tex="y=\frac1t" /> from 1 to <Formula tex="x" />. For <Formula tex="0\lt x\lt1" /> it's the negative of that area.<Cite n="1" />
+- The FTC gives <Formula tex="\frac{d}{dx}\ln x=\frac1x" /> at once.
+- <Formula tex="\frac1x>0" />, so <Formula tex="\ln x" /> is increasing. Its derivative is decreasing, so it's concave down.
+
+## Log rules from the integral
+
+- <Formula tex="\ln1=\int_1^1\frac1t\,dt=0" />.
+- <Formula tex="\ln(ab)=\ln a+\ln b" />, by splitting the integral at <Formula tex="a" /> and substituting.
+- <Formula tex="\ln\frac ab=\ln a-\ln b" /> and <Formula tex="\ln a^r=r\ln a" />.<Cite n="1" />
+
+## Where e comes from
+
+- <Term id="number-e">e</Term> is the number with <Formula tex="\ln e=1" />: the area under <Formula tex="\frac1t" /> from 1 to <Formula tex="e" /> is exactly 1.<Cite n="1" />
+- <Formula tex="\ln x" /> is one-to-one, so it has an inverse. That inverse is <Formula tex="e^x" />. So <Formula tex="\ln(e^x)=x" /> and <Formula tex="e^{\ln x}=x" />.<Cite n="1" />
+
+## Derivatives of these functions
+
+- Chain rule on the upper limit, as in any FTC problem:<Cite n="3" />
+
+<Formula tex="\frac{d}{dx}\int_1^{x^2}\frac1t\,dt=\frac{1}{x^2}\cdot2x=\frac2x" />
+
+- Check: that integral is <Formula tex="\ln(x^2)=2\ln x" />, whose derivative is <Formula tex="\frac2x" />.
+
+<WorkedExample title="Studying F with no formula">
+
+<Formula tex="F(x)=\int_0^x\frac{t}{1+t^4}\,dt" />.
+
+1. <Formula tex="F'(x)=\frac{x}{1+x^4}" />. It's negative for <Formula tex="x\lt0" /> and positive for <Formula tex="x>0" />.
+2. So <Formula tex="F" /> decreases, then increases. It has a minimum at <Formula tex="x=0" />, where <Formula tex="F(0)=0" />.
+3. <Formula tex="F(x)\ge0" /> for every <Formula tex="x" />.
+
+</WorkedExample>
+
+<Check q="Use the integral to explain why \(\ln\frac12\lt0\)." a="\(\int_1^{1/2}\frac1t\,dt\) runs backward over a region above the axis, so it's negative." />
+<Check q="\(F(x)=\int_0^x e^{-t^2}dt\). Find the tangent line at \(x=0\)." a="\(F(0)=0\) and \(F'(0)=1\), so \(y=x\)." />

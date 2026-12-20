@@ -1,0 +1,93 @@
+---
+id: "5-6-fundamental-theorem"
+number: "5.6"
+title: "The Fundamental Theorem of Calculus"
+focus: "How are derivatives and integrals connected?"
+points:
+- "Part 1: \\(\\frac{d}{dx}\\int_a^xf(t)\\,dt=f(x)\\). With \\(u(x)\\) on top, multiply by \\(u'(x)\\)"
+- "Part 2: \\(\\int_a^bf(x)\\,dx=F(b)-F(a)\\) for any antiderivative, if \\(f\\) is continuous"
+- "For \\(g(x)=\\int_a^xf(t)\\,dt\\), \\(g\\) rises where \\(f>0\\) and has extrema where \\(f\\) changes sign"
+- "\\(g\\) is concave up where \\(f\\) is increasing"
+- "Absolute extrema of \\(g\\): compare the critical points and the endpoints"
+cedRef: "Topics 6.4, 6.5, and 6.7"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Definition of the Definite Integral"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/DefnOfDefiniteIntegral.aspx"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Computing Definite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingDefiniteIntegrals.aspx"
+  accessed: "2026-12-20"
+- label: "OpenStax Calculus Volume 1, 5.3 The Fundamental Theorem of Calculus"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+  accessed: "2026-12-20"
+- label: "College Board, 2024 Chief Reader Report, AP Calculus"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+  accessed: "2026-12-20"
+- label: "College Board, 2025 Chief Reader Report, AP Calculus AB and BC"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+  accessed: "2026-12-20"
+---
+
+## Part 1: building a function
+
+- An <Term id="accumulation-function">accumulation function</Term> has a variable upper limit:
+
+<Formula tex="g(x)=\int_a^x f(t)\,dt" />
+
+- <Term id="ftc-part-1">FTC Part 1</Term>: if <Formula tex="f" /> is continuous, then <Formula tex="g'(x)=f(x)" />.<Cite n="1" />
+- So every continuous function has an antiderivative.<Cite n="3" />
+- <Formula tex="g(a)=0" />, because the interval has no width.
+
+## The chain rule version
+
+- Upper limit <Formula tex="u(x)" />: plug it in, then multiply by its derivative.<Cite n="1" />
+
+<Formula tex="\frac{d}{dx}\int_a^{u(x)}f(t)\,dt=f(u(x))\,u'(x)" />
+
+- Variable lower limit: flip the limits first, which adds a minus sign.
+- Both limits variable: split at a constant. <Formula tex="\frac{d}{dx}\int_x^{2x}t^3\,dt=16x^3-x^3=15x^3" />.<Cite n="3" />
+
+## Part 2: evaluating
+
+- <Term id="ftc-part-2">FTC Part 2</Term>: if <Formula tex="f" /> is continuous on <Formula tex="[a,b]" /> and <Formula tex="F'=f" />, then<Cite n="2" />
+
+<Formula tex="\int_a^b f(x)\,dx=F(b)-F(a)" />
+
+- Any antiderivative works. The <Formula tex="+C" /> cancels.
+- <Formula tex="f" /> has to be continuous on the whole interval. <Formula tex="\int_{-1}^{2}\frac{1}{x^2}\,dx" /> can't be done this way, because of <Formula tex="x=0" />.<Cite n="2" />
+- Written with a rate: <Formula tex="F(b)=F(a)+\int_a^b F'(x)\,dx" />. Start plus net change.
+
+## Reading g from the graph of f
+
+- <Formula tex="g'=f" />, so the graph of <Formula tex="f" /> is the slope of <Formula tex="g" />.
+- <Formula tex="g" /> increases where <Formula tex="f>0" /> and decreases where <Formula tex="f\lt0" />.
+- Relative max of <Formula tex="g" />: <Formula tex="f" /> changes from positive to negative. Relative min: negative to positive.
+- <Formula tex="g''=f'" />. <Formula tex="g" /> is concave up where <Formula tex="f" /> is increasing. Inflection points of <Formula tex="g" /> are where <Formula tex="f" /> turns.
+- Values of <Formula tex="g" /> are signed areas. Left of <Formula tex="a" />, the limits are backward, so area above the axis gives a negative value.<Cite n="4" />
+- Absolute extrema: check the critical points and both endpoints.<Cite n="5" />
+
+<WorkedExample title="Reading an accumulation function">
+
+<Formula tex="g(x)=\int_0^x f(t)\,dt" />. <Formula tex="f" /> is positive on <Formula tex="(0,3)" /> and negative on <Formula tex="(3,5)" />. The areas are 6 and 2.
+
+1. <Formula tex="g" /> rises to <Formula tex="g(3)=6" />, then falls to <Formula tex="g(5)=6-2=4" />.
+2. <Formula tex="f" /> goes from positive to negative at 3, so <Formula tex="g" /> has a relative max there.
+3. On <Formula tex="[0,5]" />, the candidates are <Formula tex="g(0)=0" />, <Formula tex="g(3)=6" />, and <Formula tex="g(5)=4" />. Absolute max 6, absolute min 0.
+
+</WorkedExample>
+
+<Check q="\(h(x)=\int_1^{x^2}\sin t\,dt\). Find \(h'(x)\)." a="\(\sin(x^2)\cdot2x\)." />
+<Check q="\(g(x)=\int_2^x f(t)\,dt\). What is \(g(2)\)?" a="0." />

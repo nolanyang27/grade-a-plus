@@ -1,0 +1,89 @@
+---
+id: "5-8-average-value"
+number: "5.8"
+title: "Average value of a function"
+focus: "What is the average height of a function, and when does it reach it?"
+points:
+- "\\(f_{\\text{avg}}=\\frac{1}{b-a}\\int_a^bf(x)\\,dx\\)"
+- "Continuous \\(f\\) equals its average at some \\(c\\) in \\([a,b]\\)"
+- "The average value of \\(f'\\) is the average rate of change of \\(f\\)"
+- "Say what an average means: the quantity, the interval, and the units"
+cedRef: "Topic 8.1"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Average Function Value"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calci/AvgFcnValue.aspx"
+  accessed: "2026-12-20"
+- label: "OpenStax Calculus Volume 1, 5.3 The Fundamental Theorem of Calculus"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+  accessed: "2026-12-20"
+- label: "College Board, 2024 Chief Reader Report, AP Calculus"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+  accessed: "2026-12-20"
+- label: "College Board, 2025 Chief Reader Report, AP Calculus AB and BC"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+  accessed: "2026-12-20"
+---
+
+## Average value
+
+- The <Term id="average-value">average value</Term> of <Formula tex="f" /> on <Formula tex="[a,b]" /> is<Cite n="1" />
+
+<Formula tex="f_{\text{avg}}=\frac{1}{b-a}\int_a^b f(x)\,dx" />
+
+- It's the height of the rectangle on <Formula tex="[a,b]" /> with the same area as the region under <Formula tex="f" />.
+- Like averaging numbers: the integral is the total, and <Formula tex="b-a" /> is how many.
+- The average can be 0 when area above and below the axis cancel.<Cite n="1" />
+
+## Mean value theorem for integrals
+
+- <Term id="mvt-integrals">Mean value theorem for integrals</Term>: if <Formula tex="f" /> is continuous on <Formula tex="[a,b]" />, there is a <Formula tex="c" /> in <Formula tex="[a,b]" /> with<Cite n="1" />
+
+<Formula tex="f(c)=\frac{1}{b-a}\int_a^b f(x)\,dx" />
+
+- A continuous function hits its own average somewhere.<Cite n="2" />
+- To find <Formula tex="c" />, set <Formula tex="f(c)" /> equal to the average and solve. Keep only answers inside the interval.<Cite n="1" />
+
+## Average value or average rate of change?
+
+<Difference title="Two different averages">
+
+| | Average value of f | Average rate of change of f |
+|---|---|---|
+| Formula | <Formula tex="\frac{1}{b-a}\int_a^b f(x)\,dx" /> | <Formula tex="\frac{f(b)-f(a)}{b-a}" /> |
+| Gives | A typical height of f | A typical slope of f |
+| Units | Units of f | Units of f per unit of x |
+
+</Difference>
+
+- The average value of <Formula tex="f'" /> is the average rate of change of <Formula tex="f" />, since <Formula tex="\int_a^b f'=f(b)-f(a)" />.
+- So check which function is inside the integral. Putting in <Formula tex="C'(t)" /> when the question asks for the average of <Formula tex="C(t)" /> answers a different question.<Cite n="4" />
+
+## Saying what it means
+
+- <Formula tex="\frac{1}{12}\int_0^{12}C(t)\,dt" />, with <Formula tex="C" /> a temperature in degrees and <Formula tex="t" /> in minutes, is the average temperature over the first 12 minutes.
+- Name the quantity, say it's an average, and give the interval with units.<Cite n="3" />
+
+<WorkedExample title="Finding the c">
+
+<Formula tex="f(x)=x^2" /> on <Formula tex="[0,3]" />.
+
+1. <Formula tex="\int_0^3x^2\,dx=9" />, so the average is <Formula tex="\frac93=3" />.
+2. <Formula tex="c^2=3" />, so <Formula tex="c=\pm\sqrt3" />.
+3. Only <Formula tex="\sqrt3\approx1.732" /> is in <Formula tex="[0,3]" />.
+
+</WorkedExample>
+
+<Check q="A car's velocity averages 40 mph over 3 hours. What is its displacement?" a="\(40\cdot3=120\) miles. Average value times length gives the integral back." />
+<Check q="Find the average value of \(\sin x\) on \([0,\pi]\)." a="\(\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\approx0.637\)." />

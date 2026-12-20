@@ -1,0 +1,91 @@
+---
+id: "5-2-indefinite-integrals"
+number: "5.2"
+title: "The indefinite integral"
+focus: "How do you undo a derivative?"
+points:
+- "An antiderivative \\(F\\) of \\(f\\) has \\(F'=f\\). All of them differ by a constant"
+- "\\(\\int f(x)\\,dx=F(x)+C\\), and the \\(+C\\) is part of the answer"
+- "Each basic rule is a derivative rule backward. \\(\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\) needs \\(n\\ne-1\\)"
+- "No product or quotient rule: expand, split, and rewrite first"
+- "A known point fixes \\(C\\). Given \\(f''\\), integrate twice with two constants"
+cedRef: "Topic 6.8"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Indefinite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/IndefiniteIntegrals.aspx"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Computing Indefinite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingIndefiniteIntegrals.aspx"
+  accessed: "2026-12-20"
+- label: "College Board, 2024 Chief Reader Report, AP Calculus"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+  accessed: "2026-12-20"
+---
+
+## Antiderivatives
+
+- An <Term id="antiderivative">antiderivative</Term> of <Formula tex="f" /> is any function <Formula tex="F" /> with <Formula tex="F'(x)=f(x)" />.
+- <Formula tex="x^2" />, <Formula tex="x^2+7" />, and <Formula tex="x^2-\pi" /> are all antiderivatives of <Formula tex="2x" />. They differ by a constant.
+- The <Term id="indefinite-integral">indefinite integral</Term> is the whole family:<Cite n="1" />
+
+<Formula tex="\int f(x)\,dx=F(x)+C" />
+
+- <Formula tex="C" /> is the <Term id="constant-of-integration">constant of integration</Term>. Leave it off and the answer is incomplete.
+- <Formula tex="f(x)" /> is the <Term id="integrand">integrand</Term>. <Formula tex="dx" /> names the variable. Write it every time.<Cite n="1" />
+
+## Basic rules
+
+Each one is a derivative rule read backward.<Cite n="2" />
+
+| Integrand | Antiderivative |
+|---|---|
+| <Formula tex="x^n,\ n\ne-1" /> | <Formula tex="\frac{x^{n+1}}{n+1}" /> |
+| <Formula tex="\frac1x" /> | <Formula tex="\ln\lvert x\rvert" /> |
+| <Formula tex="e^x" /> | <Formula tex="e^x" /> |
+| <Formula tex="a^x" /> | <Formula tex="\frac{a^x}{\ln a}" /> |
+| <Formula tex="\cos x" /> | <Formula tex="\sin x" /> |
+| <Formula tex="\sin x" /> | <Formula tex="-\cos x" /> |
+| <Formula tex="\sec^2x" /> | <Formula tex="\tan x" /> |
+| <Formula tex="\sec x\tan x" /> | <Formula tex="\sec x" /> |
+| <Formula tex="\csc^2x" /> | <Formula tex="-\cot x" /> |
+| <Formula tex="\csc x\cot x" /> | <Formula tex="-\csc x" /> |
+| <Formula tex="\frac{1}{1+x^2}" /> | <Formula tex="\tan^{-1}x" /> |
+| <Formula tex="\frac{1}{\sqrt{1-x^2}}" /> | <Formula tex="\sin^{-1}x" /> |
+
+## Linearity
+
+- Constants come out front, and sums split into separate integrals.<Cite n="1" />
+- There is no product rule or quotient rule. <Formula tex="\int fg\,dx" /> is not <Formula tex="\int f\,dx\cdot\int g\,dx" />.
+- So rewrite first: expand products, split fractions over one term, change roots to powers.
+
+<Formula tex="\int\frac{x^2+\sqrt x}{x}\,dx=\int\left(x+x^{-1/2}\right)dx=\frac{x^2}{2}+2\sqrt x+C" />
+
+## Finding f from its derivative
+
+- An <Term id="initial-value-problem">initial value problem</Term> gives <Formula tex="f'" /> and one point. Integrate, then use the point to find <Formula tex="C" />.<Cite n="2" />
+- Given <Formula tex="f''" />, integrate twice. Each step has its own constant, so you need two facts.
+- Use the point as soon as the constant shows up.<Cite n="3" />
+
+<WorkedExample title="Using a point">
+
+<Formula tex="f'(x)=6x^2-4" /> and <Formula tex="f(1)=5" />. Find <Formula tex="f(x)" />.
+
+1. Integrate: <Formula tex="f(x)=2x^3-4x+C" />.
+2. Use the point: <Formula tex="2-4+C=5" />, so <Formula tex="C=7" />.
+3. <Formula tex="f(x)=2x^3-4x+7" />.
+
+</WorkedExample>
+
+<Check q="Find \(\int\frac{3}{x}\,dx\)." a="\(3\ln\lvert x\rvert+C\)." />
+<Check q="Why isn't \(\int x\cos x\,dx\) equal to \(\frac{x^2}{2}\sin x+C\)?" a="Differentiate that answer and the product rule gives an extra term. Integrals have no product rule." />

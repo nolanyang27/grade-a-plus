@@ -1,0 +1,82 @@
+---
+id: "5-9-definite-substitution"
+number: "5.9"
+title: "Definite integrals by substitution"
+focus: "How do you use substitution when the integral has limits?"
+points:
+- "Change the \\(x\\) limits to \\(u\\) limits and finish in \\(u\\)"
+- "Or go back to \\(x\\) and use the original limits. Never mix the two"
+- "New limits can come out backward. Keep them that way"
+- "On \\([-a,a]\\): odd functions give 0, even functions give twice \\(\\int_0^a\\)"
+cedRef: "Topic 6.9"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Substitution Rule for Definite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/SubstitutionRuleDefinite.aspx"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Computing Definite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingDefiniteIntegrals.aspx"
+  accessed: "2026-12-20"
+- label: "College Board, 2025 Chief Reader Report, AP Calculus AB and BC"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+  accessed: "2026-12-20"
+---
+
+## Two ways to finish
+
+- **Change the limits.** Plug each <Formula tex="x" /> limit into <Formula tex="u=g(x)" /> to get <Formula tex="u" /> limits. Integrate in <Formula tex="u" /> and evaluate. Never go back to <Formula tex="x" />.<Cite n="1" />
+- **Go back to x.** Find the antiderivative in <Formula tex="u" />, put <Formula tex="g(x)" /> back in, and use the original limits.
+- Mixing them is the mistake: <Formula tex="u" /> antiderivative with <Formula tex="x" /> limits.<Cite n="1" />
+
+<Formula tex="\int_a^b f(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du" />
+
+## Changing the limits
+
+- Use the <Term id="change-of-limits">change of limits</Term> rule on both limits. The new ones can come out backward. Leave them that way, because the sign takes care of itself.<Cite n="1" />
+- <Formula tex="u=1-x^2" /> on <Formula tex="[0,1]" /> gives <Formula tex="u" /> from 1 down to 0.
+- If <Formula tex="g(a)=g(b)" />, the integral is 0.
+- Forgetting to change the limits is a common slip with this method.<Cite n="3" />
+
+## Symmetry
+
+- Only for limits <Formula tex="-a" /> to <Formula tex="a" />:<Cite n="2" />
+- <Term id="even-function">Even</Term> <Formula tex="f" />, with <Formula tex="f(-x)=f(x)" />: <Formula tex="\int_{-a}^{a}f=2\int_0^af" />.
+- <Term id="odd-function">Odd</Term> <Formula tex="f" />, with <Formula tex="f(-x)=-f(x)" />: <Formula tex="\int_{-a}^{a}f=0" />.
+- Examples of odd: <Formula tex="x^3" />, <Formula tex="\sin x" />, <Formula tex="x\cos x" />. Even: <Formula tex="x^2" />, <Formula tex="\cos x" />, <Formula tex="\lvert x\rvert" />.
+
+## Using it with a starting value
+
+- Position from velocity, with <Formula tex="v" /> needing a substitution: change the limits, integrate, then add the starting position.<Cite n="3" />
+
+<WorkedExample title="New limits, no going back">
+
+Find <Formula tex="\int_0^2x\,e^{x^2}\,dx" />.
+
+1. <Formula tex="u=x^2" />, <Formula tex="du=2x\,dx" />, so <Formula tex="x\,dx=\frac12du" />.
+2. <Formula tex="x=0" /> gives <Formula tex="u=0" />. <Formula tex="x=2" /> gives <Formula tex="u=4" />.
+3. <Formula tex="\frac12\int_0^4e^u\,du=\frac12\left(e^4-1\right)\approx26.80" />.
+
+</WorkedExample>
+
+<WorkedExample title="Limits that flip">
+
+Find <Formula tex="\int_0^1x\left(1-x^2\right)^3dx" />.
+
+1. <Formula tex="u=1-x^2" />, <Formula tex="du=-2x\,dx" />, so <Formula tex="x\,dx=-\frac12du" />.
+2. <Formula tex="x=0" /> gives <Formula tex="u=1" />. <Formula tex="x=1" /> gives <Formula tex="u=0" />.
+3. <Formula tex="-\frac12\int_1^0u^3\,du=\frac12\int_0^1u^3\,du=\frac18" />.
+
+</WorkedExample>
+
+<Check q="Find \(\int_{-3}^{3}\left(x^5-4x\right)dx\)." a="0. The integrand is odd and the limits are symmetric." />
+<Check q="With \(u=2x+1\), what are the new limits for \(\int_1^4\sqrt{2x+1}\,dx\)?" a="\(u=3\) to \(u=9\)." />

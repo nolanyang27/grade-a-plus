@@ -1,0 +1,93 @@
+---
+id: "5-4-riemann-sums"
+number: "5.4"
+title: "Sigma notation and area as a limit"
+focus: "How do you estimate an area with rectangles and trapezoids, and get it exactly?"
+points:
+- "A Riemann sum adds height times width. \\(\\Delta x=\\frac{b-a}{n}\\) for equal pieces"
+- "Increasing: left sum too small, right sum too big. Decreasing: the reverse"
+- "Trapezoidal sum is the average of left and right. Too big if concave up, too small if concave down"
+- "With a table, each piece uses its own width"
+- "The exact area is the limit of the sums as \\(n\\to\\infty\\)"
+cedRef: "Topics 6.2–6.3"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Area Problem"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/AreaProblem.aspx"
+  accessed: "2026-12-20"
+- label: "OpenStax Calculus Volume 1, 5.1 Approximating Areas"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas"
+  accessed: "2026-12-20"
+- label: "OpenStax Calculus Volume 2, 3.6 Numerical Integration"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+  accessed: "2026-12-20"
+- label: "College Board, 2025 Chief Reader Report, AP Calculus AB and BC"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+  accessed: "2026-12-20"
+---
+
+## Sigma notation
+
+- <Term id="sigma-notation">Sigma notation</Term> writes a long sum in one line:<Cite n="2" />
+
+<Formula tex="\sum_{i=1}^{n}a_i=a_1+a_2+\cdots+a_n" />
+
+- Constants come out, and sums split: <Formula tex="\sum(ca_i+b_i)=c\sum a_i+\sum b_i" />. Also <Formula tex="\sum_{i=1}^{n}c=nc" />.
+- Three sums to know:<Cite n="2" />
+
+<Formula tex="\sum_{i=1}^{n}i=\frac{n(n+1)}{2}\qquad\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}{6}\qquad\sum_{i=1}^{n}i^3=\frac{n^2(n+1)^2}{4}" />
+
+## Riemann sums
+
+- Split <Formula tex="[a,b]" /> into <Formula tex="n" /> pieces of width <Formula tex="\Delta x=\frac{b-a}{n}" />. The endpoints are <Formula tex="x_i=a+i\Delta x" />.
+- A <Term id="riemann-sum">Riemann sum</Term> adds height times width, with each height taken somewhere in its piece:<Cite n="1" />
+
+<Formula tex="\sum_{i=1}^{n}f(x_i^*)\,\Delta x" />
+
+- <Term id="left-riemann-sum">Left sum</Term>: heights at <Formula tex="x_0" /> through <Formula tex="x_{n-1}" />. <Term id="right-riemann-sum">Right sum</Term>: <Formula tex="x_1" /> through <Formula tex="x_n" />. <Term id="midpoint-sum">Midpoint sum</Term>: the middle of each piece.<Cite n="2" />
+- <Formula tex="f(x)=x^2+1" /> on <Formula tex="[0,2]" /> with 4 pieces: left 3.75, right 5.75, midpoint 4.625. The exact area is <Formula tex="\frac{14}{3}\approx4.667" />.<Cite n="1" />
+
+## Over or under
+
+- <Formula tex="f" /> increasing: left is too small, right is too big. Decreasing: the reverse.<Cite n="1" />
+- <Formula tex="f" /> rises and falls: no rule. Compare the pieces one at a time.
+- Tables can have pieces of different widths. Multiply each height by its own width.<Cite n="4" />
+
+## Trapezoidal sum
+
+- A <Term id="trapezoidal-sum">trapezoidal sum</Term> uses trapezoids instead of rectangles:<Cite n="3" />
+
+<Formula tex="T=\frac{\Delta x}{2}\left[f(x_0)+2f(x_1)+\cdots+2f(x_{n-1})+f(x_n)\right]" />
+
+- It is the average of the left and right sums: <Formula tex="T=\frac{L+R}{2}" />.
+- <Formula tex="f" /> concave up: too big. Concave down: too small.<Cite n="3" />
+- Unequal widths: each trapezoid is <Formula tex="\frac{f(\text{left})+f(\text{right})}{2}\cdot\text{width}" />.
+
+## Area as a limit
+
+- More pieces, better estimate. The exact area is the limit:<Cite n="1" />
+
+<Formula tex="A=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\,\Delta x" />
+
+<WorkedExample title="An exact area from right sums">
+
+Area under <Formula tex="f(x)=x^2" /> on <Formula tex="[0,1]" />.
+
+1. <Formula tex="\Delta x=\frac1n" /> and <Formula tex="x_i=\frac in" />.
+2. <Formula tex="R_n=\sum_{i=1}^{n}\frac{i^2}{n^2}\cdot\frac1n=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}" />.
+3. <Formula tex="\lim_{n\to\infty}\frac{(n+1)(2n+1)}{6n^2}=\frac26=\frac13" />.
+
+</WorkedExample>
+
+<Check q="\(f\) is decreasing and concave up. Which estimate is too big, the right sum or the trapezoidal sum?" a="The trapezoidal sum. Decreasing makes the right sum too small, and concave up makes the trapezoidal sum too big." />

@@ -1,0 +1,89 @@
+---
+id: "5-3-substitution"
+number: "5.3"
+title: "Integration by substitution"
+focus: "How do you integrate something built with the chain rule?"
+points:
+- "Set \\(u\\) to an inside function whose derivative is also in the integrand"
+- "Rewrite every part in \\(u\\), including \\(dx\\), then integrate and put \\(x\\) back"
+- "Constants in \\(du\\) can be fixed. Leftover \\(x\\)'s mean solving \\(u=g(x)\\) for \\(x\\)"
+- "\\(\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln\\lvert g(x)\\rvert+C\\), and \\(\\int\\tan x\\,dx=\\ln\\lvert\\sec x\\rvert+C\\)"
+- "Long division and completing the square set up a log or an inverse tangent"
+cedRef: "Topics 6.9–6.10"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Substitution Rule for Indefinite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/SubstitutionRuleIndefinite.aspx"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: More Substitution Rule"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/SubstitutionRuleIndefinitePtII.aspx"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Computing Indefinite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingIndefiniteIntegrals.aspx"
+  accessed: "2026-12-20"
+---
+
+## The idea
+
+- <Term id="u-substitution">u-substitution</Term> is the chain rule read backward.
+- If the integrand is an inside function's derivative times something of that inside function, set <Formula tex="u" /> to the inside:<Cite n="1" />
+
+<Formula tex="\int f(g(x))\,g'(x)\,dx=\int f(u)\,du,\qquad u=g(x)" />
+
+## The steps
+
+1. Pick <Formula tex="u" />: the inside of a power, root, exponent, or trig function, or a denominator whose derivative is on top.
+2. Find the <Term id="differential">differential</Term> <Formula tex="du=g'(x)\,dx" />.
+3. Rewrite everything in <Formula tex="u" />, including <Formula tex="dx" />. No <Formula tex="x" /> can be left.
+4. Integrate in <Formula tex="u" />.
+5. Put <Formula tex="g(x)" /> back in for <Formula tex="u" />.<Cite n="1" />
+
+- If <Formula tex="du" /> is off by a constant, fix it: <Formula tex="du=3\,dx" /> means <Formula tex="dx=\frac13du" />.
+- A leftover <Formula tex="x" /> that won't go away means you picked the wrong <Formula tex="u" />.<Cite n="1" />
+
+## Common patterns
+
+- <Formula tex="\int\frac{g'(x)}{g(x)}\,dx=\ln\lvert g(x)\rvert+C" />, so <Formula tex="\int\frac{2x}{x^2+5}\,dx=\ln(x^2+5)+C" />.
+- <Formula tex="\int\tan x\,dx=-\ln\lvert\cos x\rvert+C=\ln\lvert\sec x\rvert+C" />, from <Formula tex="u=\cos x" />.<Cite n="2" />
+- <Formula tex="\int e^{kx}\,dx=\frac1ke^{kx}+C" /> and <Formula tex="\int\cos(kx)\,dx=\frac1k\sin(kx)+C" />.
+- Split first when only some terms need a substitution.<Cite n="2" />
+
+## When x is left over
+
+- Solve <Formula tex="u=g(x)" /> for <Formula tex="x" /> and swap that in.<Cite n="2" />
+- <Formula tex="\int x\sqrt{x+1}\,dx" />: <Formula tex="u=x+1" />, so <Formula tex="x=u-1" />.
+
+<Formula tex="\int(u-1)u^{1/2}\,du=\frac25(x+1)^{5/2}-\frac23(x+1)^{3/2}+C" />
+
+## Long division and completing the square
+
+- Top degree at least the bottom degree: divide first.
+
+<Formula tex="\frac{x^2+1}{x+1}=x-1+\frac{2}{x+1}" />
+
+- Quadratic on the bottom with no real roots: complete the square to reach <Formula tex="\frac{1}{u^2+1}" />, which integrates to <Formula tex="\tan^{-1}u" />.<Cite n="3" />
+
+<Formula tex="\int\frac{dx}{x^2+4x+5}=\int\frac{dx}{(x+2)^2+1}=\tan^{-1}(x+2)+C" />
+
+<WorkedExample title="Fixing the constant">
+
+Find <Formula tex="\int x^2\cos(x^3)\,dx" />.
+
+1. <Formula tex="u=x^3" />, so <Formula tex="du=3x^2\,dx" /> and <Formula tex="x^2\,dx=\frac13du" />.
+2. <Formula tex="\int\frac13\cos u\,du=\frac13\sin u+C" />.
+3. <Formula tex="\frac13\sin(x^3)+C" />.
+
+</WorkedExample>
+
+<Check q="What is a good \(u\) for \(\int\frac{e^x}{1+e^x}\,dx\)?" a="\(u=1+e^x\). Then \(du=e^x\,dx\) and the answer is \(\ln(1+e^x)+C\)." />
+<Check q="Find \(\int\sin^3x\cos x\,dx\)." a="\(u=\sin x\) gives \(\frac14\sin^4x+C\)." />
