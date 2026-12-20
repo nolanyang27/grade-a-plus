@@ -157,3 +157,5 @@ One line each: date, decision, why.
   where it says who can see what they send.
 - 2026-12-19: Nolan liked the wider pages but wanted them halfway back, and the top bar too. Pages are halfway between 1040px and the window,
   up to 1420px. The top bar is 76px, between 56 and 96.
+- 2026-12-19: Nolan chose two fact checks instead of three. A verified topic needs `pass1` and `pass2`; `pass3` is optional. The 30 APUSH
+  Unit 6 questions reworded during or after the second check got one more read before the unit opened, so every question has had two.

@@ -162,9 +162,9 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           for (const n of mdx.refs.cites) if (n > t.sources.length) errors.push(`${where}: <Cite n="${n}"> but there are ${t.sources.length} sources`);
           for (const title of mdx.refs.uncited) (t.status === "verified" ? errors : warnings).push(`${where}: <Chart title="${title}"> doesn't say where its numbers come from. Add <Cite n="1" /> inside it`);
           if (t.status === "verified") {
-            const { pass1, pass2, pass3 } = t.checks;
-            if (!pass1 || !pass2 || !pass3) errors.push(`${where}: verified needs all three checks recorded`);
-            else if (pass2.at < pass1.at || pass3.at < pass2.at) errors.push(`${where}: the three checks must be in date order`);
+            const { pass1, pass2, pass3 } = t.checks; // pass3 is optional.
+            if (!pass1 || !pass2) errors.push(`${where}: verified needs both checks recorded`);
+            else if (pass2.at < pass1.at || (pass3 && pass3.at < pass2.at)) errors.push(`${where}: the checks must be in date order`);
             if (todo(text!)) errors.push(`${where}: still has a TODO-VERIFY`);
             if (!t.sources.length) errors.push(`${where}: verified needs at least one source`);
           }

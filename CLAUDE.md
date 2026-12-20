@@ -35,7 +35,7 @@ an @bcp.org address can sign up, so never say or assume that someone here is a c
 - Copy is short, plain, and written to a student. No marketing words, no builder notes.
 
 ## Content
-Read `CONTENT_GUIDE.md` first. Every claim has a source and passes three recorded checks. If the passes disagree
+Read `CONTENT_GUIDE.md` first. Every claim has a source and passes two recorded checks. If the passes disagree
 or a source can't confirm something, remove it.
 
 ## Community

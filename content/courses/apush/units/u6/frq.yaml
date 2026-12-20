@@ -67,7 +67,7 @@
     kind: reference
     url: https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/granger-movement
     accessed: '2026-12-19'
-  status: review
+  status: verified
 - id: apush.u6.q0390
   topic: 6-3-west-society
   kind: frq
@@ -131,7 +131,7 @@
     kind: web
     url: https://www.archives.gov/milestone-documents/dawes-act
     accessed: '2026-12-19'
-  status: review
+  status: verified
 - id: apush.u6.q0490
   topic: 6-4-new-south
   kind: frq
@@ -191,7 +191,7 @@
   - label: America's History for the AP Course, 10th ed., Chapter 16
     kind: textbook
     locator: pp. 1498–1501
-  status: review
+  status: verified
 - id: apush.u6.q0590
   topic: 6-5-technology
   kind: frq
@@ -224,7 +224,7 @@
   - bessemer-process
   - refrigerated-rail-car
   - deskilling
-  status: review
+  status: verified
   sources:
   - label: Historical Statistics of the United States, 1789–1945 (Census Bureau, 1949)
     kind: reference
@@ -276,7 +276,7 @@
   - vertical-integration
   - horizontal-integration
   - economies-of-scale
-  status: review
+  status: verified
   sources:
   - label: The American Yawp, Chapter 15
     kind: textbook
@@ -334,7 +334,7 @@
   - pullman-strike
   - panic-of-1893
   - labor-injunction
-  status: review
+  status: verified
   sources:
   - label: Statement of the Pullman strikers to the American Railway Union, June 1894
     kind: primary
@@ -413,7 +413,7 @@
   - ethnic-enclave
   - mutual-benefit-society
   difficulty: 2
-  status: review
+  status: verified
   sources:
   - label: U.S. Census Bureau, Working Paper 29, Table 18
     kind: reference
@@ -473,7 +473,7 @@
   - wong-kim-ark
   - hull-house
   difficulty: 2
-  status: review
+  status: verified
   sources:
   - label: The American Yawp, Chapter 17
     kind: textbook
@@ -533,7 +533,7 @@
   - department-store
   - professional-baseball
   difficulty: 2
-  status: review
+  status: verified
   sources:
   - label: AP U.S. History Concept Outline (2019)
     kind: ced
@@ -589,7 +589,7 @@
   - maternalism
   - nawsa
   difficulty: 2
-  status: review
+  status: verified
   sources:
   - label: AP U.S. History Concept Outline (2019)
     kind: ced
@@ -641,7 +641,7 @@
   - wabash-v-illinois
   - united-states-v-e-c-knight
   difficulty: 2
-  status: review
+  status: verified
   sources:
   - label: AP U.S. History Concept Outline (2019)
     kind: ced
@@ -705,7 +705,7 @@
   - populist-party
   - omaha-platform
   difficulty: 2
-  status: review
+  status: verified
   sources:
   - label: AP U.S. History Concept Outline (2019)
     kind: ced

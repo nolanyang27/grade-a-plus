@@ -122,7 +122,7 @@ When the work is merged, go back to the main folder and run `git worktree remove
 1. Put the class materials in `resources/<course-id>/<unit-id>/` on your own computer. Git ignores that folder.
 2. In Claude Code, run `/add-unit <unit-id> of <course-id>`, for example `/add-unit u5 of apush`.
 
-Claude makes the branch, writes the unit, runs the three checks, runs `pnpm content:check`, opens the pull request, merges
+Claude makes the branch, writes the unit, runs the two checks, runs `pnpm content:check`, opens the pull request, merges
 it when CI passes, and confirms it's live. You don't have to approve anything, but read the pull request. It lists every
 claim that was removed. `CONTENT_GUIDE.md` has the full rules, whether Claude or a person is writing.
 

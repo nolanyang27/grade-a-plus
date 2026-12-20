@@ -1,7 +1,7 @@
 # Content guide
 
 How to write a unit, whether you're a person or Claude. Follow this page and `pnpm content:check` should pass. Passing only
-proves the files are built correctly. The three checks below are what make the facts right.
+proves the files are built correctly. The two checks below are what make the facts right.
 
 The examples come from a country we made up called Veldra. None of the history or chemistry is real. The complete fake course
 is in `content/_fixtures/sample-course/`, and it uses every feature, so copy from there when you're stuck.
@@ -167,7 +167,6 @@ status: verified
 checks:
   pass1: { by: "Claude, writing session", at: 2026-12-17 }
   pass2: { by: "Claude, fresh session", at: 2026-12-18 }
-  pass3: { by: "Claude, fresh session", at: 2026-12-19 }
 sources:
   - { label: "The Veldran Almanac (invented)", kind: reference, locator: "p. 12" }
   - { label: "Letters of Oma Teld (invented)", kind: primary }
@@ -225,7 +224,7 @@ Six towns split 120 barrels of tolls equally. How much does each one get?
 | `summary` | Optional, but write one. One or two sentences that answer `focus`, up to 400 characters. It goes on the unit's study guide. See below |
 | `dates` | Optional, up to 60 characters |
 | `cedRef` | Optional. The CED topic it matches: `"Topic 5.4"` |
-| `checks` | All three are required before `status: verified`. Dates can't go backward |
+| `checks` | `pass1` and `pass2` are required before `status: verified`. Dates can't go backward |
 | `sources` | Numbered from 1 in the order you list them. `<Cite n="2" />` points to the second one |
 
 ### The study guide
@@ -239,7 +238,7 @@ it from what you already wrote. Nothing is written just for it except `summary`.
 | Terms and definitions | terms with `mustKnow: true` |
 | Exam tips and common mistakes | `<ExamTip>` and `<Mistakes>` in the topic's notes |
 
-- A summary is part of its topic. Say only what the notes already say, so the same sources back it up, and run the three checks
+- A summary is part of its topic. Say only what the notes already say, so the same sources back it up, and run the two checks
   on it too. If you add one to a topic that's already verified, check it three times and update `checks`.
 - It's plain text. Bold, math code, and components fail the check.
 - Keep the guide short enough to be useful: about 3 to 5 must-know terms, one exam tip, and 2 or 3 mistakes per topic.
@@ -558,19 +557,20 @@ Write like a strong student explaining it to a friend.
 - Quote only primary sources. Keep quotes short, exact, and cited.
 - **Never invent a quote, number, date, or source.** If you can't find a source, leave the claim out.
 
-## The three checks
+## The two checks
 
-Every fact gets checked three times, and each check is recorded in the topic's `checks`. No person has to approve it.
+Every fact gets checked twice, and each check is recorded in the topic's `checks`. No person has to approve it.
 
 While drafting, put `TODO-VERIFY:` next to anything you aren't sure of. Nothing with that marker can be verified.
 
 1. **Pass 1, the writer.** Go claim by claim through every date, name, number, quote, definition, cause, formula, and answer.
    Find each one in its source. Fix it or flag it.
 2. **Pass 2, fresh eyes.** A new session that never saw the draft being written checks every claim again. It solves every
-   question before looking at the answer, and confirms that each wrong choice really is wrong. List every change.
-3. **Pass 3, the skeptic.** Another new session whose job is to find errors. It looks for wrong dates, misquoted people,
-   questions with two right answers, length clues, claims that are too simple or too deep for the level, and anything that
-   contradicts the class materials. Fix or explain every finding in the pull request.
+   question before looking at the answer, and confirms that each wrong choice really is wrong. List every change. It also looks for questions with two right
+   answers, length clues, claims that are too simple or too deep for the level, and anything that contradicts the class
+   materials. A question reworded in this pass needs a second read by someone who didn't reword it.
+
+A third pass is optional. Record it as `pass3`.
 
 If the passes disagree, or no source confirms a claim, **remove the claim** and list it in the pull request.
 
@@ -581,11 +581,10 @@ Record a pass only after doing it:
 checks:
   pass1: { by: "Claude, writing session", at: 2026-12-17 }
   pass2: { by: "Claude, fresh session", at: 2026-12-18 }
-  pass3: { by: "Claude, fresh session", at: 2026-12-19 }
 ```
 
 `by` says who did it, up to 80 characters. The repo is public, so don't use a student's full name. The computer can only see
-that three entries exist. It can't tell whether anyone did the work.
+that the entries exist. It can't tell whether anyone did the work.
 
 If you change a fact after it's live, run the passes again and update the dates.
 
@@ -594,7 +593,7 @@ If you change a fact after it's live, run the passes again and update the dates.
 Run `pnpm content:check`. It **fails** on:
 - A missing, misspelled, or too-long field
 - An id used twice, or a reference to something that doesn't exist
-- Anything verified without a source, without its topic's three checks, or with a `TODO-VERIFY` left in it
+- Anything verified without a source, without its topic's two checks, or with a `TODO-VERIFY` left in it
 - A multiple-choice question without four different choices, one answer, and four explanations
 - A timeline date it can't read, or one outside `years`
 - Anything in the notes that isn't on the allowed list, or math that doesn't parse

@@ -57,8 +57,13 @@ test("\\( \\) inside a tag's attributes is fine", () => {
 });
 
 test("verified content can't skip a check, a source, or a TODO", () => {
-  edit(TOPIC, /pass3:.*(\n {4}.*)*/, "pass3: null");
-  expect(errors()).not.toBe("");
+  edit(TOPIC, /\n {2}pass2:.*(\n {4}.*)*/, "");
+  expect(errors()).toContain("needs both checks");
+});
+
+test("the third check is optional", () => {
+  edit(TOPIC, /\n {2}pass3:.*(\n {4}.*)*/, "");
+  expect(errors()).toBe("");
 });
 
 test("a TODO-VERIFY blocks verified content", () => {
