@@ -187,3 +187,10 @@ One line each: date, decision, why.
 - 2026-12-19: Each unit can have a cheat sheet (`cheatsheet.yaml`): one printed letter page about how things changed and why, with no images.
 - 2026-12-19: The course challenge is called "Practice test" on screen. Its address and its name in the database stay the same, so old
   links and saved quizzes still work. On a course page the study guide comes first, then the practice test, then the cram plan.
+- 2026-12-19: Math can go in terms, main points, rubrics, the big picture, formula notes, and cheat sheets, not only in notes and questions.
+  It uses STIX Two Math, a free font close to what printed tests use, trimmed to 100 KB. Only pages with math download it.
+- 2026-12-19: AP Calc BC starts with the class's Unit 9, Infinite series, which the College Board calls Unit 10. The textbook, the official
+  course description, the examiners' reports, Paul's Online Notes, Khan Academy's skill list, and albert.io decided what it covers. Every
+  answer was computed by a script or worked out twice by separate checkers.
+- 2026-12-19: The root test and binomial series are in the Calc BC notes because the textbook has them. The notes say they aren't on the AP exam.
+- 2026-12-19: Nolan picked the pictures for AP Calc AB and BC.

@@ -1,0 +1,84 @@
+---
+id: 9-10-taylor-series
+number: "9.10"
+title: "Taylor and Maclaurin series"
+focus: "How do you write a function as an endless polynomial?"
+points:
+- "The Taylor series of \\(f\\) at \\(a\\) is \\(\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n\\). Maclaurin means \\(a=0\\)"
+- "Know four by heart: \\(e^x\\), \\(\\sin x\\), \\(\\cos x\\), and \\(\\frac{1}{1-x}\\). The rest can be built from them"
+- "Build new ones from old ones: substitute, multiply by a power of \\(x\\), add, or take a derivative or integral"
+- "Substituting changes the interval: solve the old inequality with the new inside"
+- "The series equals \\(f(x)\\) exactly where \\(R_n(x)\\to0\\)"
+cedRef: "Topics 10.14–10.15"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Sections 9.8–9.10, pp. 573–602"
+- label: "Paul's Online Notes, Calculus II: Taylor Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+  accessed: "2026-12-19"
+---
+
+## The formula
+
+- <Term id="taylor-series">Taylor series</Term> of <Formula tex="f" /> at <Formula tex="x=a" />:
+
+<Formula tex="\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n" />
+
+- A <Term id="maclaurin-series">Maclaurin series</Term> is the one at <Formula tex="a=0" />.<Cite n="1" />
+- It equals <Formula tex="f(x)" /> where the remainder <Formula tex="R_n(x)\to0" />.
+
+## The ones to know
+
+| Function | Series | For |
+|---|---|---|
+| <Formula tex="\frac{1}{1-x}" /> | <Formula tex="\sum_{n=0}^{\infty}x^n" /> | <Formula tex="(-1,1)" /> |
+| <Formula tex="e^x" /> | <Formula tex="\sum_{n=0}^{\infty}\frac{x^n}{n!}" /> | all <Formula tex="x" /> |
+| <Formula tex="\sin x" /> | <Formula tex="\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n+1)!}" /> | all <Formula tex="x" /> |
+| <Formula tex="\cos x" /> | <Formula tex="\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n}}{(2n)!}" /> | all <Formula tex="x" /> |
+| <Formula tex="\ln(1+x)" /> | <Formula tex="\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}" /> | <Formula tex="(-1,1]" /> |
+| <Formula tex="\arctan x" /> | <Formula tex="\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{2n+1}" /> | <Formula tex="[-1,1]" /> |
+
+- Sine is odd, so odd powers only. Cosine is even, so even powers only.
+
+## Building new series
+
+- Substitute: <Formula tex="e^{-x^2}=\sum\dfrac{(-1)^nx^{2n}}{n!}" />
+- Multiply: <Formula tex="x^3\cos x" /> just raises every power by 3. For two series, multiply out and collect like powers.
+- Match the geometric form <Formula tex="\dfrac{a}{1-r}" />: <Formula tex="\dfrac{1}{4+x}=\dfrac{1/4}{1-(-x/4)}=\sum\dfrac{(-1)^nx^n}{4^{n+1}}" />, for <Formula tex="\lvert x\rvert\lt4" />.
+
+- However you build it, a power series that equals <Formula tex="f" /> near <Formula tex="a" /> is the Taylor series of <Formula tex="f" /> at <Formula tex="a" />.<Cite n="1" />
+
+## Binomial series
+
+- <Term id="binomial-series">Binomial series</Term> for <Formula tex="(1+x)^m" />, with any real <Formula tex="m" /> and <Formula tex="\lvert x\rvert\lt1" />:
+
+<Formula tex="1+mx+\frac{m(m-1)}{2!}x^2+\cdots" />
+
+- Covers roots and reciprocals like <Formula tex="\sqrt{1+x}" /> (<Formula tex="m=\frac12" />). It's in the textbook, but not on the AP topic list.
+
+## Recognizing a sum
+
+- A series of numbers can be a known series at one <Formula tex="x" />: <Formula tex="\sum_{n=0}^{\infty}\dfrac{(-1)^n\pi^{2n}}{(2n)!}=\cos\pi=-1" />.
+
+<WorkedExample title="A high derivative without the work">
+
+<Formula tex="f(x)=x^2e^{3x}" />. Find <Formula tex="f^{(6)}(0)" />.
+
+1. <Formula tex="e^{3x}=\sum\frac{3^nx^n}{n!}" />, so <Formula tex="f(x)=\sum\frac{3^nx^{n+2}}{n!}" />.
+2. <Formula tex="x^6" /> needs <Formula tex="n=4" />: the coefficient is <Formula tex="\frac{3^4}{4!}=\frac{27}{8}" />.
+3. <Formula tex="f^{(6)}(0)=6!\cdot\frac{27}{8}=2430" />
+
+</WorkedExample>
+
+<Check q="Find \(\sum_{n=0}^{\infty}\frac{2^n}{n!}\)." a="\(e^2\)" />
+<Check q="Where does the series for \(\frac{1}{1+9x^2}\) converge?" a="\(9x^2\lt1\), so \(-\frac13\lt x\lt\frac13\)." />

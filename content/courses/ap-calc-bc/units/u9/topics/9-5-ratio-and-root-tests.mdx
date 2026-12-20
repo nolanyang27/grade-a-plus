@@ -1,0 +1,79 @@
+---
+id: 9-5-ratio-and-root-tests
+number: "9.5"
+title: "Ratio and root tests"
+focus: "Do the terms shrink fast enough on their own?"
+points:
+- "Ratio test: \\(L=\\lim\\left\\lvert\\frac{a_{n+1}}{a_n}\\right\\rvert\\). Converges if \\(L \\lt 1\\), diverges if \\(L>1\\), no answer if \\(L=1\\)"
+- "Reach for it with \\(n!\\), \\(b^n\\), or both"
+- "Root test: the same three outcomes with \\(L=\\lim\\sqrt[n]{\\lvert a_n\\rvert}\\). Best when the whole term is an \\(n\\)th power"
+- "Fixed powers of \\(n\\) always give \\(L=1\\), so use a \\(p\\)-series or comparison"
+cedRef: "Topic 10.8"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 9.5, pp. 547–552"
+- label: "Paul's Online Notes, Calculus II: Ratio Test"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: Root Test"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/RootTest.aspx
+  accessed: "2026-12-19"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Unit 10, p. 188"
+---
+
+## Ratio test
+
+- <Term id="ratio-test">Ratio test</Term>:
+
+<Formula tex="L=\lim_{n\to\infty}\left\lvert\frac{a_{n+1}}{a_n}\right\rvert" />
+
+| <Formula tex="L" /> | Series |
+|---|---|
+| <Formula tex="L \lt 1" /> | converges absolutely |
+| <Formula tex="L>1" /> or <Formula tex="\infty" /> | diverges |
+| <Formula tex="L=1" /> | no answer, try another test |
+
+- Use it when you see <Formula tex="n!" />, <Formula tex="b^n" />, or <Formula tex="n^n" />.<Cite n="2" />
+- Skip it for fixed powers and roots of <Formula tex="n" />, like <Formula tex="\frac{\sqrt n}{n^2+1}" />. It always gives 1.
+
+## Simplifying the ratio
+
+- Multiply by the flipped term, then cancel piece by piece.
+- <Term id="factorial">Factorials</Term>: <Formula tex="(n+1)!=(n+1)\,n!" /> and <Formula tex="(2n+2)!=(2n+2)(2n+1)(2n)!" />
+- Powers: <Formula tex="\dfrac{3^{n+1}}{3^n}=3" /> and <Formula tex="\left(\dfrac{n+1}{n}\right)^n\to e" />
+
+## Root test
+
+- <Term id="root-test">Root test</Term>: same three outcomes with<Cite n="3" />
+
+<Formula tex="L=\lim_{n\to\infty}\sqrt[n]{\lvert a_n\rvert}" />
+
+- Use it when everything is raised to the <Formula tex="n" />: <Formula tex="\left(\dfrac{2n+1}{5n-3}\right)^n" /> gives <Formula tex="L=\dfrac25" />.
+- Remember <Formula tex="\sqrt[n]{n}\to1" />.
+- It's in the textbook, but it isn't on the AP exam.<Cite n="4" />
+
+<WorkedExample title="Factorials against powers">
+
+Does <Formula tex="\sum_{n=1}^{\infty}\frac{n!}{n^n}" /> converge?
+
+1. <Formula tex="\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}" />
+2. Cancel <Formula tex="n!" /> and one <Formula tex="(n+1)" />: <Formula tex="\left(\frac{n}{n+1}\right)^n=\frac{1}{\left(1+\frac1n\right)^n}" />
+3. <Formula tex="L=\frac1e\lt1" />, so it converges.
+
+</WorkedExample>
+
+<Check q="What does the ratio test say about \(\sum\frac{1}{n^2+1}\)?" a="Nothing. \(L=1\). Compare with \(\frac1{n^2}\) instead: it converges." />
+<Check q="Simplify \(\frac{(2n)!}{(2n+2)!}\)." a="\(\frac{1}{(2n+2)(2n+1)}\)" />
