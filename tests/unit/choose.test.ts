@@ -3,7 +3,9 @@ import {
   allocate,
   byPreference,
   choiceOrders,
+  dailyOrders,
   pickChallenge,
+  pickDaily,
   pickTopicQuiz,
   pickUltra,
   pickUnitTest,
@@ -318,5 +320,40 @@ describe("the weekly challenge", () => {
   it("is short when the course is", () => {
     expect(pickWeekly("c", make("a", 3), "2026-12-14")).toHaveLength(3);
     expect(pickWeekly("c", [], "2026-12-14")).toEqual([]);
+  });
+});
+
+describe("the question of the day", () => {
+  const course = (id: string, count = 8) => ({ id, questions: make(id, count) });
+  const day = (i: number) => new Date(Date.parse("2026-12-20") + i * 86_400_000).toISOString().slice(0, 10);
+  it("is the same for everyone, whatever order things come in", () => {
+    const { id, questions } = course("a");
+    const picked = pickDaily([course("a")], day(0));
+    expect(pickDaily([{ id, questions: [...questions].reverse() }], day(0))).toEqual(picked);
+    const both = [course("a"), course("b")];
+    expect(pickDaily([...both].reverse(), day(0))).toEqual(pickDaily(both, day(0)));
+  });
+  it("repeats nothing until every question has had a day", () => {
+    const ids = Array.from({ length: 8 }, (_, i) => pickDaily([course("a")], day(i))!.id);
+    expect(new Set(ids).size).toBe(8);
+  });
+  it("takes turns between courses, and skips ones with no questions", () => {
+    const from = (i: number) => pickDaily([course("a"), course("b"), course("c", 0)], day(i))!.id[0];
+    expect(new Set([from(0), from(1)])).toEqual(new Set(["a", "b"]));
+    expect(from(2)).toBe(from(0));
+  });
+  it("is only multiple choice with nothing to read first", () => {
+    const stimulus = { type: "text" as const, content: "", source: "" };
+    const long = make("a", 2).map((q) => ({ ...q, stimulus }));
+    expect(pickDaily([{ id: "a", questions: [...long, ...make("a", 2, "numeric")] }], day(0))).toBeNull();
+    expect(pickDaily([], day(0))).toBeNull();
+  });
+  it("keeps one order of choices for a student all day", () => {
+    const [q] = make("a", 1);
+    const order = dailyOrders(q!, "student", day(0));
+    expect(dailyOrders(q!, "student", day(0))).toEqual(order);
+    expect([...order[q!.id]!].sort().join("")).toBe("ABCD");
+    const others = Array.from({ length: 20 }, (_, i) => dailyOrders(q!, `s${i}`, day(0))[q!.id]);
+    expect(new Set(others).size).toBeGreaterThan(5);
   });
 });

@@ -8,7 +8,7 @@ import { getCourse } from "@/lib/content";
 import { mondayOf, pacificToday } from "@/lib/format";
 import { pickWeekly } from "@/lib/practice/choose";
 import { param } from "@/lib/practice/params";
-import { weeklySession } from "@/lib/practice/session";
+import { onlyTry } from "@/lib/practice/session";
 
 type Props = PageProps<"/c/[course]/weekly">;
 
@@ -29,8 +29,8 @@ export default async function Weekly({ params, searchParams }: Props) {
       </div>
     );
   const monday = mondayOf(pacificToday());
-  const started = await weeklySession(user, `${course.id}:${monday}`);
-  if (started) redirect(`/c/${course.id}/weekly?session=${started}`);
+  const started = await onlyTry(user, "weekly", `${course.id}:${monday}`);
+  if (started) redirect(`/c/${course.id}/weekly?session=${started.id}`);
   const size = pickWeekly(
     course.id,
     course.units.flatMap((u) => u.questions),

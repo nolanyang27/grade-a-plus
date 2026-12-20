@@ -81,6 +81,6 @@ it("time estimates match the ones in the spec", () => {
   expect(minutesFor("mistakes", 5)).toBe(8);
 });
 
-it.each(["mistakes", "ultra", "weekly", "starred"] as const)("%s never moves a topic", (kind) =>
+it.each(["mistakes", "ultra", "weekly", "starred", "daily"] as const)("%s never moves a topic", (kind) =>
   expect(levelsAfter(kind, answers("t", 6, 0), { t: "mastered" })).toEqual([]),
 );

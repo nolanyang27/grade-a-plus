@@ -4,8 +4,7 @@ import Link from "next/link";
 import { RichText } from "@/components/learn/prose";
 import { ReportMistake } from "@/components/report-mistake";
 import type { Feedback, PublicQuestion } from "@/lib/practice/types";
-
-export const letter = (i: number) => "ABCD"[i] ?? "";
+import { letter } from "./choices";
 
 export function Stimulus({ value }: { value: NonNullable<PublicQuestion["stimulus"]> }) {
   const source = <figcaption className="text-13 text-muted mt-3">{value.source}</figcaption>;
@@ -74,7 +73,15 @@ const Explain = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** The choices after grading. Marks use an icon and words as well as color. */
-function GradedChoices({ q, f }: { q: PublicQuestion; f: Extract<Feedback, { kind: "mcq" }> }) {
+function GradedChoices({
+  q,
+  f,
+  brief,
+}: {
+  q: PublicQuestion;
+  f: Extract<Feedback, { kind: "mcq" }>;
+  brief: boolean;
+}) {
   return (
     <ul className="space-y-2">
       {q.choices?.map((text, i) => {
@@ -90,10 +97,12 @@ function GradedChoices({ q, f }: { q: PublicQuestion; f: Extract<Feedback, { kin
               <p>
                 <RichText value={text} />
               </p>
-              <Explain>
-                {right ? `Why ${letter(i)}: ` : `Why not ${letter(i)}: `}
-                <RichText value={f.explanations[i] ?? ""} />
-              </Explain>
+              {(!brief || right || wrong) && (
+                <Explain>
+                  {right ? `Why ${letter(i)}: ` : `Why not ${letter(i)}: `}
+                  <RichText value={f.explanations[i] ?? ""} />
+                </Explain>
+              )}
             </div>
             {right && (
               <Check
@@ -114,11 +123,12 @@ function GradedChoices({ q, f }: { q: PublicQuestion; f: Extract<Feedback, { kin
   );
 }
 
-/** A question that's been answered: what they chose, what's right, and why. Used in the quiz and in results. */
-export function Answered({ q, f }: { q: PublicQuestion; f: Feedback }) {
+/** A question that's been answered: what they chose, what's right, and why. `brief` explains only their choice and the
+ * right one. */
+export function Answered({ q, f, brief = false }: { q: PublicQuestion; f: Feedback; brief?: boolean }) {
   return (
     <>
-      {f.kind === "mcq" && <GradedChoices q={q} f={f} />}
+      {f.kind === "mcq" && <GradedChoices q={q} f={f} brief={brief} />}
       {f.kind === "numeric" && (
         <dl className="space-y-2">
           <div

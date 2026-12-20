@@ -301,6 +301,14 @@ try {
     (await admin.from("activity_sessions").insert(weekly)).error?.code === "23505",
   );
   await admin.from("activity_sessions").delete().eq("id", firstTry.data!.id);
+  const daily = { user_id: b.id, kind: "daily", ref: "2026-12-20", expires_at: now };
+  const firstDaily = await admin.from("activity_sessions").insert(daily).select("id").single();
+  check("a student can answer a question of the day", !firstDaily.error);
+  check(
+    "a day's question can't be started twice",
+    (await admin.from("activity_sessions").insert(daily)).error?.code === "23505",
+  );
+  await admin.from("activity_sessions").delete().eq("id", firstDaily.data!.id);
   check("B can't remove own stars directly", !!(await stars.delete().eq("user_id", b.id)).error);
   for (const change of [
     { role: "admin" },

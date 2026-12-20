@@ -18,12 +18,14 @@ import {
   STARRED,
   ULTRA_PACE,
 } from "@/lib/practice/choose";
+import { dailyQuestion, enrolledIn, openDaily } from "@/lib/practice/daily";
 import { feedback, grade, guide, selfScorePassed, type Response } from "@/lib/practice/grade";
 import { levelsAfter, scoreOf, XP } from "@/lib/practice/outcome";
 import {
   findSession,
   finishedTest,
   mistakesIn,
+  onlyTry,
   OPEN_FOR,
   orderOf,
   questions,
@@ -31,7 +33,6 @@ import {
   saveDraft,
   seenIn,
   topicLink,
-  weeklySession,
   type SessionRow,
 } from "@/lib/practice/session";
 import type { Feedback, Guide, LevelChange, QuizKind, Results } from "@/lib/practice/types";
@@ -213,8 +214,8 @@ export async function startQuiz(input: z.input<typeof Start>): Promise<Failure |
     .select("id")
     .single();
   // Everyone gets one try at the weekly challenge, so starting it again opens the same one.
-  const already = error?.code === "23505" && (await weeklySession(user, quiz.ref));
-  if (already) return { href: `${quiz.href}?session=${already}` };
+  const already = error?.code === "23505" && (await onlyTry(user, "weekly", quiz.ref));
+  if (already) return { href: `${quiz.href}?session=${already.id}` };
   if (error) throw new Error(`start: ${error.code}`);
   const timer = parsed.data.kind === "unit_test" && parsed.data.timer ? "&timer=1" : "";
   return { href: `${quiz.href}?session=${data.id}${timer}` };
@@ -362,4 +363,31 @@ export async function finishQuiz(session: string): Promise<Problem | { results: 
   if ("error" in saved) return MISSING;
   revalidatePath("/", "layout");
   return { results: quiz.results(saved.result) };
+}
+
+const Daily = z.object({ question: id, choice: z.number().int().min(0).max(3) });
+
+/** Grades the question of the day. Answering is what starts it, and a second answer gets the first one's result back. */
+export async function answerDaily(input: z.input<typeof Daily>): Promise<Problem | { feedback: Feedback }> {
+  const user = await actor("answer");
+  if ("error" in user) return user;
+  const parsed = Daily.safeParse(input);
+  if (!parsed.success) return { error: BAD_INPUT };
+  const { question, choice } = parsed.data;
+  const daily = await dailyQuestion(user, await enrolledIn());
+  // The day, their courses, or the questions changed while the page was open.
+  if (daily?.found.question.id !== question) return { error: "There's a new question. Refresh the page." };
+  const row = daily.row ?? (await openDaily(user, daily));
+  const graded = grade(daily.found.question, orderOf(row, daily.found.question), { choice });
+  if (!graded) return { error: BAD_INPUT };
+  const saved = await record(user, row, daily.found, graded.correct, graded.response);
+  if ("error" in saved) return saved;
+  await rpc("finish_session", {
+    p_user: user.id,
+    p_session: row.id,
+    p_score: saved.feedback.correct ? 1 : 0,
+    p_levels: [],
+    p_result: { levels: [] },
+  });
+  return saved;
 }

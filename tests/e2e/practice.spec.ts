@@ -921,3 +921,40 @@ test("the weekly challenge is one try, and the dashboard keeps the score", async
   await expect(weekly).toContainText("10 of 10");
   await expect(page.getByText("1 day off left")).toBeVisible();
 });
+
+test("the question of the day is answered once on the dashboard", async ({ page, student }) => {
+  await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });
+  await page.goto("/");
+  const daily = page.getByRole("region", { name: "Question of the day" });
+  await expect(daily).toContainText("20 XP");
+  await expect(daily.getByRole("button", { name: "Submit" })).toBeDisabled();
+  await expectAccessible(page);
+
+  const asked = plain(await daily.locator("#daily-prompt").textContent());
+  const q = [...questions.values()].find((q) => q.kind === "mcq" && plain(q.prompt) === asked)!;
+  const right = plain(q.choices!.find((c) => c.id === q.answer)!.text);
+  // The page never holds an explanation before they answer.
+  expect(await page.content()).not.toContain(plain(q.choices![0]!.explanation));
+  await daily.locator("label").filter({ hasText: right }).click();
+  await daily.getByRole("button", { name: "Submit" }).click();
+  await expect(daily).toContainText("Correct. +20 XP");
+  await expect(daily).toContainText("New tomorrow");
+  await expect(daily).toContainText(/Why [A-D]: /);
+  await expect(page.getByText("1 day off left")).toBeVisible();
+
+  // Coming back shows how it went, folded, and there's no second try.
+  await page.reload();
+  await expect(daily).toContainText("Correct. +20 XP");
+  await expect(daily.getByRole("radio")).toHaveCount(0);
+  await expect(daily.getByText(/Why [A-D]: /)).toBeHidden();
+  await daily.getByText("Explanation").click();
+  await expect(daily.getByText(/Why [A-D]: /)).toBeVisible();
+  await expectAccessible(page);
+  const { data } = await admin
+    .from("activity_sessions")
+    .select("finished_at, score")
+    .eq("user_id", student.id)
+    .eq("kind", "daily");
+  expect(data).toHaveLength(1);
+  expect(data![0]).toMatchObject({ score: 1, finished_at: expect.any(String) });
+});
