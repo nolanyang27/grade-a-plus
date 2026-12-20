@@ -18,6 +18,8 @@ const LIMITS = {
   joinIp: [100, 10 * MINUTE],
   createIp: [300, HOUR],
   changePassword: [5, 10 * MINUTE],
+  quizStart: [20, MINUTE],
+  quizDay: [200, DAY],
   answer: [60, MINUTE],
   game: [20, MINUTE],
   star: [60, MINUTE],
@@ -25,6 +27,7 @@ const LIMITS = {
   report: [20, DAY],
   groupCreate: [5, DAY],
   groupJoin: [20, DAY],
+  export: [5, HOUR],
   any: [300, MINUTE],
 } as const;
 

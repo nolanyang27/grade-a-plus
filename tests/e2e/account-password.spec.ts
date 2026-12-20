@@ -184,6 +184,7 @@ test("an admin frees an email that someone else signed up with", async ({
     expect((await taker!.request.get("/api/export")).status()).toBe(401);
     await owner!.getByRole("button", { name: "Delete my account" }).click();
     await owner!.getByLabel("Type DELETE to confirm").fill("DELETE");
+    await passwordField(owner!, "Your password").fill(NEW);
     await owner!.keyboard.press("Enter");
     await expect(owner!).toHaveURL(/:\d+\/$/);
     await signUp(owner!, visitor.email);
