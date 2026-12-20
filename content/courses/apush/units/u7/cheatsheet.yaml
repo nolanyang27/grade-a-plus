@@ -1,0 +1,106 @@
+thesis: Crisis after crisis made Washington bigger at home and stronger abroad, from Progressive reform to the New Deal to two world wars. Each time, Americans fought over how far that power should go and whom it should protect.
+columns: [Around 1890, By 1945]
+changes:
+- [World role, "Stays out of Europe, few lands overseas", "Strongest power, leads the United Nations"]
+- [Government, "Few rules, aid left to family and charity", "Regulates business, Social Security, minimum wage"]
+- [Economy, "Factories and farms outgrow the home market", "Mass consumption, booming war production"]
+- [Black Americans, "Mostly in the rural South, losing the vote", "Millions moved to cities, Double V, bigger NAACP"]
+- [Women, Can't vote in most states, "Vote, about 19 million work outside the home"]
+- [Immigration, "Open to most Europeans, closed to Chinese workers", "Quotas since the 1920s, bracero contracts"]
+sections:
+- title: Why look overseas
+  points:
+  - "**Markets**: factories and farms make more than Americans buy"
+  - "**Sea power** (Mahan): trade → navy → bases and a canal"
+  - "**Ideas**: closed frontier (Turner), European rivals, \"white man's burden\""
+  - "**Hawaii**: sugar interests overthrow the queen (1893) → annexed (1898)"
+  - "**Cuba**: revolt + yellow journalism + *Maine* → war with Spain"
+- title: Empire and its critics
+  points:
+  - "**Treaty of Paris** (1898): Puerto Rico, Guam, and the Philippines"
+  - "**For**: trade, rivals, duty. **Against**: no rule without consent, fear of foreign workers"
+  - "**Philippine-American War** (1899–1902): far deadlier than the war with Spain"
+  - "**Control without colonies**: Platt Amendment (Cuba), Open Door (China)"
+  - "**Latin America**: Roosevelt Corollary → dollar diplomacy → Wilson's troops"
+- title: Progressive reformers
+  points:
+  - "**Who**: mostly city, middle class, many women. **Belief**: experts and laws can fix problems"
+  - "**Pattern**: muckraker or disaster → public anger → law (*The Jungle*, Triangle fire)"
+  - "**More democracy**: primaries, initiative, referendum, recall"
+  - "**Color line**: many accept segregation. Washington says jobs first, Du Bois says full rights now → NAACP (1909)"
+- title: Progressive government
+  points:
+  - "**Square Deal**: Roosevelt referees business, labor, and consumers"
+  - "**Conservation** (use wisely, Pinchot) or **preservation** (leave alone, Muir)"
+  - "**1912**: regulate big business (Roosevelt) or break it up (Wilson)"
+  - "**Wilson's laws**: lower tariff, Federal Reserve, Clayton Act"
+  - "**Amendments 16–19**: income tax, elected senators, Prohibition, women's vote"
+- title: World War I
+  points:
+  - "**Neutral in name**: trade and loans go mostly to the Allies"
+  - "**Into war** (1917): submarine attacks + Zimmermann Telegram"
+  - "**Fourteen Points**: open treaties, free trade, self-determination, a League"
+  - "**Versailles** punishes Germany. The Senate says no, fearing Article X takes its war powers"
+- title: The war at home
+  points:
+  - "**Washington directs** factories, food, and railroads, a model for later crises"
+  - "**Speech limited**: Espionage and Sedition Acts, upheld in *Schenck* (1919)"
+  - "**Great Migration**: push (Jim Crow, violence), pull (jobs, schools, the vote)"
+  - "**1919**: strikes + bombs + Russia's revolution → Red Scare. White mobs attack in the Red Summer"
+- title: The 1920s economy
+  points:
+  - "**Mass production**: assembly line → cheaper cars → more buyers"
+  - "**Credit and ads** keep people buying, and debt grows"
+  - "**Mass media**: radio and movies build one national culture"
+  - "**Pro-business presidents**: tax cuts, high tariffs"
+  - "**Left out**: farmers, miners, many Black workers"
+- title: Culture clashes
+  points:
+  - "**The split**: city, modern, and diverse against rural, traditional, and Protestant"
+  - "**Quotas** (1921, 1924) aim at southern and eastern Europe and shut out Asia"
+  - "**Backlash**: second Klan, Prohibition, Scopes trial (1925)"
+  - "**New voices**: Harlem Renaissance, Garvey, flappers, Lost Generation"
+- title: The Great Depression
+  points:
+  - "**Weak spots**: wealth gap, full markets, poor farmers, stocks on margin"
+  - "**Spiral**: crash → less buying → layoffs → bank runs → less money"
+  - "**Made worse**: the Federal Reserve lets banks fail, and tariffs cut trade"
+  - "**Toll**: 25 percent jobless (1933), Dust Bowl, Mexican repatriation"
+  - "**Hoover** lends to banks and railroads but refuses direct aid"
+- title: The New Deal
+  points:
+  - "**Relief** (CCC, WPA), **recovery** (AAA, NRA), **reform** (FDIC, Social Security)"
+  - "**First** (1933): save banks, raise prices. **Second** (1935): jobs, unions, pensions"
+  - "**Big change**: a limited welfare state, and liberalism means active government"
+  - "**Limit**: it doesn't end the Depression. War production does"
+- title: New Deal debates
+  points:
+  - "**Too little**: Long, Townsend, Coughlin. **Too much**: business, the Supreme Court"
+  - "**Court-packing** (1937) fails, but the Court starts upholding his laws"
+  - "**Unions**: the CIO organizes whole industries"
+  - "**Left out**: farm and household workers, so many Black and Mexican Americans"
+  - "**New coalition**: workers, immigrants' families, Black voters, white southerners"
+- title: The road to World War II
+  points:
+  - "**1920s**: treaties and loans, but no promise to defend anyone"
+  - "**1930s**: Japan, Italy, and Germany take land, and Neutrality Acts keep the U.S. out"
+  - "**Step by step to the Allies**: cash-and-carry → destroyers for bases → Lend-Lease"
+  - "**Oil cutoff** over Japan's war in Asia → Pearl Harbor (1941)"
+- title: The World War II home front
+  points:
+  - "**War spending ends the Depression**: 14.6 percent jobless (1940) to 1.2 (1944)"
+  - "**Women**: factory jobs, lower pay, many let go after"
+  - "**Black Americans**: Order 8802, Double V, NAACP grows tenfold"
+  - "**Japanese Americans** forced into camps, upheld in *Korematsu* (1944)"
+  - "**GI Bill**: college and homes, but Black veterans often shut out"
+- title: Victory and the peace
+  points:
+  - "**Germany first**: Soviets in the east, D-Day (1944) in the west"
+  - "**Pacific**: island-hopping → air bases near Japan → atomic bombs"
+  - "**Holocaust**: six million Jews killed, with little U.S. rescue until 1944"
+  - "**Bomb debate**: ended the war fast, or wasn't needed?"
+  - "**Peace**: Yalta, Potsdam, United Nations. The U.S. leads, and tension with Stalin grows"
+status: verified
+checks:
+  pass1: { by: Claude, at: 2026-12-19 }
+  pass2: { by: "Claude, separate checking session", at: 2026-12-19 }
