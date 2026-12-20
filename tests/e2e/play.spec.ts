@@ -1,4 +1,5 @@
 import type { Locator, Page, Request } from "@playwright/test";
+import { richText } from "../../lib/content/guide";
 import type { Round } from "../../lib/play/round";
 import { makeUser, removeUser, type TestUser } from "../support/local";
 import { admin, expect, expectAccessible as axe, test } from "../support/e2e";
@@ -66,7 +67,9 @@ test.describe("each game, start to finish by keyboard (laptop) and touch (phone)
   test("Match, with one miss", async ({ page, student }) => {
     const { id, round } = await open(page, student, "match");
     if (round.game !== "match") throw new Error();
-    await expect(page.getByRole("button").filter({ hasText: round.definitions[5] })).toBeInViewport({
+    await expect(
+      page.getByRole("button").filter({ hasText: richText(round.definitions[5]!) }),
+    ).toBeInViewport({
       ratio: 1,
     });
     await expectAccessible(page);
@@ -118,14 +121,16 @@ test.describe("each game, start to finish by keyboard (laptop) and touch (phone)
     await noSidewaysScroll(page);
     for (let i = 0; i < 4; i++) {
       const q = round.questions[i]!;
-      await expect(page.getByText(q.definition, { exact: true })).toBeVisible();
+      await expect(page.getByText(richText(q.definition), { exact: true })).toBeVisible();
       const choice = i === 3 ? (q.answer + 1) % 4 : q.answer;
       const option = page.getByRole("button", { name: q.options[choice]!, exact: true });
       await expect(option).not.toHaveAttribute("aria-disabled");
       if (!onPhone() && i === 1) await page.keyboard.press(String(choice + 1));
       else await press(page, option);
       // "Right." is only up for a moment, so wait for the next question instead.
-      await expect(page.getByText(round.questions[i + 1]!.definition, { exact: true })).toBeVisible();
+      await expect(
+        page.getByText(richText(round.questions[i + 1]!.definition), { exact: true }),
+      ).toBeVisible();
     }
     await page.clock.fastForward(60_000);
     await expect(page.getByRole("heading", { name: "3 of 4 right" })).toBeFocused();

@@ -1,0 +1,75 @@
+---
+id: 9-8-taylor-polynomials
+number: "9.8"
+title: "Taylor polynomials and error"
+focus: "How well can a polynomial stand in for a function?"
+points:
+- "The \\(n\\)th Taylor polynomial matches \\(f\\) and its first \\(n\\) derivatives at the center \\(a\\)"
+- "The coefficient of \\((x-a)^n\\) is \\(\\frac{f^{(n)}(a)}{n!}\\), so \\(f^{(n)}(a)\\) is \\(n!\\) times the coefficient"
+- "A Maclaurin polynomial is a Taylor polynomial centered at 0"
+- "Lagrange error bound: \\(\\lvert R_n(x)\\rvert\\le\\frac{M}{(n+1)!}\\lvert x-a\\rvert^{n+1}\\), where \\(M\\) caps the next derivative"
+- "Closer to the center, or more terms, usually means less error"
+cedRef: "Topics 10.11–10.12"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 9.7, pp. 563–572"
+- label: "Paul's Online Notes, Calculus II: Taylor Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+  accessed: "2026-12-19"
+---
+
+## Building the polynomial
+
+- A <Term id="taylor-polynomial">Taylor polynomial</Term> copies <Formula tex="f" />'s value, slope, concavity, and so on at the <Term id="center">center</Term> <Formula tex="x=a" />.
+
+<Formula tex="P_2(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2" />
+
+<Formula tex="P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k" />
+
+- <Formula tex="P_1" /> is the tangent line. <Formula tex="P_2" /> also matches the concavity.
+- A <Term id="maclaurin-polynomial">Maclaurin polynomial</Term> is centered at <Formula tex="a=0" />.<Cite n="1" />
+- The textbook writes the center as <Formula tex="x_0" />.
+
+## Reading it backward
+
+- The <Term id="taylor-coefficient">Taylor coefficient</Term> of <Formula tex="(x-a)^n" /> is <Formula tex="c_n=\dfrac{f^{(n)}(a)}{n!}" />. So:
+
+<Formula tex="f^{(n)}(a)=n!\,c_n" />
+
+- No <Formula tex="(x-a)" /> term means <Formula tex="f'(a)=0" />, a critical point. If the <Formula tex="(x-a)^2" /> coefficient is negative, it's a max. If positive, a min.
+
+## Lagrange error bound
+
+- The remainder is <Formula tex="R_n(x)=f(x)-P_n(x)" />.
+- <Term id="lagrange-error-bound">Lagrange error bound</Term>: if <Formula tex="\lvert f^{(n+1)}\rvert\le M" /> between <Formula tex="a" /> and <Formula tex="x" />, then
+
+<Formula tex="\lvert R_n(x)\rvert\le\frac{M}{(n+1)!}\lvert x-a\rvert^{n+1}" />
+
+- <Formula tex="M" /> comes from the derivative one past where you stopped. Any honest cap works.
+- It's the most the error could be, not the error itself.
+- For sine and cosine, <Formula tex="M=1" /> always works. Zero terms count too: for <Formula tex="\cos x" />, <Formula tex="P_2=P_3" />, so use <Formula tex="n=3" />.
+- If <Formula tex="\lvert f^{(n+1)}\rvert" /> is increasing, <Formula tex="M" /> is at the right end. If it's decreasing, at the left end.
+- If the series alternates and the sizes decrease, the alternating series error bound is usually faster.
+
+<WorkedExample title="Bounding an error">
+
+Use <Formula tex="P_3" /> centered at 0 for <Formula tex="f(x)=e^x" /> to estimate <Formula tex="e^{0.2}" />. Bound the error with <Formula tex="M=2" />.
+
+1. <Formula tex="P_3(0.2)=1+0.2+\frac{0.04}{2}+\frac{0.008}{6}\approx1.22133" />
+2. On <Formula tex="[0,0.2]" />, <Formula tex="f^{(4)}(x)=e^x\le e^{0.2}\lt2" />.
+3. <Formula tex="\lvert R_3\rvert\le\frac{2}{4!}(0.2)^4\approx0.000133" />
+
+</WorkedExample>
+
+<Check q="\(P_3(x)=2-5(x-1)^2+4(x-1)^3\). What is \(f'''(1)\)?" a="\(3!\cdot4=24\)" />
+<Check q="In the same \(P_3\), is \(x=1\) a max or a min?" a="A relative max. \(f'(1)=0\) and \(f''(1)=-10\)." />

@@ -1,0 +1,106 @@
+thesis: "A series converges when its running totals settle on one number. First see how fast the terms shrink, then use that to build functions out of powers of \\(x\\)."
+rows: Test
+columns: [Use it when, What it tells you]
+changes:
+- - "Divergence"
+  - "Always try it first"
+  - "\\(a_n\\not\\to0\\): diverges. \\(a_n\\to0\\): nothing yet"
+- - "Geometric"
+  - "A constant to the \\(n\\)"
+  - "\\(\\lvert r\\rvert\\lt1\\): sum is \\(\\frac{\\text{first}}{1-r}\\). If not, diverges"
+- - "p-series"
+  - "\\(\\frac{1}{n^p}\\)"
+  - "Converges only if \\(p>1\\)"
+- - "Integral"
+  - "Positive, decreasing, easy to integrate"
+  - "Does what \\(\\int_1^\\infty f(x)\\,dx\\) does"
+- - "Limit comparison"
+  - "Positive terms, powers and roots of \\(n\\)"
+  - "\\(0\\lt\\lim\\frac{a_n}{b_n}\\lt\\infty\\): same fate as \\(\\sum b_n\\)"
+- - "Ratio"
+  - "\\(n!\\), \\(b^n\\), or a power of \\(x\\)"
+  - "\\(L\\lt1\\) converges, \\(L>1\\) diverges, \\(L=1\\) no answer"
+- - "Alternating"
+  - "\\((-1)^n\\), sizes decrease to 0"
+  - "Converges, with error at most \\(b_{n+1}\\)"
+sections:
+- title: "Limits of sequences"
+  points:
+  - "**Growth**: \\(\\ln n\\ll n^p\\ll b^n\\ll n!\\ll n^n\\)"
+  - "\\(\\left(1+\\frac kn\\right)^n\\to e^k\\) and \\(\\sqrt[n]n\\to1\\)"
+  - "**Recursive**: put \\(L\\) in for both terms and solve"
+- title: "Partial sums"
+  points:
+  - "\\(\\sum_{n=1}^{\\infty}a_n=\\lim_{n\\to\\infty}s_n\\)"
+  - "\\(a_n=s_n-s_{n-1}\\)"
+  - "**Telescoping**: partial fractions, cancel, take the limit"
+- title: "Direct comparison"
+  points:
+  - "Below a convergent series: **converges**"
+  - "Above a divergent series: **diverges**"
+  - "The other two ways say nothing"
+- title: "Look-alikes"
+  points:
+  - "\\(\\sum\\frac{1}{n\\ln n}\\) diverges, \\(\\sum\\frac{1}{n(\\ln n)^2}\\) converges"
+  - "\\(\\sum\\sin\\frac1n\\) diverges, \\(\\sum\\sin\\frac{1}{n^2}\\) converges"
+  - "\\(\\sum\\frac{n!}{n^n}\\) converges, with \\(L=\\frac1e\\)"
+  - "\\(\\sum\\frac{\\ln n}{n}\\) diverges, \\(\\sum\\frac{\\ln n}{n^2}\\) converges"
+- title: "Absolute or conditional"
+  points:
+  - "**Absolute**: \\(\\sum\\lvert a_n\\rvert\\) converges"
+  - "**Conditional**: only the signed series does"
+  - "Test the sizes first. If they diverge, try the alternating test"
+- title: "Alternating error"
+  points:
+  - "\\(\\lvert s-s_n\\rvert\\le b_{n+1}\\)"
+  - "Next term positive: \\(s_n\\) is **too small**"
+  - "Next term negative: \\(s_n\\) is **too big**"
+- title: "Taylor polynomial"
+  points:
+  - "\\(P_n(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k\\)"
+  - "\\(f^{(n)}(a)=n!\\cdot\\) coefficient of \\((x-a)^n\\)"
+  - "No \\((x-a)\\) term: critical point at \\(a\\)"
+- title: "Lagrange error"
+  points:
+  - "\\(\\lvert R_n(x)\\rvert\\le\\frac{M}{(n+1)!}\\lvert x-a\\rvert^{n+1}\\)"
+  - "\\(M\\) caps the **next** derivative"
+  - "Sine and cosine: \\(M=1\\)"
+  - "If that derivative increases, \\(M\\) is at the right end"
+- title: "Interval of convergence"
+  points:
+  - "Ratio test, set \\(L\\lt1\\), solve for \\(x\\)"
+  - "**Test both ends** on their own"
+  - "At the ends: \\(\\sum\\frac1n\\) diverges, \\(\\sum\\frac{(-1)^n}{n}\\) converges, \\(\\sum\\frac{1}{n^2}\\) converges"
+  - "With \\(x^{2n}\\): \\(\\frac{x^2}{3}\\lt1\\) means \\(R=\\sqrt3\\)"
+- title: "Series to know"
+  points:
+  - "\\(e^x=\\sum\\frac{x^n}{n!}\\)"
+  - "\\(\\sin x=\\sum\\frac{(-1)^nx^{2n+1}}{(2n+1)!}\\)"
+  - "\\(\\cos x=\\sum\\frac{(-1)^nx^{2n}}{(2n)!}\\)"
+  - "\\(\\frac{1}{1-x}=\\sum x^n\\), for \\(\\lvert x\\rvert\\lt1\\)"
+- title: "Integral test error"
+  points:
+  - "\\(\\int_{n+1}^{\\infty}f(x)\\,dx\\le R_n\\le\\int_n^{\\infty}f(x)\\,dx\\)"
+  - "Add \\(s_n\\) to trap the sum"
+- title: "Sums and limits from series"
+  points:
+  - "\\(\\sum_{n\\ge0}\\frac{2^n}{n!}=e^2\\): a known series at one \\(x\\)"
+  - "\\(\\sum_{n\\ge1}nx^{n-1}=\\frac{1}{(1-x)^2}\\)"
+  - "\\(\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}=\\frac16\\): swap in the series, then cancel"
+- title: "Two more series"
+  points:
+  - "\\(\\ln(1+x)=\\sum_{n\\ge1}\\frac{(-1)^{n+1}x^n}{n}\\), on \\((-1,1]\\)"
+  - "\\(\\arctan x=\\sum\\frac{(-1)^nx^{2n+1}}{2n+1}\\), on \\([-1,1]\\)"
+- title: "Building new series"
+  points:
+  - "Substitute, multiply by \\(x^k\\), differentiate, integrate"
+  - "\\(R\\) stays the same when you differentiate or integrate. Recheck the ends"
+  - "Integrals like \\(\\int e^{-x^2}dx\\): integrate the series"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"

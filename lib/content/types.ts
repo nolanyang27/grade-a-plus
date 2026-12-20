@@ -35,37 +35,43 @@ export type Node =
   | { t: "math"; html: string }
   | { t: "cite"; n: number };
 
-export type Topic = Omit<z.infer<typeof TopicFile>, "id"> & { id: string; slug: string; body: Node[]; plain: string };
+export type Topic = Omit<z.infer<typeof TopicFile>, "id" | "points"> & { points?: Rich[]; id: string; slug: string; body: Node[]; plain: string };
 export type Term = {
   id: string;
   slug: string;
   term: string;
-  definition: string;
-  whyItMatters: string;
+  definition: Rich;
+  whyItMatters: Rich;
   topicId: string;
   mustKnow: boolean;
   kind: string;
   aliases: string[];
 };
 export type Card = { id: string; front: Rich; back: Rich; topicId: string; mustKnow: boolean; isTerm: boolean };
-export type Question = Omit<QuestionInput, "topic" | "prompt" | "choices" | "explanation" | "terms"> & {
+export type Question = Omit<QuestionInput, "topic" | "prompt" | "choices" | "explanation" | "rubric" | "terms"> & {
   topicId: string;
   prompt: Rich;
   choices?: { id: "A" | "B" | "C" | "D"; text: Rich; explanation: Rich }[];
   explanation?: Rich;
+  rubric?: { point: Rich }[];
 };
-export type Unit = Omit<z.infer<typeof UnitFile>, "id" | "topics" | "timeline" | "processes" | "formulas"> & {
+export type Unit = Omit<z.infer<typeof UnitFile>, "id" | "topics" | "bigPicture" | "timeline" | "processes" | "formulas"> & {
   id: string;
   slug: string;
   courseId: string;
+  bigPicture: { title: string; body: Rich }[];
   topics: Topic[];
   terms: Term[];
   cards: Card[];
   questions: Question[];
-  cheatSheet?: Pick<z.infer<typeof CheatSheetFile>, "thesis" | "columns" | "changes" | "sections" | "status">;
+  cheatSheet?: Pick<z.infer<typeof CheatSheetFile>, "rows" | "columns" | "status"> & {
+    thesis: Rich;
+    changes: [Rich, Rich, Rich][];
+    sections: { title: string; points: Rich[] }[];
+  };
   timeline: { id: string; date: string; label: string; topicId: string; sort: number }[];
   processes: { id: string; title: string; steps: string[]; topicId: string }[];
-  formulas: { id: string; name: string; html: string; note?: string; topicId: string }[];
+  formulas: { id: string; name: string; html: string; note?: Rich; topicId: string }[];
 };
 export type Course = Omit<z.infer<typeof CourseFile>, "units" | "exam"> & { units: Unit[]; exam?: Exam; isFixture: boolean };
 export type { Source, Status };

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { RichText } from "@/components/learn/prose";
 import type { ViewOf } from "@/lib/play/games";
 import { useFocusOnMount } from "./use-focus";
 import type { LiveProps } from "./match-board";
@@ -38,7 +39,9 @@ export function RecallBoard({ round, busy, play, finish }: { round: ViewOf<"reca
       className="max-w-2xl outline-none"
     >
       <p aria-live="polite" className="text-20 flex min-h-28 items-center">
-        {question.definition}
+        <span>
+          <RichText value={question.definition} />
+        </span>
       </p>
       <ul className="grid gap-2 sm:grid-cols-2">
         {question.options.map((text, i) => (

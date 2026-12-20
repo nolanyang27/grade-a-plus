@@ -14,12 +14,12 @@ const LABELS = {
   difference: "Know the difference",
 } as const;
 
-const richText = (r: Rich): string =>
+export const richText = (r: Rich): string =>
   typeof r === "string"
     ? r
     : r
         .map((p) =>
-          typeof p === "string" ? p : (/<annotation[^>]*>(.*?)<\/annotation>/s.exec(p.math)?.[1] ?? ""),
+          typeof p === "string" ? p : (/<annotation[^>]*>(.*?)<\/annotation>/s.exec(p.math)?.[1] ?? "").replace(/^\\displaystyle /, ""),
         )
         .join("");
 const textOf = (nodes: Node[]): string =>
@@ -70,7 +70,7 @@ export function topicSections(body: Node[]): Section[] {
 }
 
 /** Each topic's main points, or the question it answers until those are written. */
-export const guideTopics = (unit: Unit): { topic: Topic; points: string[]; terms: Term[] }[] =>
+export const guideTopics = (unit: Unit): { topic: Topic; points: Rich[]; terms: Term[] }[] =>
   unit.topics.map((topic) => ({
     topic,
     points: topic.points ?? [topic.focus],
@@ -82,16 +82,16 @@ const minutes = (text: string[]) =>
   Math.max(5, Math.round(text.join(" ").split(/\s+/).filter(Boolean).length / 1000) * 5);
 
 export const topicMinutes = (topic: Topic, terms: Term[]) =>
-  minutes([topic.title, topic.plain, ...terms.flatMap((t) => [t.term, t.definition])]);
+  minutes([topic.title, topic.plain, ...terms.flatMap((t) => [t.term, richText(t.definition)])]);
 
 export const guideMinutes = (unit: Unit) =>
   minutes([
-    ...unit.bigPicture.flatMap((s) => [s.title, s.body]),
+    ...unit.bigPicture.flatMap((s) => [s.title, richText(s.body)]),
     ...unit.timeline.map((e) => e.label),
-    ...unit.formulas.flatMap((f) => [f.name, f.note ?? ""]),
+    ...unit.formulas.flatMap((f) => [f.name, richText(f.note ?? "")]),
     ...guideTopics(unit).flatMap((g) => [
       g.topic.title,
-      ...g.points,
-      ...g.terms.flatMap((t) => [t.term, t.definition]),
+      ...g.points.map(richText),
+      ...g.terms.flatMap((t) => [t.term, richText(t.definition)]),
     ]),
   ]);

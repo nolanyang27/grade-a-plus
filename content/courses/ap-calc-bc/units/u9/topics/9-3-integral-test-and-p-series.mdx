@@ -1,0 +1,80 @@
+---
+id: 9-3-integral-test-and-p-series
+number: "9.3"
+title: "Divergence test, integral test, and p-series"
+focus: "What do the terms, or the area under a curve, say about the sum?"
+points:
+- "If \\(\\lim a_n \\ne 0\\), the series diverges. If the limit is 0, you know nothing yet"
+- "Integral test: \\(f\\) positive, continuous, and decreasing means \\(\\sum f(n)\\) and \\(\\int_1^\\infty f(x)\\,dx\\) converge or diverge together"
+- "\\(p\\)-series \\(\\sum \\frac{1}{n^p}\\): converges when \\(p>1\\), diverges when \\(p \\le 1\\)"
+- "The harmonic series \\(\\sum \\frac1n\\) diverges even though its terms go to 0"
+- "The integral's value is not the sum, but it traps the error"
+cedRef: "Topics 10.3–10.5"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 9.4, pp. 539–546"
+- label: "Paul's Online Notes, Calculus II: Integral Test"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: Estimating the Value of a Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/EstimatingSeries.aspx
+  accessed: "2026-12-19"
+---
+
+## Divergence test
+
+- <Term id="divergence-test">Divergence test</Term> (nth term test): if <Formula tex="\lim_{n\to\infty}a_n\neq 0" /> or doesn't exist, <Formula tex="\sum a_n" /> diverges.
+- It never proves convergence. <Formula tex="\sum\frac1n" /> and <Formula tex="\sum\frac1{n^2}" /> both have terms going to 0, and only one converges.<Cite n="1" />
+- Check this first. It takes five seconds.
+
+## Integral test
+
+- <Term id="integral-test">Integral test</Term>: if <Formula tex="f" /> is positive, continuous, and decreasing for <Formula tex="x\ge N" />, with <Formula tex="f(n)=a_n" />, then these two do the same thing:
+
+<Formula tex="\sum_{n=N}^{\infty}a_n \quad\text{and}\quad \int_N^{\infty}f(x)\,dx" />
+
+- Both converge or both diverge.<Cite n="2" />
+- State all three conditions. Use <Formula tex="f'(x) \lt 0" /> if decreasing isn't obvious.
+- Best when you can see the antiderivative, as in <Formula tex="\frac{1}{x\ln x}" /> or <Formula tex="xe^{-x^2}" />.
+
+## p-series
+
+- A <Term id="p-series">p-series</Term> has a fixed power of <Formula tex="n" /> on the bottom:
+
+<Formula tex="\sum_{n=1}^{\infty}\frac1{n^p}\quad\begin{cases}\text{converges} & p>1\\ \text{diverges} & p\le 1\end{cases}" />
+
+- <Formula tex="p=1" /> is the <Term id="harmonic-series">harmonic series</Term>. It diverges, slowly.
+- Same rule with logs: <Formula tex="\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^p}" /> converges only when <Formula tex="p>1" />.
+- <Formula tex="n" /> in the exponent is geometric: <Formula tex="\frac1{2^n}" />. <Formula tex="n" /> in the base is a <Formula tex="p" />-series: <Formula tex="\frac1{n^2}" />.
+
+## Trapping the error
+
+- The <Term id="remainder">remainder</Term> <Formula tex="R_n=s-s_n" /> is what's left after <Formula tex="n" /> terms. When the integral test applies:
+
+<Formula tex="\int_{n+1}^{\infty}f(x)\,dx\le R_n\le\int_n^{\infty}f(x)\,dx" />
+
+- Add <Formula tex="s_n" /> to both ends and you've trapped the sum itself.
+
+<WorkedExample title="Integral test, start to finish">
+
+Does <Formula tex="\sum_{n=2}^{\infty}\frac{1}{n\ln n}" /> converge?
+
+1. <Formula tex="f(x)=\frac1{x\ln x}" /> is positive, continuous, and decreasing for <Formula tex="x\ge2" />.
+2. With <Formula tex="u=\ln x" />, <Formula tex="\int_2^b\frac{dx}{x\ln x}=\ln(\ln b)-\ln(\ln2)" />, which goes to <Formula tex="\infty" /> as <Formula tex="b\to\infty" />.
+3. The integral diverges, so the series diverges.
+
+</WorkedExample>
+
+<Check q="Does \(\sum\frac{n}{2n+1}\) converge?" a="No. The terms go to \(\frac12\), not 0, so the divergence test settles it." />
+<Check q="For which \(p\) does \(\sum\frac{1}{\sqrt[3]{n^{p}}}\) converge?" a="The power is \(\frac p3\), so \(p>3\)." />

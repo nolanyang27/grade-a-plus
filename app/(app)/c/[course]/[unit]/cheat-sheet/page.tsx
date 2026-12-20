@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
+import { RichText } from "@/components/learn/prose";
 import { PrintButton } from "@/components/learn/print-button";
 import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
+import type { Rich } from "@/lib/content/types";
 
 type Props = PageProps<"/c/[course]/[unit]/cheat-sheet">;
 
@@ -14,8 +17,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** `**bold**` and `*italics*`, and nothing else. */
-function Text({ value }: { value: string }) {
+/** Math, `**bold**`, and `*italics*`, and nothing else. */
+const Text = ({ value }: { value: Rich }) =>
+  typeof value === "string"
+    ? marked(value)
+    : value.map((part, i) => (
+        <Fragment key={i}>{typeof part === "string" ? marked(part) : <RichText value={[part]} />}</Fragment>
+      ));
+function marked(value: string) {
   return value.split(/(\*{3}[^*]+\*{3}|\*\*[^*]+\*\*|\*[^*]+\*)/).map((part, i) => {
     const text = part.replace(/^\*+|\*+$/g, "");
     if (part.startsWith("***"))
@@ -48,12 +57,14 @@ export default async function CheatSheet({ params }: Props) {
             {course.shortTitle}, Unit {unit.number}
           </p>
         </div>
-        <p className="sheet-thesis">{sheet.thesis}</p>
+        <p className="sheet-thesis">
+          <RichText value={sheet.thesis} />
+        </p>
         <table>
-          <caption className="sr-only">What changed</caption>
+          <caption className="sr-only">{sheet.rows}</caption>
           <thead>
             <tr>
-              <th scope="col">What changed</th>
+              <th scope="col">{sheet.rows}</th>
               {sheet.columns.map((c) => (
                 <th key={c} scope="col">
                   {c}
@@ -62,11 +73,17 @@ export default async function CheatSheet({ params }: Props) {
             </tr>
           </thead>
           <tbody>
-            {sheet.changes.map(([what, before, after]) => (
-              <tr key={what}>
-                <th scope="row">{what}</th>
-                <td>{before}</td>
-                <td>{after}</td>
+            {sheet.changes.map(([what, before, after], i) => (
+              <tr key={i}>
+                <th scope="row">
+                  <RichText value={what} />
+                </th>
+                <td>
+                  <RichText value={before} />
+                </td>
+                <td>
+                  <RichText value={after} />
+                </td>
               </tr>
             ))}
           </tbody>
@@ -76,8 +93,8 @@ export default async function CheatSheet({ params }: Props) {
             <section key={s.title}>
               <h2>{s.title}</h2>
               <ul>
-                {s.points.map((p) => (
-                  <li key={p}>
+                {s.points.map((p, i) => (
+                  <li key={i}>
                     <Text value={p} />
                   </li>
                 ))}

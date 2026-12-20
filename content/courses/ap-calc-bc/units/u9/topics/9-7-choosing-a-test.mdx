@@ -1,0 +1,72 @@
+---
+id: 9-7-choosing-a-test
+number: "9.7"
+title: "Choosing a test"
+focus: "Which test fits the series in front of you?"
+points:
+- "Start with the divergence test. Terms that don't go to 0 end the problem"
+- "Know the two families on sight: geometric (\\(r^n\\)) and \\(p\\)-series (\\(\\frac{1}{n^p}\\))"
+- "\\(n!\\) or \\(b^n\\): ratio test. Fractions made of powers of \\(n\\): limit comparison"
+- "Alternating signs: check \\(\\sum\\lvert a_n\\rvert\\) first, then the alternating series test"
+- "An easy antiderivative: integral test"
+cedRef: "Topics 10.3–10.9"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Sections 9.3–9.6, pp. 531–563"
+- label: "Paul's Online Notes, Calculus II: Strategy for Series"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/SeriesStrategy.aspx
+  accessed: "2026-12-19"
+---
+
+## Read the term first
+
+| You see | Try |
+|---|---|
+| Terms that don't go to 0 | Divergence test |
+| A constant to the <Formula tex="n" /> | Geometric series |
+| <Formula tex="\frac{1}{n^p}" /> | <Formula tex="p" />-series |
+| Powers and roots of <Formula tex="n" /> in a fraction | Limit comparison |
+| <Formula tex="\sin n" />, <Formula tex="\cos n" />, or <Formula tex="\arctan n" /> on top | Direct comparison |
+| <Formula tex="n!" />, or <Formula tex="n" /> mixed with <Formula tex="b^n" /> | Ratio test |
+| The whole term to the <Formula tex="n" /> | Root test |
+| <Formula tex="(-1)^n" /> or <Formula tex="\cos(n\pi)" /> | <Formula tex="\sum\lvert a_n\rvert" />, then alternating series test |
+| <Formula tex="\ln n" /> over <Formula tex="n" />, or <Formula tex="xe^{-x^2}" /> | Integral test |
+| A difference that cancels | Telescoping |
+
+- Work from the terms, not the name. One series can fit several rows, and any test that finishes is right.<Cite n="2" />
+
+## What to write down
+
+- Name the test.
+- Show that its conditions hold: positive, decreasing, limit 0, or whatever it asks for.
+- Show the limit, integral, or inequality.
+- State the conclusion about the series you were given, not the one you compared it with.
+
+## Look-alikes
+
+<Difference title="Same pieces, different answers">
+
+| Converges | Diverges |
+|---|---|
+| <Formula tex="\sum\frac{1}{n(\ln n)^2}" /> | <Formula tex="\sum\frac{1}{n\ln n}" /> |
+| <Formula tex="\sum\frac{\ln n}{n^2}" /> | <Formula tex="\sum\frac{\ln n}{n}" /> |
+| <Formula tex="\sum\frac{n^{100}}{2^n}" /> | <Formula tex="\sum\frac{2^n}{n^{100}}" /> |
+| <Formula tex="\sum\left(1-\cos\frac1n\right)" /> | <Formula tex="\sum\cos\frac1n" /> |
+| <Formula tex="\sum\frac{1}{n^{1.01}}" /> | <Formula tex="\sum\frac{1}{n^{1+1/n}}" /> |
+
+</Difference>
+
+- The last one is a trap: the power changes with <Formula tex="n" />. Since <Formula tex="n^{1/n}\to1" />, it behaves like <Formula tex="\frac1n" />.
+
+<Check q="Which test fits \(\sum\frac{n^2\,3^n}{n!}\)?" a="Ratio test. \(L=\lim\frac{3(n+1)^2}{n^2(n+1)}=0\), so it converges." />
+<Check q="Which test fits \(\sum\left(\frac{n}{n+1}\right)^n\)?" a="Divergence test. The terms go to \(\frac1e\), not 0." />

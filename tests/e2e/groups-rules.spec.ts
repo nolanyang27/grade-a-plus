@@ -334,10 +334,10 @@ test("groups: 30 members at most, and only members can see one", async ({ page, 
           ),
         ).not.toContain("Hidden One");
 
-    // The page pins your own row under the top 25.
+    // The page lists all 29, with the owner last.
     await page.goto(`/leaderboard?group=${id}`);
     const table = page.getByRole("table");
-    await expect(table.getByRole("row")).toHaveCount(27);
+    await expect(table.getByRole("row")).toHaveCount(30);
     await expect(table.getByRole("row").last()).toContainText("(you)");
     await expect(table.getByRole("row").last()).toContainText("29");
 

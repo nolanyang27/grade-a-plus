@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { compile } from "@/lib/content/compile";
+import { mathml } from "@/lib/content/mdx";
 
 let root: string;
 beforeEach(() => {
@@ -137,13 +138,33 @@ test("a topic can leave out its points", () => {
   expect(errors()).toBe("");
 });
 
-test.each(["Salt was **everything**.", "Salt \\\\(x\\\\) mattered.", "See <Cite n='1' />."])(
-  "points are plain text, so %s is an error",
+test.each(["Salt was **everything**.", "See <Cite n='1' />."])(
+  "points are only text and math, so %s is an error",
   (text) => {
     edit(TOPIC, /points:\n/, `points:\n  - "${text}"\n`);
-    expect(errors()).toContain("points are plain text");
+    expect(errors()).toContain("points are plain text and math");
   },
 );
+
+test("math is spaced the way print sets it", () => {
+  const html = (tex: string) => mathml(tex, true);
+  expect(html("(-1)^n")).toContain('(</mo><mo form="prefix">−</mo>');
+  expect(html("x=-1")).toContain('=</mo><mo form="prefix">−</mo>');
+  for (const tex of ["n-1", "(n)-1", "n!-1", "\\lvert x\\rvert-1"]) expect(html(tex)).toContain("<mo>−</mo>");
+  expect(html("\\lvert x\\rvert")).toContain('lspace="0" rspace="0">|');
+  expect(html("\\left\\lvert\\frac12\\right\\rvert").match(/stretchy="true"/g)).toHaveLength(2);
+  expect(html("f\'\'\'(x)")).toContain('<mi>f</mi><mo lspace="0" rspace="0">′′′</mo>');
+  expect(html("n\\ln n").match(/<mspace/g)).toHaveLength(2);
+  expect(html("\\lim_{n\\to\\infty}a_n").match(/<mspace/g)).toHaveLength(1);
+  expect(html("\\sin(x)")).not.toContain("<mspace");
+});
+
+test("math works in points, and half-open math is an error", () => {
+  edit(TOPIC, /points:\n/, 'points:\n  - "Salt is \\\\(\\\\frac{1}{2}\\\\) the trade."\n');
+  expect(errors()).toBe("");
+  edit(TOPIC, /points:\n/, 'points:\n  - "Salt is \\\\(x of the trade."\n');
+  expect(errors()).toContain("math needs both");
+});
 
 test("points can't be verified with a TODO-VERIFY in them", () => {
   edit(TOPIC, /points:\n/, 'points:\n  - "TODO-VERIFY: six towns."\n');

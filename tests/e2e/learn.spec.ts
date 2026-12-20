@@ -1,5 +1,6 @@
 // The study guide, and the panel (a slim bar on a phone) that shows where you are on a Learn page.
 import type { Page } from "@playwright/test";
+import { richText } from "../../lib/content/guide";
 import { expect, expectAccessible, test } from "../support/e2e";
 import sample from "../support/sample";
 
@@ -38,11 +39,13 @@ test("the study guide covers the whole unit on one page", async ({ page, student
   await expect(page.getByRole("heading", { level: 1, name: "Study guide" })).toBeVisible();
   for (const t of unit.topics) {
     await expect(page.getByRole("heading", { level: 2, name: `${t.number} ${t.title}` })).toBeVisible();
-    await expect(page.getByText(t.points![0]!, { exact: true })).toBeVisible();
+    await expect(page.getByText(richText(t.points![0]!), { exact: true })).toBeVisible();
   }
   const article = page.getByRole("article");
   for (const t of unit.terms)
-    await expect(article.getByText(t.definition, { exact: true }), t.term).toHaveCount(t.mustKnow ? 1 : 0);
+    await expect(article.getByText(richText(t.definition), { exact: true }), t.term).toHaveCount(
+      t.mustKnow ? 1 : 0,
+    );
   // Every event is there to read, with nothing to click.
   for (const e of unit.timeline) await expect(article.getByText(e.label, { exact: true })).toBeVisible();
   // Source numbers point to a list this page doesn't have.

@@ -34,10 +34,10 @@ export type Feedback = Graded &
   (
     | { kind: "mcq"; chosen: number; answer: number; explanations: Rich[] }
     | { kind: "numeric"; given: string; value: string; explanation: Rich }
-    | { kind: "frq"; text: string; points: boolean[]; rubric: string[]; explanation?: Rich }
+    | { kind: "frq"; text: string; points: boolean[]; rubric: Rich[]; explanation?: Rich }
   );
 /** The scoring guide for a written answer. Sent once the student has handed the answer in. */
-export type Guide = { text: string; rubric: string[]; explanation?: Rich };
+export type Guide = { text: string; rubric: Rich[]; explanation?: Rich };
 
 export type LevelChange = { topic: string; from: Level; to: Level };
 export type Results = {

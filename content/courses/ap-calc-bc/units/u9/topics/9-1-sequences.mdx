@@ -1,0 +1,94 @@
+---
+id: 9-1-sequences
+number: "9.1"
+title: "Sequences"
+focus: "What does a list of numbers settle toward, if anything?"
+points:
+- "A sequence converges when \\(\\lim_{n\\to\\infty} a_n\\) is one finite number"
+- "Find the limit like any limit at infinity: compare growth, divide by the top power, or use L'Hôpital on the matching function"
+- "\\(r^n \\to 0\\) when \\(\\lvert r\\rvert \\lt 1\\), stays 1 when \\(r=1\\), and diverges for every other \\(r\\)"
+- "If \\(\\lvert a_n\\rvert \\to 0\\), then \\(a_n \\to 0\\), even when the signs alternate"
+- "A sequence that only rises and has a ceiling must converge"
+cedRef: "Topic 10.1"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-19"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-19"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Sections 9.1–9.2, pp. 514–530"
+- label: "Paul's Online Notes, Calculus II: Sequences"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+  accessed: "2026-12-19"
+- label: "Paul's Online Notes, Calculus II: More on Sequences"
+  kind: web
+  url: https://tutorial.math.lamar.edu/classes/calcII/MoreSequences.aspx
+  accessed: "2026-12-19"
+---
+
+## Limit of a sequence
+
+- A <Term id="sequence">sequence</Term> is an endless ordered list: <Formula tex="a_1, a_2, a_3, \dots" />
+- It is <Term id="convergent-sequence">convergent</Term> if the terms close in on one finite number <Formula tex="L" />:
+
+<Formula tex="\lim_{n\to\infty} a_n = L" />
+
+- If the terms grow without bound or keep jumping, it diverges.<Cite n="1" />
+- Treat <Formula tex="n" /> like <Formula tex="x" />. If <Formula tex="f(n)=a_n" /> and <Formula tex="f(x)\to L" />, then <Formula tex="a_n\to L" />, so L'Hôpital works on <Formula tex="f(x)" />.
+- It only goes one way: <Formula tex="\sin(\pi n)" /> is always 0, but <Formula tex="\sin(\pi x)" /> has no limit.
+- If the even and odd terms head to different numbers, the sequence diverges.
+
+## Writing the rule
+
+- Find the pattern on top, on the bottom, and in the sign separately.
+- Starting at <Formula tex="n=1" />: <Formula tex="(-1)^n" /> starts negative, <Formula tex="(-1)^{n+1}" /> starts positive.
+- <Formula tex="\frac32,\,-\frac54,\,\frac78,\,-\frac9{16},\dots" /> is <Formula tex="a_n=(-1)^{n+1}\dfrac{2n+1}{2^n}" />.
+
+## Growth order
+
+- With <Formula tex="p\gt0" /> and <Formula tex="b\gt1" />, each of these beats the one before it as <Formula tex="n" /> grows:
+
+<Formula tex="\ln n\ll n^p\ll b^n\ll n!\ll n^n" />
+
+- Bigger on the bottom: limit 0. Bigger on top: no finite limit.
+- Same power top and bottom: divide the leading coefficients.
+
+## Limits to know
+
+| Sequence | Limit |
+|---|---|
+| <Formula tex="r^n" />, <Formula tex="\lvert r\rvert \lt 1" /> | <Formula tex="0" /> |
+| <Formula tex="\sqrt[n]{n}" /> | <Formula tex="1" /> |
+| <Formula tex="\left(1+\frac{k}{n}\right)^n" /> | <Formula tex="e^k" /> |
+| <Formula tex="\frac{x^n}{n!}" />, any <Formula tex="x" /> | <Formula tex="0" /> |
+
+- <Term id="squeeze-theorem">Squeeze theorem</Term>: if <Formula tex="b_n \le a_n \le c_n" /> and both ends go to <Formula tex="L" />, so does <Formula tex="a_n" />. Good for <Formula tex="\frac{\sin n}{n}" />.
+- If <Formula tex="\lvert a_n\rvert\to 0" />, then <Formula tex="a_n\to 0" />. If <Formula tex="\lvert a_n\rvert\to L\ne 0" /> and the signs alternate, <Formula tex="a_n" /> diverges.<Cite n="2" />
+
+## Monotone and bounded
+
+- A <Term id="monotone-sequence">monotone</Term> sequence never turns around: always up or always down.
+- Show it with <Formula tex="a_{n+1}-a_n" />, with <Formula tex="\frac{a_{n+1}}{a_n}" /> for positive terms, or with the sign of <Formula tex="f'(x)" />.
+- <Term id="monotone-convergence">Monotone convergence theorem</Term>: monotone and bounded means convergent.<Cite n="3" />
+- It's fine if this only starts later on. The first few terms never change a limit.
+- For a recursive sequence that converges, put <Formula tex="L" /> in for both terms and solve.
+
+<WorkedExample title="A recursive limit">
+
+<Formula tex="a_1=1" /> and <Formula tex="a_{n+1}=\sqrt{6+a_n}" />. The sequence rises and stays below 3.
+
+1. Monotone and bounded, so a limit <Formula tex="L" /> exists.
+2. Let <Formula tex="n\to\infty" /> on both sides: <Formula tex="L=\sqrt{6+L}" />
+3. Square and solve: <Formula tex="L^2-L-6=0" />, so <Formula tex="L=3" /> or <Formula tex="L=-2" />.
+4. Every term is positive, so <Formula tex="L=3" />.
+
+</WorkedExample>
+
+<Check q="What is \(\lim_{n\to\infty}\left(1-\frac{2}{n}\right)^{n}\)?" a="\(e^{-2}\), because \(k=-2\)." />
+<Check q="Does \(a_n=(-1)^n\frac{n}{n+1}\) converge?" a="No. The sizes go to 1, so the terms jump between values near 1 and near \(-1\)." />

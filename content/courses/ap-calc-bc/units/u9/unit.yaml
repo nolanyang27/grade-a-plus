@@ -1,0 +1,187 @@
+id: u9
+number: 9
+title: "Infinite series"
+subtitle: "When endless sums settle, and how to build functions from them"
+bigPicture:
+- title: "Adding forever can give a number"
+  body: "Keep a running total \\(s_n\\) as you add. If those totals close in on one number, the series converges to it. A geometric series with \\(\\lvert r\\rvert\\lt1\\) is the clearest case."
+- title: "Shrinking terms aren't enough"
+  body: "The terms of \\(\\sum\\frac1n\\) go to 0, and it still diverges. What matters is how fast they shrink. Most of the tests in this unit measure that speed by comparing with an integral, a known series, or the term before."
+- title: "Signs can save a series"
+  body: "Alternating signs cancel part of the total. That's why \\(\\sum\\frac{(-1)^{n+1}}{n}\\) converges when \\(\\sum\\frac1n\\) doesn't. The first term you leave out also caps the error."
+- title: "Put x inside"
+  body: "A power series \\(\\sum c_n(x-a)^n\\) is a different series for each \\(x\\). The ratio test finds how far from the center it converges, and the two ends need their own tests."
+- title: "Functions become polynomials"
+  body: "Choose the coefficients \\(\\frac{f^{(n)}(a)}{n!}\\) and you copy \\(f\\) near \\(a\\). Stop early and you have an estimate with an error bound. Keep going and, wherever the remainder goes to 0, the series equals \\(f\\). Then you can integrate, take limits, and solve equations that had no other way in."
+topics:
+- 9-1-sequences
+- 9-2-geometric-and-telescoping
+- 9-3-integral-test-and-p-series
+- 9-4-comparison-tests
+- 9-5-ratio-and-root-tests
+- 9-6-alternating-series
+- 9-7-choosing-a-test
+- 9-8-taylor-polynomials
+- 9-9-power-series
+- 9-10-taylor-series
+- 9-11-calculus-with-power-series
+processes:
+- id: interval
+  title: "Finding an interval of convergence"
+  topic: 9-9-power-series
+  steps:
+  - "Write the ratio of the next term to this one, in absolute value"
+  - "Take the limit as n goes to infinity"
+  - "Set the limit less than 1"
+  - "Solve for x to get the center and radius"
+  - "Plug in each end of the interval and test that series"
+  - "Write the interval with the right brackets"
+- id: classify
+  title: "Classifying a series with alternating signs"
+  topic: 9-7-choosing-a-test
+  steps:
+  - "Check whether the terms go to 0"
+  - "Drop the signs and look at the sizes"
+  - "Test the series of sizes"
+  - "If that converges, call it absolute and stop"
+  - "If not, check that the sizes decrease to 0"
+  - "Use the alternating series test and call it conditional"
+categories:
+- id: converge
+  title: "Does it converge or diverge?"
+  buckets: [Converges, Diverges]
+  items:
+  - text: "Σ 1/n²"
+    bucket: Converges
+  - text: "Σ 1/√n"
+    bucket: Diverges
+  - text: "Σ n/(n + 1)"
+    bucket: Diverges
+  - text: "Σ (2/3)ⁿ"
+    bucket: Converges
+  - text: "Σ (3/2)ⁿ"
+    bucket: Diverges
+  - text: "Σ 1/n!"
+    bucket: Converges
+  - text: "Σ (−1)ⁿ/n"
+    bucket: Converges
+  - text: "Σ 1/(n ln n), from n = 2"
+    bucket: Diverges
+  - text: "Σ 1/(n (ln n)²), from n = 2"
+    bucket: Converges
+  - text: "Σ n³/2ⁿ"
+    bucket: Converges
+  - text: "Σ sin(1/n)"
+    bucket: Diverges
+  - text: "Σ sin(1/n²)"
+    bucket: Converges
+  - text: "Σ n!/10ⁿ"
+    bucket: Diverges
+  - text: "Σ ln(1 + 1/n)"
+    bucket: Diverges
+- id: absolute
+  title: "How does it converge?"
+  buckets: [Absolute, Conditional, Diverges]
+  items:
+  - text: "Σ (−1)ⁿ/n²"
+    bucket: Absolute
+  - text: "Σ (−1)ⁿ/n"
+    bucket: Conditional
+  - text: "Σ (−1)ⁿ/√n"
+    bucket: Conditional
+  - text: "Σ (−1)ⁿ n/(n + 1)"
+    bucket: Diverges
+  - text: "Σ (−1)ⁿ/n!"
+    bucket: Absolute
+  - text: "Σ (−1)ⁿ/ln n, from n = 2"
+    bucket: Conditional
+  - text: "Σ (−2/3)ⁿ"
+    bucket: Absolute
+  - text: "Σ (−3/2)ⁿ"
+    bucket: Diverges
+  - text: "Σ cos(n)/n²"
+    bucket: Absolute
+  - text: "Σ (−1)ⁿ n/(n² + 1)"
+    bucket: Conditional
+  - text: "Σ (−1)ⁿ cos(1/n)"
+    bucket: Diverges
+  - text: "Σ (−1)ⁿ n²/3ⁿ"
+    bucket: Absolute
+formulas:
+- id: geometric
+  name: "Geometric series"
+  tex: "\\sum_{n=0}^{\\infty}ar^n=\\frac{a}{1-r}"
+  note: "Only when \\(\\lvert r\\rvert\\lt1\\)"
+  topic: 9-2-geometric-and-telescoping
+- id: p-series
+  name: "p-series"
+  tex: "\\sum_{n=1}^{\\infty}\\frac{1}{n^p}\\ \\text{converges}\\iff p>1"
+  topic: 9-3-integral-test-and-p-series
+- id: integral-remainder
+  name: "Integral test remainder"
+  tex: "\\int_{n+1}^{\\infty}f(x)\\,dx\\le R_n\\le\\int_n^{\\infty}f(x)\\,dx"
+  note: "\\(f\\) positive, continuous, decreasing"
+  topic: 9-3-integral-test-and-p-series
+- id: ratio
+  name: "Ratio test"
+  tex: "L=\\lim_{n\\to\\infty}\\left\\lvert\\frac{a_{n+1}}{a_n}\\right\\rvert"
+  note: "\\(L\\lt1\\) converges, \\(L>1\\) diverges, \\(L=1\\) no answer"
+  topic: 9-5-ratio-and-root-tests
+- id: root
+  name: "Root test"
+  tex: "L=\\lim_{n\\to\\infty}\\sqrt[n]{\\lvert a_n\\rvert}"
+  note: "Same three outcomes"
+  topic: 9-5-ratio-and-root-tests
+- id: alternating-error
+  name: "Alternating series error"
+  tex: "\\lvert s-s_n\\rvert\\le b_{n+1}"
+  note: "Sizes must decrease to 0"
+  topic: 9-6-alternating-series
+- id: taylor
+  name: "Taylor series"
+  tex: "f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(a)}{n!}(x-a)^n"
+  note: "Maclaurin: \\(a=0\\)"
+  topic: 9-10-taylor-series
+- id: lagrange
+  name: "Lagrange error bound"
+  tex: "\\lvert R_n(x)\\rvert\\le\\frac{M}{(n+1)!}\\lvert x-a\\rvert^{n+1}"
+  note: "\\(M\\) caps \\(\\lvert f^{(n+1)}\\rvert\\) between \\(a\\) and \\(x\\)"
+  topic: 9-8-taylor-polynomials
+- id: exp
+  name: "e to the x"
+  tex: "e^x=\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}"
+  note: "All \\(x\\)"
+  topic: 9-10-taylor-series
+- id: sine
+  name: "Sine"
+  tex: "\\sin x=\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n+1}}{(2n+1)!}"
+  note: "All \\(x\\)"
+  topic: 9-10-taylor-series
+- id: cosine
+  name: "Cosine"
+  tex: "\\cos x=\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n}}{(2n)!}"
+  note: "All \\(x\\)"
+  topic: 9-10-taylor-series
+- id: log
+  name: "Natural log"
+  tex: "\\ln(1+x)=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}x^n}{n}"
+  note: "\\(-1\\lt x\\le1\\)"
+  topic: 9-10-taylor-series
+- id: arctan
+  name: "Arctangent"
+  tex: "\\arctan x=\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n+1}}{2n+1}"
+  note: "\\(-1\\le x\\le1\\)"
+  topic: 9-10-taylor-series
+- id: binomial
+  name: "Binomial series"
+  tex: "(1+x)^m=1+mx+\\frac{m(m-1)}{2!}x^2+\\cdots"
+  note: "\\(\\lvert x\\rvert\\lt1\\)"
+  topic: 9-10-taylor-series
+status: verified
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Chapter 9, pp. 514–604"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Unit 10"

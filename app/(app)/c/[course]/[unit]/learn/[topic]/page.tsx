@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LearnFrame } from "@/components/learn/frame";
-import { Prose } from "@/components/learn/prose";
+import { Prose, RichText } from "@/components/learn/prose";
 import { TopicActions } from "@/components/learn/topic-actions";
 import { ReportMistake } from "@/components/report-mistake";
 import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
-import { topicMinutes, topicSections } from "@/lib/content/guide";
+import { richText, topicMinutes, topicSections } from "@/lib/content/guide";
 import { unitState } from "@/lib/state";
 import { topicName } from "@/lib/format";
 
@@ -79,7 +79,9 @@ export default async function TopicPage({ params }: Props) {
               {terms.map((t) => (
                 <div key={t.id} id={t.slug} className="grid gap-x-6 py-3 sm:grid-cols-[12rem_1fr]">
                   <dt className="font-semibold">{t.term}</dt>
-                  <dd>{t.definition}</dd>
+                  <dd>
+                    <RichText value={t.definition} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -112,7 +114,7 @@ export default async function TopicPage({ params }: Props) {
           practice={
             unit.questions.some((q) => q.topicId === topic.id) ? `${base}/practice?topic=${topic.slug}` : null
           }
-          plain={`${topicName(topic)}\n\n${topic.plain}${terms.length ? `\n\nKey terms\n${terms.map((t) => `• ${t.term}: ${t.definition}`).join("\n")}` : ""}\n`}
+          plain={`${topicName(topic)}\n\n${topic.plain}${terms.length ? `\n\nKey terms\n${terms.map((t) => `• ${t.term}: ${richText(t.definition)}`).join("\n")}` : ""}\n`}
         />
         <ReportMistake target={topic.id} />
       </div>

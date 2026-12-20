@@ -1,0 +1,130 @@
+- id: growth-order
+  front: "Order from slowest to fastest: \\(n!\\), \\(\\;b^n\\) with \\(b>1\\), \\(\\;\\ln n\\), \\(\\;n^p\\)"
+  back: "\\(\\ln n,\\; n^p,\\; b^n,\\; n!\\)"
+  topic: 9-1-sequences
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: e-limit
+  front: "\\(\\displaystyle\\lim_{n\\to\\infty}\\left(1+\\frac kn\\right)^n\\)"
+  back: "\\(e^k\\)"
+  topic: 9-1-sequences
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: ex-series
+  front: "Maclaurin series for \\(e^x\\)"
+  back: "\\(\\sum_{n=0}^{\\infty}\\dfrac{x^n}{n!}=1+x+\\dfrac{x^2}{2!}+\\cdots\\), for all \\(x\\)"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: sin-series
+  front: "Maclaurin series for \\(\\sin x\\)"
+  back: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{(2n+1)!}=x-\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}-\\cdots\\), for all \\(x\\)"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: cos-series
+  front: "Maclaurin series for \\(\\cos x\\)"
+  back: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n}}{(2n)!}=1-\\dfrac{x^2}{2!}+\\dfrac{x^4}{4!}-\\cdots\\), for all \\(x\\)"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: geo-series
+  front: "Maclaurin series for \\(\\dfrac{1}{1-x}\\)"
+  back: "\\(\\sum_{n=0}^{\\infty}x^n=1+x+x^2+\\cdots\\), for \\(-1\\lt x\\lt1\\)"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: ln-series
+  front: "Maclaurin series for \\(\\ln(1+x)\\)"
+  back: "\\(\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n+1}x^n}{n}=x-\\dfrac{x^2}{2}+\\dfrac{x^3}{3}-\\cdots\\), for \\(-1\\lt x\\le1\\)"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: arctan-series
+  front: "Maclaurin series for \\(\\arctan x\\)"
+  back: "\\(\\sum_{n=0}^{\\infty}\\dfrac{(-1)^nx^{2n+1}}{2n+1}=x-\\dfrac{x^3}{3}+\\dfrac{x^5}{5}-\\cdots\\), for \\(-1\\le x\\le1\\)"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: alt-harmonic
+  front: "What is \\(1-\\dfrac12+\\dfrac13-\\dfrac14+\\cdots\\), and how does it converge?"
+  back: "\\(\\ln2\\), conditionally"
+  topic: 9-6-alternating-series
+  mustKnow: false
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: log-p
+  front: "When does \\(\\sum_{n=2}^{\\infty}\\dfrac{1}{n(\\ln n)^p}\\) converge?"
+  back: "Only when \\(p>1\\)"
+  topic: 9-3-integral-test-and-p-series
+  mustKnow: false
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"

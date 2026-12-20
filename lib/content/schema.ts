@@ -79,13 +79,15 @@ const Check = z.strictObject({ by: short(80), at: day });
 /** One printed page for a unit: how things changed and why, not a list of events. Short enough to fit the page. */
 export const CheatSheetFile = z.strictObject({
   thesis: short(320),
-  /** The names of the two columns in `changes`. */
+  /** The name of the first column in `changes`. */
+  rows: short(20).default("What changed"),
+  /** The names of the other two. */
   columns: z.tuple([short(20), short(20)]),
   /** What changed, what it was like first, what it was like after. */
-  changes: z.array(z.tuple([short(24), short(64), short(64)])).min(3).max(7),
+  changes: z.array(z.tuple([short(160), short(160), short(160)])).min(3).max(7),
   /** `**Bold**` and `*italics*` work in a point. */
   sections: z
-    .array(z.strictObject({ title: short(44), points: z.array(short(150)).min(2).max(6) }))
+    .array(z.strictObject({ title: short(44), points: z.array(short(300)).min(2).max(6) }))
     .min(6)
     .max(15),
   status: Status,
@@ -97,8 +99,8 @@ export const TopicFile = z.strictObject({
   title: short(120),
   dates: short(60).optional(),
   focus: short(300),
-  /** The topic's main points on the unit's study guide, in the order they happened. Plain text. */
-  points: z.array(short(160)).min(3).max(6).optional(),
+  /** The topic's main points on the unit's study guide, in the order they happened. Text and math only. */
+  points: z.array(short(300)).min(3).max(6).optional(),
   cedRef: short(120).optional(),
   status: Status,
   checks: z.strictObject({ pass1: Check.optional(), pass2: Check.optional(), pass3: Check.optional() }).default({}),

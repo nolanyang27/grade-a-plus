@@ -1,0 +1,582 @@
+- id: sequence
+  term: "Sequence"
+  definition: "An endless ordered list of numbers, with one value \\(a_n\\) for each whole number \\(n\\)"
+  whyItMatters: "Series are built by adding one up"
+  topic: 9-1-sequences
+  mustKnow: false
+  kind: concept
+  aliases: [Infinite sequence]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: convergent-sequence
+  term: "Convergent sequence"
+  definition: "A list whose values close in on one finite number: \\(\\lim_{n\\to\\infty}a_n=L\\)"
+  whyItMatters: "Every series question turns into a question about a limit"
+  topic: 9-1-sequences
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: squeeze-theorem
+  term: "Squeeze theorem"
+  definition: "If \\(b_n\\le a_n\\le c_n\\) and both ends go to \\(L\\), then \\(a_n\\to L\\)"
+  whyItMatters: "It handles \\(\\sin n\\) and \\(\\cos n\\) on top of something that grows"
+  topic: 9-1-sequences
+  mustKnow: true
+  kind: law
+  aliases: [Sandwich theorem]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: monotone-sequence
+  term: "Monotone sequence"
+  definition: "A list that never turns around: it always goes up or always goes down"
+  whyItMatters: "Half of what you need to prove a limit exists"
+  topic: 9-1-sequences
+  mustKnow: false
+  kind: concept
+  aliases: [Monotonic sequence]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: monotone-convergence
+  term: "Monotone convergence theorem"
+  definition: "If \\(a_n\\) only moves one way and is bounded, it has a finite limit"
+  whyItMatters: "It proves a limit exists before you solve for it"
+  topic: 9-1-sequences
+  mustKnow: true
+  kind: law
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.1–9.2, pp. 514–530"
+  - label: "Paul's Online Notes, Calculus II: Sequences"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/Sequences.aspx
+    accessed: "2026-12-19"
+- id: infinite-series
+  term: "Infinite series"
+  definition: "The sum of all the terms of a sequence: \\(\\sum_{n=1}^{\\infty}a_n\\)"
+  whyItMatters: "It has a value only when its running totals settle down"
+  topic: 9-2-geometric-and-telescoping
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: partial-sum
+  term: "Partial sum"
+  definition: "The total of the first \\(n\\) terms: \\(s_n=a_1+a_2+\\cdots+a_n\\)"
+  whyItMatters: "Its limit is the sum of the series"
+  topic: 9-2-geometric-and-telescoping
+  mustKnow: true
+  kind: concept
+  aliases: [nth partial sum]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: geometric-series
+  term: "Geometric series"
+  definition: "\\(\\sum_{n=0}^{\\infty}ar^n\\), which equals \\(\\dfrac{a}{1-r}\\) when \\(\\lvert r\\rvert\\lt1\\)"
+  whyItMatters: "One of the few series you can add exactly, and the source of most power series"
+  topic: 9-2-geometric-and-telescoping
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: common-ratio
+  term: "Common ratio"
+  definition: "The fixed number \\(r\\) you multiply by to get the next term"
+  whyItMatters: "Its size alone decides whether a geometric series converges"
+  topic: 9-2-geometric-and-telescoping
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: telescoping-series
+  term: "Telescoping series"
+  definition: "A series like \\(\\sum\\left(\\dfrac1n-\\dfrac{1}{n+1}\\right)\\), where the middle terms cancel"
+  whyItMatters: "You can write \\(s_n\\) exactly and find the sum"
+  topic: 9-2-geometric-and-telescoping
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.3–9.4, pp. 531–541"
+  - label: "Paul's Online Notes, Calculus II: Convergence and Divergence of Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/ConvergenceOfSeries.aspx
+    accessed: "2026-12-19"
+- id: divergence-test
+  term: "Divergence test"
+  definition: "If \\(\\lim_{n\\to\\infty}a_n\\neq0\\), then \\(\\sum a_n\\) diverges"
+  whyItMatters: "It's the first thing to try, and it can never prove convergence"
+  topic: 9-3-integral-test-and-p-series
+  mustKnow: true
+  kind: law
+  aliases: [nth term test]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: integral-test
+  term: "Integral test"
+  definition: "For \\(f\\) positive, continuous, and decreasing, \\(\\sum f(n)\\) and \\(\\int_1^{\\infty}f(x)\\,dx\\) do the same thing"
+  whyItMatters: "It proves the \\(p\\)-series rule"
+  topic: 9-3-integral-test-and-p-series
+  mustKnow: true
+  kind: law
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: p-series
+  term: "p-series"
+  definition: "\\(\\sum\\dfrac{1}{n^p}\\), which converges only when \\(p>1\\)"
+  whyItMatters: "Most comparisons end here"
+  topic: 9-3-integral-test-and-p-series
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: harmonic-series
+  term: "Harmonic series"
+  definition: "\\(\\sum\\dfrac1n\\), which diverges even though its terms go to 0"
+  whyItMatters: "It shows why terms going to 0 isn't enough"
+  topic: 9-3-integral-test-and-p-series
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: remainder
+  term: "Remainder"
+  definition: "What's left after stopping at \\(n\\) terms: \\(R_n=s-s_n\\)"
+  whyItMatters: "Error bounds are limits on its size"
+  topic: 9-3-integral-test-and-p-series
+  mustKnow: false
+  kind: concept
+  aliases: [Error]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.4, pp. 539–546"
+  - label: "Paul's Online Notes, Calculus II: Integral Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/IntegralTest.aspx
+    accessed: "2026-12-19"
+- id: comparison-test
+  term: "Direct comparison test"
+  definition: "With \\(0\\le a_n\\le b_n\\): if \\(\\sum b_n\\) converges, so does \\(\\sum a_n\\). If \\(\\sum a_n\\) diverges, so does \\(\\sum b_n\\)"
+  whyItMatters: "An inequality in the right direction settles a series at once"
+  topic: 9-4-comparison-tests
+  mustKnow: true
+  kind: law
+  aliases: [Comparison test]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: limit-comparison-test
+  term: "Limit comparison test"
+  definition: "With positive terms, if \\(\\lim_{n\\to\\infty}\\dfrac{a_n}{b_n}\\) is positive and finite, both series do the same thing"
+  whyItMatters: "It works when the inequality points the wrong way"
+  topic: 9-4-comparison-tests
+  mustKnow: true
+  kind: law
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: dominant-term
+  term: "Dominant term"
+  definition: "The fastest-growing piece, which decides how an expression acts for large \\(n\\)"
+  whyItMatters: "It tells you which series to compare with"
+  topic: 9-4-comparison-tests
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Comparison Test and Limit Comparison Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/SeriesCompTest.aspx
+    accessed: "2026-12-19"
+- id: ratio-test
+  term: "Ratio test"
+  definition: "With \\(L=\\lim_{n\\to\\infty}\\left\\lvert\\dfrac{a_{n+1}}{a_n}\\right\\rvert\\): converges if \\(L\\lt1\\), diverges if \\(L>1\\), no answer if \\(L=1\\)"
+  whyItMatters: "It handles factorials and finds the radius of most power series"
+  topic: 9-5-ratio-and-root-tests
+  mustKnow: true
+  kind: law
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: factorial
+  term: "Factorial"
+  definition: "\\(n!=n(n-1)\\cdots2\\cdot1\\), with \\(0!=1\\)"
+  whyItMatters: "It outgrows every exponential, and \\((n+1)!=(n+1)\\,n!\\) makes ratios cancel"
+  topic: 9-5-ratio-and-root-tests
+  mustKnow: false
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: root-test
+  term: "Root test"
+  definition: "With \\(L=\\lim_{n\\to\\infty}\\sqrt[n]{\\lvert a_n\\rvert}\\): converges if \\(L\\lt1\\), diverges if \\(L>1\\), no answer if \\(L=1\\)"
+  whyItMatters: "It's quickest when the whole term is raised to the \\(n\\)"
+  topic: 9-5-ratio-and-root-tests
+  mustKnow: false
+  kind: law
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.5, pp. 547–552"
+  - label: "Paul's Online Notes, Calculus II: Ratio Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/RatioTest.aspx
+    accessed: "2026-12-19"
+- id: alternating-series
+  term: "Alternating series"
+  definition: "A series whose signs switch every time: \\(\\sum(-1)^nb_n\\) with \\(b_n>0\\)"
+  whyItMatters: "Canceling lets it converge when the sizes alone wouldn't"
+  topic: 9-6-alternating-series
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: alternating-series-test
+  term: "Alternating series test"
+  definition: "\\(\\sum(-1)^nb_n\\) converges if the \\(b_n\\) are positive, decrease, and go to 0"
+  whyItMatters: "It proves conditional convergence"
+  topic: 9-6-alternating-series
+  mustKnow: true
+  kind: law
+  aliases: [AST, Leibniz test]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: absolute-convergence
+  term: "Absolute convergence"
+  definition: "When \\(\\sum\\lvert a_n\\rvert\\) converges"
+  whyItMatters: "It guarantees that \\(\\sum a_n\\) converges too"
+  topic: 9-6-alternating-series
+  mustKnow: true
+  kind: concept
+  aliases: [Absolutely convergent]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: conditional-convergence
+  term: "Conditional convergence"
+  definition: "When \\(\\sum a_n\\) converges but \\(\\sum\\lvert a_n\\rvert\\) diverges"
+  whyItMatters: "It often shows up at one end of an interval of convergence"
+  topic: 9-6-alternating-series
+  mustKnow: true
+  kind: concept
+  aliases: [Conditionally convergent]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: alternating-error-bound
+  term: "Alternating series error bound"
+  definition: "\\(\\lvert s-s_n\\rvert\\le b_{n+1}\\): the error is at most the first term left out"
+  whyItMatters: "It's the fastest way to show that an estimate is good enough"
+  topic: 9-6-alternating-series
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.6, pp. 553–563"
+  - label: "Paul's Online Notes, Calculus II: Alternating Series Test"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/AlternatingSeries.aspx
+    accessed: "2026-12-19"
+- id: taylor-polynomial
+  term: "Taylor polynomial"
+  definition: "\\(\\sum_{k=0}^{n}\\dfrac{f^{(k)}(a)}{k!}(x-a)^k\\), which matches \\(f\\) and its first \\(n\\) derivatives at \\(a\\)"
+  whyItMatters: "It turns a hard function into one you can compute by hand"
+  topic: 9-8-taylor-polynomials
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: center
+  term: "Center"
+  definition: "The point \\(x=a\\) where the approximation is built and is exact"
+  whyItMatters: "Accuracy fades as you move away from it"
+  topic: 9-8-taylor-polynomials
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: maclaurin-polynomial
+  term: "Maclaurin polynomial"
+  definition: "A Taylor polynomial built at \\(x=0\\)"
+  whyItMatters: "The simplest case, in plain powers of \\(x\\)"
+  topic: 9-8-taylor-polynomials
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: taylor-coefficient
+  term: "Taylor coefficient"
+  definition: "\\(c_n=\\dfrac{f^{(n)}(a)}{n!}\\), the number in front of \\((x-a)^n\\)"
+  whyItMatters: "Read backward, it gives any derivative at the center"
+  topic: 9-8-taylor-polynomials
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: lagrange-error-bound
+  term: "Lagrange error bound"
+  definition: "\\(\\lvert R_n(x)\\rvert\\le\\dfrac{M}{(n+1)!}\\lvert x-a\\rvert^{n+1}\\), where \\(\\lvert f^{(n+1)}\\rvert\\le M\\)"
+  whyItMatters: "It works even when the series doesn't alternate"
+  topic: 9-8-taylor-polynomials
+  mustKnow: true
+  kind: formula
+  aliases: [Remainder estimation theorem]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.7, pp. 563–572"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: power-series
+  term: "Power series"
+  definition: "\\(\\sum_{n=0}^{\\infty}c_n(x-a)^n\\), an endless polynomial"
+  whyItMatters: "Inside its interval, it's a function you can differentiate and integrate"
+  topic: 9-9-power-series
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: radius-of-convergence
+  term: "Radius of convergence"
+  definition: "The distance \\(R\\): a power series converges for \\(\\lvert x-a\\rvert\\lt R\\) and diverges for \\(\\lvert x-a\\rvert>R\\)"
+  whyItMatters: "It stays the same when you differentiate or integrate"
+  topic: 9-9-power-series
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: interval-of-convergence
+  term: "Interval of convergence"
+  definition: "Every \\(x\\) where a power series converges, with both ends tested separately"
+  whyItMatters: "The series stands for a function only here"
+  topic: 9-9-power-series
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.8, pp. 573–582"
+  - label: "Paul's Online Notes, Calculus II: Power Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeries.aspx
+    accessed: "2026-12-19"
+- id: taylor-series
+  term: "Taylor series"
+  definition: "\\(\\sum_{n=0}^{\\infty}\\dfrac{f^{(n)}(a)}{n!}(x-a)^n\\)"
+  whyItMatters: "It can equal the function exactly, not just estimate it"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: maclaurin-series
+  term: "Maclaurin series"
+  definition: "\\(\\sum_{n=0}^{\\infty}\\dfrac{f^{(n)}(0)}{n!}x^n\\)"
+  whyItMatters: "The few you memorize build almost all the others"
+  topic: 9-10-taylor-series
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: binomial-series
+  term: "Binomial series"
+  definition: "\\(1+mx+\\dfrac{m(m-1)}{2!}x^2+\\cdots=(1+x)^m\\) for \\(\\lvert x\\rvert\\lt1\\)"
+  whyItMatters: "It gives series for roots and reciprocals"
+  topic: 9-10-taylor-series
+  mustKnow: false
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 9.8–9.10, pp. 573–602"
+  - label: "Paul's Online Notes, Calculus II: Taylor Series"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/TaylorSeries.aspx
+    accessed: "2026-12-19"
+- id: term-by-term
+  term: "Term-by-term calculus"
+  definition: "Differentiating or integrating a power series one power of \\(x\\) at a time, with the same radius"
+  whyItMatters: "It turns one known series into many"
+  topic: 9-11-calculus-with-power-series
+  mustKnow: false
+  kind: concept
+  aliases: [Term-by-term differentiation, Term-by-term integration]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 9.10, pp. 591–602"
+  - label: "Paul's Online Notes, Calculus II: Power Series and Functions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/classes/calcII/PowerSeriesandFunctions.aspx
+    accessed: "2026-12-19"
