@@ -106,12 +106,12 @@ export default async function Courses() {
       )}
       <section id="request" aria-labelledby="request-title" className="mt-16 scroll-mt-(--below-header)">
         <h2 id="request-title" className="text-20">
-          {courses.length ? "Don't see your class?" : "Ask for your class"}
+          Request a course
         </h2>
         <ClassRequest />
         {asked.length > 0 && (
           <>
-            <h3 className="mt-8 font-semibold">Classes you asked for</h3>
+            <h3 className="mt-8 font-semibold">Courses you requested</h3>
             <ul className="mt-2 max-w-lg divide-y border-y">
               {asked.map((c) => (
                 <li key={c.name} className="flex justify-between gap-4 py-3">

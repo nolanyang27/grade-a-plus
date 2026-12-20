@@ -128,7 +128,8 @@ test("links, contact info, and profanity are refused on a new comment, a reply, 
   ] as const) {
     await editing.fill(text);
     await page.getByRole("button", { name: "Save" }).click();
-    await alert(page, new RegExp(reason));
+    // The reply above still shows its own error.
+    await expect(page.locator("form").filter({ has: editing }).getByRole("alert")).toContainText(reason);
   }
   expect(await bodies(student)).toEqual([mine]);
 });

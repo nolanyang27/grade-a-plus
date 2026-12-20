@@ -35,7 +35,7 @@ export async function requestClass(input: z.input<typeof Input>): Promise<Failur
     p_key: key,
     p_note: note,
   });
-  if (error) return { error: whyNotSent(error, "You already asked for that class.") };
+  if (error) return { error: whyNotSent(error, "You already requested that course.") };
   revalidatePath("/courses");
   return { ok: true };
 }

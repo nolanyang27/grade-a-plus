@@ -347,7 +347,7 @@ export function SettingsForms(props: Props) {
         </div>
         <p className="text-muted mt-4">
           <Link href="/courses#request" className="link">
-            Ask for a class
+            Request a course
           </Link>
         </p>
       </Section>
