@@ -69,6 +69,15 @@ describe("dealing", () => {
       );
     }
   });
+  it("uses only must-know terms once there are enough of them", () => {
+    const terms = Array.from({ length: 30 }, (_, i) => ({
+      ...history.terms[0]!,
+      ...{ id: `t${i}`, term: `Term ${i}`, definition: `Definition ${i}`, mustKnow: i < 20 },
+    }));
+    const minor = new Set(terms.slice(20).map((t) => t.term));
+    for (const seed of seeds)
+      for (const term of dealt({ ...history, terms }, "match", seed).terms) expect(minor).not.toContain(term);
+  });
   it("Speed recall: 4 different options, one right, and no definition twice in a row", () => {
     for (const seed of seeds) {
       const r = dealt(history, "recall", seed);
@@ -208,17 +217,17 @@ describe("moves", () => {
 });
 
 describe("grading", () => {
-  it("Match: 10 a pair, minus 5 a miss, plus up to 40 for time left", () => {
+  it("Match: 10 a pair, minus 5 a miss. Time left adds to the score, never to XP", () => {
     const r = dealt(history, "match");
     const clean = play(r, perfectMatch(r));
     expect(finish(clean, [], 45_000)).toMatchObject({
       score: 90,
-      worth: 90,
+      worth: 60,
       correct: 6,
       total: 6,
       missed: [],
     });
-    expect(finish(clean, [], 180_000)).toMatchObject({ score: 60 });
+    expect(finish(clean, [], 180_000)).toMatchObject({ score: 60, worth: 60 });
     const miss = play(r, [[0, r.answer[1]!], ...perfectMatch(r)]);
     const result = finish(miss, [], 45_000);
     expect(result).toMatchObject({

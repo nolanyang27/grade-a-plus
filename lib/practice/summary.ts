@@ -1,11 +1,10 @@
 import { LEVEL_LABEL, rank, type Level } from "@/lib/learning/mastery";
 import { plural } from "@/lib/format";
-import { minutesFor } from "./outcome";
 import type { QuizView, Results } from "./types";
 
-/** "30 questions across every unit. About 35 minutes." A course can open with one unit. */
+/** A course can open with one unit. */
 export const challengeText = (questions: number, units: number) =>
-  `${plural(questions, "question")}${units > 1 ? " across every unit" : ""}. About ${plural(minutesFor("course_challenge", questions), "minute")}.`;
+  `${plural(questions, "question")}${units > 1 ? " across every unit" : ""}`;
 
 /** "You missed one on The River Compact, so it's in your review list." */
 export function summary(view: QuizView, results: Results): string {
@@ -33,10 +32,7 @@ export function summary(view: QuizView, results: Results): string {
   return `${score} Your written ${low === 1 ? "answer isn't" : "answers aren't"} counted in the score, but look ${low === 1 ? "it" : "them"} over below.`;
 }
 
-/** A first miss takes a topic from Not started to Attempted. That isn't a step up, so it doesn't say so. */
 export function levelChange(from: Level, to: Level): { text: string; up: boolean } {
-  const up = rank(to) > rank(from) && to !== "attempted";
-  const word =
-    from === to ? "Still" : up ? "Up to" : to === "attempted" && from === "not_started" ? "Now" : "Down to";
-  return { text: `${word} ${LEVEL_LABEL[to]}`, up };
+  const up = rank(to) > rank(from);
+  return { text: `${from === to ? "Still" : up ? "Up to" : "Down to"} ${LEVEL_LABEL[to]}`, up };
 }

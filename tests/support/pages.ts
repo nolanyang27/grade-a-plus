@@ -32,7 +32,7 @@ export async function startedQuiz(student: TestUser, finished = false): Promise<
         finished_at: new Date().toISOString(),
         score: 0,
         result: {
-          levels: [{ topic: questions[0]!.topicId, from: "not_started", to: "attempted" }],
+          levels: [{ topic: questions[0]!.topicId, from: "not_started", to: "familiar" }],
           bonus: 0,
         },
       }),

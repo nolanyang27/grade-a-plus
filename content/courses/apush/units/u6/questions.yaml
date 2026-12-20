@@ -1,5 +1,5 @@
 - id: apush.u6.q0201
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -48,7 +48,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0202
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -94,7 +94,7 @@
     locator: p. 1533
   status: verified
 - id: apush.u6.q0203
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: table
@@ -152,7 +152,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0204
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: table
@@ -206,7 +206,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0205
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: table
@@ -263,7 +263,7 @@
     locator: pp. 1530–1531
   status: verified
 - id: apush.u6.q0206
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -313,7 +313,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0207
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -366,7 +366,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0208
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -417,7 +417,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0209
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -465,7 +465,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0210
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: In the 1860s, two companies hired thousands of workers and raced to lay track toward each other. Each
     finished stretch earned more land and government bonds. Which law set up this race?
@@ -495,7 +495,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0211
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: A historian argues that railroads gave western farmers more buyers but less control over what they earned.
     Which fact best supports both parts of this argument?
@@ -532,7 +532,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0212
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: A student writes that the Homestead Act put most western public land in the hands of small farmers. Which
     fact does the most to weaken that claim?
@@ -563,7 +563,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0213
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: Why had the long cattle drives north from Texas mostly ended by the late 1880s?
   choices:
@@ -602,7 +602,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0214
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: Which change on the Great Plains did barbed wire do the most to cause?
   choices:
@@ -635,7 +635,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0215
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: How did silver mining on the Comstock Lode differ from gold mining in the early California gold rush?
   choices:
@@ -664,7 +664,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0216
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: How did bonanza farms differ from most homesteads?
   choices:
@@ -698,7 +698,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0217
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: Settlers who came to the western Plains from the wetter East had to change how they farmed. Which change
     describes dry farming?
@@ -729,7 +729,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0218
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: Silver made Virginia City, Nevada, boom in the 1860s and 1870s. Texas cattle made Abilene, Kansas, boom
     after 1867. Both booms were over by the early 1880s. What did the two towns have in common?
@@ -768,7 +768,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0219
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: In 1891, Black cotton pickers connected to the Colored Farmers' Alliance struck for higher pay, and the
     white Southern Alliance opposed them. Which difference between the two groups best explains the split?
@@ -803,7 +803,7 @@
     locator: p. 1531
   status: verified
 - id: apush.u6.q0220
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: Why did many Farmers' Alliance cooperatives fail by the early 1890s?
   choices:
@@ -831,7 +831,7 @@
     locator: p. 1531
   status: verified
 - id: apush.u6.q0221
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: table
@@ -887,7 +887,7 @@
     locator: KC-6.1.I.C, KC-6.1.III.A
   status: verified
 - id: apush.u6.q0222
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   stimulus:
     type: text
@@ -929,7 +929,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0223
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: mcq
   prompt: The Farmers' Alliance asked Washington to store crops in public warehouses and lend farmers money on them.
     Which problem was this plan built to solve?
@@ -967,7 +967,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0301
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1015,7 +1015,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0302
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1066,7 +1066,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0303
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1115,7 +1115,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0304
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1166,7 +1166,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0305
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1219,7 +1219,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0306
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1269,7 +1269,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0307
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1315,7 +1315,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0308
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1362,7 +1362,7 @@
     locator: pp. 1530–1532
   status: verified
 - id: apush.u6.q0309
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1411,7 +1411,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0310
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: table
@@ -1457,7 +1457,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0311
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   stimulus:
     type: text
@@ -1509,7 +1509,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0312
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: Which of these people could usually not file a claim under the Homestead Act?
   choices:
@@ -1545,7 +1545,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0313
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: How did federal policy toward American Indians change between the 1860s and the late 1880s?
   choices:
@@ -1584,7 +1584,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0314
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: What set the Carlisle Indian School apart from earlier schools on reservations?
   choices:
@@ -1622,7 +1622,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0315
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: What did the Lakota and Cheyenne victory at the Little Bighorn lead to?
   choices:
@@ -1656,7 +1656,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0316
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: Why did US officials order Sitting Bull's arrest in December 1890?
   choices:
@@ -1695,7 +1695,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0317
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: Which conditions best explain why the Ghost Dance spread so quickly among the Lakota in 1890?
   choices:
@@ -1725,7 +1725,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0318
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: Why do historians often treat Wounded Knee as a turning point?
   choices:
@@ -1758,7 +1758,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0319
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: Why did Las Gorras Blancas cut fences in New Mexico?
   choices:
@@ -1791,7 +1791,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0320
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: A law splits shared tribal land into family farms. A boarding school bans children from speaking their
     own language. Which goal do these share?
@@ -1826,7 +1826,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0321
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: Which best shows American Indians trying to support themselves on their own terms after moving to reservations?
   choices:
@@ -1864,7 +1864,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0322
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: mcq
   prompt: What did Turner's 1893 essay and Buffalo Bill's Wild West shows have in common?
   choices:
@@ -1899,7 +1899,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0401
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -1946,7 +1946,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0402
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -1999,7 +1999,7 @@
     locator: KC-6.1.II.D
   status: verified
 - id: apush.u6.q0403
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: table
@@ -2043,7 +2043,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0404
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2089,7 +2089,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0405
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2135,7 +2135,7 @@
     locator: p. 1739
   status: verified
 - id: apush.u6.q0406
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2178,7 +2178,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0407
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2222,7 +2222,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0408
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2265,7 +2265,7 @@
     locator: pp. 1735–1736
   status: verified
 - id: apush.u6.q0409
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: table
@@ -2310,7 +2310,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0410
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2359,7 +2359,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0411
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: text
@@ -2402,7 +2402,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0412
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   stimulus:
     type: table
@@ -2455,7 +2455,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0413
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Two men farm land they don't own. One brings his own mule and pays a set rent in cotton. The other uses
     the landowner's mule and tools and gets half of what he grows. Which statement fits?
@@ -2491,7 +2491,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0414
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: How did Plessy v. Ferguson go further than the Civil Rights Cases in weakening the 14th Amendment?
   choices:
@@ -2526,7 +2526,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0415
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Custom already kept Black and white southerners apart in many places by the 1880s. What changed when states
     passed Jim Crow laws?
@@ -2561,7 +2561,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0416
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Why did the Supreme Court let Mississippi's voting rules stand in Williams v. Mississippi?
   choices:
@@ -2594,7 +2594,7 @@
     locator: p. 1736
   status: verified
 - id: apush.u6.q0417
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Supporters said the poll tax would clean up southern elections. Which effect shows that it reached beyond
     Black voters?
@@ -2632,7 +2632,7 @@
     locator: p. 1736
   status: verified
 - id: apush.u6.q0418
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Mississippi rewrote its voting rules in 1890. Which development best explains why similar rules spread
     across the South over the next 18 years?
@@ -2669,7 +2669,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0419
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: After her friends were murdered in Memphis in 1892, Ida B. Wells investigated lynchings. What did she
     conclude?
@@ -2708,7 +2708,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0420
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Which best describes how Ida B. Wells and Booker T. Washington differed in the 1890s?
   choices:
@@ -2749,7 +2749,7 @@
     locator: pp. 1597–1608
   status: verified
 - id: apush.u6.q0421
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Who filled most of the new jobs in southern textile mills in the late 1800s?
   choices:
@@ -2786,7 +2786,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0422
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: Which constitutional provision did convict leasing depend on?
   choices:
@@ -2818,7 +2818,7 @@
     locator: p. 1739
   status: verified
 - id: apush.u6.q0423
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: mcq
   prompt: In 1881, about 3,000 Black laundresses in Atlanta struck for higher and more even pay. Which claim does
     this best support?
@@ -2849,7 +2849,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0501
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: table
@@ -2898,7 +2898,7 @@
     url: https://www2.census.gov/library/publications/1949/compendia/hist_stats_1789-1945/hist_stats_1789-1945.pdf
     accessed: 2026-12-19
 - id: apush.u6.q0502
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -2946,7 +2946,7 @@
     kind: textbook
     locator: p. 1496
 - id: apush.u6.q0503
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -2997,7 +2997,7 @@
     kind: textbook
     locator: pp. 1486, 1496–1498
 - id: apush.u6.q0504
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3046,7 +3046,7 @@
     url: https://www.gutenberg.org/ebooks/34765
     accessed: 2026-12-19
 - id: apush.u6.q0505
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3090,7 +3090,7 @@
     kind: textbook
     locator: pp. 1523, 1533–1534
 - id: apush.u6.q0506
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3132,7 +3132,7 @@
     url: https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/
     accessed: 2026-12-19
 - id: apush.u6.q0507
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3188,7 +3188,7 @@
     url: https://www.archives.gov/milestone-documents/pacific-railway-act
     accessed: 2026-12-19
 - id: apush.u6.q0508
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3247,7 +3247,7 @@
     url: https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/
     accessed: 2026-12-19
 - id: apush.u6.q0509
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3285,7 +3285,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0510
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: table
@@ -3336,7 +3336,7 @@
     kind: textbook
     locator: p. 1494
 - id: apush.u6.q0511
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Which statement best describes the place of electricity in American life by the late 1890s?
   choices:
@@ -3372,7 +3372,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0512
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Which best explains why petroleum refining grew so quickly in the 1860s?
   choices:
@@ -3401,7 +3401,7 @@
     kind: textbook
     locator: pp. 1484, 1486
 - id: apush.u6.q0513
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Which group was most directly hurt when refrigerated rail cars came into wide use?
   choices:
@@ -3434,7 +3434,7 @@
     url: https://eh.net/encyclopedia/history-of-the-u-s-telegraph-industry/
     accessed: 2026-12-19
 - id: apush.u6.q0514
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: A shoe factory lets go of its trained shoemakers. In their place it hires people off the street, who each
     learn one machine in a few days and earn less. Which term best names what this change did to the shoemakers'
@@ -3468,7 +3468,7 @@
     kind: textbook
     locator: pp. 1483, 1496–1497
 - id: apush.u6.q0515
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Before June 1886, rail freight leaving the South often had to be moved to other cars, or the cars had
     to be adjusted, before it could go on to the North. Which change fixed this?
@@ -3507,7 +3507,7 @@
     url: https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/
     accessed: 2026-12-19
 - id: apush.u6.q0516
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: In 1870 a cotton dealer in New York learns the day's price in Liverpool before he makes an offer. Which
     innovation made this possible?
@@ -3547,7 +3547,7 @@
     url: https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/
     accessed: 2026-12-19
 - id: apush.u6.q0517
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Open-hearth furnaces gained on the Bessemer process in the 1890s. What advantage did the older Bessemer
     process still have?
@@ -3584,7 +3584,7 @@
     url: https://www2.census.gov/library/publications/1949/compendia/hist_stats_1789-1945/hist_stats_1789-1945.pdf
     accessed: 2026-12-19
 - id: apush.u6.q0518
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: In 1880 McCormick's reaper company hired a manager from the Colt gun works. He brought in machines that
     cut exact copies of each part, and yearly output rose from 21,000 harvesting machines to over 100,000 by 1889.
@@ -3620,7 +3620,7 @@
     kind: textbook
     locator: pp. 1483, 1486, 1496–1497
 - id: apush.u6.q0519
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: A Chicago meatpacker in the 1880s kills cattle in one city and matches each day's shipments to orders
     from dozens of others. Besides refrigerated rail cars, which technology did this most depend on?
@@ -3656,7 +3656,7 @@
     kind: textbook
     locator: p. 1483
 - id: apush.u6.q0520
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   stimulus:
     type: text
@@ -3708,7 +3708,7 @@
     kind: ced
     locator: KC-6.1.I.A
 - id: apush.u6.q0521
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: How did the railroads of the 1880s change trade in a way that canals and early railroads of the 1830s
     had not?
@@ -3755,7 +3755,7 @@
     url: https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/
     accessed: 2026-12-19
 - id: apush.u6.q0522
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Which best explains how the steel industry and the railroads helped each other grow?
   choices:
@@ -3803,7 +3803,7 @@
     kind: textbook
     locator: p. 1639
 - id: apush.u6.q0523
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: mcq
   prompt: Early textile mills were often built beside fast rivers, but by the 1880s large factories stood in the
     middle of cities. Which change best explains the move?
@@ -3836,7 +3836,7 @@
     kind: textbook
     locator: pp. 1635–1640
 - id: apush.u6.q0601
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -3884,7 +3884,7 @@
     kind: textbook
     locator: p. 1487
 - id: apush.u6.q0602
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -3935,7 +3935,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0603
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -3981,7 +3981,7 @@
     kind: textbook
     locator: pp. 1477, 1486
 - id: apush.u6.q0604
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -4028,7 +4028,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0605
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -4071,7 +4071,7 @@
     kind: textbook
     locator: pp. 1482, 1487, 1491
 - id: apush.u6.q0606
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: table
@@ -4113,7 +4113,7 @@
     kind: textbook
     locator: pp. 1483, 1486
 - id: apush.u6.q0607
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -4168,7 +4168,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0608
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -4218,7 +4218,7 @@
     url: https://www.americanyawp.com/textbook/16-geographies-of-empire/
     accessed: 2026-12-19
 - id: apush.u6.q0609
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: text
@@ -4264,7 +4264,7 @@
     url: https://www.gutenberg.org/ebooks/15749
     accessed: 2026-12-19
 - id: apush.u6.q0610
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: An oil company already owns refineries. Which purchase would be an example of vertical integration?
   choices:
@@ -4293,7 +4293,7 @@
     kind: textbook
     locator: p. 1486
 - id: apush.u6.q0611
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: In one city, a large packer sells beef for less than it cost to produce. It covers the loss with profits
     from other cities. After the local dealers close, its prices go up. Which term names this?
@@ -4329,7 +4329,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0612
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: Four railroads secretly agree to split the freight between two cities and keep rates up. Within months,
     one line cuts its rates to win more business. What type of arrangement was this?
@@ -4366,7 +4366,7 @@
     kind: textbook
     locator: pp. 1486–1487, 1534
 - id: apush.u6.q0613
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: What set a holding company apart from the trust that Standard Oil formed in 1882?
   choices:
@@ -4401,7 +4401,7 @@
     url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
     accessed: 2026-12-19
 - id: apush.u6.q0614
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: Why did investors who would not risk joining a business partnership still buy shares in railroads and
     factories after the Civil War?
@@ -4433,7 +4433,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0615
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: Mark Twain and Charles Dudley Warner chose the word "gilded" rather than "golden" for their 1873 novel.
     What judgment of the period does the choice suggest?
@@ -4464,7 +4464,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0616
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: How did J. P. Morgan's route to power in industry differ from those of Carnegie, Rockefeller, and Swift?
   choices:
@@ -4497,7 +4497,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0617
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: New York City had about 40 advertising firms in the 1860s and 300 by 1890. Which change best explains
     this growth?
@@ -4532,7 +4532,7 @@
     kind: textbook
     locator: pp. 1490–1491
 - id: apush.u6.q0618
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: One manager could watch over a 50-mile railroad himself. As lines grew to 500 miles between the 1850s
     and the 1880s, late trains and crashes became common. How did railroads solve this problem, and what did the
@@ -4563,7 +4563,7 @@
     kind: textbook
     locator: pp. 1482, 1491, 1496–1497
 - id: apush.u6.q0619
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: Which action by an American company best shows a search for foreign resources rather than foreign customers?
   choices:
@@ -4601,7 +4601,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0620
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: Which evidence would best support a historian who calls men like Swift and Carnegie "industrial statesmen"
     rather than "robber barons"?
@@ -4637,7 +4637,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0621
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   stimulus:
     type: table
@@ -4685,7 +4685,7 @@
     kind: textbook
     locator: pp. 1483, 1486–1487
 - id: apush.u6.q0622
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: Many business leaders praised laissez-faire while they supported high tariffs and took railroad land grants.
     What does this suggest about how they used the idea?
@@ -4725,7 +4725,7 @@
     kind: ced
     locator: KC-6.1.II.A
 - id: apush.u6.q0623
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: In the early 1800s a state usually granted the right to incorporate for a canal, bridge, or other public
     project. How had the corporation changed by the 1880s?
@@ -4756,7 +4756,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0624
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: mcq
   prompt: How did the management revolution affect the American class structure?
   choices:
@@ -4793,7 +4793,7 @@
     kind: ced
     locator: KC-6.2.I.E
 - id: apush.u6.q0701
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: table
@@ -4854,7 +4854,7 @@
     url: https://eh.net/encyclopedia/hours-of-work-in-u-s-history/
     accessed: 2026-12-19
 - id: apush.u6.q0702
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: table
@@ -4909,7 +4909,7 @@
     kind: textbook
     locator: pp. 1733, 1764
 - id: apush.u6.q0703
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -4964,7 +4964,7 @@
     kind: textbook
     locator: pp. 1527–1528, 1535–1538
 - id: apush.u6.q0704
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5019,7 +5019,7 @@
     url: https://www2.census.gov/library/publications/1949/compendia/hist_stats_1789-1945/hist_stats_1789-1945.pdf
     accessed: 2026-12-19
 - id: apush.u6.q0705
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5075,7 +5075,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0706
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5130,7 +5130,7 @@
     url: https://www.nps.gov/pull/learn/historyculture/the-strike-of-1894.htm
     accessed: 2026-12-19
 - id: apush.u6.q0707
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5183,7 +5183,7 @@
     url: https://www.nps.gov/pull/learn/historyculture/the-strike-of-1894.htm
     accessed: 2026-12-19
 - id: apush.u6.q0708
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5231,7 +5231,7 @@
     kind: textbook
     locator: pp. 1478, 1535–1536
 - id: apush.u6.q0709
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5281,7 +5281,7 @@
     kind: textbook
     locator: pp. 1498–1499
 - id: apush.u6.q0710
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: table
@@ -5327,7 +5327,7 @@
     url: https://eh.net/encyclopedia/the-depression-of-1893/
     accessed: 2026-12-19
 - id: apush.u6.q0711
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5382,7 +5382,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0712
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: A labor group in the 1880s admits farmers, blacksmiths, and small shop owners who work with their hands.
     It turns away bankers, lawyers, and stockbrokers. Which idea best explains this rule?
@@ -5422,7 +5422,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0713
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: In one year a mill hand's pay falls by 5 percent, while the cost of food, rent, and clothing falls by
     15 percent. Which statement is true?
@@ -5454,7 +5454,7 @@
     kind: ced
     locator: KC-6.1.I.C
 - id: apush.u6.q0714
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: Real income per person rose in these decades. Which fact best explains why labor protest grew at the same
     time?
@@ -5493,7 +5493,7 @@
     kind: ced
     locator: KC-6.1.II.B
 - id: apush.u6.q0715
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: Which sequence best explains how the Panic of 1873 led to the railroad strike of 1877?
   choices:
@@ -5532,7 +5532,7 @@
     kind: textbook
     locator: p. 1523
 - id: apush.u6.q0716
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: What did both workers and employers learn from the railroad strike of 1877?
   choices:
@@ -5572,7 +5572,7 @@
     kind: textbook
     locator: pp. 1523, 1533
 - id: apush.u6.q0717
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: In 1885, railroad workers in the Southwest struck on their own and then asked to join the Knights of Labor.
     Why was this awkward for Terence Powderly?
@@ -5606,7 +5606,7 @@
     url: https://eh.net/encyclopedia/hours-of-work-in-u-s-history/
     accessed: 2026-12-19
 - id: apush.u6.q0718
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: Why did the Haymarket bombing hurt the Knights of Labor even though no one showed that the union had planned
     it?
@@ -5642,7 +5642,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0719
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: In 1894 a judge ordered Eugene Debs to stop encouraging a railroad boycott. He was jailed for disobeying
     the order itself. Which tool had been used against the union?
@@ -5693,7 +5693,7 @@
     kind: textbook
     locator: p. 1523
 - id: apush.u6.q0720
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: A woman leaves a Newark corset factory in 1887, where talking cost her a ten-cent fine, and takes an office
     job as a typist. Which statement about her choices is most accurate?
@@ -5729,7 +5729,7 @@
     url: https://njwomenshistory.org/learn/topics/leonora-m-barrys-report/
     accessed: 2026-12-19
 - id: apush.u6.q0721
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: A steel company has an engineer with a stopwatch time each movement a worker makes. The engineer then
     writes rules that the worker has to follow exactly. How did this go beyond deskilling?
@@ -5763,7 +5763,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0722
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5823,7 +5823,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0723
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   stimulus:
     type: text
@@ -5868,7 +5868,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0724
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: The AFL pushed for the closed shop, where every worker hired had to belong to the union. Who was most
     likely to be hurt by this in the 1890s?
@@ -5898,7 +5898,7 @@
     kind: textbook
     locator: pp. 1498, 1535, 1538
 - id: apush.u6.q0725
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: mcq
   prompt: The union at Homestead was made up of skilled steelworkers and had won good wages. What does its defeat
     in 1892 show about the power of skilled workers?
@@ -5934,7 +5934,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0801
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: table
@@ -5986,7 +5986,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0802
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: table
@@ -6043,7 +6043,7 @@
     url: https://www.statueofliberty.org/ellis-island/overview-history/
     accessed: '2026-12-19'
 - id: apush.u6.q0803
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: table
@@ -6099,7 +6099,7 @@
     url: https://www.neh.gov/humanities/2009/mayjune/feature/immigration-and-the-brahmins
     accessed: '2026-12-19'
 - id: apush.u6.q0804
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: table
@@ -6150,7 +6150,7 @@
     url: https://www2.census.gov/library/working-papers/1999/demo/pop-twps0029/table18.xlsx
     accessed: '2026-12-19'
 - id: apush.u6.q0805
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: table
@@ -6208,7 +6208,7 @@
     locator: III. Urbanization
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0806
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6255,7 +6255,7 @@
     kind: textbook
     locator: pp. 1641-1643
 - id: apush.u6.q0807
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6302,7 +6302,7 @@
     url: https://www.gutenberg.org/ebooks/45502
     accessed: '2026-12-19'
 - id: apush.u6.q0808
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6354,7 +6354,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0809
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6402,7 +6402,7 @@
     kind: textbook
     locator: p. 1512
 - id: apush.u6.q0810
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6451,7 +6451,7 @@
     kind: textbook
     locator: pp. 1637-1638, 1646
 - id: apush.u6.q0811
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6498,7 +6498,7 @@
     kind: textbook
     locator: pp. 1683-1686
 - id: apush.u6.q0812
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6547,7 +6547,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0813
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   stimulus:
     type: text
@@ -6605,7 +6605,7 @@
     url: https://www.jewishvirtuallibrary.org/escape-from-the-pogroms-judaic-treasures
     accessed: '2026-12-19'
 - id: apush.u6.q0814
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: Which change in how the United States handled immigration did the opening of Ellis Island in 1892 reflect?
   choices:
@@ -6644,7 +6644,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0815
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: Which of these did Chinese laborers face in the late 1800s that immigrants from Italy, Poland, and Russia
     did not?
@@ -6679,7 +6679,7 @@
     url: https://www.archives.gov/milestone-documents/chinese-exclusion-act
     accessed: '2026-12-19'
 - id: apush.u6.q0816
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: In the 1890s some Catholic bishops wanted to end separate Polish, Italian, and German congregations, while
     others defended them. This argument was mainly about what?
@@ -6713,7 +6713,7 @@
     kind: textbook
     locator: pp. 1561-1562
 - id: apush.u6.q0817
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: Which statement best explains how electric streetcars and tenements were connected in the late 1800s?
   choices:
@@ -6745,7 +6745,7 @@
     kind: textbook
     locator: pp. 1636-1638, 1646-1647
 - id: apush.u6.q0818
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: In the 1890s a Polish worker in Chicago breaks his arm at a mill. For six weeks his family gets small
     payments from a club whose members all come from the same province. The club is an example of which of these?
@@ -6776,7 +6776,7 @@
     kind: textbook
     locator: pp. 1642-1643
 - id: apush.u6.q0819
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: A Slovak steelworker sends his brother the money for a ticket and gets him a place on his own crew. The
     next year two cousins join them on the same street. Which pattern does this show?
@@ -6811,7 +6811,7 @@
     kind: textbook
     locator: pp. 1641-1642
 - id: apush.u6.q0820
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: Which of these is an example of a push factor, not a pull factor?
   choices:
@@ -6844,7 +6844,7 @@
     kind: textbook
     locator: p. 1510
 - id: apush.u6.q0821
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: What most clearly set new immigrants apart from old immigrants?
   choices:
@@ -6879,7 +6879,7 @@
     kind: textbook
     locator: p. 1512
 - id: apush.u6.q0822
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: In 1890 a Black family leaves a cotton county in Georgia for Atlanta, where the father works as a porter
     and the mother takes in laundry. Their move is best described as part of which trend?
@@ -6911,7 +6911,7 @@
     kind: ced
     locator: KC-6.2.I.A
 - id: apush.u6.q0823
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: Besides the choices of immigrants themselves, what did the most to create districts such as San Francisco's
     Chinatown?
@@ -6945,7 +6945,7 @@
     kind: textbook
     locator: pp. 1514-1515
 - id: apush.u6.q0824
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: In 1893 an inspector in New York Harbor refuses to admit a man because he seems likely to need public
     support. Where is the inspector working, and under whose law?
@@ -6979,7 +6979,7 @@
     url: https://www.statueofliberty.org/ellis-island/overview-history/
     accessed: '2026-12-19'
 - id: apush.u6.q0825
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: In the 1880s, Italians and Russian Jews both left poor regions with little industry. Which push factor
     affected Russian Jews much more?
@@ -7016,7 +7016,7 @@
     url: https://www.jewishvirtuallibrary.org/escape-from-the-pogroms-judaic-treasures
     accessed: '2026-12-19'
 - id: apush.u6.q0826
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: Rich families already lived outside cities along the railroads by the 1860s. What was new about a streetcar
     suburb in the 1890s?
@@ -7051,7 +7051,7 @@
     url: https://www.nps.gov/subjects/nationalregister/upload/NRB46_Suburbs_part1_508.pdf
     accessed: '2026-12-19'
 - id: apush.u6.q0827
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: mcq
   prompt: As bias and violence shut Chinese immigrants out of many jobs, which kind of work did many of them turn
     to?
@@ -7090,7 +7090,7 @@
     url: https://www.gutenberg.org/ebooks/45502
     accessed: '2026-12-19'
 - id: apush.u6.q0901
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7138,7 +7138,7 @@
     kind: textbook
     locator: p. 1514
 - id: apush.u6.q0902
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7186,7 +7186,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0903
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7239,7 +7239,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0904
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7290,7 +7290,7 @@
     url: https://history.state.gov/milestones/1866-1898/chinese-immigration
     accessed: '2026-12-19'
 - id: apush.u6.q0905
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: table
@@ -7345,7 +7345,7 @@
     url: https://www.archives.gov/milestone-documents/chinese-exclusion-act
     accessed: '2026-12-19'
 - id: apush.u6.q0906
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: What was the main effect of the Page Act of 1875 in practice?
   choices:
@@ -7382,7 +7382,7 @@
     url: https://www.nps.gov/safr/blogs/chinese-women-immigration-and-the-first-u-s-exclusion-law-the-page-act-of-1875.htm
     accessed: '2026-12-19'
 - id: apush.u6.q0907
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: What does the 1885 attack on Chinese miners at Rock Springs, Wyoming, best show about the years after
     the Exclusion Act?
@@ -7416,7 +7416,7 @@
     url: https://ohss.dhs.gov/topics/immigration/yearbook/2022/table2
     accessed: '2026-12-19'
 - id: apush.u6.q0908
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7468,7 +7468,7 @@
     kind: textbook
     locator: p. 1516
 - id: apush.u6.q0909
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7516,7 +7516,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/169/649
     accessed: '2026-12-19'
 - id: apush.u6.q0910
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7566,7 +7566,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0911
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7614,7 +7614,7 @@
     url: https://www.neh.gov/humanities/2009/mayjune/feature/immigration-and-the-brahmins
     accessed: '2026-12-19'
 - id: apush.u6.q0912
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7668,7 +7668,7 @@
     url: https://www.archives.gov/milestone-documents/chinese-exclusion-act
     accessed: '2026-12-19'
 - id: apush.u6.q0913
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7727,7 +7727,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0914
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7774,7 +7774,7 @@
     kind: textbook
     locator: p. 1564
 - id: apush.u6.q0915
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: How did the Immigration Restriction League work differently from the American Protective Association?
   choices:
@@ -7808,7 +7808,7 @@
     kind: textbook
     locator: p. 1564
 - id: apush.u6.q0916
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7860,7 +7860,7 @@
     kind: textbook
     locator: p. 1555
 - id: apush.u6.q0917
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7912,7 +7912,7 @@
     kind: textbook
     locator: pp. 1683-1684
 - id: apush.u6.q0918
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -7960,7 +7960,7 @@
     url: https://www.gutenberg.org/ebooks/1325
     accessed: '2026-12-19'
 - id: apush.u6.q0919
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -8006,7 +8006,7 @@
     kind: textbook
     locator: pp. 1557-1558
 - id: apush.u6.q0920
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   stimulus:
     type: text
@@ -8051,7 +8051,7 @@
     locator: III. The Rise of Inequality
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
 - id: apush.u6.q0921
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: Which choice by an immigrant family best shows the kind of compromise between cultures that historians
     describe in this period?
@@ -8085,7 +8085,7 @@
     locator: II. A Nation of Immigrants
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0922
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: In 1893 a Catholic teacher in Omaha loses her job after a group tells the school board that she answers
     to Rome. Which group would most likely have led this campaign?
@@ -8124,7 +8124,7 @@
     url: https://www.neh.gov/humanities/2009/mayjune/feature/immigration-and-the-brahmins
     accessed: '2026-12-19'
 - id: apush.u6.q0923
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: In 1877 a woman in Hong Kong wants to join her husband in San Francisco. The American consul decides she
     must be a prostitute and refuses the certificate she needs to sail. Which law is he using?
@@ -8162,7 +8162,7 @@
     kind: textbook
     locator: pp. 1514, 1516
 - id: apush.u6.q0924
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: A settlement house offers Italian mothers a class in plain New England cooking, and almost none of them
     come back. This is best understood as which of the following?
@@ -8200,7 +8200,7 @@
     kind: ced
     locator: KC-6.2.I.C
 - id: apush.u6.q0925
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: What most clearly set settlement houses apart from older kinds of charity?
   choices:
@@ -8234,7 +8234,7 @@
     url: https://www.gutenberg.org/ebooks/1325
     accessed: '2026-12-19'
 - id: apush.u6.q0926
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: Which statement would a Social Darwinist have accepted and a Social Gospel minister have rejected?
   choices:
@@ -8266,7 +8266,7 @@
     kind: textbook
     locator: pp. 1555, 1565
 - id: apush.u6.q0927
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: Whose claim to enter the country did United States v. Wong Kim Ark uphold?
   choices:
@@ -8306,7 +8306,7 @@
     url: https://history.state.gov/milestones/1866-1898/chinese-immigration
     accessed: '2026-12-19'
 - id: apush.u6.q0928
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: In what way was the proposed literacy test for immigrants most like the literacy tests for voters in the
     South?
@@ -8348,7 +8348,7 @@
     locator: V. Gender, Religion, and Culture
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q0929
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: mcq
   prompt: What did Dennis Kearney's movement and Henry Cabot Lodge's push for a reading test have in common?
   choices:
@@ -8386,7 +8386,7 @@
     url: https://billofrightsinstitute.org/activities/handout-d-selections-from-henry-cabot-lodges-speech-in-the-senate-march-16-1896/
     accessed: '2026-12-19'
 - id: apush.u6.q1001
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: table
@@ -8440,7 +8440,7 @@
     kind: textbook
     locator: p. 1492
 - id: apush.u6.q1002
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: table
@@ -8491,7 +8491,7 @@
     url: https://fraser.stlouisfed.org/files/text/publications/women/b0218_dolwb_1947.txt
     accessed: '2026-12-19'
 - id: apush.u6.q1003
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: How did a clerk's job change between the 1850s and the 1890s?
   choices:
@@ -8521,7 +8521,7 @@
     kind: textbook
     locator: p. 1492
 - id: apush.u6.q1004
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: Why did companies hire so many middle managers in the last decades of the 1800s?
   choices:
@@ -8553,7 +8553,7 @@
     locator: II. The March of Capital
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
 - id: apush.u6.q1005
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8597,7 +8597,7 @@
     url: https://www.gutenberg.org/ebooks/833
     accessed: '2026-12-19'
 - id: apush.u6.q1006
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8646,7 +8646,7 @@
     url: https://www.gutenberg.org/ebooks/833
     accessed: '2026-12-19'
 - id: apush.u6.q1007
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8692,7 +8692,7 @@
     url: https://www.gutenberg.org/ebooks/833
     accessed: '2026-12-19'
 - id: apush.u6.q1008
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8741,7 +8741,7 @@
     kind: textbook
     locator: p. 1488
 - id: apush.u6.q1009
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8785,7 +8785,7 @@
     url: https://www.swarthmore.edu/SocSci/rbannis1/AIH19th/Carnegie.html
     accessed: '2026-12-19'
 - id: apush.u6.q1010
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8832,7 +8832,7 @@
     kind: textbook
     locator: pp. 1655-1656
 - id: apush.u6.q1011
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8882,7 +8882,7 @@
     kind: textbook
     locator: pp. 1596-1597
 - id: apush.u6.q1012
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -8929,7 +8929,7 @@
     locator: V. Gender, Religion, and Culture
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q1013
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: table
@@ -8976,7 +8976,7 @@
     url: https://nces.ed.gov/programs/digest/d19/tables/dt19_301.20.asp
     accessed: '2026-12-19'
 - id: apush.u6.q1014
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: table
@@ -9031,7 +9031,7 @@
     url: https://www.archives.gov/milestone-documents/morrill-act
     accessed: '2026-12-19'
 - id: apush.u6.q1015
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -9077,7 +9077,7 @@
     kind: textbook
     locator: p. 1576
 - id: apush.u6.q1016
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -9123,7 +9123,7 @@
     kind: textbook
     locator: pp. 1649, 1655
 - id: apush.u6.q1017
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   stimulus:
     type: text
@@ -9166,7 +9166,7 @@
     locator: V. Gender, Religion, and Culture
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q1018
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: The growth of professional baseball after 1876 is best seen as an example of which wider change?
   choices:
@@ -9195,7 +9195,7 @@
     kind: textbook
     locator: pp. 1581-1582
 - id: apush.u6.q1019
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: Which pair of changes did the most to fill the first amusement parks in the 1890s?
   choices:
@@ -9227,7 +9227,7 @@
     url: https://www.pbs.org/wgbh/amex/coney/sfeature/history.html
     accessed: '2026-12-19'
 - id: apush.u6.q1020
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: Muscular Christianity and the spread of YMCA gyms were mainly a response to which worry?
   choices:
@@ -9261,7 +9261,7 @@
     locator: V. Gender, Religion, and Culture
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q1021
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: The World's Columbian Exposition in Chicago celebrated American progress. Which development stood in the
     sharpest contrast to that message while the fair was open?
@@ -9299,7 +9299,7 @@
     locator: IV. The Labor Movement
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
 - id: apush.u6.q1022
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: Around 1890, how did a typical middle-class family differ from a typical working-class family?
   choices:
@@ -9330,7 +9330,7 @@
     kind: ced
     locator: KC-6.2.I.E
 - id: apush.u6.q1023
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: A bookkeeper's family buys a piano that no one can play and puts it in the front window. Which term best
     explains the purchase?
@@ -9366,7 +9366,7 @@
     url: https://www.swarthmore.edu/SocSci/rbannis1/AIH19th/Carnegie.html
     accessed: '2026-12-19'
 - id: apush.u6.q1024
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: In 1888 a man on a yearly salary checks the costs of three railroad divisions and sends reports to headquarters.
     He owns no part of the company. Which group does he belong to?
@@ -9400,7 +9400,7 @@
     locator: II. The March of Capital
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
 - id: apush.u6.q1025
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: What most clearly set the Gospel of Wealth apart from the Social Gospel?
   choices:
@@ -9435,7 +9435,7 @@
     kind: textbook
     locator: p. 1488
 - id: apush.u6.q1026
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: What could a mail-order catalog do in 1895 that a department store could not?
   choices:
@@ -9464,7 +9464,7 @@
     kind: textbook
     locator: pp. 1489-1490
 - id: apush.u6.q1027
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: A Boston theater in 1894 runs all day. A juggler is followed by a comic, a singer, and a magician, and
     families drift in and out for a small price. What kind of show is this?
@@ -9497,7 +9497,7 @@
     locator: V. Gender, Religion, and Culture
     url: https://www.americanyawp.com/textbook/17-New-Lives/
 - id: apush.u6.q1028
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: The Morrill Act and the Homestead Act both passed in 1862. What do they have in common?
   choices:
@@ -9531,7 +9531,7 @@
     url: https://www.archives.gov/milestone-documents/homestead-act
     accessed: '2026-12-19'
 - id: apush.u6.q1029
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: mcq
   prompt: A woman finishes college in 1890 and wants work that uses her education. Which path was most open to her?
   choices:
@@ -9564,7 +9564,7 @@
     kind: ced
     locator: KC-6.3.II.B
 - id: apush.u6.q1101
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9614,7 +9614,7 @@
     kind: ced
     locator: KC-6.3.I.C
 - id: apush.u6.q1102
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9668,7 +9668,7 @@
     kind: textbook
     locator: pp. 1523-1524
 - id: apush.u6.q1103
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9722,7 +9722,7 @@
     kind: ced
     locator: KC-6.3.I.C
 - id: apush.u6.q1104
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9781,7 +9781,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
 - id: apush.u6.q1105
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9832,7 +9832,7 @@
     kind: textbook
     locator: pp. 1565-1566
 - id: apush.u6.q1106
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9887,7 +9887,7 @@
     kind: ced
     locator: KC-6.3.I.C
 - id: apush.u6.q1107
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9935,7 +9935,7 @@
     kind: textbook
     locator: pp. 1602-1604, 1615
 - id: apush.u6.q1108
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -9982,7 +9982,7 @@
     url: https://archive.org/details/homeprotectionma00will
     accessed: '2026-12-19'
 - id: apush.u6.q1109
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -10030,7 +10030,7 @@
     kind: textbook
     locator: pp. 1592, 1602-1604
 - id: apush.u6.q1110
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -10083,7 +10083,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/88/162
     accessed: '2026-12-19'
 - id: apush.u6.q1111
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: table
@@ -10136,7 +10136,7 @@
     url: https://www.nps.gov/articles/wyoming-women-s-history.htm
     accessed: '2026-12-19'
 - id: apush.u6.q1112
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: In 1872 Susan B. Anthony voted and was arrested. In 1875 the Supreme Court ruled in Minor v. Happersett
     that the Constitution doesn't give any citizen the right to vote. Taken together, these events most directly
@@ -10178,7 +10178,7 @@
     url: https://history.house.gov/Exhibitions-and-Publications/WIC/Historical-Essays/No-Lady/Womens-Rights/
     accessed: '2026-12-19'
 - id: apush.u6.q1113
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -10233,7 +10233,7 @@
     kind: ced
     locator: KC-6.3.II.C
 - id: apush.u6.q1114
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -10286,7 +10286,7 @@
     url: https://www.gutenberg.org/ebooks/55308
     accessed: '2026-12-19'
 - id: apush.u6.q1115
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: The Comstock Act (1873) and the campaign for prohibition were most similar in that both
   choices:
@@ -10323,7 +10323,7 @@
     url: https://www.americanyawp.com/textbook/17-New-Lives/
     accessed: '2026-12-19'
 - id: apush.u6.q1116
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   stimulus:
     type: text
@@ -10370,7 +10370,7 @@
     kind: textbook
     locator: pp. 1592, 1602-1610
 - id: apush.u6.q1117
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: In the late 1880s, readers of a best-selling novel began to hope that private firms would give way peacefully
     to one public employer. Whose ideas had they taken up?
@@ -10410,7 +10410,7 @@
     kind: ced
     locator: KC-6.3.I.C
 - id: apush.u6.q1118
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: A city minister in the 1890s opens a reading room and a job office in his church. He tells members that
     low wages are a sin Christians share. Which movement does he represent?
@@ -10445,7 +10445,7 @@
     url: https://www.americanyawp.com/textbook/17-New-Lives/
     accessed: '2026-12-19'
 - id: apush.u6.q1119
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: In the 1880s some reformers wanted a federal commission to watch railroad rates. Others called themselves
     socialists. What set the socialists apart?
@@ -10481,7 +10481,7 @@
     kind: ced
     locator: KC-6.3.I.C
 - id: apush.u6.q1120
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: In the 1890s a mill agrees to higher pay and shorter hours. Which organization would have been most likely
     to object that the deal changed too little because the mill still had a private owner?
@@ -10527,7 +10527,7 @@
     url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
     accessed: '2026-12-19'
 - id: apush.u6.q1121
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: In 1898 the president of the National Association of Colored Women praised a New Orleans club that had
     opened a training school for nurses, because city hospitals shut out Black doctors. Which way of fighting discrimination
@@ -10568,7 +10568,7 @@
     kind: textbook
     locator: pp. 1602, 1607
 - id: apush.u6.q1122
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: A suffragist joins the 1893 campaign that wins women the vote in Colorado. Which national suffrage organization
     would she most likely have belonged to?
@@ -10604,7 +10604,7 @@
     url: https://www.archives.gov/education/lessons/woman-suffrage
     accessed: '2026-12-19'
 - id: apush.u6.q1123
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: A speaker in the 1890s says women need the ballot because each person must finally face life alone and
     answer for herself. Whose argument is she repeating?
@@ -10645,7 +10645,7 @@
     url: https://teachinglegalhistory.unl.edu/s/oer/item/2336
     accessed: '2026-12-19'
 - id: apush.u6.q1124
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: A women's club asks the city for clean streets and safe milk. It says that the people who run households
     and raise children know best what a city needs. Which idea does this show?
@@ -10675,7 +10675,7 @@
     kind: textbook
     locator: p. 1602
 - id: apush.u6.q1125
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: William Dean Howells argued in the 1880s and 1890s that writers should show life as it is. Which work
     would he most likely have praised?
@@ -10713,7 +10713,7 @@
     url: https://www.gutenberg.org/ebooks/2809
     accessed: '2026-12-19'
 - id: apush.u6.q1126
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: mcq
   prompt: What most clearly set Jacob Riis's work apart from Henry George's?
   choices:
@@ -10757,7 +10757,7 @@
     kind: textbook
     locator: pp. 1523-1524
 - id: apush.u6.q1201
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -10806,7 +10806,7 @@
     kind: ced
     locator: KC-6.1.II.A
 - id: apush.u6.q1202
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -10854,7 +10854,7 @@
     kind: ced
     locator: KC-6.1.II.A
 - id: apush.u6.q1203
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -10902,7 +10902,7 @@
     url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
     accessed: '2026-12-19'
 - id: apush.u6.q1204
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -10952,7 +10952,7 @@
     kind: textbook
     locator: p. 1533
 - id: apush.u6.q1205
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11003,7 +11003,7 @@
     kind: textbook
     locator: p. 1533
 - id: apush.u6.q1206
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: Which evidence would best support the argument that the Interstate Commerce Act mattered more as a precedent
     than as a check on railroads in the 1800s?
@@ -11039,7 +11039,7 @@
     kind: textbook
     locator: pp. 1533-1534
 - id: apush.u6.q1207
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11087,7 +11087,7 @@
     url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
     accessed: '2026-12-19'
 - id: apush.u6.q1208
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11137,7 +11137,7 @@
     kind: textbook
     locator: p. 1712
 - id: apush.u6.q1209
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11186,7 +11186,7 @@
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
     accessed: '2026-12-19'
 - id: apush.u6.q1210
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11233,7 +11233,7 @@
     kind: ced
     locator: KC-6.1.I.E
 - id: apush.u6.q1211
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11283,7 +11283,7 @@
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
     accessed: '2026-12-19'
 - id: apush.u6.q1212
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: table
@@ -11342,7 +11342,7 @@
     kind: ced
     locator: KC-6.1.I.A
 - id: apush.u6.q1213
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: Coxey's Army (1894) is best understood as an early example of
   choices:
@@ -11377,7 +11377,7 @@
     kind: textbook
     locator: pp. 1733-1734
 - id: apush.u6.q1214
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: In 1895 the Supreme Court decided both United States v. E. C. Knight and Pollock v. Farmers' Loan & Trust.
     What did the two decisions have in common?
@@ -11418,7 +11418,7 @@
     kind: textbook
     locator: p. 1746
 - id: apush.u6.q1215
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   stimulus:
     type: text
@@ -11476,7 +11476,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
 - id: apush.u6.q1216
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: In 1890 a farmer in Illinois complains that a railroad charges him more to ship wheat to Indiana than
     it charges for a longer trip on the same line. Which law could he turn to?
@@ -11513,7 +11513,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/118/557
     accessed: '2026-12-19'
 - id: apush.u6.q1217
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: What most clearly set the Sherman Antitrust Act apart from the Interstate Commerce Act?
   choices:
@@ -11548,7 +11548,7 @@
     url: https://www.archives.gov/milestone-documents/interstate-commerce-act
     accessed: '2026-12-19'
 - id: apush.u6.q1218
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: In 1896 a company buys up nearly every factory that makes one product. Its lawyers say a recent Supreme
     Court decision keeps the federal antitrust law from touching it. Which decision do they mean?
@@ -11588,7 +11588,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/118/557
     accessed: '2026-12-19'
 - id: apush.u6.q1219
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: What was the main difference between laissez-faire and Social Darwinism?
   choices:
@@ -11625,7 +11625,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
 - id: apush.u6.q1220
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: In 1891 the United States lets in one country's sugar without a tax, and that country lowers its taxes
     on American flour. Which policy does this show?
@@ -11662,7 +11662,7 @@
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1896
     accessed: '2026-12-19'
 - id: apush.u6.q1221
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: James G. Blaine and Alfred Thayer Mahan both wanted Americans to sell more abroad. What most clearly set
     Mahan's plan apart?
@@ -11698,7 +11698,7 @@
     url: https://history.state.gov/milestones/1866-1898/blaine
     accessed: '2026-12-19'
 - id: apush.u6.q1222
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: Which Populist demand of 1892 became federal law in 1894, only to be struck down by the Supreme Court
     the next year?
@@ -11736,7 +11736,7 @@
     url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
     accessed: '2026-12-19'
 - id: apush.u6.q1223
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: What was new about the McKinley Tariff compared with most earlier protective tariffs?
   choices:
@@ -11770,7 +11770,7 @@
     url: https://www.presidency.ucsb.edu/documents/third-annual-message-first-term
     accessed: '2026-12-19'
 - id: apush.u6.q1224
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: mcq
   prompt: In 1887 Cleveland vetoed $10,000 in seed for Texas farmers hit by drought, but he signed a law that paid
     for farm research at colleges. Which argument would best defend the two decisions as consistent, using the reasoning
@@ -11812,7 +11812,7 @@
     url: https://www.presidency.ucsb.edu/documents/third-annual-message-first-term
     accessed: '2026-12-19'
 - id: apush.u6.q1301
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -11862,7 +11862,7 @@
     kind: ced
     locator: KC-6.3.II.A
 - id: apush.u6.q1302
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -11909,7 +11909,7 @@
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1876
     accessed: '2026-12-19'
 - id: apush.u6.q1303
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: table
@@ -11968,7 +11968,7 @@
     kind: textbook
     locator: p. 1712
 - id: apush.u6.q1304
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12015,7 +12015,7 @@
     kind: primary
     locator: reprinted in America's History for the AP Course, p. 1669
 - id: apush.u6.q1305
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12069,7 +12069,7 @@
     kind: textbook
     locator: pp. 1723-1724
 - id: apush.u6.q1306
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12121,7 +12121,7 @@
     url: https://www.gutenberg.org/ebooks/15394
     accessed: '2026-12-19'
 - id: apush.u6.q1307
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Which statement best explains how the rivalry between Stalwarts and Half-Breeds helped bring about civil
     service reform?
@@ -12164,7 +12164,7 @@
     kind: textbook
     locator: p. 1723
 - id: apush.u6.q1308
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12215,7 +12215,7 @@
     url: https://www.gutenberg.org/ebooks/15394
     accessed: '2026-12-19'
 - id: apush.u6.q1309
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12270,7 +12270,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
 - id: apush.u6.q1310
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12325,7 +12325,7 @@
     url: https://www.gutenberg.org/ebooks/15394
     accessed: '2026-12-19'
 - id: apush.u6.q1311
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: The Bland-Allison Act (1878) and the Sherman Silver Purchase Act (1890) are best understood together as
   choices:
@@ -12361,7 +12361,7 @@
     kind: textbook
     locator: p. 1734
 - id: apush.u6.q1312
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: In what way was the Greenback-Labor Party of the 1870s most clearly a forerunner of the Populists?
   choices:
@@ -12395,7 +12395,7 @@
     url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
     accessed: '2026-12-19'
 - id: apush.u6.q1313
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12439,7 +12439,7 @@
     url: https://www.presidency.ucsb.edu/documents/populist-party-platform-1892
     accessed: '2026-12-19'
 - id: apush.u6.q1314
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Mary E. Lease gave speeches for the People's Party, the Knights of Labor, the Woman's Christian Temperance
     Union and women's suffrage. Her career best supports which claim about the late 1800s?
@@ -12476,7 +12476,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
 - id: apush.u6.q1315
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12529,7 +12529,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: '2026-12-19'
 - id: apush.u6.q1316
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12579,7 +12579,7 @@
     kind: textbook
     locator: pp. 1740-1741
 - id: apush.u6.q1317
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: text
@@ -12632,7 +12632,7 @@
     url: https://en.wikisource.org/wiki/Cross_of_Gold_Speech
     accessed: '2026-12-19'
 - id: apush.u6.q1318
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   stimulus:
     type: table
@@ -12699,7 +12699,7 @@
     kind: textbook
     locator: pp. 1743-1744
 - id: apush.u6.q1319
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: What most clearly set the spoils system apart from a political machine?
   choices:
@@ -12739,7 +12739,7 @@
     url: https://www.archives.gov/milestone-documents/pendleton-act
     accessed: '2026-12-19'
 - id: apush.u6.q1320
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: In 1881 Senator Roscoe Conkling resigned to protest the president's choice for a top job at the New York
     Customs House. Which group did he lead?
@@ -12772,7 +12772,7 @@
     kind: textbook
     locator: p. 1724
 - id: apush.u6.q1321
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: A Treasury official in 1885 buys $2 million worth of silver each month and has it made into dollars. Which
     law is he carrying out?
@@ -12804,7 +12804,7 @@
     url: https://www.gutenberg.org/ebooks/15394
     accessed: '2026-12-19'
 - id: apush.u6.q1322
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Boss Tweed fell in 1871, but Tammany Hall stayed powerful for decades. Which explanation best accounts
     for this?
@@ -12835,7 +12835,7 @@
     kind: textbook
     locator: pp. 1659-1661
 - id: apush.u6.q1323
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: A Republican speaker in Ohio in 1884 reads the names of local men killed at Gettysburg. He asks how anyone
     could vote for the party of the South. What is he doing?
@@ -12873,7 +12873,7 @@
     url: https://www.presidency.ucsb.edu/documents/republican-party-platform-1876
     accessed: '2026-12-19'
 - id: apush.u6.q1324
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Why did many people find it surprising that President Chester Arthur signed the Pendleton Act?
   choices:
@@ -12909,7 +12909,7 @@
     url: https://www.archives.gov/milestone-documents/pendleton-act
     accessed: '2026-12-19'
 - id: apush.u6.q1325
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Which person in the 1890s had the most to gain if the country kept the gold standard?
   choices:
@@ -12945,7 +12945,7 @@
     url: https://www.presidency.ucsb.edu/documents/1896-democratic-party-platform
     accessed: '2026-12-19'
 - id: apush.u6.q1326
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Which demand of the Omaha Platform was missing from the Democratic platform that Bryan ran on in 1896?
   choices:
@@ -12980,7 +12980,7 @@
     url: https://www.presidency.ucsb.edu/documents/1896-democratic-party-platform
     accessed: '2026-12-19'
 - id: apush.u6.q1327
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: mcq
   prompt: Why does the phrase "Crime of 1873" tell historians more about later decades than about 1873 itself?
   choices:

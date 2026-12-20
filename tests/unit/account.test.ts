@@ -52,8 +52,8 @@ describe("bringing back a student's theme at sign-in", () => {
   it("clears the last student's when the profile can't be read", async () => {
     fake.profile = { data: null, error: { message: "down" } };
     await restorePreferences("someone");
-    expect(fake.jar.delete.mock.calls.flat().sort()).toEqual(["motion", "theme"]);
-    expect(fake.jar.set).not.toHaveBeenCalled();
+    expect(fake.jar.delete.mock.calls.flat()).toEqual(["motion"]);
+    expect(fake.jar.set.mock.calls.map(([name, value]) => [name, value])).toEqual([["theme", "light"]]);
   });
   it("sets cookies that only travel over a secure connection on the live site", async () => {
     vi.stubEnv("NODE_ENV", "production");

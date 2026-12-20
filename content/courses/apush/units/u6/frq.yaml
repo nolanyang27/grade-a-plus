@@ -1,5 +1,5 @@
 - id: apush.u6.q0290
-  topic: 6-2-west-economy
+  topic: 6-4-settling-west
   kind: frq
   stimulus:
     type: table
@@ -69,7 +69,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0390
-  topic: 6-3-west-society
+  topic: 6-5-american-indians
   kind: frq
   stimulus:
     type: text
@@ -133,7 +133,7 @@
     accessed: '2026-12-19'
   status: verified
 - id: apush.u6.q0490
-  topic: 6-4-new-south
+  topic: 6-6-new-south
   kind: frq
   stimulus:
     type: text
@@ -193,7 +193,7 @@
     locator: pp. 1498–1501
   status: verified
 - id: apush.u6.q0590
-  topic: 6-5-technology
+  topic: 6-1-technology
   kind: frq
   prompt: 'Answer all three parts.
 
@@ -245,7 +245,7 @@
     url: https://www.americanyawp.com/textbook/15-capital-and-labor/
     accessed: 2026-12-19
 - id: apush.u6.q0690
-  topic: 6-6-industrial-capitalism
+  topic: 6-2-big-business
   kind: frq
   prompt: 'Answer all three parts.
 
@@ -292,7 +292,7 @@
     url: https://www.archives.gov/milestone-documents/sherman-anti-trust-act
     accessed: 2026-12-19
 - id: apush.u6.q0790
-  topic: 6-7-labor
+  topic: 6-3-labor
   kind: frq
   stimulus:
     type: text
@@ -355,7 +355,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/158/564
     accessed: 2026-12-19
 - id: apush.u6.q0890
-  topic: 6-8-immigration
+  topic: 6-7-immigration
   kind: frq
   stimulus:
     type: table
@@ -432,7 +432,7 @@
     kind: textbook
     locator: pp. 1635-1645
 - id: apush.u6.q0990
-  topic: 6-9-responses-to-immigration
+  topic: 6-8-nativism
   kind: frq
   prompt: 'Use your knowledge of U.S. history from 1865 to 1898 to answer parts a, b, and c.
 
@@ -494,7 +494,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/169/649
     accessed: '2026-12-19'
 - id: apush.u6.q1090
-  topic: 6-10-middle-class
+  topic: 6-9-middle-class
   kind: frq
   prompt: 'Use your knowledge of U.S. history from 1865 to 1898 to answer parts a, b, and c.
 
@@ -549,7 +549,7 @@
     url: https://nces.ed.gov/programs/digest/d19/tables/dt19_301.20.asp
     accessed: '2026-12-19'
 - id: apush.u6.q1190
-  topic: 6-11-reform
+  topic: 6-10-reform
   kind: frq
   prompt: 'Answer parts a, b and c. Use specific evidence in each.
 
@@ -604,7 +604,7 @@
     kind: textbook
     locator: pp. 1602-1610
 - id: apush.u6.q1290
-  topic: 6-12-role-of-government
+  topic: 6-11-government
   kind: frq
   prompt: 'Answer parts a, b and c. Use specific evidence in each.
 
@@ -667,7 +667,7 @@
     url: https://www.law.cornell.edu/supremecourt/text/156/1
     accessed: '2026-12-19'
 - id: apush.u6.q1390
-  topic: 6-13-politics
+  topic: 6-12-politics
   kind: frq
   prompt: 'Answer parts a, b and c. Use specific evidence in each.
 

@@ -27,10 +27,8 @@ export const richText = (r: Rich): string =>
   typeof r === "string" ? r : r.map((p) => (typeof p === "string" ? p : (/<annotation[^>]*>(.*?)<\/annotation>/s.exec(p.math)?.[1] ?? ""))).join("");
 
 type Jsx = { name: string | null; attributes: unknown[]; children: unknown[] };
-const CONTAINERS = { ExamTip: "tip", Mistakes: "mistakes", WorkedExample: "example", Difference: "difference", TeacherNote: "teacher" } as const;
+const CONTAINERS = { WorkedExample: "example", Difference: "difference", TeacherNote: "teacher" } as const;
 const ATTRIBUTES: Record<string, { required: string[]; optional?: string[] }> = {
-  ExamTip: { required: [] },
-  Mistakes: { required: [] },
   WorkedExample: { required: [], optional: ["title"] },
   Difference: { required: [], optional: ["title"] },
   TeacherNote: { required: [] },
@@ -228,10 +226,6 @@ export function toPlain(nodes: Node[], depth = 0, ordered = false): string {
           return n.c.map((row) => toPlain([row])).join("\n") + "\n\n";
         case "tr":
           return n.c.map((cell) => toPlain([cell]).trim()).join(" | ");
-        case "tip":
-          return "Exam tip: " + toPlain(n.c).trim() + "\n\n";
-        case "mistakes":
-          return "Common mistakes\n" + toPlain(n.c);
         case "example":
           return (n.title ? `Worked example: ${n.title}` : "Worked example") + "\n" + toPlain(n.c);
         case "difference":

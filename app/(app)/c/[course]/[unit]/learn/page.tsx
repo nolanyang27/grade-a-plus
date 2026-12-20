@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LearnFrame } from "@/components/learn/frame";
-import { Prose } from "@/components/learn/prose";
 import { Timeline } from "@/components/learn/timeline";
 import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { guideMinutes, guideTopics } from "@/lib/content/guide";
-import { isProficient } from "@/lib/learning/mastery";
 import { unitState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]/[unit]/learn">;
@@ -28,14 +26,9 @@ export default async function StudyGuide({ params }: Props) {
   const { unit } = found;
   const state = await unitState(unit.id);
   const base = `/c/${course}/${slug}/learn`;
-  const topicLink = (id: string) => {
-    const t = unit.topics.find((x) => x.id === id)!;
-    return { href: `${base}/${t.slug}`, label: `${t.number} ${t.title}` };
-  };
   const sections = [
     { id: "big_picture", label: "The big picture" },
     ...(unit.timeline.length ? [{ id: "timeline_", label: "Timeline" }] : []),
-    { id: "on_the_test", label: "What's on the test" },
     ...unit.topics.map((t) => ({ id: t.slug, label: `${t.number} ${t.title}` })),
     ...(unit.formulas.length ? [{ id: "formula_sheet", label: "Formula sheet" }] : []),
   ];
@@ -67,30 +60,10 @@ export default async function StudyGuide({ params }: Props) {
               <h2 id="timeline_" className="text-20">
                 Timeline
               </h2>
-              <Timeline
-                events={unit.timeline.map((e) => ({
-                  ...topicLink(e.topicId),
-                  id: e.id,
-                  date: e.date,
-                  text: e.label,
-                  done: isProficient(state.mastery[e.topicId]),
-                }))}
-              />
+              <Timeline events={unit.timeline} />
             </section>
           )}
-          <section className={BREAK}>
-            <h2 id="on_the_test" className="text-20">
-              What&apos;s on the test
-            </h2>
-            <ul
-              className={`marker:text-muted mt-4 list-disc space-y-2 pl-5 print:mt-2 print:space-y-1 ${SERIF}`}
-            >
-              {unit.objectives.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </section>
-          {guideTopics(unit).map(({ topic, terms, tips, mistakes }) => (
+          {guideTopics(unit).map(({ topic, points, terms }) => (
             <section key={topic.id} className={BREAK}>
               <div className="flex items-baseline justify-between gap-4">
                 <h2 id={topic.slug} className="text-20 min-w-0 wrap-anywhere">
@@ -104,7 +77,13 @@ export default async function StudyGuide({ params }: Props) {
                 </Link>
               </div>
               {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
-              <p className={`mt-3 ${SERIF}`}>{topic.summary ?? topic.focus}</p>
+              <ul
+                className={`marker:text-muted mt-3 list-disc space-y-1.5 pl-5 print:mt-2 print:space-y-1 ${SERIF}`}
+              >
+                {points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
               {terms.length > 0 && (
                 <dl className="mt-5 space-y-3 print:mt-2 print:space-y-1">
                   {terms.map((t) => (
@@ -117,17 +96,6 @@ export default async function StudyGuide({ params }: Props) {
                     </div>
                   ))}
                 </dl>
-              )}
-              {tips.length > 0 && (
-                <div className={`print:[&>aside]:my-2 ${SERIF}`}>
-                  <Prose nodes={[{ t: "tip", c: tips }]} terms={unit.terms} />
-                </div>
-              )}
-              {mistakes.length > 0 && (
-                <div className={`mistakes mt-6 print:mt-3 ${SERIF}`}>
-                  <h3 className="text-15 font-sans">Common mistakes</h3>
-                  <Prose nodes={mistakes} terms={unit.terms} />
-                </div>
               )}
             </section>
           ))}

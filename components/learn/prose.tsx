@@ -98,19 +98,6 @@ export function Prose({ nodes, terms }: { nodes: Node[]; terms: Term[] }) {
           </div>
         );
       }
-      case "tip":
-        return (
-          <aside aria-label="Exam tip" className="border-accent my-6 border-l-2 pl-4">
-            <p className="text-15 !my-0 font-sans font-semibold">Exam tip</p>
-            <div className="[&>p]:!my-1">{draw(n.c)}</div>
-          </aside>
-        );
-      case "mistakes":
-        return (
-          <Labeled kind={n.t} label="Common mistakes">
-            {draw(n.c)}
-          </Labeled>
-        );
       case "example":
         return (
           <Labeled kind={n.t} label="Worked example" title={n.title}>

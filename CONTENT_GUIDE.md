@@ -97,9 +97,6 @@ number: 1
 title: "Salt and union"
 subtitle: "How Veldra became one country"
 years: [1702, 1791]
-objectives:
-  - "Explain why towns formed around salt springs"
-  - "Explain how the River Compact ended the Toll War"
 bigPicture:
   - title: "Salt draws people inland"
     body: "Salt springs were the only way to keep fish through winter. By 1702 six towns had grown up around them."
@@ -136,7 +133,6 @@ sources:
 | --- | --- |
 | `number`, `title` | Required. `number` is a whole number, 0 or higher. Title up to 100 characters |
 | `subtitle` | Optional, up to 140 |
-| `objectives` | At least 1, up to 300 each. Shown as "What's on the test," so use plain words |
 | `bigPicture` | 3 to 5 steps of cause and effect, 2 or 3 sentences each. Title up to 100, body up to 900 |
 | `topics` | Topic ids, in order. **A topic file that isn't listed is skipped without an error.** |
 | `years` | The first and last year the unit covers. Required if there's a timeline. BCE years are negative: `[-509, 476]` |
@@ -149,7 +145,8 @@ sources:
 fails if it can't find a year, or if the year falls outside `years`.
 
 Write `timeline`, `processes`, and `categories` whenever the unit has them, because the games run on them. Order it uses 6
-timeline events or process steps. Sort it uses 10 category items. Speed recall needs at least 8 key terms.
+timeline events or process steps. Sort it uses 10 category items, so a set
+with fewer is never played. Use people and events a student who studied would know, hard to sort but never obscure. Speed recall needs at least 8 key terms.
 
 ## Topics
 
@@ -162,7 +159,10 @@ number: "1.2"
 title: "The River Compact"
 dates: "1731–1734"
 focus: "How did the towns stop fighting over the river?"
-summary: "Six separate tolls cost more than the salt was worth, and trade stopped in 1731. The councils ended the fight in 1734 by agreeing on one toll."
+points:
+  - "Six separate tolls cost more than the salt is worth"
+  - "1731: trade stops in the Toll War"
+  - "1734: the town councils agree on one toll, shared equally"
 status: verified
 checks:
   pass1: { by: "Claude, writing session", at: 2026-12-17 }
@@ -185,15 +185,6 @@ sources:
 <TeacherNote>
 The class uses May 2 as the signing date. One letter says May 4.<Cite n="2" />
 </TeacherNote>
-
-<ExamTip>
-If a question asks what ended the Toll War, name the single shared toll, not only the Compact.
-</ExamTip>
-
-<Mistakes>
-- Saying workers signed the Compact. Only council members did.
-- Dating it to 1731. That's the Toll War.
-</Mistakes>
 
 <WorkedExample title="Finding a town's share">
 
@@ -220,49 +211,61 @@ Six towns split 120 barrels of tolls equally. How much does each one get?
 
 | Field | Rules |
 | --- | --- |
-| `number`, `title`, `focus` | Required. `focus` is one question the topic answers, up to 300 characters |
-| `summary` | Optional, but write one. One or two sentences that answer `focus`, up to 400 characters. It goes on the unit's study guide. See below |
+| `number`, `title`, `focus` | Required. `focus` is one question the topic answers, up to 300 characters. Students see it only until `points` is written |
+| `points` | Optional, but write them. 3 to 6 bullets, up to 160 characters each, for the unit's study guide. See below |
 | `dates` | Optional, up to 60 characters |
 | `cedRef` | Optional. The CED topic it matches: `"Topic 5.4"` |
 | `checks` | `pass1` and `pass2` are required before `status: verified`. Dates can't go backward |
 | `sources` | Numbered from 1 in the order you list them. `<Cite n="2" />` points to the second one |
 
+### Style: short notes
+Write the notes a good student would take, not a textbook. This is for every course.
+
+- **Bullets, not paragraphs.** They don't have to be full sentences: "Barbed wire (1874) ends the open range."
+- **Main points only.** If a student could get full marks without knowing it, leave it out.
+- **In the order it happened**, so cause and effect are easy to follow.
+- **Key terms inside the notes**, with `<Term>`. Say what the term is in a few words right after it.
+- Comprehensive but short: about 400 to 550 words a topic. Add a line only if it's useful: why something happened, what it led
+  to, or a name, date, or number worth knowing.
+- At most one chart, and only if it shows something the bullets can't.
+- No exam tips, common mistakes, or guesses about what's on the test or what students don't know.
+
+**Organize the unit yourself.** Number topics from 1 with no gaps (6.1, 6.2, 6.3), in the order that makes the story easiest to
+follow. Don't copy the College Board's numbers, a video's, or a textbook's. Put the official topic in `cedRef`.
+
 ### The study guide
-Each unit opens with a study guide: the whole unit on one page that a student can scroll through before a test. The site builds
-it from what you already wrote. Nothing is written just for it except `summary`.
+Each unit opens with a study guide: the whole unit on one page that a student can scroll through before a test. Aim for a
+10-minute read. The site builds it from what you already wrote. Nothing is written just for it except `points`.
 
 | On the study guide | Comes from |
 | --- | --- |
-| The big picture, timeline, what's on the test, formula sheet | `unit.yaml` |
-| A few lines on each topic | the topic's `summary`, or its `focus` question if there isn't one |
+| The big picture, timeline, formula sheet | `unit.yaml` |
+| The main points of each topic | the topic's `points` |
 | Terms and definitions | terms with `mustKnow: true` |
-| Exam tips and common mistakes | `<ExamTip>` and `<Mistakes>` in the topic's notes |
 
-- A summary is part of its topic. Say only what the notes already say, so the same sources back it up, and run the two checks
-  on it too. If you add one to a topic that's already verified, check it three times and update `checks`.
-- It's plain text. Bold, math code, and components fail the check.
-- Keep the guide short enough to be useful: about 3 to 5 must-know terms, one exam tip, and 2 or 3 mistakes per topic.
+- Points are part of their topic. Say only what the notes already say, so the same sources back them up, and run the two
+  checks on them too.
+- They're plain text. Bold, math code, and components fail the check.
+- About 4 to 6 must-know terms per topic.
+- The timeline shows every event at once, so keep it to the 15 to 25 that a student should be able to place.
 
 ### Sections
-Students see a list of the page's sections beside the notes, so break a topic up. Each `##` heading starts a section. Common
-mistakes, worked examples, comparisons, and check-yourself questions get a section of their own when they come after the notes.
+Students see a list of the page's sections beside the notes, so break a topic up. Each `##` heading starts a section.
+Worked examples, comparisons, and check-yourself questions get a section of their own when they come after the notes.
 
 - Start the notes with a `##` heading.
 - Keep headings to about 2 to 6 words that say what's in the section: "The Toll War", not "Background".
 - Aim for 3 to 6 bullets in a section. If it runs longer, split it or use `###`.
 
 ### Order inside a topic
-Notes first, then exam tip, common mistakes, worked example (math, science, economics), know-the-difference, and one to three
-check-yourself questions. Use the parts the topic needs. The page adds the focus question at the top, and the key terms table
-and sources at the bottom.
+Notes first, then a worked example (math, science, economics) if the topic needs one. The page adds the key terms and sources
+at the bottom.
 
 ### What you can use in the notes
 Headings (`##` and `###`), bullets, numbered lists, **bold**, *italics*, `code`, tables, and these components:
 
 | Component | Attributes |
 | --- | --- |
-| `<ExamTip>…</ExamTip>` | None. One or two sentences |
-| `<Mistakes>…</Mistakes>` | None. Short bullets |
 | `<WorkedExample>…</WorkedExample>` | `title` (optional). Show every step |
 | `<Difference>…</Difference>` | `title` (optional). A table or bullets |
 | `<TeacherNote>…</TeacherNote>` | None. Where the teacher and the standard version differ |
@@ -355,7 +358,7 @@ A `<Formula>` alone on its line is centered and larger. Inside a sentence it sta
 
 Watch for these, because the check won't catch them:
 - `\( ... \)` in the topic notes loses its backslashes and shows as plain text. Use `<Formula>` there.
-- Nothing else supports math. In terms, rubric points, stimulus text, objectives, the big picture, timeline labels, process
+- Nothing else supports math. In terms, rubric points, stimulus text, points, the big picture, timeline labels, process
   steps, and category items, students would see the raw code. Type the characters instead: x², ×, °, Δ, →.
 
 Dollar signs are always dollar signs. `$5` is safe anywhere.
@@ -363,7 +366,7 @@ Dollar signs are always dollar signs. `$5` is safe anywhere.
 ## terms.yaml
 
 Key terms and people. Each one becomes a definition students can tap, a row in the topic's key terms table, a flashcard, and an
-item in the games.
+item in the games. Once a unit has 20 must-know terms, Match and Speed recall use only those.
 
 ```yaml
 - id: osk-river

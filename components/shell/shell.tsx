@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SearchButton } from "@/components/search/search";
+import { ABOUT_LINKS, NOT_AFFILIATED } from "@/lib/about";
 import { draftOwner, type User } from "@/lib/auth";
 import { AvatarMenu } from "./avatar-menu";
 import { Drafts } from "./drafts";
 import { BottomTabs, TopLinks } from "./nav";
-import { ReportProblemLink } from "./report-problem";
 import { ThemeToggle } from "./theme-toggle";
 
 export const Wordmark = () => (
@@ -14,25 +14,18 @@ export const Wordmark = () => (
   </span>
 );
 
-export function Footer({ signedIn = false }: { signedIn?: boolean }) {
+/** Signed-out pages only. Signed in, the same links are in Settings. */
+export function Footer() {
   return (
     <footer className="text-13 text-muted wrap flex flex-wrap items-center justify-between gap-x-8">
       <nav aria-label="About this site" className="flex flex-wrap gap-x-5">
-        {[
-          ["/privacy", "Privacy"],
-          ["/terms", "Terms"],
-          ["/community-guidelines", "Community guidelines"],
-          ["/about", "About"],
-        ].map(([href, label]) => (
-          <Link key={href} href={href!} className="hover:text-text inline-flex min-h-11 items-center">
+        {ABOUT_LINKS.map(([href, label]) => (
+          <Link key={href} href={href} className="hover:text-text inline-flex min-h-11 items-center">
             {label}
           </Link>
         ))}
-        {signedIn && <ReportProblemLink />}
       </nav>
-      <p className="pb-3 lg:pb-0">
-        Not affiliated with or endorsed by Bellarmine or the College Board, which owns the AP® trademark.
-      </p>
+      <p className="pb-3 lg:pb-0">{NOT_AFFILIATED}</p>
     </footer>
   );
 }
@@ -62,9 +55,6 @@ export function Shell({ user, children }: { user: User; children: ReactNode }) {
       <main id="main" className="min-h-[calc(100dvh-var(--header))] flex-1">
         {children}
       </main>
-      <div className="no-print border-t">
-        <Footer signedIn />
-      </div>
       <div className="h-16 md:hidden" aria-hidden />
       <BottomTabs />
     </>

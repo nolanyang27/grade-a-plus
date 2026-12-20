@@ -124,11 +124,12 @@ test("a theme applies right away and is there before the page draws", async ({
   browser,
   baseURL,
 }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+  // Light is the default, even on a device set to dark.
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/settings");
   expect(await background(page)).toBe(WHITE);
-  await tabTo(page, "System", "radio");
-  await page.keyboard.press("ArrowRight");
+  await page.emulateMedia({ colorScheme: "light" });
+  await tabTo(page, "Light", "radio");
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
   expect(await background(page)).toBe(DARK);
@@ -197,7 +198,7 @@ test("a saved theme follows the student to a new device, and doesn't stay for th
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
   await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
 
-  // Someone else signs in on the same computer, with no theme of their own.
+  // Someone else signs in on the same computer, who follows the device.
   await page.getByRole("button", { name: "Sign out (this device)" }).click();
   await expect(page).toHaveURL(/:\d+\/$/);
   await admin.from("profiles").update({ theme: "system", reduce_motion: null }).eq("id", id);

@@ -23,7 +23,7 @@ const sourceSerif = Source_Serif_4({
 const DESCRIPTION = "A comprehensive study tool built for Bellarmine students";
 export const metadata: Metadata = {
   title: { default: "Grade A+", template: "%s · Grade A+" },
-  metadataBase: new URL("https://grade-aplus.vercel.app"),
+  metadataBase: new URL("https://gradeaplus.vercel.app"),
   description: DESCRIPTION,
   // What a link looks like in Messages. The picture is app/opengraph-image.png.
   openGraph: { type: "website", siteName: "Grade A+", title: "Grade A+", description: DESCRIPTION },
@@ -31,23 +31,33 @@ export const metadata: Metadata = {
   // Search engines may list only the pages anyone can open: landing, about, and the policies.
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+
+/** Light, unless the student picked Dark or System in Settings. */
+const chosenTheme = async () => {
+  const theme = (await cookies()).get("theme")?.value;
+  return theme === "dark" || theme === "system" ? theme : "light";
 };
+const [WHITE, BLACK] = ["#ffffff", "#0a0a0a"];
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await chosenTheme();
+  if (theme !== "system") return { themeColor: theme === "dark" ? BLACK : WHITE };
+  return {
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: WHITE },
+      { media: "(prefers-color-scheme: dark)", color: BLACK },
+    ],
+  };
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Reading headers keeps every page per-request, which the CSP nonce needs.
   await headers();
-  const jar = await cookies();
-  const theme = jar.get("theme")?.value;
-  const motion = jar.get("motion")?.value;
+  const theme = await chosenTheme();
+  const motion = (await cookies()).get("motion")?.value;
   return (
     <html
       lang="en"
-      data-theme={theme === "light" || theme === "dark" ? theme : undefined}
+      data-theme={theme === "system" ? undefined : theme}
       data-motion={motion === "reduce" || motion === "full" ? motion : undefined}
       className={`${geist.variable} ${geistMono.variable} ${sourceSerif.variable}`}
     >

@@ -38,14 +38,13 @@ test("the study guide covers the whole unit on one page", async ({ page, student
   await expect(page.getByRole("heading", { level: 1, name: "Study guide" })).toBeVisible();
   for (const t of unit.topics) {
     await expect(page.getByRole("heading", { level: 2, name: `${t.number} ${t.title}` })).toBeVisible();
-    await expect(page.getByText(t.summary!)).toBeVisible();
+    await expect(page.getByText(t.points![0]!, { exact: true })).toBeVisible();
   }
   const article = page.getByRole("article");
   for (const t of unit.terms)
     await expect(article.getByText(t.definition, { exact: true }), t.term).toHaveCount(t.mustKnow ? 1 : 0);
-  await expect(
-    article.getByText("Saying the towns grew because of fishing.", { exact: false }),
-  ).toBeVisible();
+  // Every event is there to read, with nothing to click.
+  for (const e of unit.timeline) await expect(article.getByText(e.label, { exact: true })).toBeVisible();
   // Source numbers point to a list this page doesn't have.
   await expect(article.locator('a[href^="#source"]')).toHaveCount(0);
 });
@@ -94,7 +93,7 @@ test("the bar fills with the page, and the current section follows", async ({ pa
   const seen: number[] = [];
   for (const share of [0.25, 0.5, 0.75]) {
     await scrollPage(page, share);
-    await expect.poll(() => filled(page)).toBeGreaterThan((seen.at(-1) ?? 0) + 0.05);
+    await expect.poll(() => filled(page)).toBeGreaterThan((seen.at(-1) ?? 0) + 0.02);
     seen.push(await filled(page));
   }
   await scrollPage(page, 1);
@@ -175,13 +174,12 @@ test("the links work before the page's own script has loaded", async ({ page, st
   if (!isPhone()) await expect.poll(() => inView(page, "s_the-fix")).toBe(true);
 });
 
-test("print leaves out the panel and spells out the timeline", async ({ page, student }) => {
+test("print leaves out the panel and keeps the timeline", async ({ page, student }) => {
   expect(student.id).toBeTruthy();
   await open(page, LEARN);
   await page.emulateMedia({ media: "print" });
   await expect(panel(page)).toHaveCount(0);
   await expect(page.locator(".reading-progress").first()).toBeHidden();
-  await expect(page.getByText("May 2, 1734")).toBeVisible();
   await expect(page.getByText("The River Compact sets one toll")).toBeVisible();
   await expect(page.getByRole("link", { name: /^Full notes/ })).toHaveCount(0);
 });

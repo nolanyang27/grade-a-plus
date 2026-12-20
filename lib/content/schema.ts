@@ -51,7 +51,6 @@ export const UnitFile = z.strictObject({
   subtitle: short(140).optional(),
   /** First and last year the unit covers. Required when there is a timeline. BCE years are negative. */
   years: z.tuple([z.number().int(), z.number().int()]).optional(),
-  objectives: z.array(short(300)).min(1),
   bigPicture: z.array(z.strictObject({ title: short(100), body: short(900) })).min(3).max(5),
   topics: z.array(slug).min(1),
   timeline: z.array(z.strictObject({ id: slug, date: z.coerce.string(), label: short(160), topic: slug })).optional(),
@@ -82,8 +81,8 @@ export const TopicFile = z.strictObject({
   title: short(120),
   dates: short(60).optional(),
   focus: short(300),
-  /** Answers the focus question in a sentence or two on the unit's study guide. Plain text. */
-  summary: short(400).optional(),
+  /** The topic's main points on the unit's study guide, in the order they happened. Plain text. */
+  points: z.array(short(160)).min(3).max(6).optional(),
   cedRef: short(120).optional(),
   status: Status,
   checks: z.strictObject({ pass1: Check.optional(), pass2: Check.optional(), pass3: Check.optional() }).default({}),

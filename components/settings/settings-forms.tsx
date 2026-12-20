@@ -15,6 +15,7 @@ import { SupportPanel } from "@/components/community/support-panel";
 import { Dialog } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { ChangePassword } from "./change-password";
+import { ABOUT_LINKS, NOT_AFFILIATED } from "@/lib/about";
 import { applyAppearance } from "@/lib/appearance";
 import { needsSupport } from "@/lib/community/harm";
 import { clearDrafts } from "@/lib/drafts";
@@ -260,7 +261,7 @@ export function SettingsForms(props: Props) {
             Theme
           </legend>
           <div className="flex flex-wrap gap-2">
-            {(["system", "light", "dark"] as const).map((t) => (
+            {(["light", "dark", "system"] as const).map((t) => (
               <label
                 key={t}
                 className="rounded-btn has-checked:border-accent has-focus-visible:outline-accent flex min-h-11 items-center gap-2 border px-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
@@ -431,6 +432,19 @@ export function SettingsForms(props: Props) {
             <button className="btn">Sign out everywhere</button>
           </form>
         </div>
+      </Section>
+
+      <Section id="about" title="About">
+        <ul className="flex flex-wrap gap-x-6">
+          {ABOUT_LINKS.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="link inline-flex min-h-11 items-center">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="text-13 text-muted mt-2">{NOT_AFFILIATED}</p>
       </Section>
     </div>
   );

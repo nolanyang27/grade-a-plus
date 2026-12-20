@@ -376,19 +376,6 @@
     color: var(--muted);
     padding: 0 2px;
   }
-  /* Blocks that stand apart from the notes. An exam tip has a green rule, so mistakes get a dark one. */
-  .mistakes {
-    border-left: 2px solid var(--text);
-    padding-left: 1rem;
-  }
-  .mistakes ul {
-    margin: 0.25rem 0;
-    padding-left: 1.25rem;
-    list-style: disc;
-  }
-  .mistakes li {
-    margin: 0.35rem 0;
-  }
   .example {
     border: 1px solid var(--border);
     border-radius: 8px;

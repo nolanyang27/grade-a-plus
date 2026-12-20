@@ -36,7 +36,7 @@ async function busyStudent(user: TestUser) {
   );
   await insert("topic_mastery", [
     { user_id: user.id, topic_id: `${UNIT}.1-1-salt-towns`, level: "proficient", ...place },
-    { user_id: user.id, topic_id: `${UNIT}.1-2-river-compact`, level: "attempted", ...place },
+    { user_id: user.id, topic_id: `${UNIT}.1-2-river-compact`, level: "familiar", ...place },
     { user_id: user.id, topic_id: `${UNIT}.1-3-lantern-strike`, level: "familiar", ...place },
     { user_id: user.id, topic_id: `${UNIT}.1-4-union-of-veldra`, level: "familiar", ...place },
   ]);
@@ -119,13 +119,12 @@ test.describe("home", () => {
       [/^Review 4 flashcards/, "/review?start=cards"],
       [/^Fix 3 questions from your mistakes/, "/review?start=mistakes"],
       [
-        /^Practice 1\.2 The River Compact You're at Attempted\. Test in 5 days\./,
+        /^Practice 1\.2 The River Compact You're at Learning\. Test in 5 days\./,
         `/c/${COURSE}/u1/practice?topic=1-2-river-compact`,
       ],
     ];
     await page.goto("/");
     await expect(today(page).getByRole("listitem")).toHaveCount(3);
-    await expect(today(page)).toContainText(/About \d+ minutes/);
     await expectAccessible(page);
     for (const [name, url] of links) {
       await page.goto("/");
@@ -174,7 +173,7 @@ test.describe("home", () => {
       .getByRole("link", { name: /^Fix 5 questions from your mistakes/ })
       .click();
     await expect(page).toHaveURL("/review?start=mistakes");
-    await expect(page.getByText(/^5 questions, about/)).toBeVisible();
+    await expect(page.getByText("5 questions", { exact: true })).toBeVisible();
     expect(await finishQuiz(page)).toHaveLength(5);
     await page.goto("/");
     await expect(today(page).getByRole("link", { name: /^Done Fix questions/ })).toBeVisible();

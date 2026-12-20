@@ -129,21 +129,6 @@ test("pop-ups open, close, and give focus back with only the keyboard", async ({
   await page.keyboard.press("Escape");
   await expect(page.getByRole("link", { name: "Settings" })).toBeHidden();
   await expect(menu).toBeFocused();
-
-  // A timeline pop-up has a link inside, so focus can be in the part that goes away.
-  await page.goto("/c/sample-course/u1/learn");
-  await page.waitForLoadState("networkidle");
-  const event = page
-    .getByRole("region", { name: /^Timeline/ })
-    .getByRole("button")
-    .first();
-  await event.focus();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("region", { name: /^Timeline/ }).getByRole("link")).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(event).toHaveAttribute("aria-expanded", "false");
-  await expect(event).toBeFocused();
 });
 
 test("flashcards work with only the keyboard", async ({ page, student }) => {
@@ -215,7 +200,7 @@ test("nothing moves when the device or the student asks for less motion", async 
   expect(await moving(page)).toEqual([]);
 });
 
-test("high-contrast mode keeps progress, choices, and dots visible", async ({ page, student }) => {
+test("high-contrast mode keeps progress, choices, and tabs visible", async ({ page, student }) => {
   desktopOnly();
   const color = (selector: string, property: string) =>
     page
@@ -242,7 +227,6 @@ test("high-contrast mode keeps progress, choices, and dots visible", async ({ pa
     const choice = (checked: string) => color(`[role=radiogroup] label:${checked}`, "background-color");
     expect(await choice("has(:checked)")).not.toBe(await choice("not(:has(:checked))"));
     await page.goto("/c/sample-course/u1/learn/1-1-salt-towns");
-    expect(await color("[aria-label='Must know']", "background-color")).not.toBe(background);
     const tabs = "nav[aria-label=Unit] a";
     expect(await color(`${tabs}[aria-current]`, "border-bottom-color")).not.toBe(background);
     expect(await color(`${tabs}:not([aria-current])`, "border-bottom-color")).toBe(background);
