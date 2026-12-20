@@ -1,5 +1,6 @@
 import "server-only";
-import type { Unit } from "@/lib/content/types";
+import { richText } from "@/lib/content/guide";
+import type { Rich, Unit } from "@/lib/content/types";
 import { GAME_IDS, GAMES, type GameId, type Result, type RoundView } from "./games";
 
 // A round is dealt here, stored on the server with its answers, and graded from that stored copy.
@@ -9,14 +10,14 @@ export type Round =
   | {
       game: "match";
       terms: string[];
-      definitions: string[];
+      definitions: Rich[];
       answer: number[];
       cards: string[][];
       moves: Move[];
     }
   | {
       game: "recall";
-      questions: { definition: string; options: string[]; answer: number; card: string }[];
+      questions: { definition: Rich; options: string[]; answer: number; card: string }[];
       moves: Move[];
     }
   /** answer = item numbers in the right order */
@@ -61,7 +62,7 @@ function terms(unit: Unit) {
   const mustKnow = unit.terms.filter((t) => t.mustKnow);
   return once(
     once(mustKnow.length >= ENOUGH ? mustKnow : unit.terms, (t) => t.term),
-    (t) => t.definition,
+    (t) => richText(t.definition),
   );
 }
 

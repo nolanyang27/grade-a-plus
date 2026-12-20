@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { RichText } from "@/components/learn/prose";
 import type { ViewOf } from "@/lib/play/games";
 import { useFocusOnMount } from "./use-focus";
 import { gameKeys, Piece } from "./piece";
@@ -87,7 +88,9 @@ export function MatchBoard({ round, busy, play, finish }: { round: ViewOf<"match
                   )}
                   onClick={() => pick(term, definition === i ? null : i)}
                 >
-                  {text}
+                  <span>
+                    <RichText value={text} />
+                  </span>
                 </Piece>
               </li>
             ))}

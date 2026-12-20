@@ -273,7 +273,9 @@ export function Quiz({ view: loaded, back, again, timer, countTime }: Props) {
                     onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
                     className="accent-accent size-5 shrink-0"
                   />
-                  {point}
+                  <span>
+                    <RichText value={point} />
+                  </span>
                 </label>
               ))}
             </fieldset>

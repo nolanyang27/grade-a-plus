@@ -7,7 +7,7 @@ import { checkBank } from "./bank";
 import { imageSize } from "./image-size";
 import { mathml, parseMdx, rich } from "./mdx";
 import { CardFile, CheatSheetFile, CourseFile, ExamDatesFile, QuestionFile, TermFile, TopicFile, UnitFile } from "./schema";
-import type { Course, Question, Status, Topic, Unit } from "./types";
+import type { Course, Question, Rich, Status, Topic, Unit } from "./types";
 
 export type Report = { courses: Course[]; errors: string[]; warnings: string[] };
 
@@ -55,6 +55,15 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
       return undefined;
     }
   }
+  const attempt = <T,>(where: string, fn: () => T, fallback: T): T => {
+    try {
+      return fn();
+    } catch (error) {
+      errors.push(`${where}: ${(error as Error).message}`);
+      return fallback;
+    }
+  };
+  const math = (where: string, text: string) => attempt<Rich>(where, () => rich(text), text);
   const todo = (text: string) => text.includes("TODO-VERIFY");
 
   for (const { dir, isFixture } of roots) {
@@ -159,7 +168,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           // Attributes like q="..." accept \( \). The notes themselves would print it as plain text.
           if (/(?<!\\)\\[()[\]]/.test(parts[2]!.replace(/="[^"]*"/g, ""))) errors.push(`${where}: write math between dollar signs, $x$ or $$x$$, not \\( \\) or \\[ \\]`);
           // The notes accept these, so it's an easy slip. Here they'd show up as typed.
-          if (/\\[([]|\*\*|<\/?[a-z]/i.test((t.points ?? []).join("\n"))) errors.push(`${where}: points are plain text, without math code, bold, or components`);
+          if (/\*\*|<\/?[a-z]/i.test((t.points ?? []).join("\n"))) errors.push(`${where}: points are plain text and math, without bold or components`);
           errors.push(...mdx.errors.map((e) => `${where}: ${e}`));
           for (const id of mdx.refs.terms) if (!termIds.has(id)) errors.push(`${where}: <Term id="${id}"> isn't in terms.yaml`);
           for (const n of mdx.refs.cites) if (n > t.sources.length) errors.push(`${where}: <Cite n="${n}"> but there are ${t.sources.length} sources`);
@@ -171,7 +180,7 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
             if (todo(text!)) errors.push(`${where}: still has a TODO-VERIFY`);
             if (!t.sources.length) errors.push(`${where}: verified needs at least one source`);
           }
-          topics.push({ ...t, id: full(topicSlug), slug: topicSlug, body: mdx.body, plain: mdx.plain });
+          topics.push({ ...t, points: t.points?.map((p) => math(where, p)), id: full(topicSlug), slug: topicSlug, body: mdx.body, plain: mdx.plain });
         }
         const topicStatus = new Map(topics.map((t) => [t.slug, t.status]));
         const needsProof = (item: { topic: string; sources: unknown[] }, where: string, status?: Status) => {
@@ -184,15 +193,6 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
         for (const t of terms) needsProof(t, `${name}/terms.yaml[${t.id}]`);
         for (const card of cards) needsProof(card, `${name}/cards.yaml[${card.id}]`);
 
-        const attempt = <T,>(where: string, fn: () => T, fallback: T): T => {
-          try {
-            return fn();
-          } catch (error) {
-            errors.push(`${where}: ${(error as Error).message}`);
-            return fallback;
-          }
-        };
-
         const built: Question[] = questions.map((q) => {
           const where = `${name}/${q.id}`;
           if (questionIds.has(q.id)) errors.push(`${q.id}: question id used twice`);
@@ -201,13 +201,14 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           needsProof(q, where, q.status);
           if (q.stimulus?.type === "image" && !figureSize(q.stimulus.content)) errors.push(`${where}: image must exist under public/content/`);
           for (const id of q.terms ?? []) if (!termIds.has(id)) errors.push(`${where}: terms: "${id}" isn't in terms.yaml`);
-          const { topic, prompt, choices, explanation, terms: _terms, ...rest } = q;
+          const { topic, prompt, choices, explanation, rubric, terms: _terms, ...rest } = q;
           return {
             ...rest,
             topicId: knownTopic(topic, where),
-            prompt: attempt(where, () => rich(prompt), prompt),
-            choices: choices?.map((x) => ({ id: x.id, text: attempt(where, () => rich(x.text), x.text), explanation: attempt(where, () => rich(x.explanation), x.explanation) })),
-            explanation: explanation && attempt(where, () => rich(explanation), explanation),
+            prompt: math(where, prompt),
+            choices: choices?.map((x) => ({ id: x.id, text: math(where, x.text), explanation: math(where, x.explanation) })),
+            explanation: explanation && math(where, explanation),
+            rubric: rubric?.map((r) => ({ point: math(where, r.point) })),
           };
         });
 
@@ -237,24 +238,34 @@ export function compile(roots: { dir: string; isFixture: boolean }[], publicDir:
           id: unitId,
           slug: u.id,
           courseId: c.id,
+          bigPicture: u.bigPicture.map((s) => ({ title: s.title, body: math(`${name}/unit.yaml`, s.body) })),
           topics,
           terms: terms.map((t) => ({
-            id: `${unitId}.${t.id}`, slug: t.id, term: t.term, definition: t.definition, whyItMatters: t.whyItMatters,
+            id: `${unitId}.${t.id}`, slug: t.id, term: t.term, definition: math(`${name}/terms.yaml[${t.id}]`, t.definition), whyItMatters: math(`${name}/terms.yaml[${t.id}]`, t.whyItMatters),
             topicId: knownTopic(t.topic, `${name}/terms.yaml[${t.id}]`), mustKnow: t.mustKnow, kind: t.kind, aliases: t.aliases ?? [],
           })),
           cards: [
-            ...terms.map((t) => ({ id: `${unitId}.term.${t.id}`, front: t.term, back: t.definition, topicId: full(t.topic), mustKnow: t.mustKnow, isTerm: true })),
+            ...terms.map((t) => ({ id: `${unitId}.term.${t.id}`, front: t.term, back: math(`${name}/terms.yaml[${t.id}]`, t.definition), topicId: full(t.topic), mustKnow: t.mustKnow, isTerm: true })),
             ...cards.map((x) => ({
-              id: `${unitId}.card.${x.id}`, front: attempt(x.id, () => rich(x.front), x.front), back: attempt(x.id, () => rich(x.back), x.back),
+              id: `${unitId}.card.${x.id}`, front: math(x.id, x.front), back: math(x.id, x.back),
               topicId: knownTopic(x.topic, `${name}/cards.yaml[${x.id}]`), mustKnow: x.mustKnow, isTerm: false,
             })),
           ],
           questions: built,
-          cheatSheet: sheet ? { thesis: sheet.thesis, columns: sheet.columns, changes: sheet.changes, sections: sheet.sections, status: sheet.status } : undefined,
+          cheatSheet: sheet
+            ? {
+                rows: sheet.rows,
+                columns: sheet.columns,
+                status: sheet.status,
+                thesis: math(`${name}/cheatsheet.yaml`, sheet.thesis),
+                changes: sheet.changes.map((row) => row.map((cell) => math(`${name}/cheatsheet.yaml`, cell)) as [Rich, Rich, Rich]),
+                sections: sheet.sections.map((s) => ({ title: s.title, points: s.points.map((p) => math(`${name}/cheatsheet.yaml`, p)) })),
+              }
+            : undefined,
           timeline: timeline.sort((a, b) => a.sort - b.sort),
           processes: (u.processes ?? []).map((p) => ({ id: p.id, title: p.title, steps: p.steps, topicId: knownTopic(p.topic, `${name} processes`) })),
           formulas: (u.formulas ?? []).map((f) => ({
-            id: f.id, name: f.name, note: f.note, topicId: knownTopic(f.topic, `${name} formulas`), html: attempt(`${name} formula ${f.id}`, () => mathml(f.tex, true), ""),
+            id: f.id, name: f.name, note: f.note && math(`${name} formula ${f.id}`, f.note), topicId: knownTopic(f.topic, `${name} formulas`), html: attempt(`${name} formula ${f.id}`, () => mathml(f.tex, true), ""),
           })),
         });
       }

@@ -93,7 +93,9 @@ export default async function QuestionPage({ params }: PageProps<"/admin/questio
           <h2 className="text-17">Rubric</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {q.rubric.map((r, i) => (
-              <li key={i}>{r.point}</li>
+              <li key={i}>
+                <RichText value={r.point} />
+              </li>
             ))}
           </ul>
         </section>

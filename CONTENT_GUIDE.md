@@ -352,15 +352,18 @@ Math is written in [TeX that KaTeX supports](https://katex.org/docs/supported). 
 | --- | --- | --- |
 | Topic notes | `<Formula>`, one backslash | `<Formula tex="M = \frac{n}{V}" />` |
 | `q` and `a` in `<Check>` | `\( ... \)`, one backslash | `a="0.5 M, because \(1 / 2 = 0.5\)."` |
-| Question `prompt`, choice `text` and `explanation`, question `explanation`, card `front` and `back` | `\\( ... \\)` in double quotes, two backslashes everywhere | `"\\(M = \\frac{3.0}{1.5} = 2.0\\)"` |
+| Question `prompt`, choice `text` and `explanation`, question `explanation`, rubric points, card `front` and `back`, term `definition` and `whyItMatters`, topic `points`, the big picture, formula notes, and everything in a cheat sheet but its titles | `\\( ... \\)` in double quotes, two backslashes everywhere | `"\\(M = \\frac{3.0}{1.5} = 2.0\\)"` |
 | `tex` in `unit.yaml` formulas | No parentheses, two backslashes | `tex: "q = mc\\Delta T"` |
 
-A `<Formula>` alone on its line is centered and larger. Inside a sentence it stays in the line.
+A `<Formula>` alone on its line is centered and larger. Inside a sentence it stays in the line. In YAML, `\\[ ... \\]` gives a formula
+its own line.
+
+Fractions, sums, and limits show at full size, in a font made for math. A new symbol may be missing from that font, so look at the page.
 
 Watch for these, because the check won't catch them:
 - `\( ... \)` in the topic notes loses its backslashes and shows as plain text. Use `<Formula>` there.
-- Nothing else supports math. In terms, rubric points, stimulus text, points, the big picture, timeline labels, process
-  steps, and category items, students would see the raw code. Type the characters instead: x², ×, °, Δ, →.
+- Nothing else supports math. In term names, titles, stimulus text, timeline labels, process steps, and category items, students
+  would see the raw code. Type the characters instead: x², ×, °, Δ, →.
 
 Dollar signs are always dollar signs. `$5` is safe anywhere.
 
@@ -429,6 +432,8 @@ checks:
   pass1: { by: "Claude", at: 2026-12-19 }
   pass2: { by: "Claude, separate checking session", at: 2026-12-19 }
 ```
+
+The first column is headed "What changed". For a unit that isn't about change, name it yourself, as in `rows: "Test"`.
 
 Use 3 to 7 changes and 12 to 14 sections of 3 to 5 points. `**Bold**` and `*italics*` work in points. Print it and check that it
 fills one page and no more.

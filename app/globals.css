@@ -11,6 +11,13 @@
   }
 }
 
+/* Only pages with math load this. Trimmed to the letters and symbols we use; license in app/fonts. */
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("./fonts/stix-two-math.woff2") format("woff2");
+  font-display: swap;
+}
+
 /*
  * Stand-ins while our fonts load, stretched to the same size so lines don't rewrap when they arrive. Next.js makes
  * them from Arial and Times New Roman, which Chromebooks, Linux, and Android don't have. A browser skips a name it
@@ -415,10 +422,29 @@
     scroll-behavior: smooth;
   }
 
+  /* Math looks the way a printed test sets it. 1.08 matches its x-height to the text around it. */
+  math {
+    font-family: "STIX Two Math", math, serif;
+    font-size: 1.08em;
+    font-weight: 400;
+    font-style: normal;
+  }
   math[display="block"] {
     margin: 1rem 0;
-    overflow-x: auto;
-    font-size: 1.15em;
+    padding-block: 0.25rem;
+    overflow: auto hidden;
+    font-size: 1.2em;
+  }
+  @media (width < 48rem) {
+    math[display="block"] {
+      font-size: 1.08em;
+    }
+  }
+  /* A step that's only a formula starts where the other steps do. */
+  li math[display="block"]:only-child {
+    margin: 0.25rem 0;
+    width: fit-content;
+    max-width: 100%;
   }
 
   /* Movement uses only transform and opacity, which browsers draw without laying out the page again. */
@@ -726,6 +752,10 @@
   }
   .sheet li {
     margin-top: 0.14em;
+  }
+  /* Math takes fewer words, so it can be bigger. */
+  .sheet:has(math) {
+    font-size: 9pt;
   }
   .sheet :is(th, td) {
     padding-block: 0.16em;

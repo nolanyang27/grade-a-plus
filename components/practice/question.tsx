@@ -168,7 +168,9 @@ export function Answered({ q, f }: { q: PublicQuestion; f: Feedback }) {
                     aria-label="Point missed"
                   />
                 )}
-                {point}
+                <span>
+                  <RichText value={point} />
+                </span>
               </li>
             ))}
           </ul>

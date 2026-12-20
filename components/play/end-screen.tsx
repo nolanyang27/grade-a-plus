@@ -3,6 +3,7 @@ import { Check, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { reviewMissed } from "@/app/actions/play";
+import { RichText } from "@/components/learn/prose";
 import { plural } from "@/lib/format";
 import { NOT_SAVED } from "@/lib/messages";
 import { GAMES, type GameId, type Result } from "@/lib/play/games";
@@ -138,7 +139,9 @@ export function EndScreen({
             {r.missed.map((m, i) => (
               <div key={i} className="py-3 sm:grid sm:grid-cols-[1fr_2fr] sm:gap-4">
                 <dt className="font-semibold break-words">{m.answer}</dt>
-                <dd className="break-words">{m.text}</dd>
+                <dd className="break-words">
+                  <RichText value={m.text} />
+                </dd>
               </div>
             ))}
           </dl>
