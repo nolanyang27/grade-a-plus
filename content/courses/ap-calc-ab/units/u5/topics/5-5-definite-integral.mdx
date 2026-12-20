@@ -1,0 +1,89 @@
+---
+id: "5-5-definite-integral"
+number: "5.5"
+title: "The definite integral"
+focus: "What does a definite integral measure, and what rules does it follow?"
+points:
+- "The definite integral is the limit of Riemann sums, a single number"
+- "It's net signed area: above the axis minus below"
+- "Read \\(\\Delta x\\) and \\(x_i\\) in a limit of sums to find \\(a\\), \\(b\\), and \\(f\\)"
+- "Swapping limits flips the sign, and integrals split at any point"
+- "Bounds on \\(f\\) give bounds on the integral: \\(m(b-a)\\le\\int_a^bf\\le M(b-a)\\)"
+cedRef: "Topics 6.3 and 6.6"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Paul's Online Notes, Calculus I: Definition of the Definite Integral"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/DefnOfDefiniteIntegral.aspx"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Computing Definite Integrals"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingDefiniteIntegrals.aspx"
+  accessed: "2026-12-20"
+---
+
+## The definition
+
+- For <Formula tex="f" /> continuous on <Formula tex="[a,b]" />, the <Term id="definite-integral">definite integral</Term> is the limit of Riemann sums:<Cite n="1" />
+
+<Formula tex="\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i^*)\,\Delta x" />
+
+- <Formula tex="a" /> and <Formula tex="b" /> are the <Term id="limits-of-integration">limits of integration</Term>.
+- The answer is a number. An indefinite integral is a family of functions.
+- The letter inside doesn't matter: <Formula tex="\int_a^b f(x)\,dx=\int_a^b f(t)\,dt" />. It's a dummy variable.<Cite n="1" />
+
+## Reading a limit as an integral
+
+- Match the pieces: <Formula tex="\Delta x=\frac{b-a}{n}" />, and <Formula tex="x_i" /> tells you <Formula tex="a" />.
+
+<Formula tex="\lim_{n\to\infty}\sum_{i=1}^{n}\left(1+\frac{2i}{n}\right)^3\frac2n=\int_1^3x^3\,dx" />
+
+- Here <Formula tex="\Delta x=\frac2n" /> and <Formula tex="x_i=1+\frac{2i}{n}" />, so the interval starts at 1 and has length 2.
+
+## Net signed area
+
+- The integral is <Term id="net-signed-area">net signed area</Term>: area above the axis minus area below it.<Cite n="1" />
+- Shapes you know give exact values. A semicircle of radius <Formula tex="r" /> has area <Formula tex="\frac12\pi r^2" />.
+
+<Formula tex="\int_{-2}^{2}\sqrt{4-x^2}\,dx=\frac12\pi(2)^2=2\pi" />
+
+- For total area, count every piece as positive: <Formula tex="\int_a^b\lvert f(x)\rvert\,dx" />.
+
+## Properties
+
+1. <Formula tex="\int_a^a f(x)\,dx=0" />.
+2. Swapping limits flips the sign: <Formula tex="\int_b^a f=-\int_a^b f" />.
+3. <Formula tex="\int_a^b cf=c\int_a^b f" /> and <Formula tex="\int_a^b(f\pm g)=\int_a^b f\pm\int_a^b g" />.
+4. Split at any <Formula tex="c" />: <Formula tex="\int_a^b f=\int_a^c f+\int_c^b f" />. <Formula tex="c" /> doesn't have to be between <Formula tex="a" /> and <Formula tex="b" />.<Cite n="1" />
+5. <Formula tex="\int_a^b c\,dx=c(b-a)" />.
+
+## Comparing integrals
+
+- <Formula tex="f\ge0" /> on <Formula tex="[a,b]" /> gives <Formula tex="\int_a^b f\ge0" />.
+- <Formula tex="f\ge g" /> gives <Formula tex="\int_a^b f\ge\int_a^b g" />.
+- <Formula tex="m\le f\le M" /> gives <Formula tex="m(b-a)\le\int_a^b f\le M(b-a)" />.
+- <Formula tex="\left\lvert\int_a^b f\right\rvert\le\int_a^b\lvert f\rvert" />.<Cite n="1" />
+
+## Pieces and absolute values
+
+- Piecewise: split where the rule changes.
+- Absolute value: split where the inside is 0, and flip the sign on the negative pieces.<Cite n="2" />
+
+<WorkedExample title="Using the properties">
+
+<Formula tex="\int_0^5f=8" /> and <Formula tex="\int_0^2f=3" />. Find <Formula tex="\int_5^2 2f(x)\,dx" />.
+
+1. <Formula tex="\int_2^5f=8-3=5" />.
+2. Swap the limits: <Formula tex="\int_5^2f=-5" />.
+3. Times 2: <Formula tex="-10" />.
+
+</WorkedExample>
+
+<Check q="Find \(\int_0^4\lvert x-1\rvert\,dx\) with triangles." a="One triangle of area \(\frac12\) on \([0,1]\) and one of area \(\frac92\) on \([1,4]\). Total 5." />

@@ -1,0 +1,92 @@
+---
+id: "5-7-motion"
+number: "5.7"
+title: "Rectilinear motion with integrals"
+focus: "How do you get position and distance from velocity?"
+points:
+- "\\(s(b)=s(a)+\\int_a^bv(t)\\,dt\\), starting from the time you're given"
+- "Displacement is \\(\\int v\\,dt\\) and can be negative"
+- "Total distance is \\(\\int\\lvert v\\rvert\\,dt\\). Split where \\(v\\) changes sign"
+- "At rest when \\(v=0\\). Speed increases when \\(v\\) and \\(a\\) have the same sign"
+cedRef: "Topic 8.2"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "OpenStax Calculus Volume 1, 5.4 Integration Formulas and the Net Change Theorem"
+  kind: "web"
+  url: "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Calculus I: Definition of the Definite Integral"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/classes/calcI/DefnOfDefiniteIntegral.aspx"
+  accessed: "2026-12-20"
+- label: "College Board, 2024 Chief Reader Report, AP Calculus"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
+  accessed: "2026-12-20"
+- label: "College Board, 2025 Chief Reader Report, AP Calculus AB and BC"
+  kind: "web"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap25-cr-report-calculus-ab-bc.pdf"
+  accessed: "2026-12-20"
+- label: "OpenStax College Physics 2e, 2.4 Acceleration"
+  kind: "web"
+  url: "https://openstax.org/books/college-physics-2e/pages/2-4-acceleration"
+  accessed: "2026-12-20"
+---
+
+## Three functions
+
+- Position <Formula tex="s(t)" />, velocity <Formula tex="v(t)=s'(t)" />, acceleration <Formula tex="a(t)=v'(t)" />.
+- Going back up the chain means integrating. You need a starting value each time.<Cite n="1" />
+
+<Formula tex="s(b)=s(a)+\int_a^b v(t)\,dt\qquad v(b)=v(a)+\int_a^b a(t)\,dt" />
+
+- Use the time you're given. If you know <Formula tex="s(1)" />, integrate from 1, not from 0.<Cite n="3" />
+
+## Displacement or distance
+
+- <Term id="displacement">Displacement</Term>: <Formula tex="\int_a^b v(t)\,dt" />. Change in position. It can be negative.
+- <Term id="total-distance">Total distance</Term>: <Formula tex="\int_a^b\lvert v(t)\rvert\,dt" />. Every bit of motion counts. Never negative.<Cite n="1" />
+- They match only when the object never turns around.
+- Without a calculator, find where <Formula tex="v=0" />, split there, and add the sizes. With one, integrate <Formula tex="\lvert v\rvert" /> in one step.<Cite n="3" />
+
+<Difference title="Displacement or total distance?">
+
+| | Displacement | Total distance |
+|---|---|---|
+| Integral | Of velocity | Of speed |
+| Can be negative | Yes | No |
+| Left then right by 3 m each | 0 m | 6 m |
+
+</Difference>
+
+## Direction and speed
+
+- Moving right (or up) when <Formula tex="v>0" />. Left when <Formula tex="v\lt0" />.
+- <Term id="particle-at-rest">At rest</Term> when <Formula tex="v=0" />. It changes direction only if <Formula tex="v" /> changes sign there.
+- Speed is <Formula tex="\lvert v\rvert" />. It increases when <Formula tex="v" /> and <Formula tex="a" /> have the same sign.<Cite n="5" />
+- Solve <Formula tex="v(t)=0" /> to find turns. Checking only whole-number times can miss one.<Cite n="4" />
+
+## Units
+
+- <Formula tex="v" /> in m/s and <Formula tex="t" /> in s: the integral is in meters.
+- <Formula tex="a" /> in m/s² and <Formula tex="t" /> in s: the integral is in m/s.
+
+<WorkedExample title="Splitting at a turn">
+
+<Formula tex="v(t)=3t-5" /> m/s for <Formula tex="0\le t\le3" />.<Cite n="1" />
+
+1. Displacement: <Formula tex="\int_0^3(3t-5)\,dt=\frac{27}{2}-15=-\frac32" /> m.
+2. <Formula tex="v=0" /> at <Formula tex="t=\frac53" />. Negative before, positive after.
+3. Distance: <Formula tex="\frac{25}{6}+\frac{8}{3}=\frac{41}{6}" /> m.
+
+</WorkedExample>
+
+<Check q="\(s(2)=4\) and \(\int_2^6v(t)\,dt=-7\). Where is the object at \(t=6\)?" a="\(4+(-7)=-3\)." />
+<Check q="\(v(4)=-2\) and \(a(4)=3\). Is the speed increasing at \(t=4\)?" a="No. \(v\) and \(a\) have opposite signs, so the speed is decreasing." />
