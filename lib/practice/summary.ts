@@ -4,7 +4,7 @@ import { changesLevels } from "./outcome";
 import type { QuizView, Results } from "./types";
 
 /** A course can open with one unit. */
-export const challengeText = (questions: number, units: number) =>
+export const practiceTestText = (questions: number, units: number) =>
   `${plural(questions, "question")}${units > 1 ? " across every unit" : ""}`;
 
 /** "You missed one on The River Compact, so it's in your review list." */

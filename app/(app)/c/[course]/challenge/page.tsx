@@ -12,7 +12,7 @@ type Props = PageProps<"/c/[course]/challenge">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourse((await params).course);
-  return { title: course ? `Course challenge · ${course.shortTitle}` : "Course challenge" };
+  return { title: course ? `Practice test · ${course.shortTitle}` : "Practice test" };
 }
 
 export default async function Challenge({ params, searchParams }: Props) {
@@ -27,16 +27,16 @@ export default async function Challenge({ params, searchParams }: Props) {
         <QuizPage user={user} session={session} place="challenge" />
       ) : size ? (
         <StartCard
-          title={`${course.shortTitle} course challenge`}
+          title={`${course.shortTitle} practice test`}
           questions={size}
           input={{ kind: "course_challenge", course: course.id }}
           back={{ href: `/c/${course.id}`, label: "Back" }}
         />
       ) : (
         <>
-          <h1 className="text-28">Course challenge</h1>
+          <h1 className="text-28">Practice test</h1>
           <div className="mt-8">
-            <Empty>No challenge for this course yet.</Empty>
+            <Empty>No practice test for this course yet.</Empty>
           </div>
         </>
       )}

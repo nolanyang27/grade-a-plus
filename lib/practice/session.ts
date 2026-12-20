@@ -186,7 +186,7 @@ async function titleOf(row: Row, admin: boolean): Promise<string> {
   if (row.kind === "topic_quiz") return (await findTopic(row.ref, admin))?.topic.title ?? "Topic quiz";
   if (row.kind === "unit_test")
     return `${(await findUnit(row.ref, admin))?.unit.title ?? ""} unit test`.trim();
-  return `${(await getCourse(row.ref, admin))?.shortTitle ?? ""} course challenge`.trim();
+  return `${(await getCourse(row.ref, admin))?.shortTitle ?? ""} practice test`.trim();
 }
 
 /** A quiz as this student should see it right now. Answers come along only for questions they've answered. */

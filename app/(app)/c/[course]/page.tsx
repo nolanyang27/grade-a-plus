@@ -1,4 +1,3 @@
-import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -16,7 +15,7 @@ import { upcoming } from "@/lib/learning/exam";
 import { progressOf } from "@/lib/learning/mastery";
 import { outlineOf, testPlan } from "@/lib/learning/today";
 import { pickChallenge } from "@/lib/practice/choose";
-import { challengeText } from "@/lib/practice/summary";
+import { practiceTestText } from "@/lib/practice/summary";
 import { courseState, homeState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]">;
@@ -34,7 +33,7 @@ export default async function CoursePage({ params }: Props) {
     course.units.flatMap((u) => u.topics.map((t) => t.id)),
     state.mastery,
   );
-  const challenge = pickChallenge(course.units, {}, {}).length;
+  const questions = pickChallenge(course.units, {}, {}).length;
   const today = pacificToday();
   const test = upcoming(state.testDate, today);
   const exam = upcoming(course.exam?.date, today);
@@ -71,6 +70,60 @@ export default async function CoursePage({ params }: Props) {
           </p>
         )}
       </div>
+      {course.units.length === 0 && (
+        <div className="mt-8">
+          <Empty>Coming soon</Empty>
+        </div>
+      )}
+      {course.units.length > 0 && <h2 className="text-20 mt-10">Study guide</h2>}
+      <ul className="mt-4 space-y-3 empty:hidden">
+        {course.units.map((u) => {
+          const p = progressOf(
+            u.topics.map((t) => t.id),
+            state.mastery,
+          );
+          return (
+            <li
+              key={u.id}
+              className="rounded-card hover:bg-surface relative flex flex-wrap items-center gap-x-6 gap-y-3 border p-6"
+            >
+              <div className="min-w-60 flex-1">
+                <h3 className="text-20">
+                  <Link href={`/c/${course.id}/${u.slug}/learn`} className="after:absolute after:inset-0">
+                    Unit {u.number}: {u.title}
+                  </Link>
+                </h3>
+                {u.subtitle && <p className="text-muted">{u.subtitle}</p>}
+              </div>
+              <ul aria-label="Topic progress" className="flex flex-wrap gap-1.5">
+                {u.topics.map((t) => (
+                  <li key={t.id} className="flex">
+                    <MasteryIcon level={state.mastery[t.id]} label={t.title} />
+                  </li>
+                ))}
+              </ul>
+              <p className="text-muted w-36 sm:text-right">
+                <span className="num">{p.proficient}</span> of <span className="num">{p.total}</span>{" "}
+                Proficient
+              </p>
+              <span aria-hidden className="btn btn-primary ml-auto">
+                Open
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {questions > 0 && (
+        <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
+          <div>
+            <h2 className="text-20">Practice test</h2>
+            <p className="text-muted mt-1">{practiceTestText(questions, course.units.length)}</p>
+          </div>
+          <Link href={`/c/${course.id}/challenge`} className="btn">
+            Take the test
+          </Link>
+        </section>
+      )}
       {state.enrolled && course.units.length > 0 && (
         <section aria-labelledby="plan" className="mt-10">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -93,47 +146,6 @@ export default async function CoursePage({ params }: Props) {
           {plan && plan.daysLeft > 0 && <TestPlanList course={course.id} plan={plan} />}
         </section>
       )}
-      {course.units.length === 0 && (
-        <div className="mt-8">
-          <Empty>Coming soon</Empty>
-        </div>
-      )}
-      <h2 className="sr-only">Units</h2>
-      <ul className="mt-10 divide-y border-y empty:hidden">
-        {course.units.map((u) => {
-          const p = progressOf(
-            u.topics.map((t) => t.id),
-            state.mastery,
-          );
-          return (
-            <li
-              key={u.id}
-              className="row hover:bg-surface relative flex flex-wrap items-center gap-x-6 gap-y-3 py-5 pr-8"
-            >
-              <div className="min-w-60 flex-1">
-                <h3 className="text-17">
-                  <Link href={`/c/${course.id}/${u.slug}/learn`} className="after:absolute after:inset-0">
-                    Unit {u.number}: {u.title}
-                  </Link>
-                </h3>
-                {u.subtitle && <p className="text-muted">{u.subtitle}</p>}
-              </div>
-              <ul aria-label="Topic progress" className="flex flex-wrap gap-1.5">
-                {u.topics.map((t) => (
-                  <li key={t.id} className="flex">
-                    <MasteryIcon level={state.mastery[t.id]} label={t.title} />
-                  </li>
-                ))}
-              </ul>
-              <p className="text-muted w-36 sm:text-right">
-                <span className="num">{p.proficient}</span> of <span className="num">{p.total}</span>{" "}
-                Proficient
-              </p>
-              <ChevronRight size={18} strokeWidth={1.5} aria-hidden className="text-muted absolute right-0" />
-            </li>
-          );
-        })}
-      </ul>
       {course.units.length > 0 && (
         <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
           <div>
@@ -142,17 +154,6 @@ export default async function CoursePage({ params }: Props) {
           </div>
           <Link href={`/review?course=${course.id}`} className="btn">
             Review
-          </Link>
-        </section>
-      )}
-      {challenge > 0 && (
-        <section className="rounded-card mt-10 flex flex-wrap items-center justify-between gap-4 border p-6">
-          <div>
-            <h2 className="text-17">Course challenge</h2>
-            <p className="text-muted mt-1">{challengeText(challenge, course.units.length)}</p>
-          </div>
-          <Link href={`/c/${course.id}/challenge`} className="btn">
-            See the challenge
           </Link>
         </section>
       )}
