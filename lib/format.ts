@@ -40,3 +40,7 @@ export const longDate = (day: string) =>
     day: "numeric",
     timeZone: "UTC",
   });
+
+/** "6.3 Labor", or "Chapter 5: The creature wakes" when the number has words in it. */
+export const topicName = (t: { number: string; title: string }) =>
+  `${t.number}${/^\p{L}/u.test(t.number) ? ":" : ""} ${t.title}`;

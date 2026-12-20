@@ -1,0 +1,145 @@
+id: frankenstein
+number: 1
+title: "Frankenstein"
+subtitle: "Mary Shelley"
+bigPicture:
+  - title: "A story inside a story inside a story"
+    body: "Walton writes to his sister. Inside his letters, Victor tells his life. Inside Victor's story, the creature tells his own. Each teller wants something from the listener, so ask who is speaking and why."
+  - title: "Ambition without limits"
+    body: "Victor wants to find the secret of life and never asks what he will owe the thing he makes. Walton, chasing glory in the Arctic, is the same kind of man with a chance to turn back."
+  - title: "Who is responsible?"
+    body: "Victor runs from the creature the night it wakes and keeps quiet when others suffer for it. The creature does the killing. The novel keeps asking how the blame should be shared."
+  - title: "Rejection makes a monster"
+    body: "The creature starts out gentle and learns to love people by watching them. Almost everyone who sees him judges his face first. Loneliness turns to rage, and he aims it at the man who made him."
+  - title: "Maker and creature become alike"
+    body: "Each takes away what the other loves. By the end both are alone, both live for revenge, and both compare themselves to Satan in Paradise Lost."
+topics:
+  - letters-1-4
+  - chapter-1
+  - chapter-2
+  - chapter-3
+  - chapter-4
+  - chapter-5
+  - chapter-6
+  - chapter-7
+  - chapter-8
+  - chapter-9
+  - chapter-10
+  - chapter-11
+  - chapter-12
+  - chapter-13
+  - chapter-14
+  - chapter-15
+  - chapter-16
+  - chapter-17
+  - chapter-18
+  - chapter-19
+  - chapter-20
+  - chapter-21
+  - chapter-22
+  - chapter-23
+  - chapter-24
+processes:
+  - id: whole-plot
+    title: "The whole plot"
+    topic: chapter-24
+    steps:
+      - "Victor leaves home for the university at Ingolstadt"
+      - "Victor brings the creature to life and runs from it"
+      - "William is found murdered near Geneva"
+      - "Justine is hanged for a crime she didn't commit"
+      - "The creature tells Victor his story in the mountains"
+      - "Victor agrees to make a female creature"
+      - "Victor tears the unfinished female apart"
+      - "Clerval is murdered"
+      - "Elizabeth is murdered on her wedding night"
+      - "Victor's father dies of grief"
+      - "Victor chases the creature north into the Arctic"
+      - "Victor dies on Walton's ship"
+  - id: creature-learns
+    title: "How the creature learns about people"
+    topic: chapter-15
+    steps:
+      - "Wanders the forest near Ingolstadt, confused by light and sound"
+      - "Finds a fire left burning and learns that it warms and hurts"
+      - "Is attacked by villagers and hides in a hovel beside a cottage"
+      - "Figures out that the family is poor and stops taking their food"
+      - "Learns to speak and read while Safie is taught"
+      - "Finds three books, including Paradise Lost"
+      - "Reads Victor's journal and learns how he was made"
+      - "Speaks to the blind De Lacey and is driven out by Felix"
+  - id: victor-early
+    title: "Victor's road to the experiment"
+    topic: chapter-4
+    steps:
+      - "Reads Cornelius Agrippa, and his father calls it trash"
+      - "Sees lightning destroy an oak tree"
+      - "Loses his mother to scarlet fever"
+      - "Is mocked by M. Krempe for the books he studied"
+      - "Is inspired by M. Waldman's lecture on chemistry"
+      - "Discovers how to give life to dead matter"
+      - "Builds a body about eight feet tall"
+  - id: end-chase
+    title: "From the island to the ice"
+    topic: chapter-24
+    steps:
+      - "Victor sets up a workshop on a remote Orkney island"
+      - "The creature warns, \"I shall be with you on your wedding-night\""
+      - "Victor is accused of murder in Ireland"
+      - "Victor marries Elizabeth"
+      - "Victor tells a magistrate in Geneva everything"
+      - "Walton's crew pulls Victor from the ice"
+      - "Walton agrees to turn his ship around"
+      - "The creature mourns over Victor's body"
+categories:
+  - id: victor-or-creature
+    title: "Victor or the creature?"
+    buckets: [Victor, The creature]
+    items:
+      - { text: "Reads Cornelius Agrippa as a teenager", bucket: Victor }
+      - { text: "Compares himself to Adam", bucket: The creature }
+      - { text: "Reads Paradise Lost as a true history", bucket: The creature }
+      - { text: "Falls ill and is nursed by Clerval", bucket: Victor }
+      - { text: "Secretly gathers firewood for a poor family", bucket: The creature }
+      - { text: "Knows Justine is innocent but doesn't speak up in court", bucket: Victor }
+      - { text: "Saves a drowning girl and is shot", bucket: The creature }
+      - { text: "Destroys a half-finished body", bucket: Victor }
+      - { text: "Is jailed in Ireland on a murder charge", bucket: Victor }
+      - { text: "Asks for a companion of the same kind", bucket: The creature }
+      - { text: "Swears revenge at his family's graves", bucket: Victor }
+      - { text: "Leaves marks and food for the one chasing him", bucket: The creature }
+  - id: who-tells-it
+    title: "Who tells this part?"
+    buckets: [Walton, Victor, The creature]
+    items:
+      - { text: "Seeing a huge figure on a dog sledge cross the ice", bucket: Walton }
+      - { text: "A sailor who gives up his bride to the man she loves", bucket: Walton }
+      - { text: "The crew asking to turn the ship south", bucket: Walton }
+      - { text: "The creature standing over Victor's body", bucket: Walton }
+      - { text: "A happy childhood in Geneva", bucket: Victor }
+      - { text: "The creature's yellow eye opening", bucket: Victor }
+      - { text: "Justine's trial", bucket: Victor }
+      - { text: "Elizabeth's death", bucket: Victor }
+      - { text: "Watching the cottagers through a gap in the wall", bucket: The creature }
+      - { text: "Learning French along with Safie", bucket: The creature }
+      - { text: "Seeing his own reflection in a pool", bucket: The creature }
+      - { text: "Meeting William in the woods", bucket: The creature }
+  - id: theme-sort
+    title: "Which theme does it show?"
+    buckets: [Dangerous ambition, Rejection, Innocence punished]
+    items:
+      - { text: "Victor works for months and ignores his family's letters", bucket: Dangerous ambition }
+      - { text: "Walton dreams of reaching the North Pole", bucket: Dangerous ambition }
+      - { text: "Victor imagines a new species blessing him as its creator", bucket: Dangerous ambition }
+      - { text: "Victor collects bones from charnel-houses", bucket: Dangerous ambition }
+      - { text: "Villagers throw stones at the creature", bucket: Rejection }
+      - { text: "Felix beats the creature away from De Lacey", bucket: Rejection }
+      - { text: "Victor runs from the creature the moment it wakes", bucket: Rejection }
+      - { text: "A man shoots the creature after he saves a girl", bucket: Rejection }
+      - { text: "Justine is hanged for William's murder", bucket: Innocence punished }
+      - { text: "Clerval is killed for being Victor's friend", bucket: Innocence punished }
+      - { text: "Elizabeth dies for Victor's broken promise", bucket: Innocence punished }
+      - { text: "De Lacey's family loses everything for helping Safie's father", bucket: Innocence punished }
+status: verified
+sources:
+  - { label: "Mary Shelley, Frankenstein (1831 edition)", kind: primary, url: "https://www.gutenberg.org/ebooks/42324", accessed: 2026-12-19 }

@@ -168,3 +168,8 @@ One line each: date, decision, why.
 - 2026-12-19: Only a clear "no" from Supabase signs a student out. When it's busy or down, `proxy.ts` tries a few times, then answers 503
   at the same address and leaves the cookies alone. Before this, "too many requests" deleted the session for good, and a short outage
   sent signed-in students to sign-in.
+- 2026-12-19: AP Lit opens with Frankenstein (1831 text). One topic per chapter, with Letters 1–4 as one. A chapter's points and quiz never give
+  away a later chapter. Every quote was matched to the novel by a script, and each chapter had two fact checks. SparkNotes blocks automated
+  reading, so it wasn't used.
+- 2026-12-19: A topic number that starts with a word gets a colon after it ("Chapter 5: The creature wakes").
+- 2026-12-19: Nolan's Shakespeare picture is the AP Lit course picture. The portrait under the words is the Chandos portrait, long in the public domain.

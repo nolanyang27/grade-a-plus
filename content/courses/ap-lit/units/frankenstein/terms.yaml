@@ -1,0 +1,1198 @@
+- id: robert-walton
+  term: Robert Walton
+  definition: An English explorer, 28, who sails for the North Pole and writes down the story of a man he pulls
+    off the ice.
+  whyItMatters: He wants discovery and glory as badly as the stranger once did, so the warning is meant for him.
+  topic: letters-1-4
+  mustKnow: true
+  kind: person
+  aliases:
+  - Captain Walton
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Letters 1–4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: margaret-saville
+  term: Margaret Saville
+  definition: The married sister in England who receives the letters that open the novel. We never hear from her.
+  whyItMatters: She stands in for the reader, and her brother’s love for her shows what he leaves behind.
+  topic: letters-1-4
+  mustKnow: false
+  kind: person
+  aliases:
+  - Mrs. Saville
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Letters 1–4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: frame-narrative
+  term: Frame narrative
+  definition: A story that holds another story inside it, so one speaker passes on what another one told him.
+  whyItMatters: Everything the stranger says reaches us through Walton’s notes, so we can ask what each teller leaves
+    out.
+  topic: letters-1-4
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Frame story
+  - Framed narrative
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Letters 1–4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Purdue Online Writing Lab, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+- id: epistolary
+  term: Epistolary
+  definition: Told through letters that the characters write to each other.
+  whyItMatters: Dated letters make strange events feel like a real record and let Walton share private doubts.
+  topic: letters-1-4
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Letters 1–4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Purdue Online Writing Lab, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+- id: ancient-mariner
+  term: The Ancient Mariner
+  definition: The sailor in a Coleridge poem who shoots an albatross, loses his whole crew, and has to keep telling
+    his tale.
+  whyItMatters: Walton jokes about him, but the poem hints at what careless daring costs, and who pays.
+  topic: letters-1-4
+  mustKnow: true
+  kind: other
+  aliases:
+  - The Rime of the Ancient Mariner
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Letters 1–4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Samuel Taylor Coleridge, The Rime of the Ancient Mariner
+    kind: primary
+    url: https://www.gutenberg.org/files/151/151-h/151-h.htm
+    accessed: '2026-12-19'
+- id: allusion
+  term: Allusion
+  definition: A reference to another work, myth, or event that the reader is expected to recognize.
+  whyItMatters: Shelley uses poems and myths to hint at how her characters’ stories may go.
+  topic: letters-1-4
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Letters 1–4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Purdue Online Writing Lab, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+- id: victor-frankenstein
+  term: Victor Frankenstein
+  definition: The Genevese scientist who tells Walton his life story, from a happy childhood to ruin.
+  whyItMatters: He tells the main story, so we see his choices and also how he excuses them.
+  topic: chapter-1
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 1
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: alphonse-frankenstein
+  term: Alphonse Frankenstein
+  definition: Victor’s father, a respected public man who marries the daughter of a ruined friend.
+  whyItMatters: He is a model of duty and care, though his careless remark about a book pushes Victor the wrong
+    way.
+  topic: chapter-1
+  mustKnow: false
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 1
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: caroline-beaufort
+  term: Caroline Beaufort
+  definition: Victor’s mother. She nursed her ruined father until he died, and later takes in children in need.
+  whyItMatters: She was rescued and rescues others, so she shows what caring for a child should look like.
+  topic: chapter-1
+  mustKnow: true
+  kind: person
+  aliases:
+  - Caroline Frankenstein
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 1
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: elizabeth-lavenza
+  term: Elizabeth Lavenza
+  definition: The fair-haired orphan that Victor’s parents bring home from a poor family near Lake Como.
+  whyItMatters: Victor loves her but thinks of her as his own property from the first day.
+  topic: chapter-1
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 1
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: henry-clerval
+  term: Henry Clerval
+  definition: Victor’s closest friend, a merchant’s son who loves tales of knights and wants to do good for people.
+  whyItMatters: He is ambitious too, but his ambition is about people, so he shows what Victor’s is missing.
+  topic: chapter-2
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 2
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: cornelius-agrippa
+  term: Cornelius Agrippa
+  definition: A German writer on magic, 1486–1535, whose book Victor finds at an inn when he is thirteen.
+  whyItMatters: His outdated ideas give Victor the dream of beating death.
+  topic: chapter-2
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 2
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Stanford Encyclopedia of Philosophy, Heinrich Cornelius Agrippa von Nettesheim
+    kind: reference
+    url: https://plato.stanford.edu/entries/agrippa-nettesheim/
+    accessed: '2026-12-19'
+- id: natural-philosophy
+  term: Natural philosophy
+  definition: The older name for the study of nature, before people called it science.
+  whyItMatters: Victor says that it ruled his fate, and he drops it and comes back to it more than once.
+  topic: chapter-2
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 2
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: The Cambridge History of Science, Natural Philosophy
+    kind: reference
+    url: https://www.cambridge.org/core/product/F1FD6F16ACFC81FF69E7B62B013C6FF0
+    accessed: '2026-12-19'
+- id: galvanism
+  term: Galvanism
+  definition: The early study of electricity in animal bodies, named for a man who saw a dead frog’s leg twitch.
+  whyItMatters: It made people wonder if electricity could bring back life, and Shelley named it as a source of
+    her idea.
+  topic: chapter-2
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 2
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: 'Smithsonian Libraries, Fantastic Worlds: The Body Electric'
+    kind: web
+    url: https://library.si.edu/exhibition/fantastic-worlds/body-electric
+    accessed: '2026-12-19'
+- id: foil
+  term: Foil
+  definition: A character whose differences from another character make that other one’s traits easier to see.
+  whyItMatters: Elizabeth and Clerval make Victor’s hunger for secrets stand out.
+  topic: chapter-2
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 2
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: "Oregon State Guide to Literary Terms, What Is a Foil?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-foil-oregon-state-guide-literary-terms
+    accessed: '2026-12-19'
+- id: foreshadowing
+  term: Foreshadowing
+  definition: Hints early in a story about what will happen later.
+  whyItMatters: Victor already knows the ending, so he drops dark hints even in happy scenes.
+  topic: chapter-2
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 2
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: "Oregon State Guide to Literary Terms, What Is Foreshadowing?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-foreshadowing
+    accessed: '2026-12-19'
+- id: ingolstadt
+  term: Ingolstadt
+  definition: The town whose university Victor attends at seventeen, far from his family.
+  whyItMatters: Away from home, no one is close enough to notice what he is doing.
+  topic: chapter-3
+  mustKnow: false
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 3
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: m-krempe
+  term: M. Krempe
+  definition: The squat, gruff professor who tells Victor that his years with the alchemists were wasted.
+  whyItMatters: He is right, but his manner pushes Victor away, which shows how much Victor goes by looks.
+  topic: chapter-3
+  mustKnow: false
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 3
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: m-waldman
+  term: M. Waldman
+  definition: The kind chemistry professor whose lecture on modern science gives Victor his life’s purpose.
+  whyItMatters: He means well, but Victor later calls his speech words of fate that destroyed him.
+  topic: chapter-3
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 3
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: prometheus
+  term: Prometheus
+  definition: In Greek myth, the Titan who shaped people from clay, stole fire for them, and was punished by Zeus.
+  whyItMatters: 'The novel’s subtitle calls Victor a modern version: a maker who takes a power that isn’t his.'
+  topic: chapter-4
+  mustKnow: true
+  kind: other
+  aliases:
+  - The Modern Prometheus
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Theoi Project, Prometheus
+    kind: reference
+    url: https://www.theoi.com/Titan/TitanPrometheus.html
+    accessed: '2026-12-19'
+- id: imagery
+  term: Imagery
+  definition: Words that make you see, hear, or feel a scene through the senses.
+  whyItMatters: Graves, damp, and pale skin make Victor’s work feel wrong even while he is proud of it.
+  topic: chapter-4
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 4
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Purdue Online Writing Lab, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+- id: gothic
+  term: Gothic
+  definition: A style of fiction built on darkness, fear, death, and the supernatural.
+  whyItMatters: The creature wakes in exactly this kind of scene, but science takes the place of a ghost.
+  topic: chapter-5
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Gothic fiction
+  - Gothic literature
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 5
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: EBSCO Research Starters, Gothic literature
+    kind: reference
+    url: https://ebsco.com/research-starters/literature-and-writing/gothic-literature
+    accessed: '2026-12-19'
+- id: mood
+  term: Mood
+  definition: The feeling a scene gives the reader, built from its setting and word choice.
+  whyItMatters: Rain and a dying candle make the creature’s first moment dreadful before it has done anything.
+  topic: chapter-5
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 5
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: "Oregon State Guide to Literary Terms, Mood and Tone"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-difference-between-mood-and-tone-definitions-and-examples
+    accessed: '2026-12-19'
+- id: justine-moritz
+  term: Justine Moritz
+  definition: The servant girl whom Caroline took in at twelve because her own mother mistreated her.
+  whyItMatters: The family loves her as one of their own, and she models herself on Caroline.
+  topic: chapter-6
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 6
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: romanticism
+  term: Romanticism
+  definition: A movement in art and writing, about 1785 to 1832, that prized nature, strong feeling, and imagination.
+  whyItMatters: It explains why a walk in spring heals Victor when science has made him sick.
+  topic: chapter-6
+  mustKnow: true
+  kind: concept
+  aliases:
+  - The Romantics
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 6
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: University of Delaware, British Literature Wiki, The Romantics
+    kind: web
+    url: https://sites.udel.edu/britlitwiki/the-romantics
+    accessed: '2026-12-19'
+- id: william-frankenstein
+  term: William Frankenstein
+  definition: Victor’s youngest brother, a blue-eyed boy who is found strangled while the family is out walking.
+  whyItMatters: His death brings Victor home and shows him that his experiment has a cost.
+  topic: chapter-7
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 7
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: dramatic-irony
+  term: Dramatic irony
+  definition: When the reader knows something important that a character doesn’t.
+  whyItMatters: We know why Victor is so sure that Justine is innocent, and his family doesn’t.
+  topic: chapter-7
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 7
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: EBSCO Research Starters, Dramatic irony
+    kind: reference
+    url: https://www.ebsco.com/research-starters/literature-and-writing/dramatic-irony
+    accessed: '2026-12-19'
+- id: circumstantial-evidence
+  term: Circumstantial evidence
+  definition: Facts that suggest someone is guilty without directly proving it, such as being near the scene.
+  whyItMatters: It is all the court has against Justine before she confesses.
+  topic: chapter-8
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 8
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: justines-false-confession
+  term: Justine’s false confession
+  definition: The lie told to a priest who threatened hell, which makes even Elizabeth doubt an innocent woman.
+  whyItMatters: It shows how pressure can make someone accept a guilt that isn’t theirs.
+  topic: chapter-8
+  mustKnow: false
+  kind: event
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 8
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: the-sublime
+  term: The sublime
+  definition: Scenery so vast, powerful or frightening that it fills a person with awe.
+  whyItMatters: Victor turns to it for relief, and it helps him only for a while.
+  topic: chapter-9
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 9
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: 18th Century British Aesthetics, Stanford Encyclopedia of Philosophy
+    kind: reference
+    url: https://plato.stanford.edu/entries/aesthetics-18th-british/
+    accessed: '2026-12-19'
+- id: pathetic-fallacy
+  term: Pathetic fallacy
+  definition: Giving human feelings to nature, such as winds that whisper comfort or mountains that mock.
+  whyItMatters: Shows what a character feels through the way he sees the world around him.
+  topic: chapter-9
+  mustKnow: true
+  kind: term
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 9
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 16
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Poetry Archive glossary, Pathetic Fallacy
+    kind: reference
+    url: https://www.poetryarchive.org/glossary/Pathetic-Fallacy
+    accessed: '2026-12-19'
+- id: the-creature
+  term: The creature
+  definition: The nameless being Victor makes and abandons. He is huge, fast and well spoken, and he says misery
+    made him cruel.
+  whyItMatters: His story makes us ask whether he was born a monster or turned into one.
+  topic: chapter-10
+  mustKnow: true
+  kind: person
+  aliases:
+  - The monster
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 10
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 16
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: montanvert
+  term: Montanvert
+  definition: The Alpine height above a glacier that Victor climbs alone, where he meets his creation face to face.
+  whyItMatters: The escape he looks for in nature leads him straight back to what he made.
+  topic: chapter-10
+  mustKnow: false
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 10
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: mutability
+  term: Mutability
+  definition: Constant change. It is the title and subject of a Percy Shelley poem that Victor recalls as he climbs.
+  whyItMatters: Fits the way Victor's calm never lasts.
+  topic: chapter-10
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 10
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Percy Bysshe Shelley, 'Mutability', Academy of American Poets
+    kind: primary
+    url: https://poets.org/poem/mutability
+    accessed: '2026-12-19'
+- id: embedded-narrative
+  term: Embedded narrative
+  definition: A story told inside another story, such as the creature's tale inside Victor's, inside Walton's letters.
+  whyItMatters: Lets the creature speak for himself, but only through the people who pass his words along.
+  topic: chapter-11
+  mustKnow: true
+  kind: term
+  aliases:
+  - Story within a story
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 11
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 14
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: tabula-rasa
+  term: Tabula rasa
+  definition: John Locke's idea that the mind starts out blank and is filled in by experience.
+  whyItMatters: The creature begins with only raw senses, so what people do to him shapes who he becomes.
+  topic: chapter-11
+  mustKnow: true
+  kind: concept
+  aliases:
+  - Blank slate
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 11
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: John Locke, Stanford Encyclopedia of Philosophy
+    kind: reference
+    url: https://plato.stanford.edu/entries/locke/
+    accessed: '2026-12-19'
+- id: pandaemonium
+  term: Pandæmonium
+  definition: The palace that Satan's followers build in Hell in Milton's poem. The creature compares a shepherd's
+    hut to it.
+  whyItMatters: Links his relief at finding shelter to the outcasts of Hell.
+  topic: chapter-11
+  mustKnow: false
+  kind: other
+  aliases:
+  - Pandaemonium
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 11
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: John Milton, Paradise Lost
+    kind: primary
+    url: https://www.gutenberg.org/cache/epub/20/pg20.txt
+    accessed: '2026-12-19'
+- id: de-lacey
+  term: De Lacey
+  definition: The blind old father of the cottage family, who plays the guitar for his children.
+  whyItMatters: He can't see, so he is the creature's best hope of being judged by his words.
+  topic: chapter-12
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 12
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 14
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: felix
+  term: Felix
+  definition: The son in the cottage, the saddest of the family, who works all day to feed them.
+  whyItMatters: His small kindnesses teach the creature what love looks like.
+  topic: chapter-12
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 12
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 14
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: agatha
+  term: Agatha
+  definition: The gentle daughter in the cottage, who goes hungry so that her blind father can eat.
+  whyItMatters: Her kindness is part of what makes the creature long for a family.
+  topic: chapter-12
+  mustKnow: false
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 12
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: juxtaposition
+  term: Juxtaposition
+  definition: Placing two things side by side so that the differences between them stand out.
+  whyItMatters: The creature beside the cottagers, or Victor beside the creature, shows more than either one alone.
+  topic: chapter-12
+  mustKnow: true
+  kind: term
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 10
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 12
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: "Oregon State Guide to Literary Terms, What Is Juxtaposition?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-juxtaposition
+    accessed: '2026-12-19'
+- id: ruins-of-empires
+  term: Ruins of Empires
+  definition: Volney's book on how civilizations rise and fall. Felix uses it to teach, and the creature listens
+    in.
+  whyItMatters: Gives the creature his first picture of human history, both noble and cruel.
+  topic: chapter-13
+  mustKnow: false
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 13
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: C. F. Volney, The Ruins, Project Gutenberg
+    kind: reference
+    url: https://www.gutenberg.org/ebooks/1397
+    accessed: '2026-12-19'
+- id: simile
+  term: Simile
+  definition: A comparison that uses "like" or "as," such as knowledge that clings "like a lichen on the rock."
+  whyItMatters: The creature often explains himself through comparisons with animals and nature.
+  topic: chapter-13
+  mustKnow: false
+  kind: term
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 13
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: rhetorical-question
+  term: Rhetorical question
+  definition: A question asked for effect, with no answer expected, such as "And what was I?"
+  whyItMatters: The creature's unanswered questions show how alone he is.
+  topic: chapter-13
+  mustKnow: false
+  kind: term
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 13
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: safie
+  term: Safie
+  definition: The daughter of a Turkish merchant. She defies him and crosses Europe to join the man she loves at
+    the cottage.
+  whyItMatters: She makes her own choices, and the creature learns language from her lessons.
+  topic: chapter-14
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 13
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 14
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: safies-father
+  term: Safie's father
+  definition: The Turkish merchant who is unfairly condemned in Paris, escapes with Felix's help, and then breaks
+    his promise to him.
+  whyItMatters: His betrayal shows that good deeds aren't always repaid.
+  topic: chapter-14
+  mustKnow: false
+  kind: person
+  aliases:
+  - The Turkish merchant
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 14
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: paradise-lost
+  term: Paradise Lost
+  definition: Milton's long poem about Satan's fall and the first humans. The creature reads it as if it were true
+    history.
+  whyItMatters: 'Gives him two ways to see himself: the cared-for first man or the outcast angel.'
+  topic: chapter-15
+  mustKnow: true
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: John Milton, Paradise Lost
+    kind: primary
+    url: https://www.gutenberg.org/cache/epub/20/pg20.txt
+    accessed: '2026-12-19'
+- id: plutarchs-lives
+  term: Plutarch's Lives
+  definition: Paired life stories of Greek and Roman leaders. They teach the creature to admire virtue and peaceful
+    lawgivers.
+  whyItMatters: Turns his mind from his own sorrow to public life and goodness.
+  topic: chapter-15
+  mustKnow: false
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Plutarch, Lives of the Noble Grecians and Romans, Project Gutenberg
+    kind: reference
+    url: https://www.gutenberg.org/ebooks/674
+    accessed: '2026-12-19'
+- id: sorrows-of-werter
+  term: Sorrows of Werter
+  definition: Goethe's novel about a young man's hopeless love. It teaches the creature deep feeling and gloom.
+  whyItMatters: Makes him notice that he is tied to no one.
+  topic: chapter-15
+  mustKnow: false
+  kind: other
+  aliases:
+  - The Sorrows of Young Werther
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Johann Wolfgang von Goethe, The Sorrows of Young Werther, Project Gutenberg
+    kind: reference
+    url: https://www.gutenberg.org/ebooks/2527
+    accessed: '2026-12-19'
+- id: adam
+  term: Adam
+  definition: The first man in the Bible and in Milton's poem, made happy and looked after by God. The creature
+    says Victor should have treated him this way.
+  whyItMatters: Shows what a maker owes to the one he makes, and what Victor failed to give.
+  topic: chapter-15
+  mustKnow: true
+  kind: person
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 10
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: John Milton, Paradise Lost
+    kind: primary
+    url: https://www.gutenberg.org/cache/epub/20/pg20.txt
+    accessed: '2026-12-19'
+- id: satan
+  term: Satan
+  definition: The angel thrown out of Heaven in Milton's poem, full of envy and rage. The creature comes to feel
+    more like him.
+  whyItMatters: Shows how the creature's view of himself grows darker.
+  topic: chapter-15
+  mustKnow: true
+  kind: person
+  aliases:
+  - The fallen angel
+  - The arch-fiend
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 10
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 15
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 16
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: John Milton, Paradise Lost
+    kind: primary
+    url: https://www.gutenberg.org/cache/epub/20/pg20.txt
+    accessed: '2026-12-19'
+- id: beaufort-miniature
+  term: The miniature of Caroline
+  definition: The small portrait of Victor's mother that William wears. The creature takes it and plants it on a
+    sleeping woman.
+  whyItMatters: It is the evidence that convicts Justine.
+  topic: chapter-16
+  mustKnow: true
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 7
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 8
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 16
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: scapegoat
+  term: Scapegoat
+  definition: A person made to take the blame for something that someone else did.
+  whyItMatters: The creature makes Justine pay for a murder he committed.
+  topic: chapter-16
+  mustKnow: true
+  kind: term
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 8
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 16
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: the-female-creature
+  term: The female creature
+  definition: 'The companion demanded from Victor: as hideous as her mate, so that she won''t reject him'
+  whyItMatters: Makes Victor choose between what he owes his creation and what he owes everyone else
+  topic: chapter-17
+  mustKnow: true
+  kind: person
+  aliases:
+  - the creature's companion
+  - the creature's mate
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 17
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: metaphor
+  term: Metaphor
+  definition: Describing one thing as if it were another, without “like” or “as”
+  whyItMatters: The creature calls his vices “the children of a forced solitude,” which puts the blame on loneliness
+  topic: chapter-17
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Purdue OWL, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 17
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: apostrophe
+  term: Apostrophe
+  definition: Speaking directly to someone absent or dead, or to a thing or idea that can't answer
+  whyItMatters: Victor begs the stars, clouds and winds for relief, which shows how alone he is
+  topic: chapter-17
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Purdue OWL, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 17
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: motif
+  term: Motif
+  definition: An image, object or idea that keeps coming back through a whole work and builds its themes
+  whyItMatters: Nature that calms Victor is one, and so are moonlight and secrecy
+  topic: chapter-18
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Oregon State Guide to Literary Terms, What Is a Motif?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-motif
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 18
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: tintern-abbey
+  term: “Tintern Abbey”
+  definition: Wordsworth's poem about how he loved nature when he was young and how that love changed
+  whyItMatters: Victor borrows its lines to describe Clerval, whose love of nature he has lost himself
+  topic: chapter-18
+  mustKnow: false
+  kind: other
+  aliases:
+  - Lines Written a Few Miles Above Tintern Abbey
+  sources:
+  - label: Wordsworth and Coleridge, Lyrical Ballads, “Lines Written a Few Miles Above Tintern Abbey”
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/9622
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 18
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: orkney-islands
+  term: Orkney Islands
+  definition: The remote islands north of Scotland where Victor sets up his second laboratory
+  whyItMatters: Their bare rock and empty sea match the lonely, secret work he does there
+  topic: chapter-19
+  mustKnow: false
+  kind: other
+  aliases:
+  - Orkneys
+  - Orkney
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 19
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+  - label: "VisitScotland, Orkney"
+    kind: reference
+    url: https://www.visitscotland.com/places-to-go/islands/orkney
+    accessed: '2026-12-19'
+- id: symbol
+  term: Symbol
+  definition: A concrete thing in a story that also stands for a larger idea
+  whyItMatters: The lightning-struck tree stands for Victor's ruin
+  topic: chapter-19
+  mustKnow: true
+  kind: concept
+  aliases:
+  - symbolism
+  sources:
+  - label: Purdue OWL, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapters 2 and 19
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: the-wedding-night-threat
+  term: The wedding-night threat
+  definition: The creature's parting promise, after Victor breaks his own, to be with him when he marries
+  whyItMatters: Victor takes it as a threat on his own life, and that guess shapes what he does next
+  topic: chapter-20
+  mustKnow: true
+  kind: event
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 20
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: parallelism-of-victor-and-creature
+  term: Parallels between Victor and the creature
+  definition: 'The ways the maker and his creation come to match: lonely, cut off from others, and set on vengeance'
+  whyItMatters: Makes it hard to call one of them the monster and the other the victim
+  topic: chapter-20
+  mustKnow: true
+  kind: concept
+  aliases:
+  - doubles
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapters 17, 19 and 20
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: mr-kirwin
+  term: Mr. Kirwin
+  definition: The kind Irish magistrate who questions Victor about Clerval's death, then sees that he's cared for
+    in prison
+  whyItMatters: Shows that an official can be fair even when the evidence looks bad
+  topic: chapter-21
+  mustKnow: true
+  kind: person
+  aliases:
+  - Kirwin
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 21
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: daniel-nugent
+  term: Daniel Nugent
+  definition: The Irish fisherman who swears he saw a lone man in a boat like Victor's
+  whyItMatters: His honest mistake helps put Victor in prison
+  topic: chapter-21
+  mustKnow: false
+  kind: person
+  aliases:
+  - Nugent
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 21
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: situational-irony
+  term: Situational irony
+  definition: When what happens is the opposite of what was expected or intended
+  whyItMatters: Victor's guess about the creature's threat leads him to protect the wrong person
+  topic: chapter-22
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Oregon State Guide to Literary Terms, What Is Irony?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-irony
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 22
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: elizabeths-letter
+  term: Elizabeth's letter
+  definition: The message that reaches Victor in Paris, asking whether he loves someone else and offering to free
+    him
+  whyItMatters: Shows her unselfish love, and brings the creature's threat back to his mind
+  topic: chapter-22
+  mustKnow: false
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 22
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: the-magistrate
+  term: The Genevan magistrate
+  definition: The criminal judge who hears Victor's whole story, half believes it, then says a hunt probably won't
+    work
+  whyItMatters: When the law won't act, Victor turns to revenge
+  topic: chapter-23
+  mustKnow: false
+  kind: person
+  aliases:
+  - the magistrate
+  - the Genevan judge
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 23
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: climax
+  term: Climax
+  definition: The point of highest conflict and suspense in a story
+  whyItMatters: Victor says his tale of horrors reaches its acme with his wedding night
+  topic: chapter-23
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Purdue OWL, Literary Terms
+    kind: reference
+    url: https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/literary_terms/index.html
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 23
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: ernest-frankenstein
+  term: Ernest Frankenstein
+  definition: Victor's brother, still alive after their father dies
+  whyItMatters: Victor hardly mentions him, which shows how far revenge has crowded out family
+  topic: chapter-23
+  mustKnow: false
+  kind: person
+  aliases:
+  - Ernest
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 23
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: revenge
+  term: Revenge
+  definition: Harming someone to pay them back for a wrong
+  whyItMatters: It takes over the creature first and then Victor, and gives neither of them peace
+  topic: chapter-23
+  mustKnow: true
+  kind: concept
+  aliases:
+  - vengeance
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapters 17, 20, 23 and 24
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: the-arctic
+  term: The Arctic
+  definition: The frozen north where the chase ends and where Walton's ship is trapped
+  whyItMatters: Its empty ice matches how alone both Victor and his creation have become
+  topic: chapter-24
+  mustKnow: true
+  kind: other
+  sources:
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 24
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: tragic-hero
+  term: Tragic hero
+  definition: A gifted main character who falls from a high place because of his own flaw or mistake
+  whyItMatters: 'Victor fits much of the pattern: his talent and ambition lead to his ruin'
+  topic: chapter-24
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Oregon State Guide to Literary Terms, What Is a Tragedy?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-tragedy
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 24
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: hubris
+  term: Hubris
+  definition: Pride so great that a person ignores the limits on what people should do
+  whyItMatters: Victor compares himself to an archangel who wanted God's power
+  topic: chapter-24
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: Theoi Project, Hybris
+    kind: reference
+    url: https://www.theoi.com/Daimon/Hybris.html
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 24
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: unreliable-narrator
+  term: Unreliable narrator
+  definition: A storyteller whose version of events we have reason to doubt
+  whyItMatters: Victor edits Walton's notes, including the creature's speeches
+  topic: chapter-24
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Oregon State Guide to Literary Terms, What Is an Unreliable Narrator?"
+    kind: reference
+    url: https://liberalarts.oregonstate.edu/wlf/what-unreliable-narrator
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 24
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'
+- id: ambiguity
+  term: Ambiguity
+  definition: When a text can fairly be read in more than one way and doesn't settle which is right
+  whyItMatters: The creature vows to die, but the novel ends before we see it happen
+  topic: chapter-24
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: Stanford Encyclopedia of Philosophy, Ambiguity
+    kind: reference
+    url: https://plato.stanford.edu/entries/ambiguity/
+    accessed: '2026-12-19'
+  - label: Mary Shelley, Frankenstein (1831 edition), Chapter 24
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/42324
+    accessed: '2026-12-19'

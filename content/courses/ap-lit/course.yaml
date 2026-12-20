@@ -5,6 +5,7 @@ level: AP
 exam: English Literature and Composition
 type: english
 description: Poetry, short fiction, novels and plays
+image: ap-lit/icon.webp
 order: 4
-units: []
+units: [frankenstein]
 status: verified

@@ -7,7 +7,7 @@ import { Empty } from "@/components/ui/empty";
 import { MasteryIcon } from "@/components/ui/mastery";
 import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
-import { plural } from "@/lib/format";
+import { plural, topicName } from "@/lib/format";
 import { sortDeck } from "@/lib/learning/cards";
 import { FIX, pickTopicQuiz, pickUnitTest } from "@/lib/practice/choose";
 import { param } from "@/lib/practice/params";
@@ -96,9 +96,7 @@ export default async function Practice({ params, searchParams }: Props) {
                 <li key={t.id} className="flex min-h-17 items-center gap-3 py-2">
                   <MasteryIcon level={state.mastery[t.id]} />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-15">
-                      {t.number} {t.title}
-                    </h3>
+                    <h3 className="text-15">{topicName(t)}</h3>
                     <p className="text-13 text-muted">
                       {size ? plural(size, "question") : "No questions yet"}
                     </p>

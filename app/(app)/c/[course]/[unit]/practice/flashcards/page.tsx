@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
 import { unitDeck } from "@/lib/practice/deck";
+import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/practice/flashcards">;
 
@@ -34,9 +35,7 @@ export default async function FlashcardsPage({ params }: Props) {
             ? `Nothing is due right now. The next card is due in ${nextDue}.`
             : "No flashcards for this unit yet."
         }
-        topics={unit.topics
-          .filter((t) => used.has(t.id))
-          .map((t) => ({ id: t.id, label: `${t.number} ${t.title}` }))}
+        topics={unit.topics.filter((t) => used.has(t.id)).map((t) => ({ id: t.id, label: topicName(t) }))}
         sitting={SITTING}
         secondsPerCard={SECONDS_PER_CARD}
         back={back}

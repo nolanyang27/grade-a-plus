@@ -9,6 +9,7 @@ import { requireUser } from "@/lib/auth";
 import { getUnit } from "@/lib/content";
 import { topicMinutes, topicSections } from "@/lib/content/guide";
 import { unitState } from "@/lib/state";
+import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/learn/[topic]">;
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course, unit, topic } = await params;
   const found = await getUnit(course, unit);
   const t = found?.unit.topics.find((x) => x.slug === topic);
-  return { title: found && t ? `${t.number} ${t.title} · ${found.course.shortTitle}` : "Learn" };
+  return { title: found && t ? `${topicName(t)} · ${found.course.shortTitle}` : "Learn" };
 }
 
 const BREAK = "mt-10 border-t pt-8 print:mt-5 print:pt-4";
@@ -54,9 +55,7 @@ export default async function TopicPage({ params }: Props) {
       >
         Back to study guide
       </Link>
-      <h1 className="text-28">
-        {topic.number} {topic.title}
-      </h1>
+      <h1 className="text-28">{topicName(topic)}</h1>
       {topic.dates && <p className="num text-muted mt-1">{topic.dates}</p>}
       <div data-sections>
         {notes.map((s) => (
@@ -113,7 +112,7 @@ export default async function TopicPage({ params }: Props) {
           practice={
             unit.questions.some((q) => q.topicId === topic.id) ? `${base}/practice?topic=${topic.slug}` : null
           }
-          plain={`${topic.number} ${topic.title}\n\n${topic.plain}${terms.length ? `\n\nKey terms\n${terms.map((t) => `• ${t.term}: ${t.definition}`).join("\n")}` : ""}\n`}
+          plain={`${topicName(topic)}\n\n${topic.plain}${terms.length ? `\n\nKey terms\n${terms.map((t) => `• ${t.term}: ${t.definition}`).join("\n")}` : ""}\n`}
         />
         <ReportMistake target={topic.id} />
       </div>
@@ -125,7 +124,7 @@ export default async function TopicPage({ params }: Props) {
             className="rounded-card hover:bg-surface border p-4"
           >
             <span className="text-13 text-muted block">Previous</span>
-            {previous.number} {previous.title}
+            {topicName(previous)}
           </Link>
         ) : (
           <span className="hidden sm:block" />
@@ -137,7 +136,7 @@ export default async function TopicPage({ params }: Props) {
             className="rounded-card hover:bg-surface border p-4 sm:text-right"
           >
             <span className="text-13 text-muted block">Next</span>
-            {next.number} {next.title}
+            {topicName(next)}
           </Link>
         )}
       </nav>

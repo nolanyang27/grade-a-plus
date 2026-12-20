@@ -1,4 +1,5 @@
 import "server-only";
+import { topicName } from "@/lib/format";
 import type { User } from "@/lib/auth";
 import { findUnit } from "@/lib/content";
 import type { Card, Unit } from "@/lib/content/types";
@@ -21,7 +22,7 @@ async function study(card: Card, unit: Unit, row: CardRow | null, now: Date): Pr
   return {
     ...{ id, front, back, topicId, mustKnow, isTerm },
     unit: unit.id,
-    topic: topic ? `${topic.number} ${topic.title}` : "",
+    topic: topic ? topicName(topic) : "",
     reps: row?.reps ?? 0,
     next: await nextReviews(row, now),
   };

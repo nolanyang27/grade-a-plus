@@ -1,7 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import type { Unit } from "@/lib/content/types";
-import { ago, duration } from "@/lib/format";
+import { ago, duration, topicName } from "@/lib/format";
 import { rpc } from "@/lib/supabase/admin";
 import type { Kind } from "./limits";
 
@@ -104,7 +104,7 @@ export async function getFeed(
     const found = unit.topics.find((t) => t.id === topic);
     return {
       ...row,
-      topic: found ? { slug: found.slug, label: `${found.number} ${found.title}` } : null,
+      topic: found ? { slug: found.slug, label: topicName(found) } : null,
       when: ago(createdAt),
     };
   };

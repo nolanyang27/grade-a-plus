@@ -1,4 +1,5 @@
 import type { Course, Rich, Status, Unit } from "@/lib/content/types";
+import { topicName } from "@/lib/format";
 
 const ORDER: Status[] = ["verified", "review", "draft"];
 const NAMES = { verified: "verified", review: "in review", draft: "draft" };
@@ -23,7 +24,7 @@ export function toRead(course: Course, unit: Unit): ToRead[] {
     ...(unit.status === "review" ? [{ id: unit.id, label: "Unit overview", href: learn }] : []),
     ...unit.topics
       .filter((t) => t.status === "review")
-      .map((t) => ({ id: t.id, label: `${t.number} ${t.title}`, href: `${learn}/${t.slug}` })),
+      .map((t) => ({ id: t.id, label: topicName(t), href: `${learn}/${t.slug}` })),
     ...unit.questions
       .filter((q) => q.status === "review")
       .map((q) => ({ id: q.id, label: q.prompt, href: `/admin/questions/${q.id}` })),

@@ -1,5 +1,6 @@
 import { filterCourse } from "@/lib/content/compile-filter";
 import type { Course } from "@/lib/content/types";
+import { topicName } from "@/lib/format";
 
 export type DocType = "course" | "unit" | "topic" | "term" | "person" | "event" | "page";
 
@@ -45,7 +46,7 @@ export function searchDocs(input: Course): SearchDoc[] {
         ...unit.topics.map((t): SearchDoc => ({
           id: t.id,
           type: "topic",
-          title: `${t.number} ${t.title}`,
+          title: topicName(t),
           context,
           href: topicUrl.get(t.id)!,
         })),
