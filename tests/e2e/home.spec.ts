@@ -377,10 +377,11 @@ test.describe("search", () => {
 
   test("shows every result from the keyboard, and announces the real total", async ({ page, student }) => {
     expect(student.id).toBeTruthy();
+    // A word that no real course has, so the count stays 12.
     const terms = Array.from({ length: 12 }, (_, i) => ({
-      id: `treaty${i}`,
+      id: `zebu${i}`,
       type: "term",
-      title: `Treaty ${i}`,
+      title: `Zebu ${i}`,
       context: "Sample · Unit 1",
       href: "/about",
     }));
@@ -388,7 +389,7 @@ test.describe("search", () => {
     await page.goto("/settings");
     await page.keyboard.press("ControlOrMeta+k");
     await expect(box(page)).toBeFocused();
-    await page.keyboard.type("treaty");
+    await page.keyboard.type("zebu");
     const options = page.getByRole("dialog").getByRole("option");
     await expect(options).toHaveCount(6);
     await expect(page.getByRole("dialog").getByRole("status")).toContainText("12 results");
@@ -397,7 +398,7 @@ test.describe("search", () => {
     await expectAccessible(page);
     await page.keyboard.press("Enter");
     await expect(options).toHaveCount(12);
-    await expect(selected(page)).toContainText("Treaty 5");
+    await expect(selected(page)).toContainText("Zebu 5");
     await expect(box(page)).toBeFocused();
     await expect(selected(page)).toBeInViewport();
   });
