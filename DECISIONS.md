@@ -200,3 +200,7 @@ One line each: date, decision, why.
 - 2026-12-19: Every student is on the leaderboard once they finish setup, as Nolan asked. With no XP they're "Unranked" and come after
   everyone with a rank, newest first. A course's board lists only students taking it. Hidden students still never appear, and neither does
   anyone who hasn't finished setup, since that's where they choose.
+- 2026-12-20: The dashboard goes Today, My courses, Weekly challenge, What to study next, This week, as Nolan asked. Each weekly challenge is
+  a card with a moving black and white graphic of ten pieces, one per question. It changes every Monday. Once the challenge is done, only as
+  many pieces as right answers stay bright. The motion setting stops it.
+- 2026-12-20: Students "request a course". It used to say "ask for a class" in some places and "Don't see your class?" in others.

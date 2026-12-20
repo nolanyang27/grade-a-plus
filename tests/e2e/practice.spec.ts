@@ -896,6 +896,8 @@ test("the weekly challenge is one try, and the dashboard keeps the score", async
   await page.goto("/");
   const weekly = page.getByRole("region", { name: "Weekly challenge" });
   await expect(weekly).toContainText("10 questions, 20 XP each");
+  const sections = await page.locator("main h2").allTextContents();
+  expect(sections.indexOf("My courses")).toBeLessThan(sections.indexOf("Weekly challenge"));
   await weekly.getByRole("link").click();
   await expect(page.getByText("One try. New questions Monday.")).toBeVisible();
   await page.getByRole("button", { name: "Start" }).click();

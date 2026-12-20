@@ -39,6 +39,9 @@ export function mondayOf(day: string): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** How many days are left in the week, counting this one: 7 on Monday, 1 on Sunday. */
+export const daysToMonday = (day: string) => 7 - ((new Date(`${day}T12:00:00Z`).getUTCDay() + 6) % 7);
+
 /** "Mon, May 3" */
 export const weekdayDate = (day: string) =>
   new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", {

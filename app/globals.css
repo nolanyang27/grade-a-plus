@@ -503,6 +503,32 @@
     }
   }
 
+  /* The weekly challenge's ten pieces. They drift slowly, and hold still for anyone who turned motion off. */
+  .weekly-piece {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2);
+    border: 3px solid currentColor;
+  }
+  .weekly-squares {
+    transform: rotate(var(--turn));
+    animation: twist 7s ease-in-out infinite alternate;
+  }
+  .weekly-circles {
+    border-radius: 50%;
+    transform: translateX(var(--x));
+    animation: spread 5s ease-in-out infinite alternate;
+  }
+  .weekly-rings {
+    border-right-color: transparent;
+    border-radius: 50%;
+    transform: rotate(var(--turn));
+    animation: turn var(--time) linear infinite var(--way);
+  }
+
   .flip {
     transform-style: preserve-3d;
     transition: transform 200ms ease;
@@ -532,6 +558,21 @@
 @keyframes shimmer {
   to {
     transform: translateX(100%);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(calc(var(--turn) + 1turn));
+  }
+}
+@keyframes twist {
+  from {
+    transform: rotate(0deg);
+  }
+}
+@keyframes spread {
+  from {
+    transform: translateX(calc(var(--x) * 0.3));
   }
 }
 @keyframes rise {

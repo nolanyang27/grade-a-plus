@@ -7,16 +7,15 @@ import { Progress } from "@/components/ui/progress";
 import type { User } from "@/lib/auth";
 import { getCourses } from "@/lib/content";
 import type { Course } from "@/lib/content/types";
-import { duration, mondayOf, pacificToday, plural, shortDate } from "@/lib/format";
+import { duration, pacificToday, plural, shortDate } from "@/lib/format";
 import { upcoming } from "@/lib/learning/exam";
-import { studyNext } from "@/lib/learning/next";
+import { studyNext, type NextTopic } from "@/lib/learning/next";
 import { progressOf } from "@/lib/learning/mastery";
 import { currentUnit, greeting, outlineOf, planToday, type TodayPlan } from "@/lib/learning/today";
-import { pickWeekly, WEEKLY } from "@/lib/practice/choose";
-import { XP } from "@/lib/practice/outcome";
 import { homeState, type HomeState } from "@/lib/state";
 import { Announcement } from "./announcement";
 import { weekRank } from "./rank";
+import { WeeklyChallenge } from "./weekly";
 
 const TABS: Record<string, string> = {
   learn: "Learn",
@@ -93,54 +92,30 @@ function Today({
   );
 }
 
-/** A short list of links under a heading. */
-function Lines({
-  id,
-  title,
-  items,
-}: {
-  id: string;
-  title: string;
-  items: { id: string; label: string; detail: string; href: string }[];
-}) {
+function StudyNext({ items, courses }: { items: NextTopic[]; courses: Course[] }) {
   if (!items.length) return null;
   return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="text-17">
-        {title}
+    <section aria-labelledby="next" className="mt-12">
+      <h2 id="next" className="text-20">
+        What to study next
       </h2>
       <ul className="mt-3 divide-y border-y">
-        {items.map((item) => (
-          <li key={item.id}>
-            <Link href={item.href} className="hover:bg-surface flex min-h-14 items-center gap-4 py-2">
-              <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
-              <span className="text-muted shrink-0">{item.detail}</span>
-              <ChevronRight size={18} strokeWidth={1.5} aria-hidden className="text-muted shrink-0" />
-            </Link>
-          </li>
-        ))}
+        {items.map((item) => {
+          const course = courses.find((c) => c.units.some((u) => u.topics.some((t) => t.id === item.id)));
+          return (
+            <li key={item.id}>
+              <Link href={item.href} className="row hover:bg-surface flex min-h-14 items-center gap-4 py-3">
+                {course && <CourseArt course={course} className="w-11 shrink-0" />}
+                <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
+                <span className="text-muted shrink-0">{item.detail}</span>
+                <ChevronRight size={18} strokeWidth={1.5} aria-hidden className="text-muted shrink-0" />
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
-}
-
-function weeklyLines(courses: Course[], state: HomeState) {
-  const monday = mondayOf(pacificToday());
-  return courses.flatMap((c) => {
-    const questions = pickWeekly(
-      c.id,
-      c.units.flatMap((u) => u.questions),
-      monday,
-    );
-    if (questions.length < WEEKLY) return [];
-    const mine = state.weekly.find((w) => w.ref === `${c.id}:${monday}`);
-    const detail = !mine
-      ? `${plural(WEEKLY, "question")}, ${XP.weekly} XP each`
-      : mine.done
-        ? `${mine.score} of ${mine.total}`
-        : "Not finished";
-    return { id: c.id, label: c.title, detail, href: `/c/${c.id}/weekly` };
-  });
 }
 
 function Continue({ place, courses }: { place: User["lastPlace"]; courses: Course[] }) {
@@ -164,10 +139,15 @@ function Continue({ place, courses }: { place: User["lastPlace"]; courses: Cours
 function MyCourses({ courses, state, lastUnit }: { courses: Course[]; state: HomeState; lastUnit?: string }) {
   const today = pacificToday();
   return (
-    <section id="courses" aria-labelledby="my-courses" className="mt-10 scroll-mt-(--below-header)">
-      <h2 id="my-courses" className="text-17">
-        My courses
-      </h2>
+    <section id="courses" aria-labelledby="my-courses" className="mt-12 scroll-mt-(--below-header)">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 id="my-courses" className="text-20">
+          My courses
+        </h2>
+        <Link href="/courses#request" className="link flex min-h-11 items-center">
+          Request a course
+        </Link>
+      </div>
       {courses.length === 0 ? (
         <div className="mt-4">
           <Empty
@@ -192,8 +172,8 @@ function MyCourses({ courses, state, lastUnit }: { courses: Course[]; state: Hom
             const exam = upcoming(c.exam?.date, today);
             return (
               <li key={c.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4">
-                <CourseArt course={c} className="w-16 shrink-0" />
-                <div className="min-w-0 flex-1 basis-[calc(100%-84px)] sm:basis-0">
+                <CourseArt course={c} className="w-20 shrink-0 sm:w-24" />
+                <div className="min-w-0 flex-1 basis-[calc(100%-100px)] sm:basis-0">
                   <Link
                     href={`/c/${c.id}`}
                     className="hover:text-accent flex min-h-11 items-center font-semibold"
@@ -265,11 +245,11 @@ export async function Home({ user }: { user: User }) {
       {state.announcement && <Announcement key={state.announcement.id} {...state.announcement} />}
       <Today plan={plan} hasCourses={mine.length > 0} anyCourses={courses.length > 0} />
       <Continue place={user.lastPlace} courses={courses} />
-      <Lines id="next" title="What to study next" items={next} />
-      <Lines id="weekly" title="Weekly challenge" items={weeklyLines(mine, state)} />
       <MyCourses courses={mine} state={state} lastUnit={user.lastPlace?.unit} />
-      <section aria-labelledby="week" className="mt-10">
-        <h2 id="week" className="text-17">
+      <WeeklyChallenge courses={mine} state={state} />
+      <StudyNext items={next} courses={mine} />
+      <section aria-labelledby="week" className="mt-12">
+        <h2 id="week" className="text-20">
           This week
         </h2>
         <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">

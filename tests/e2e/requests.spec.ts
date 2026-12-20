@@ -6,14 +6,14 @@ import { admin, expect, expectAccessible, signInAs, test } from "../support/e2e"
 import { makeUser, removeUser, type TestUser } from "../support/local";
 
 const tag = () => randomBytes(4).toString("hex");
-const name = (page: Page) => page.getByLabel("Class name");
-const ask = (page: Page) => page.getByRole("button", { name: "Ask for this class" });
+const name = (page: Page) => page.getByLabel("Course name");
+const ask = (page: Page) => page.getByRole("button", { name: "Request this course" });
 const request = async (page: Page, text: string) => {
   await name(page).fill(text);
   await ask(page).click();
 };
 const mine = (page: Page, text: string) =>
-  page.getByRole("region", { name: "Don't see your class?" }).getByRole("listitem").filter({ hasText: text });
+  page.getByRole("region", { name: "Request a course" }).getByRole("listitem").filter({ hasText: text });
 /** Stands in for waiting out the 20 seconds. */
 const wait = (table: string, user: TestUser) =>
   admin
@@ -56,7 +56,7 @@ test("ask for a class, with one vote each and nothing about who else asked", asy
     expect(rows.data![0]!.class_request_votes).toHaveLength(2);
 
     await request(page, `AP Latin, ${word}`);
-    await expect(name(page)).toHaveAccessibleDescription("You already asked for that class.");
+    await expect(name(page)).toHaveAccessibleDescription("You already requested that course.");
     await expect(name(page)).toBeFocused();
     await request(page, `Greek ${word}`);
     await expect(name(page)).toHaveAccessibleDescription("Wait 20 seconds, then send it again.");

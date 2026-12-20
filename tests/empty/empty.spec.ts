@@ -110,8 +110,8 @@ test("a new student, from setup to every page", async ({ page, signUp }) => {
   await expect(h1(page, "Courses")).toBeVisible();
   await expect(page.getByText("No courses yet.")).toBeVisible();
   await check(page, "courses");
-  await page.getByLabel("Class name").fill("AP Nothing Here");
-  await page.getByRole("button", { name: "Ask for this class" }).click();
+  await page.getByLabel("Course name").fill("AP Nothing Here");
+  await page.getByRole("button", { name: "Request this course" }).click();
   await expect(page.getByRole("listitem").filter({ hasText: "AP Nothing Here" })).toContainText("Sent");
   await check(page, "courses-asked");
   await open(page, "/settings", "settings");

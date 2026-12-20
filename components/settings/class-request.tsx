@@ -39,7 +39,7 @@ export function ClassRequest() {
       }}
     >
       <label className="block">
-        <span className="mb-1.5 block font-semibold">Class name</span>
+        <span className="mb-1.5 block font-semibold">Course name</span>
         <input
           ref={field}
           value={name}
@@ -70,7 +70,7 @@ export function ClassRequest() {
         />
       </div>
       <button disabled={!name.trim()} aria-disabled={pending} className="btn btn-primary mt-4">
-        {pending ? "Sending" : "Ask for this class"}
+        {pending ? "Sending" : "Request this course"}
       </button>
     </form>
   );
