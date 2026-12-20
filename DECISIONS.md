@@ -187,3 +187,6 @@ One line each: date, decision, why.
 - 2026-12-19: Each unit can have a cheat sheet (`cheatsheet.yaml`): one printed letter page about how things changed and why, with no images.
 - 2026-12-19: The course challenge is called "Practice test" on screen. Its address and its name in the database stay the same, so old
   links and saved quizzes still work. On a course page the study guide comes first, then the practice test, then the cram plan.
+- 2026-12-19: Every student is on the leaderboard once they finish setup, as Nolan asked. With no XP they're "Unranked" and come after
+  everyone with a rank, newest first. A course's board lists only students taking it. Hidden students still never appear, and neither does
+  anyone who hasn't finished setup, since that's where they choose.
