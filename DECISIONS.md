@@ -204,3 +204,6 @@ One line each: date, decision, why.
   a card with a moving black and white graphic of ten pieces, one per question. It changes every Monday. Once the challenge is done, only as
   many pieces as right answers stay bright. The motion setting stops it.
 - 2026-12-20: Students "request a course". It used to say "ask for a class" in some places and "Don't see your class?" in others.
+- 2026-12-20: The question of the day sits on the dashboard under Today and is answered there, as Nolan asked. Everyone in a course gets the
+  same one, and a student in several courses gets one course a day, in turn. It's multiple choice with no passage or picture, worth 20 XP. One try.
+  It keeps a streak going, and a wrong answer goes to the review list, like any other quiz. It doesn't change a topic's level.

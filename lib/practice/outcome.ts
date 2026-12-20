@@ -9,6 +9,7 @@ export const XP: Record<QuizKind, number> = {
   mistakes: 0,
   ultra: 25,
   weekly: 20,
+  daily: 20,
   starred: 0,
 };
 
@@ -49,6 +50,7 @@ const PER_QUESTION: Record<QuizKind, number> = {
   mistakes: 1.5,
   ultra: 0.75,
   weekly: 4 / 3,
+  daily: 4 / 3,
   starred: 4 / 3,
 };
 export const minutesFor = (kind: QuizKind, questions: number) =>

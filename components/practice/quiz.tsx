@@ -9,9 +9,10 @@ import { useToast } from "@/components/ui/toast";
 import { plural } from "@/lib/format";
 import { LEVEL_LABEL } from "@/lib/learning/mastery";
 import { levelChange } from "@/lib/practice/summary";
-import type { Answer, Feedback, PublicQuestion, QuizView, Results } from "@/lib/practice/types";
+import type { Answer, PublicQuestion, QuizView, Results } from "@/lib/practice/types";
+import { Choices, verdict } from "./choices";
 import { forgetDrafts, useDraft } from "./draft";
-import { Answered, letter, ModelAnswer, Stimulus, WrittenAnswer } from "./question";
+import { Answered, ModelAnswer, Stimulus, WrittenAnswer } from "./question";
 import { ResultsScreen } from "./results";
 import { isControl, isTyping, send, type Problem } from "./send";
 import { SignInLink } from "./sign-in-link";
@@ -64,17 +65,6 @@ function Countdown({ from, onEnd }: { from: number; onEnd: () => void }) {
       {clock(left)}
     </span>
   );
-}
-
-function verdict(f: Feedback): string {
-  if (f.kind === "frq")
-    return `You gave yourself ${f.points.filter(Boolean).length} of ${plural(f.points.length, "point")}.`;
-  if (!f.correct)
-    return f.kind === "mcq"
-      ? `Not quite. The answer is ${letter(f.answer)}.`
-      : `Not quite. The answer is ${f.value}.`;
-  const xp = f.xp > 0 ? ` +${f.xp} XP` : "";
-  return `Correct.${xp}${f.capped ? " You've reached today's XP limit. Practice still counts for mastery and study time." : ""}`;
 }
 
 const HINT = {
@@ -365,29 +355,13 @@ function AnswerInput({
       </div>
     );
   return (
-    <div role="radiogroup" aria-labelledby="prompt" className="space-y-2">
-      {q.choices?.map((text, i) => (
-        <label
-          key={i}
-          className="rounded-card hover:bg-surface has-checked:border-text has-checked:bg-surface has-focus-visible:outline-accent grid min-h-12 grid-cols-[20px_1fr] items-center gap-x-3 border px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
-        >
-          <input
-            type="radio"
-            name="choice"
-            value={i}
-            checked={choice === i}
-            disabled={disabled}
-            onChange={() => onChoice(i)}
-            className="sr-only"
-          />
-          <span aria-hidden className={`num ${choice === i ? "font-semibold" : "text-muted"}`}>
-            {letter(i)}
-          </span>
-          <span>
-            <RichText value={text} />
-          </span>
-        </label>
-      ))}
-    </div>
+    <Choices
+      labelledBy="prompt"
+      choices={q.choices ?? []}
+      choice={choice}
+      disabled={disabled}
+      onChoice={onChoice}
+      className="space-y-2"
+    />
   );
 }

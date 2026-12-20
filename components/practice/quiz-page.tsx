@@ -9,12 +9,13 @@ import { Quiz } from "./quiz";
 type Links = { again: string | null; back: { href: string; label: string } };
 
 /**
- * Ids look like "apush.u5.5-3", so the address of a topic, unit, or course is in the id. The weekly challenge is one
- * try, so there's no `again`.
+ * Ids look like "apush.u5.5-3", so the address of a topic, unit, or course is in the id. The weekly challenge and
+ * the question of the day are one try, so there's no `again`.
  */
 function links(kind: QuizKind, ref: string, onReview: boolean): Links {
   const review = { href: "/review", label: "Back to review" };
-  if (kind === "weekly") return { again: null, back: { href: "/", label: "Back to dashboard" } };
+  if (kind === "weekly" || kind === "daily")
+    return { again: null, back: { href: "/", label: "Back to dashboard" } };
   if (kind === "starred") return { again: "/review?start=starred", back: review };
   const [course, unit, topic] = ref.split(".");
   if (kind === "course_challenge")

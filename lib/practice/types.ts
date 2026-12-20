@@ -3,7 +3,7 @@ import type { Rich } from "@/lib/content/types";
 import type { Level } from "@/lib/learning/mastery";
 
 export type QuizKind =
-  "topic_quiz" | "unit_test" | "course_challenge" | "mistakes" | "ultra" | "weekly" | "starred";
+  "topic_quiz" | "unit_test" | "course_challenge" | "mistakes" | "ultra" | "weekly" | "starred" | "daily";
 
 /** A question as the student first sees it: no answer, tolerance, rubric, explanation, skill, topic, or source list. */
 export type PublicQuestion = {

@@ -30,6 +30,9 @@ type Row = {
 type Found = NonNullable<Awaited<ReturnType<typeof findQuestion>>>;
 type Saved = Attempt & { question_id: string };
 
+const COLUMNS =
+  "id, kind, ref, item_ids, choice_orders, started_at, expires_at, finished_at, result" as const;
+
 const fail = (what: string, error: { code?: string; message: string }) => {
   throw new Error(`${what}: ${error.code} ${error.message}`);
 };
@@ -38,7 +41,7 @@ const fail = (what: string, error: { code?: string; message: string }) => {
 export async function findSession(user: Pick<User, "id">, id: string): Promise<Row | null> {
   const { data, error } = await adminClient()
     .from("activity_sessions")
-    .select("id, kind, ref, item_ids, choice_orders, started_at, expires_at, finished_at, result")
+    .select(COLUMNS)
     .eq("id", id)
     .eq("user_id", user.id)
     .neq("kind", "game")
@@ -47,7 +50,7 @@ export async function findSession(user: Pick<User, "id">, id: string): Promise<R
   return data;
 }
 
-async function attemptsIn(session: string): Promise<Saved[]> {
+export async function attemptsIn(session: string): Promise<Saved[]> {
   const { data, error } = await (
     await userClient()
   )
@@ -92,17 +95,21 @@ export async function bestUltra(
   return best ? { score: best.score ?? 0, total: best.item_ids.length } : null;
 }
 
-/** The quiz a student already started on this week's challenge. */
-export async function weeklySession(user: Pick<User, "id">, ref: string): Promise<string | null> {
+/** The student's one try at a week's challenge or a day's question, once they've started it. */
+export async function onlyTry(
+  user: Pick<User, "id">,
+  kind: "weekly" | "daily",
+  ref: string,
+): Promise<Row | null> {
   const { data, error } = await adminClient()
     .from("activity_sessions")
-    .select("id")
+    .select(COLUMNS)
     .eq("user_id", user.id)
-    .eq("kind", "weekly")
+    .eq("kind", kind)
     .eq("ref", ref)
     .maybeSingle();
-  if (error) fail("weekly", error);
-  return data?.id ?? null;
+  if (error) fail(kind, error);
+  return data;
 }
 
 /** True once this student has finished a test on the unit. One that closed partway doesn't count. */
@@ -179,6 +186,7 @@ function resultsOf(
 async function titleOf(row: Row, admin: boolean): Promise<string> {
   if (row.kind === "mistakes") return "Fix your mistakes";
   if (row.kind === "starred") return "Starred questions";
+  if (row.kind === "daily") return "Question of the day";
   if (row.kind === "weekly")
     return `${(await getCourse(row.ref.split(":")[0]!, admin))?.shortTitle ?? ""} weekly challenge`.trim();
   if (row.kind === "ultra")
@@ -277,4 +285,4 @@ export async function saveDraft(
   return null;
 }
 
-export type { Row as SessionRow, Response };
+export type { Found, Row as SessionRow, Response };

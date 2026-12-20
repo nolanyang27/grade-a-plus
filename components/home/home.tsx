@@ -12,8 +12,11 @@ import { upcoming } from "@/lib/learning/exam";
 import { studyNext, type NextTopic } from "@/lib/learning/next";
 import { progressOf } from "@/lib/learning/mastery";
 import { currentUnit, greeting, outlineOf, planToday, type TodayPlan } from "@/lib/learning/today";
+import { XP } from "@/lib/practice/outcome";
 import { homeState, type HomeState } from "@/lib/state";
+import { dailyView } from "@/lib/practice/daily";
 import { Announcement } from "./announcement";
+import { DailyQuestion } from "./daily";
 import { weekRank } from "./rank";
 import { WeeklyChallenge } from "./weekly";
 
@@ -231,7 +234,13 @@ const Stat = ({ name, children }: { name: string; children: ReactNode }) => (
 
 export async function Home({ user }: { user: User }) {
   const [courses, state] = await Promise.all([getCourses(user.isAdmin), homeState()]);
-  const place = user.visible ? await weekRank(user.id, state.weekXp) : null;
+  const [place, daily] = await Promise.all([
+    user.visible ? weekRank(user.id, state.weekXp) : null,
+    dailyView(
+      user,
+      state.enrollments.map((e) => e.course),
+    ),
+  ]);
   const mine = state.enrollments.flatMap((e) => courses.find((c) => c.id === e.course) ?? []);
   const outline = courses.map(outlineOf);
   const plan = planToday(state, outline, pacificToday(), user.lastPlace?.unit);
@@ -245,6 +254,7 @@ export async function Home({ user }: { user: User }) {
       {state.announcement && <Announcement key={state.announcement.id} {...state.announcement} />}
       <Today plan={plan} hasCourses={mine.length > 0} anyCourses={courses.length > 0} />
       <Continue place={user.lastPlace} courses={courses} />
+      {daily && <DailyQuestion key={`${daily.day}:${daily.question.id}`} view={daily} xp={XP.daily} />}
       <MyCourses courses={mine} state={state} lastUnit={user.lastPlace?.unit} />
       <WeeklyChallenge courses={mine} state={state} />
       <StudyNext items={next} courses={mine} />
