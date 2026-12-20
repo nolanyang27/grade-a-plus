@@ -7,6 +7,7 @@ import { getSession } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
 import { env, signUpMode } from "@/lib/env";
 import {
+  BAD_INPUT,
   NOT_SAVED,
   ONLY_SCHOOL,
   SIGNED_OUT,
@@ -72,7 +73,11 @@ async function orElse<T>(work: () => Promise<T>, failed: T): Promise<T> {
 const settleIn = (id: string, email: string) =>
   Promise.allSettled([restorePreferences(id), rememberDevice(email)]);
 
+/** The forms always send a form. Anyone can call an action with something else, and that gets this answer. */
+const NOT_A_FORM: SignInState = { email: "", error: BAD_INPUT };
+
 export async function signIn(_: SignInState, form: FormData): Promise<SignInState> {
+  if (!(form instanceof FormData)) return NOT_A_FORM;
   const email = readEmail(form);
   const problem = await orElse(() => trySignIn(email, form), { email, error: UNAVAILABLE });
   if (problem) return problem;
@@ -114,6 +119,7 @@ const isJoinCode = (typed: unknown) => {
 
 /** The only way to make an account. Supabase refuses sign-ups that don't come from here. */
 export async function createAccount(_: SignInState, form: FormData): Promise<SignInState> {
+  if (!(form instanceof FormData)) return NOT_A_FORM;
   const typed = { email: readEmail(form), nickname: String(form.get("nickname") ?? "").slice(0, 100) };
   const problem = await orElse(() => tryCreate(typed, form), { ...typed, error: NOT_CREATED });
   if (problem) return problem;
