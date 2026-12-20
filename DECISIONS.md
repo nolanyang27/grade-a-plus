@@ -194,3 +194,6 @@ One line each: date, decision, why.
   answer was computed by a script or worked out twice by separate checkers.
 - 2026-12-19: The root test and binomial series are in the Calc BC notes because the textbook has them. The notes say they aren't on the AP exam.
 - 2026-12-19: Nolan picked the pictures for AP Calc AB and BC.
+- 2026-12-19: Every student is on the leaderboard once they finish setup, as Nolan asked. With no XP they're "Unranked" and come after
+  everyone with a rank, newest first. A course's board lists only students taking it. Hidden students still never appear, and neither does
+  anyone who hasn't finished setup, since that's where they choose.
