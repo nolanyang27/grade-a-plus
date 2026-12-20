@@ -1,0 +1,171 @@
+- id: four-arguments-for-empire
+  front: What four arguments did imperialists make in the 1890s?
+  back: New markets, a racial and religious duty, rivalry with European empires, and the closed frontier
+  topic: 7-1-looking-overseas
+  mustKnow: true
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1810–1812
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.3.I.A
+- id: three-presidents-latin-america
+  front: How did Roosevelt, Taft, and Wilson each try to control events in Latin America?
+  back: Roosevelt used naval power and the Roosevelt Corollary, Taft used bank loans, and Wilson promised no conquest
+    but sent troops to Mexico and Haiti
+  topic: 7-2-war-of-1898
+  mustKnow: false
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1831–1836
+  - label: U.S. Department of State, Office of the Historian, Dollar Diplomacy, 1909-1913
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/dollar-diplo
+    accessed: '2026-12-19'
+  - label: Office of the Historian, U.S. Invasion and Occupation of Haiti, 1915–34
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/haiti
+    accessed: '2026-12-19'
+- id: progressive-amendments-order
+  front: What did the Sixteenth through Nineteenth Amendments do, in order?
+  back: Income tax, voters electing senators, a ban on alcohol, and votes for women
+  topic: 7-4-progressive-government
+  mustKnow: true
+  sources:
+  - label: National Archives, 16th Amendment (1913)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/16th-amendment
+    accessed: '2026-12-19'
+  - label: National Archives, 17th Amendment (1913)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/17th-amendment
+    accessed: '2026-12-19'
+  - label: Eighteenth Amendment, U.S. Constitution
+    kind: primary
+    url: https://www.law.cornell.edu/constitution/amendmentxviii
+    accessed: '2026-12-19'
+  - label: National Archives, 19th Amendment (1920)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/19th-amendment
+    accessed: '2026-12-19'
+- id: road-to-war-order
+  front: 'Put these in order: Zimmermann Telegram published, Lusitania sunk, U.S. declares war, Sussex pledge'
+  back: Lusitania sunk (1915), Sussex pledge (1916), Zimmermann Telegram published (March 1917), U.S. declares war
+    (April 1917)
+  topic: 7-5-world-war-one
+  mustKnow: false
+  sources:
+  - label: U.S. Department of State, Office of the Historian, American Entry into World War I
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/wwi
+    accessed: '2026-12-19'
+  - label: National Archives, Joint Address to Congress Leading to a Declaration of War Against Germany (1917)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany
+    accessed: '2026-12-19'
+- id: espionage-vs-sedition
+  front: What did the Sedition Act (1918) add to the Espionage Act (1917)?
+  back: 'Espionage Act: punished spying and hurting the draft. Sedition Act: also punished disloyal or abusive words
+    about the government, the flag, or the armed forces.'
+  topic: 7-6-war-at-home
+  mustKnow: false
+  sources:
+  - label: The Sedition Act of 1918
+    kind: primary
+    url: https://www.americanyawp.com/reader/21-world-war-i/the-sedition-act-of-1918-1918/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.2
+    kind: textbook
+    locator: Section 23.2
+    url: https://openstax.org/books/us-history/pages/23-2-the-united-states-prepares-for-war
+    accessed: '2026-12-19'
+- id: quota-1921-vs-1924
+  front: How did the 1924 immigration quotas differ from the ones in 1921?
+  back: '1921: 3 percent of each group counted in 1910. 1924: 2 percent, counted in 1890, which cut southern and
+    eastern Europe the most, plus a ban on Asians.'
+  topic: 7-8-culture-clashes-1920s
+  mustKnow: false
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Immigration Act of 1924
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/immigration-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1935–1936
+- id: first-or-second-new-deal
+  front: 'First and Second New Deal: how did their goals differ?'
+  back: 'First (1933–1934): recovery, with quick relief, the banks reopened, and plans to raise farm and factory
+    prices. Second (1935–1938): security, with union rights, Social Security, and a minimum wage.'
+  topic: 7-10-new-deal
+  mustKnow: true
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 1998
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2038
+- id: long-townsend-coughlin
+  front: 'Long, Townsend, Coughlin: what did each one want that the New Deal wasn''t giving?'
+  back: 'Huey Long: big fortunes taxed away to pay for a home and income for every family. Francis Townsend: $200
+    a month for people over 60. Father Coughlin: banks run by the government.'
+  topic: 7-11-new-deal-debates
+  mustKnow: true
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1994–1995
+  - label: OpenStax U.S. History, 26.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-3-the-second-new-deal
+    accessed: '2026-12-19'
+- id: aid-to-allies-order
+  front: In what order did U.S. help for the Allies grow, 1939 to 1941?
+  back: Cash-and-carry for arms (1939), destroyers for bases (1940), then Lend-Lease (March 1941). Each step took
+    the U.S. further from neutrality.
+  topic: 7-12-road-to-world-war-two
+  mustKnow: true
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Neutrality Acts, 1930s
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/neutrality-acts
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, Lend-Lease and Military Aid to the Allies
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/lend-lease
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2056–2062
+- id: order-8802-limits
+  front: What did Executive Order 8802 cover, and what did it leave out?
+  back: It banned discrimination in defense and federal jobs. It did not integrate the armed forces, and its enforcement
+    was weak.
+  topic: 7-13-home-front
+  mustKnow: true
+  sources:
+  - label: National Archives, Executive Order 8802 (1941)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-8802
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2077
+- id: yalta-vs-potsdam
+  front: How did Potsdam (July 1945) differ from Yalta (February 1945)?
+  back: At Yalta the war was still on, and FDR traded favors with Stalin. At Potsdam Germany was beaten, Truman
+    was president, and the Allies quarreled more.
+  topic: 7-14-winning-the-war
+  mustKnow: true
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Yalta Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/yalta-conf
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Potsdam Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/potsdam-conf
+    accessed: '2026-12-19'

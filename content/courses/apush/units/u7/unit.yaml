@@ -87,6 +87,10 @@ timeline:
   date: '1920-08-18'
   label: The Nineteenth Amendment is ratified
   topic: 7-4-progressive-government
+- id: harding-elected-1920
+  date: 1920-11
+  label: Warren Harding wins the presidency by promising a return to normalcy
+  topic: 7-7-new-economy-1920s
 - id: national-origins-1924
   date: '1924'
   label: The National Origins Act sharply limits immigration
@@ -95,17 +99,13 @@ timeline:
   date: 1925-07
   label: The Scopes trial opens in Dayton, Tennessee
   topic: 7-8-culture-clashes-1920s
-- id: lindbergh-1927
-  date: '1927-05-21'
-  label: Charles Lindbergh finishes the first solo flight from New York to Paris
-  topic: 7-7-new-economy-1920s
 - id: black-tuesday-1929
   date: '1929-10-29'
   label: Stock prices collapse on Black Tuesday
   topic: 7-9-great-depression
-- id: bonus-army-1932
-  date: '1932-07-28'
-  label: Troops drive the Bonus Army out of Washington
+- id: roosevelt-elected-1932
+  date: '1932'
+  label: Franklin Roosevelt beats Hoover in a landslide
   topic: 7-9-great-depression
 - id: new-deal-begins-1933
   date: '1933-03-04'
@@ -145,7 +145,7 @@ processes:
   steps:
   - '1895: Cubans rise up again for independence from Spain'
   - Spain forces civilians into guarded camps, and many starve
-  - Hearst and Pulitzer fill their papers with shocking stories about Spanish cruelty
+  - The fighting hurts American trade and sugar plantations, and New York papers fill up with shocking stories
   - 'January 1898: McKinley sends the battleship Maine to Havana'
   - 'February 9, 1898: a New York paper prints the de Lôme letter insulting McKinley'
   - 'February 15, 1898: the Maine explodes in Havana harbor'
@@ -153,21 +153,21 @@ processes:
 - id: panama-canal-steps
   title: How the United States got the Panama Canal
   steps:
-  - '1902: the Senate chooses a route through Panama, then part of Colombia'
+  - Roosevelt wants a canal through Panama, then part of Colombia
   - '1903: Colombia''s congress turns down the U.S. offer'
   - 'November 1903: Panama revolts, and U.S. warships keep Colombia from stopping it'
   - The new country signs a treaty giving the United States a strip of land for the canal
-  - '1904: work begins, and fighting mosquitoes cuts deaths from malaria and yellow fever'
+  - '1904: work begins, and thousands of workers die of disease and accidents over the next ten years'
   - '1914: the canal opens'
   topic: 7-2-war-of-1898
 - id: triangle-fire-to-laws
   title: From the Triangle fire to new labor laws
   steps:
-  - The year before the fire, Triangle workers strike for higher pay, a union, and safer conditions
+  - In 1909 Triangle workers join a big strike for safer conditions, but the owners break it
   - The owners break the strike and keep doors locked
   - 'March 25, 1911: fire spreads through the upper floors, and 146 workers die'
   - Public anger leads New York to set up a commission to investigate factories
-  - New York passes 36 of the commission's laws, and other states copy them
+  - New York passes dozens of safety and labor laws, and other states copy them
   topic: 7-3-progressive-reformers
 - id: panic-to-federal-reserve
   title: From the Panic of 1907 to the Federal Reserve
@@ -187,16 +187,16 @@ processes:
   - Senators object that Article X takes war powers from Congress
   - Wilson tours the country for the treaty and has a stroke
   - Lodge adds reservations, and Wilson tells Democrats to refuse them
-  - The treaty falls short of two-thirds, and the U.S. makes its own peace with Germany
+  - The treaty falls short of two-thirds, and the U.S. never joins the League
   topic: 7-5-world-war-one
 - id: war-to-palmer-raids
-  title: From wartime loyalty to the Palmer Raids
+  title: From wartime loyalty to the Palmer raids
   steps:
   - Wartime laws make disloyal speech a crime
   - Bolsheviks take power in Russia in November 1917
   - Prices climb, and 4 million Americans go on strike in 1919
   - Mail bombs target officials, including the attorney general
-  - Agents raid radical groups and arrest about 4,000 people
+  - Agents raid radical groups and arrest thousands of people
   - Reports of arrests without warrants help start the American Civil Liberties Union
   topic: 7-6-war-at-home
 - id: assembly-line-to-debt
@@ -215,7 +215,7 @@ processes:
   - Harlem grows into a crowded center of Black life
   - Veterans and the riots of 1919 feed a new spirit of fighting back
   - Writers and artists put race pride into poems, novels, and music
-  - Alain Locke collects their work in The New Negro in 1925
+  - Langston Hughes and Zora Neale Hurston draw on everyday Black life
   - Jazz and Black writing reach a national audience
   topic: 7-8-culture-clashes-1920s
 - id: plains-to-dust
@@ -275,8 +275,8 @@ processes:
   - Island-hopping seizes islands that can hold airfields
   - U.S. bombers come within range of Japan's cities
   - Iwo Jima and Okinawa cost huge losses, and leaders fear an invasion
-  - Atomic bombs hit Hiroshima and Nagasaki in August 1945
-  - Japan surrenders, and the war ends
+  - In August 1945 atomic bombs hit two cities, and the Soviets join the fight
+  - Japan surrenders
   topic: 7-14-winning-the-war
 categories:
 - id: empire-for-or-against
@@ -293,7 +293,7 @@ categories:
     bucket: For an overseas empire
   - text: McKinley's decision to keep the Philippines
     bucket: For an overseas empire
-  - text: Sanford Dole's group in Hawaii
+  - text: Josiah Strong's book Our Country
     bucket: For an overseas empire
   - text: The Senate's vote for the Treaty of Paris
     bucket: For an overseas empire
@@ -307,7 +307,7 @@ categories:
     bucket: Against an overseas empire
   - text: Jane Addams
     bucket: Against an overseas empire
-  - text: Samuel Gompers
+  - text: William Jennings Bryan's 1900 campaign
     bucket: Against an overseas empire
 - id: progressive-presidents
   title: Sort each action by president
@@ -322,13 +322,13 @@ categories:
     bucket: Theodore Roosevelt
   - text: Signs the Pure Food and Drug Act
     bucket: Theodore Roosevelt
-  - text: Adds a corollary to the Monroe Doctrine
+  - text: Signs the Hepburn Act on railroad rates
     bucket: Theodore Roosevelt
   - text: Signs the Payne-Aldrich Tariff
     bucket: William Howard Taft
   - text: Fires Gifford Pinchot
     bucket: William Howard Taft
-  - text: Promotes dollar diplomacy
+  - text: Is president when the Supreme Court breaks up Standard Oil
     bucket: William Howard Taft
   - text: Signs the Federal Reserve Act
     bucket: Woodrow Wilson
@@ -336,7 +336,7 @@ categories:
     bucket: Woodrow Wilson
   - text: Names Louis Brandeis to the Supreme Court
     bucket: Woodrow Wilson
-  - text: Sends Pershing after Pancho Villa
+  - text: Attacks the "triple wall of privilege"
     bucket: Woodrow Wilson
 - id: wilson-or-senate-critics
   title: Wilson or his critics in the Senate?
@@ -378,7 +378,7 @@ categories:
     bucket: Growing in the 1920s
   - text: Movie studios
     bucket: Growing in the 1920s
-  - text: Company-run unions
+  - text: Suburbs built for people with cars
     bucket: Growing in the 1920s
   - text: Installment buying
     bucket: Growing in the 1920s
@@ -388,7 +388,7 @@ categories:
     bucket: Struggling in the 1920s
   - text: Textile mills
     bucket: Struggling in the 1920s
-  - text: Independent unions
+  - text: Labor unions
     bucket: Struggling in the 1920s
   - text: Railroads, facing competition from cars
     bucket: Struggling in the 1920s
@@ -400,9 +400,9 @@ categories:
   items:
   - text: Asks business leaders to keep workers on by choice
     bucket: Hoover
-  - text: Signs the Hawley-Smoot Tariff
+  - text: Signs the Smoot-Hawley Tariff
     bucket: Hoover
-  - text: Creates the Reconstruction Finance Corporation
+  - text: Creates the Reconstruction Finance Corporation to lend to banks and railroads
     bucket: Hoover
   - text: Opposes early payment to the Bonus Army
     bucket: Hoover
@@ -431,7 +431,7 @@ categories:
     bucket: Relief
   - text: Works Progress Administration paychecks for people out of work
     bucket: Relief
-  - text: Emergency money sent to state aid agencies
+  - text: Emergency federal money for state relief agencies
     bucket: Relief
   - text: Agricultural Adjustment Act payments to raise crop prices
     bucket: Recovery
@@ -442,6 +442,8 @@ categories:
   - text: FDIC insurance for bank deposits
     bucket: Reform
   - text: Glass-Steagall limits on what banks can do
+    bucket: Reform
+  - text: Securities and Exchange Commission rules for selling stock
     bucket: Reform
   - text: Wagner Act protection for unions
     bucket: Reform
@@ -467,11 +469,11 @@ categories:
     bucket: It does too much
   - text: The Supreme Court in Schechter v. United States
     bucket: It does too much
-  - text: Business leaders who warn of socialism
+  - text: The National Association of Manufacturers and its ads for free enterprise
     bucket: It does too much
   - text: Southern Democrats who join Republicans after 1937
     bucket: It does too much
-  - text: Herbert Hoover's 1932 campaign speeches
+  - text: The Conservative Manifesto of 1937
     bucket: It does too much
 - id: stay-out-or-help
   title: Staying out or helping the Allies?
@@ -487,7 +489,7 @@ categories:
     bucket: Staying out of the war
   - text: Charles Lindbergh's speeches in 1941
     bucket: Staying out of the war
-  - text: Senator Gerald Nye's report on arms makers and World War I
+  - text: Nye Committee, 1934–1936
     bucket: Staying out of the war
   - text: Cash-and-carry sales of arms, 1939
     bucket: Helping the Allies
@@ -496,6 +498,8 @@ categories:
   - text: Roosevelt's "arsenal of democracy" speech, 1940
     bucket: Helping the Allies
   - text: Lend-Lease, 1941
+    bucket: Helping the Allies
+  - text: Committee to Defend America by Aiding the Allies
     bucket: Helping the Allies
   - text: Atlantic Charter, 1941
     bucket: Helping the Allies
@@ -517,7 +521,7 @@ categories:
     bucket: War in Europe
   - text: Battle of Midway
     bucket: War in the Pacific
-  - text: Guadalcanal
+  - text: Firebombing of Tokyo
     bucket: War in the Pacific
   - text: Iwo Jima
     bucket: War in the Pacific
@@ -531,6 +535,18 @@ status: verified
 sources:
 - label: AP U.S. History Concept Outline (2019)
   kind: ced
+- label: America's History for the AP Course, 10th ed., Chapter 18
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 19
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 20
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 21
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 22
+  kind: textbook
+- label: America's History for the AP Course, 10th ed., Chapter 23
+  kind: textbook
 - label: The American Yawp, Chapter 16
   kind: textbook
   url: https://www.americanyawp.com/textbook/16-geographies-of-empire/

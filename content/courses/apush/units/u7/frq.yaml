@@ -1,0 +1,902 @@
+- id: apush.u7.q0190
+  topic: 7-1-looking-overseas
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE economic reason some Americans wanted overseas territory in the 1890s.
+
+
+    b. Briefly explain how ONE idea about race or religion was used to support overseas expansion.
+
+
+    c. Briefly explain how events in Hawaii OR Cuba between 1893 and 1898 show one of these reasons at work.'
+  explanation: 'a. The depression of the 1890s left factories and farms with goods they couldn''t sell and workers
+    without jobs. Some leaders feared those workers would turn to socialism, so they wanted new buyers overseas.
+    (The need for raw materials also works.)
+
+
+    b. Josiah Strong wrote in Our Country that Anglo-Saxons would spread Christianity and their institutions over
+    the world. That mixed religion with Social Darwinism, so ruling other peoples could be called a duty instead
+    of a grab for land. (American exceptionalism and the white man''s burden also work.)
+
+
+    c. In Hawaii, businessmen with sugar interests overthrew Queen Liliuokalani in 1893, partly because they feared
+    a U.S. tariff on their sugar. That shows the economic motive, since joining the United States would let them
+    sell there untaxed. (Cuba also works: the revolt hurt American trade and sugar plantations there.)'
+  rubric:
+  - point: Names a specific economic reason, such as the need for markets or raw materials or fear of unrest in
+      a depression
+  - point: Names a specific racial or religious idea and says how it made expansion seem right
+  - point: Uses a specific event in Hawaii or Cuba and ties it clearly to one of the reasons
+  skill: Causation
+  terms:
+  - imperialism
+  - josiah-strong
+  - american-exceptionalism
+  - queen-liliuokalani
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1810–1813, 1818
+  - label: Josiah Strong, Our Country, 1885
+    kind: primary
+    url: https://web.viu.ca/davies/H321GildedAge/Strong.OurCountry.1885.htm
+    accessed: '2026-12-19'
+  - label: National Archives, Joint Resolution to Provide for Annexing the Hawaiian Islands (1898)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/joint-resolution-for-annexing-the-hawaiian-islands
+    accessed: '2026-12-19'
+- id: apush.u7.q0290
+  topic: 7-2-war-of-1898
+  kind: frq
+  stimulus:
+    type: text
+    content: 'Speaker A: If we leave the islands, another empire will take them the next day. Manila is our doorway
+      to the trade of Asia, and we have a duty to stay and govern well.
+
+      Speaker B: We fought to free people from a distant ruler. If we now rule them without asking, we become the
+      thing we fought, and we will need a great army to do it.'
+    source:
+      label: Two arguments written for this question, in the style of 1899
+      kind: reference
+  prompt: 'Use the two arguments to answer parts a, b and c.
+
+
+    a. Briefly describe ONE major difference between the two speakers'' views of the Philippines.
+
+
+    b. Briefly explain how ONE event or idea from 1898 to 1902 supports Speaker A''s argument.
+
+
+    c. Briefly explain how ONE event or idea from 1898 to 1902 supports Speaker B''s argument.'
+  explanation: 'a. Speaker A thinks the United States should keep the Philippines for trade and to keep rivals out.
+    Speaker B thinks ruling people without their consent goes against what the country stands for.
+
+
+    b. In 1899 John Hay sent the Open Door notes because foreign powers already had spheres of influence in China.
+    That supports Speaker A, since it shows rivals really were competing for Asian trade and a base nearby could
+    help. (Dewey''s victory at Manila Bay also works.)
+
+
+    c. Emilio Aguinaldo led Filipinos in a war against U.S. rule from 1899, and as many as 200,000 civilians died.
+    That supports Speaker B, since it shows many Filipinos hadn''t agreed to be ruled and that holding the islands
+    took a large, harsh war. (The Anti-Imperialist League''s platform also works.)'
+  rubric:
+  - point: States a difference that covers both speakers, such as trade and duty against consent
+  - point: Names a specific event or idea from 1898 to 1902 and explains how it helps Speaker A
+  - point: Names a specific event or idea from 1898 to 1902 and explains how it helps Speaker B
+  skill: Argumentation
+  terms:
+  - anti-imperialist-league
+  - philippine-american-war
+  - emilio-aguinaldo
+  - open-door-policy
+  difficulty: 3
+  status: verified
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Philippine-American War
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/war
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, Secretary of State John Hay and the Open Door in China
+    kind: reference
+    url: https://history.state.gov/milestones/1899-1913/hay-and-china
+    accessed: '2026-12-19'
+  - label: Platform of the American Anti-Imperialist League, 1899
+    kind: primary
+    url: https://sourcebooks.fordham.edu/mod/1899antiimp.asp
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1820–1822, 1828
+- id: apush.u7.q0390
+  topic: 7-3-progressive-reformers
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE reform that gave ordinary voters more power between 1888 and 1917.
+
+
+    b. Briefly explain how ONE other reform of the time put more power in the hands of experts instead of voters.
+
+
+    c. Briefly explain ONE way Progressive reform left out Black Americans, and how Black leaders responded.'
+  explanation: 'a. Some states adopted the recall, which let voters remove an official before the term ended. Voters
+    no longer had to wait for an election or for party leaders to act. (The secret ballot, the direct primary, the
+    initiative, and the referendum also work.)
+
+
+    b. Some cities hired city managers, who were chosen for their training and not elected. This was meant to keep
+    political machines out of city services, but it gave voters less direct say over who ran them. (Commission government
+    and the experts of the Wisconsin Idea also work.)
+
+
+    c. Many white Progressives accepted segregation, and Southern states took the vote from Black men while calling
+    it reform. In 1905 W. E. B. Du Bois and William Monroe Trotter started the Niagara Movement to demand full voting
+    rights and an end to segregation. (The founding of the NAACP in 1909 also works.)'
+  rubric:
+  - point: Describes a specific reform and says what voters could now do
+  - point: Names a different reform and explains how it moved decisions to trained experts
+  - point: Gives a specific way Black Americans were left out and a specific response by Black leaders
+  skill: Comparison
+  terms:
+  - direct-democracy
+  - secret-ballot
+  - city-commission-and-manager
+  - niagara-movement
+  - naacp
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 19
+    kind: textbook
+    locator: pp. 1755, 1760–1762
+  - label: 'Congressional Research Service, Election Policy Fundamentals: The Secret Ballot'
+    kind: reference
+    url: https://www.everycrsreport.com/reports/IN12389.html
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 21.2
+    kind: textbook
+    locator: Expertise and Efficiency
+    url: https://openstax.org/books/us-history/pages/21-2-progressivism-at-the-grassroots-level
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 18
+    kind: textbook
+    locator: Jim Crow and African American Life
+    url: https://www.americanyawp.com/textbook/18-the-progressive-era/
+    accessed: '2026-12-19'
+  - label: AP U.S. History Concept Outline (2019)
+    kind: ced
+    locator: KC-7.1.II.D
+- id: apush.u7.q0490
+  topic: 7-4-progressive-government
+  kind: frq
+  stimulus:
+    type: text
+    content: It is fair and right that the people who must obey the laws should have a voice in choosing the law-makers,
+      and that those who must pay the taxes should have a voice as to the amount of the tax, and the way in which
+      the money shall be spent.
+    source:
+      label: Alice Stone Blackwell, suffrage leader, 1917
+      kind: primary
+      url: https://www.americanyawp.com/reader/20-the-progressive-era/alice-stone-blackwell-answering-objections-to-womens-suffrage-1917/
+      accessed: '2026-12-19'
+  prompt: 'Use the passage to answer parts a, b and c.
+
+
+    a. Briefly describe the argument Blackwell makes for woman suffrage.
+
+
+    b. Briefly explain how ONE group or leader worked to win the vote for women between 1916 and 1920.
+
+
+    c. Briefly explain ONE way World War I affected the fight for woman suffrage.'
+  explanation: 'a. Blackwell says voting is a matter of fairness. Women obey the laws and pay taxes, so they should
+    help choose the people who make those laws and spend that money.
+
+
+    b. Alice Paul''s National Woman''s Party picketed the White House in 1917. Members were jailed and force-fed,
+    and the news put pressure on Wilson to act. (Carrie Chapman Catt''s National American Woman Suffrage Association
+    also works: it backed the war to show that women had earned the vote.)
+
+
+    c. Women''s work for the war gave Wilson a reason to change his position. In 1918 he asked Congress to support
+    the vote for women as a war measure, and the Nineteenth Amendment was ratified in 1920.'
+  rubric:
+  - point: Says that Blackwell bases the vote on fairness, because women obey laws and pay taxes
+  - point: Names a specific leader or group and explains what it did to win the vote
+  - point: Explains a specific effect of the war, such as Wilson's change of position in 1918
+  skill: Causation
+  terms:
+  - nineteenth-amendment
+  - national-womans-party
+  difficulty: 2
+  status: verified
+  sources:
+  - label: Alice Stone Blackwell, Answering Objections to Women's Suffrage, 1917
+    kind: primary
+    url: https://www.americanyawp.com/reader/20-the-progressive-era/alice-stone-blackwell-answering-objections-to-womens-suffrage-1917/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1856–1858
+  - label: National Archives, 19th Amendment (1920)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/19th-amendment
+    accessed: '2026-12-19'
+- id: apush.u7.q0590
+  topic: 7-5-world-war-one
+  kind: frq
+  stimulus:
+    type: text
+    content: 'Argument 1: No nation is safe by itself any more. This war began with one killing and drew in half
+      the world, and it reached us even though we tried to stay out. Only a standing promise to act together can
+      stop the next attack before it spreads.
+
+
+      Argument 2: A promise to act together is a promise to fight in wars we did not choose. Our Constitution lets
+      the people''s representatives decide when to send soldiers. We can help the world most by keeping that choice
+      in our own hands.'
+    source:
+      label: Two arguments about the League of Nations, written for this question
+      kind: reference
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE major difference between the two arguments about the League of Nations.
+
+
+    b. Briefly explain how ONE event or development from 1914 to 1919 could be used to support Argument 1.
+
+
+    c. Briefly explain how ONE event or development from 1914 to 1920 could be used to support Argument 2.'
+  explanation: 'a. Argument 1 says the United States will be safer if it promises to act with other nations against
+    any attacker. Argument 2 says that such a promise would pull the country into other people''s wars, so it should
+    keep its freedom to decide.
+
+
+    b. The United States declared neutrality in 1914 but still ended up in the war. German submarines sank ships
+    carrying Americans, such as the Lusitania, and in 1917 they went back to attacks without warning. That supports
+    the claim that a distant war can reach a country that tries to stay out. (The way alliances spread the war after
+    June 1914 also works.)
+
+
+    c. Article X of the League''s plan had members promise to protect each other from attack. Senators led by Henry
+    Cabot Lodge feared that this would take the decision to go to war away from Congress. That supports the claim
+    that the League could commit American soldiers without the consent of elected leaders. (The Irreconcilables,
+    who refused any League at all, also work.)'
+  rubric:
+  - point: Describes a real difference between the two arguments, such as shared security against a free hand
+  - point: Names a specific event from 1914 to 1919 and explains how it supports Argument 1
+  - point: Names a specific event from 1914 to 1920 and explains how it supports Argument 2
+  skill: Argumentation
+  terms:
+  - league-of-nations
+  - article-x
+  - irreconcilables-and-reservationists
+  difficulty: 3
+  status: verified
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Paris Peace Conference and the Treaty of Versailles
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/paris-peace
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The League of Nations
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/league
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, American Entry into World War I
+    kind: reference
+    url: https://history.state.gov/milestones/1914-1920/wwi
+    accessed: '2026-12-19'
+  - label: Covenant of the League of Nations (1919), Avalon Project
+    kind: primary
+    url: https://avalon.law.yale.edu/20th_century/leagcov.asp
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1871–1873
+- id: apush.u7.q0690
+  topic: 7-6-war-at-home
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE way the federal government limited free speech in the United States between 1917 and
+    1920.
+
+
+    b. Briefly explain ONE cause of the Great Migration during World War I.
+
+
+    c. Briefly explain ONE way the end of the war led to conflict inside the United States in 1919 and 1920.'
+  explanation: 'a. The Sedition Act of 1918 made it a crime to use disloyal language about the government, the flag,
+    or the armed forces in wartime. The Socialist Eugene Debs got a ten-year sentence for a speech against the war.
+    (The Espionage Act, the Schenck decision, and the Palmer raids also work.)
+
+
+    b. The draft took men out of factories, and the war cut off most immigration from Europe. Northern employers
+    needed workers, so Black southerners who wanted to escape segregation and low farm pay now had jobs to go to.
+    (Racial violence, sharecropping debt, and the hope of better schools and the vote also work.)
+
+
+    c. The wartime promise not to strike ended while prices were still high, so 4 million workers went on strike
+    in 1919. Many Americans saw the strikes as a communist plot, and that fear led to the Red Scare and the Palmer
+    raids. (White mobs attacking Black neighborhoods in the Red Summer, as migrants and veterans competed for jobs
+    and housing, also works.)'
+  rubric:
+  - point: Describes a specific law, case, or action that limited speech between 1917 and 1920
+  - point: Explains how a specific push or pull factor led Black southerners to move during the war
+  - point: Explains how a specific change at the war's end led to strikes, racial violence, or the Red Scare
+  skill: Causation
+  terms:
+  - espionage-and-sedition-acts
+  - great-migration
+  - red-scare
+  - red-summer
+  difficulty: 2
+  status: verified
+  sources:
+  - label: The Sedition Act of 1918
+    kind: primary
+    url: https://www.americanyawp.com/reader/21-world-war-i/the-sedition-act-of-1918-1918/
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.2
+    kind: textbook
+    locator: Section 23.2
+    url: https://openstax.org/books/us-history/pages/23-2-the-united-states-prepares-for-war
+    accessed: '2026-12-19'
+  - label: National Archives, The Great Migration (1910–1970)
+    kind: web
+    url: https://www.archives.gov/research/african-americans/migrations/great-migration
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 23.5
+    kind: textbook
+    locator: Section 23.5
+    url: https://openstax.org/books/us-history/pages/23-5-demobilization-and-its-difficult-aftermath
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1851–1853
+  - label: America's History for the AP Course, 10th ed., Chapter 20
+    kind: textbook
+    locator: pp. 1853–1856
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1889–1892
+- id: apush.u7.q0790
+  topic: 7-7-new-economy-1920s
+  kind: frq
+  stimulus:
+    type: table
+    content: 'Season | Price | Cars made
+
+      1909–10 | $950 | 18,664
+
+      1912–13 | $600 | 168,220
+
+      1916–17 | $360 | 785,432'
+    source:
+      label: Ford touring cars
+      kind: primary
+      url: https://www.gutenberg.org/ebooks/7213
+      accessed: '2026-12-19'
+  prompt: 'Use the table to answer parts a, b and c.
+
+
+    a. Briefly describe ONE change shown in the table.
+
+
+    b. Briefly explain ONE development that made the change you described possible.
+
+
+    c. Briefly explain ONE way that car ownership changed American life or the American economy in the 1920s.'
+  explanation: 'a. The price of a Ford touring car fell from $950 to $360 in about seven years. Over the same time,
+    the number of cars made rose from under 19,000 to more than 785,000.
+
+
+    b. In 1913 Ford began using a moving assembly line, where each worker did one small task as the car came past.
+    Building a chassis dropped from 12.5 hours to about 1.5, so each car cost less to make and Ford could cut the
+    price. (Scientific management, which broke jobs into small timed steps, also works.)
+
+
+    c. Cars let people live farther from city centers and streetcar lines, so suburbs spread. (More demand for steel,
+    rubber, glass, and oil, new highways and gas stations, lost business for railroads, or more buying on credit
+    also works.)'
+  rubric:
+  - point: Describes a change in price or output that the table shows
+  - point: Explains how the assembly line or another specific change in production led to it
+  - point: Explains a specific effect of car ownership on daily life or the economy in the 1920s
+  skill: Data analysis
+  terms:
+  - assembly-line
+  difficulty: 2
+  status: verified
+  sources:
+  - label: Henry Ford, My Life and Work (1922)
+    kind: primary
+    url: https://www.gutenberg.org/ebooks/7213
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 24.1
+    kind: textbook
+    locator: Section 24.1
+    url: https://openstax.org/books/us-history/pages/24-1-prosperity-and-the-production-of-popular-entertainment
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1914–1917
+- id: apush.u7.q0890
+  topic: 7-8-culture-clashes-1920s
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE way that life changed for some American women in the 1920s.
+
+
+    b. Briefly explain ONE reason why Congress limited immigration in 1921 and 1924.
+
+
+    c. Briefly explain ONE way that a conflict over alcohol or religion in the 1920s showed a split between city
+    life and small-town tradition.'
+  explanation: 'a. More young women earned their own pay as clerks, secretaries, and salespeople in city offices
+    and stores. (Voting for the first time, or the freer dress and behavior of flappers, also works.)
+
+
+    b. After the war and the Red Scare, many Americans linked immigrants from southern and eastern Europe with anarchism
+    and communism. Congress answered with quotas, and in 1924 it counted from the 1890 census so that countries
+    like Italy would get very small ones. (Pressure from groups like the Ku Klux Klan also works.)
+
+
+    c. In 1925 Tennessee put John Scopes on trial for teaching evolution. Rural fundamentalists wanted schools to
+    protect the Bible''s account of creation, while many city people and newspapers saw the law as a step backward.
+    (Prohibition also works. Small-town Protestants backed the ban, while city drinkers and immigrants filled speakeasies.)'
+  rubric:
+  - point: Describes a specific change in women's work, politics, or social life in the 1920s
+  - point: Explains a specific fear or pressure that led Congress to pass the quota laws
+  - point: Uses Prohibition or the Scopes trial to explain the split between cities and small towns
+  skill: Causation
+  terms:
+  - flapper
+  - national-origins-act
+  - scopes-trial
+  - prohibition
+  difficulty: 2
+  status: verified
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Immigration Act of 1924
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/immigration-act
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 20
+    kind: textbook
+    locator: Culture War
+    url: https://www.americanyawp.com/textbook/20-the-new-era/
+    accessed: '2026-12-19'
+  - label: Famous Trials (UMKC), The Scopes Trial
+    kind: reference
+    url: https://www.famous-trials.com/scopesmonkey/2127-home
+    accessed: '2026-12-19'
+  - label: National Archives, The Volstead Act
+    kind: web
+    url: https://www.archives.gov/education/lessons/volstead-act
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1926–1927
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1931–1934
+- id: apush.u7.q0990
+  topic: 7-9-great-depression
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE weakness in the American economy before the crash of October 1929.
+
+
+    b. Briefly explain how ONE development between 1930 and 1933 made the slump worse.
+
+
+    c. Briefly explain ONE way that Herbert Hoover''s beliefs about government shaped his response.'
+  explanation: 'a. Many investors bought stock on margin, paying as little as 10 percent and borrowing the rest.
+    When prices fell, they owed more than their stock was worth. (Farm debt, or factories making more than people
+    could buy, also works.)
+
+
+    b. Scared savers rushed to take out their cash, and thousands of banks failed. Deposits weren''t insured, so
+    families lost savings, and businesses lost the loans they needed to keep going. (The Smoot-Hawley Tariff or
+    the shrinking money supply also works.)
+
+
+    c. Hoover believed in limited government and thought that direct aid would weaken self-reliance. He asked employers
+    and charities to help. Even when he set up the Reconstruction Finance Corporation in 1932, it lent to banks
+    and railroads and gave nothing directly to the jobless.'
+  rubric:
+  - point: Describes a specific weakness from before the crash, such as margin buying, farm debt, or weak demand
+  - point: Explains how a specific event or policy from 1930 to 1933 deepened the slump
+  - point: Links a belief about limited government or self-reliance to something that Hoover did or refused to do
+  skill: Causation
+  terms:
+  - buying-on-margin
+  - bank-run
+  - hawley-smoot-tariff
+  - deflation
+  - reconstruction-finance-corporation
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1951–1953
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1971–1973
+  - label: Federal Reserve History, Stock Market Crash of 1929
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1929
+    accessed: '2026-12-19'
+  - label: Federal Reserve History, Banking Panics of 1930-31
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/banking-panics-1930-31
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 25.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/25-2-president-hoovers-response
+    accessed: '2026-12-19'
+- id: apush.u7.q1090
+  topic: 7-10-new-deal
+  kind: frq
+  stimulus:
+    type: table
+    content: 'Year | Bank failures
+
+      1929 | 659
+
+      1931 | 2,294
+
+      1933 | 4,004
+
+      1934 | 61
+
+      1940 | 48'
+    source:
+      label: America's History for the AP Course, 10th ed., Table 22.1 (number of U.S. bank failures)
+      kind: textbook
+      locator: p. 1982
+  prompt: 'Use the table and your own knowledge. Answer parts a, b and c, with specific evidence in each.
+
+
+    a. Briefly describe ONE change that the table shows between 1929 and 1940.
+
+
+    b. Briefly explain ONE New Deal action that helped to cause the change after 1933.
+
+
+    c. Briefly explain ONE reason why fixing the banks did not end the Depression by itself.'
+  explanation: 'a. Bank failures rose from 659 in 1929 to 4,004 in 1933. They then fell to 61 in 1934 and stayed
+    low through 1940.
+
+
+    b. The Glass-Steagall Act of 1933 created the FDIC, which insures deposits. Savers no longer had to rush to
+    take out their money at the first rumor, so bank runs became rare. (The bank holiday and Emergency Banking Act,
+    or the first fireside chat, also work.)
+
+
+    c. Safe banks didn''t give people enough money to spend. Unemployment was still about 14 percent in 1937, and
+    it rose again after Roosevelt cut spending that year. It fell below 2 percent only when the government bought
+    huge amounts of war goods. (Weak demand, or the Federal Reserve''s tighter credit in 1937, also works.)'
+  rubric:
+  - point: Describes a change that the figures support, such as the rise to 1933 or the sharp drop by 1934
+  - point: Names a specific New Deal action and explains how it kept banks open or calmed savers
+  - point: Explains a specific limit, such as weak demand, high unemployment, or the recession of 1937–1938
+  skill: Causation
+  terms:
+  - glass-steagall-act
+  - fdic
+  - fireside-chats
+  - keynesian-economics
+  difficulty: 2
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1981–1982
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: p. 2007
+  - label: OpenStax U.S. History, 26.2
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/26-2-the-first-new-deal
+    accessed: '2026-12-19'
+  - label: Federal Reserve History, Recession of 1937-38
+    kind: reference
+    url: https://www.federalreservehistory.org/essays/recession-of-1937-38
+    accessed: '2026-12-19'
+  - label: EH.net, The American Economy during World War II
+    kind: reference
+    locator: Table 3
+    url: https://eh.net/encyclopedia/the-american-economy-during-world-war-ii/
+    accessed: '2026-12-19'
+- id: apush.u7.q1190
+  topic: 7-11-new-deal-debates
+  kind: frq
+  stimulus:
+    type: text
+    content: 'Writer 1: Roosevelt used the crisis to gather power in Washington. His agencies told farmers what
+      to plant and companies what to charge, and his spending weakened the habits that had made the country rich.
+      The New Deal went much too far.
+
+
+      Writer 2: Roosevelt rescued the bankers and left the system as it was. Millions stayed poor, and the people
+      with the least power got the least help. The New Deal stopped far too soon.'
+    source:
+      label: Two views of the New Deal, written for this question
+      kind: textbook
+      locator: pp. 1993–1997
+  prompt: 'Read the two views. Answer parts a, b and c.
+
+
+    a. Briefly explain ONE major difference between the two writers'' views of the New Deal.
+
+
+    b. Briefly explain how ONE person, group, or event of the 1930s could be used to support Writer 1.
+
+
+    c. Briefly explain how ONE person, group, or event of the 1930s could be used to support Writer 2.'
+  explanation: 'a. Writer 1 thinks that the New Deal gave the federal government too much control over the economy.
+    Writer 2 thinks that it did too little to change who held wealth and power.
+
+
+    b. In Schechter v. United States (1935), the Supreme Court struck down the National Recovery Administration.
+    It said that Congress had handed lawmaking power to the president, which fits the claim that he gathered too
+    much power. (The American Liberty League or the fight over court packing also works.)
+
+
+    c. Huey Long''s Share Our Wealth plan called for high taxes on great fortunes and a home and income for every
+    family. His following shows how many people thought that the New Deal had stopped short. (The exclusion of farm
+    and household workers from Social Security also works.)'
+  rubric:
+  - point: States a real difference about how far the government should go, with both writers' positions
+  - point: Names a specific person, group, or event and explains how it supports the view that the New Deal did
+      too much
+  - point: Names a specific person, group, or event and explains how it supports the view that the New Deal did
+      too little
+  skill: Argumentation
+  terms:
+  - american-liberty-league
+  - court-packing
+  - huey-long
+  - townsend-plan
+  - social-security-act
+  difficulty: 3
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 1993–1997
+  - label: America's History for the AP Course, 10th ed., Chapter 22
+    kind: textbook
+    locator: pp. 2006, 2016
+  - label: A. L. A. Schechter Poultry Corp. v. United States, 295 U.S. 495 (1935)
+    kind: primary
+    url: https://www.law.cornell.edu/supremecourt/text/295/495
+    accessed: '2026-12-19'
+  - label: Huey P. Long, Every Man a King and Share Our Wealth, 1934
+    kind: primary
+    url: https://www.americanyawp.com/reader/23-the-great-depression/huey-p-long-every-man-a-king-and-share-our-wealth-1934/
+    accessed: '2026-12-19'
+- id: apush.u7.q1290
+  topic: 7-12-road-to-world-war-two
+  kind: frq
+  stimulus:
+    type: text
+    content: 'Argument 1: Between the wars, Americans did their best to leave the world alone. They had fought once
+      in Europe, regretted it, and wrote that regret into law.
+
+
+      Argument 2: The country never left the world between the wars. It chose its own ways to act abroad, and it
+      avoided only the promises that might tie its hands.'
+    source:
+      label: Two historical arguments written for this question
+      kind: reference
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE way in which the two arguments disagree.
+
+
+    b. Briefly explain how ONE event or development from 1921 to 1938 could support Argument 1.
+
+
+    c. Briefly explain how ONE event or development from 1921 to 1938 could support Argument 2.'
+  explanation: 'a. Argument 1 says that Americans pulled back from the world because they regretted World War I.
+    Argument 2 says that the country stayed active abroad and refused only binding commitments.
+
+
+    b. In 1935 Congress passed the first Neutrality Act, which banned arms sales to countries at war. The Nye Committee
+    had blamed bankers and arms makers for American entry into World War I. The law turned that regret into policy,
+    as Argument 1 claims.
+
+
+    c. Under the Dawes Plan of 1924, American banks lent Germany money so that it could pay Britain and France,
+    which then repaid the United States. This shaped Europe''s economy without any promise to defend anyone. That
+    fits Argument 2.'
+  rubric:
+  - point: Part a states a real difference between the two arguments, not just what one of them says
+  - point: Part b names a specific event or law from 1921 to 1938, such as the Neutrality Acts or the Nye Committee,
+      and explains how it shows Americans pulling back
+  - point: Part c names a specific event from 1921 to 1938, such as the Dawes Plan, the Washington Conference, or
+      the Marines in Haiti, and explains how it shows action abroad
+  skill: Argumentation
+  terms:
+  - neutrality-acts
+  - nye-committee
+  - dawes-plan
+  - kellogg-briand-pact
+  difficulty: 2
+  status: verified
+  sources:
+  - label: U.S. Department of State, Office of the Historian, The Dawes Plan, the Young Plan, German Reparations,
+      and Inter-allied War Debts
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/dawes
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Neutrality Acts, 1930s
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/neutrality-acts
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Washington Naval Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1921-1936/naval-conference
+    accessed: '2026-12-19'
+  - label: U.S. Senate Historical Office, Merchants of Death
+    kind: web
+    url: https://www.senate.gov/about/powers-procedures/investigations/merchants-of-death.htm
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, U.S. Invasion and Occupation of Haiti, 1915–34
+    kind: web
+    url: https://history.state.gov/milestones/1914-1920/haiti
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 21
+    kind: textbook
+    locator: pp. 1901–1905
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: p. 2056
+- id: apush.u7.q1390
+  topic: 7-13-home-front
+  kind: frq
+  stimulus:
+    type: text
+    content: '"I do hereby reaffirm the policy of the United States that there shall be no discrimination in the
+      employment of workers in defense industries or government because of race, creed, color, or national origin…"'
+    source:
+      label: Franklin D. Roosevelt, Executive Order 8802, June 25, 1941
+      kind: web
+      url: https://www.archives.gov/milestone-documents/executive-order-8802
+      accessed: '2026-12-19'
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE problem that this order was meant to solve.
+
+
+    b. Briefly explain ONE reason why the order did not end discrimination against Black Americans during the war.
+
+
+    c. Briefly explain how ONE other action by the federal government from 1941 to 1945 limited the rights of a
+    different group.'
+  explanation: 'a. Defense plants were growing fast but would not hire Black workers for most jobs. A. Philip Randolph
+    planned a large march on Washington to protest this, and Roosevelt wanted to stop the march.
+
+
+    b. The order covered only defense and government jobs, and the committee that enforced it had little power over
+    employers. The army also stayed segregated, so Black soldiers served in separate units such as the Tuskegee
+    Airmen.
+
+
+    c. In February 1942 Executive Order 9066 let the army remove people from military areas. The army used it to
+    force more than 110,000 Japanese Americans into camps, though about two-thirds were citizens and none had a
+    hearing.'
+  rubric:
+  - point: Part a describes a specific problem, such as defense plants turning Black workers away or the planned
+      march on Washington
+  - point: Part b explains a real limit, such as weak enforcement or the segregated army, and links it to continued
+      discrimination
+  - point: Part c names another federal action, such as Executive Order 9066 or the Korematsu ruling, and explains
+      how it limited the rights of a group other than Black Americans
+  skill: Comparison
+  terms:
+  - executive-order-8802
+  - a-philip-randolph
+  - executive-order-9066
+  - japanese-american-incarceration
+  difficulty: 2
+  status: verified
+  sources:
+  - label: National Archives, Executive Order 8802 (1941)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-8802
+    accessed: '2026-12-19'
+  - label: The American Yawp, Chapter 22
+    kind: textbook
+    locator: Race and World War II
+    url: https://www.americanyawp.com/textbook/22-world-war-ii/
+    accessed: '2026-12-19'
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2076–2078, 2094–2098
+  - label: National Archives, Executive Order 9066 (1942)
+    kind: web
+    url: https://www.archives.gov/milestone-documents/executive-order-9066
+    accessed: '2026-12-19'
+  - label: National Park Service, A Brief History of Japanese American Relocation During World War II
+    kind: reference
+    url: https://www.nps.gov/articles/historyinternment.htm
+    accessed: '2026-12-19'
+- id: apush.u7.q1490
+  topic: 7-14-winning-the-war
+  kind: frq
+  prompt: 'Answer parts a, b and c. Use specific evidence in each.
+
+
+    a. Briefly describe ONE disagreement between the Soviet Union and its Western allies from 1941 to 1944.
+
+
+    b. Briefly explain ONE change between February and August 1945 that made the alliance harder to hold together.
+
+
+    c. Briefly explain ONE way in which American leaders in 1945 tried to avoid a mistake made after World War I.'
+  explanation: 'a. Stalin wanted the United States and Britain to invade France early, which would pull German troops
+    away from the Soviet Union. They went to North Africa and Italy first and did not land in France until June
+    1944, so his distrust grew.
+
+
+    b. Germany surrendered in May 1945, so the Allies no longer shared an enemy in Europe. At Potsdam that July,
+    Truman and Stalin clashed over reparations and Eastern Europe, where Soviet troops were in control.
+
+
+    c. Wilson had failed to win the Senate over to the League of Nations. Roosevelt worked with both parties early
+    on the plan for the United Nations, and in 1945 the Senate approved it 89 to 2.'
+  rubric:
+  - point: Part a describes a specific disagreement, such as the delay of the second front, and says what each side
+      wanted or did
+  - point: Part b names a change in 1945, such as Germany's defeat or Truman replacing Roosevelt, and explains how
+      it strained the alliance
+  - point: Part c names an action, such as planning the United Nations with both parties or limiting reparations,
+      and ties it to a specific mistake after World War I
+  skill: Causation
+  terms:
+  - big-three
+  - d-day
+  - yalta-conference
+  - potsdam-conference
+  - united-nations
+  difficulty: 3
+  status: verified
+  sources:
+  - label: America's History for the AP Course, 10th ed., Chapter 23
+    kind: textbook
+    locator: pp. 2104–2110
+  - label: U.S. Department of State, Office of the Historian, The Yalta Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/yalta-conf
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Potsdam Conference
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/potsdam-conf
+    accessed: '2026-12-19'
+  - label: U.S. Department of State, Office of the Historian, The Formation of the United Nations
+    kind: reference
+    url: https://history.state.gov/milestones/1937-1945/un
+    accessed: '2026-12-19'
+  - label: OpenStax U.S. History, 27.3
+    kind: textbook
+    url: https://openstax.org/books/us-history/pages/27-3-victory-in-the-european-theater
+    accessed: '2026-12-19'
