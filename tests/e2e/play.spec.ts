@@ -89,7 +89,8 @@ test.describe("each game, start to finish by keyboard (laptop) and touch (phone)
     const { data } = await admin.from("activity_sessions").select("score").eq("id", id).single();
     expect(await score(page, "Score").textContent()).toBe(String(data!.score));
     expect(data!.score).toBeGreaterThan(55);
-    expect(await xpOf(student)).toEqual([data!.score]);
+    // Six pairs, less one miss. Finishing fast raises the score but not the XP.
+    expect(await xpOf(student)).toEqual([55]);
 
     await press(page, page.getByRole("button", { name: "Add to flashcard review" }));
     await expect(page.getByText("1 card due now.")).toBeVisible();

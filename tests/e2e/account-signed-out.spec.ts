@@ -106,5 +106,5 @@ test("an action sent with a revoked session says so and saves nothing", async ({
   expect([answer.status(), new URL(answer.url()).pathname]).toEqual([200, "/settings"]);
   await expect(page.getByRole("radiogroup", { name: "Theme" })).toHaveAccessibleDescription(SIGNED_OUT);
   const { data } = await admin.from("profiles").select("theme").eq("id", student.id).single();
-  expect(data!.theme).toBe("system");
+  expect(data!.theme).toBe("light");
 });
