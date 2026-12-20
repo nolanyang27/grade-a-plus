@@ -13684,27 +13684,27 @@
   kind: mcq
   stimulus:
     type: table
-    content: 'Year | Share of all women
+    content: 'Year | Percent of women in the labor force
 
-      1940 | About 25%
+      1940 | 27
 
-      1944 | 36%
+      1944 | 35
 
-      1947 | About 25%'
+      1947 | 30'
     source:
-      label: American women working outside the home, from EH.net, The American Economy during World War II
+      label: U.S. Census Bureau, Marital Status of Women in the Civilian Labor Force, Table HS-30 (rounded)
       kind: reference
-      url: https://eh.net/encyclopedia/the-american-economy-during-world-war-ii/
+      url: https://webarchive.library.unt.edu/web/20121019033030/http://www.census.gov/statab/hist/HS-30.pdf
       accessed: '2026-12-19'
   prompt: Which claim does this table most directly challenge?
   choices:
   - id: A
-    text: The war permanently raised the share of women who worked for pay
-    explanation: The share rose during the war but was back to about its 1940 level by 1947, as many women quit
-      or lost their jobs.
+    text: Nearly all the women who took jobs during the war kept them afterward
+    explanation: The share rose by 8 points during the war, then lost 5 of them by 1947, as many women quit or
+      were let go.
   - id: B
     text: Most women did not work for pay, even in the peak years of the war
-    explanation: The table supports this. At the peak, 36 percent worked outside the home.
+    explanation: The table supports this. At the peak, 35 percent were in the labor force.
   - id: C
     text: Employers let many women go when men came back from the service
     explanation: The drop after 1944 fits this claim. It does not challenge it.
@@ -13718,6 +13718,11 @@
   - rosie-the-riveter
   difficulty: 3
   sources:
+  - label: U.S. Census Bureau, Marital Status of Women in the Civilian Labor Force, 1900 to 2002
+    kind: reference
+    locator: Table HS-30
+    url: https://webarchive.library.unt.edu/web/20121019033030/http://www.census.gov/statab/hist/HS-30.pdf
+    accessed: '2026-12-19'
   - label: EH.net, The American Economy during World War II
     kind: reference
     url: https://eh.net/encyclopedia/the-american-economy-during-world-war-ii/
