@@ -239,3 +239,6 @@ One line each: date, decision, why.
 - 2026-12-21: The AP Precalc course picture is a still of Patrick Star from SpongeBob SquarePants, which Nolan picked. It is
   copyrighted (Nickelodeon), not public domain or CC. Like the AP Bio picture, Nolan chose it knowingly as the course tile, an exception
   to the image rule for this one picture. Images inside units still follow the public domain or CC rule.
+- 2026-12-21: The Calc AB course picture is now a "Regular Dude" still from The Fairly OddParents, which Nolan picked. It is copyrighted
+  (Nickelodeon), the same knowing one-off exception as the AP Bio and AP Precalc pictures. It was padded to a square with white;
+  nothing else changed.
