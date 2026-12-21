@@ -31,10 +31,21 @@ const alert = (page: Page) => page.getByRole("main").getByRole("alert").filter({
 const username = (page: Page) => page.getByLabel("Username");
 const create = (page: Page) => page.getByRole("button", { name: "Create account" });
 
-test("the landing page has one way in, and sign-in leads to creating an account", async ({ page }) => {
+test("every way in on the landing page goes to sign-in, and sign-in leads to creating an account", async ({
+  page,
+}) => {
   await page.goto("/");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link")).toHaveCount(1);
+  // Courses on the landing page aren't links: a visitor can't open one yet.
+  await expect(main.getByRole("link")).toHaveCount(2);
+  await expect(main.getByRole("link", { name: "Create your account" })).toHaveAttribute(
+    "href",
+    "/sign-in?view=create",
+  );
+  await expect(page.getByRole("banner").getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute(
+    "href",
+    "/sign-in",
+  );
   await main.getByRole("link", { name: "Sign in or create an account" }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await expect(page).toHaveTitle("Sign in · Grade A+");
