@@ -38,6 +38,7 @@ docs/private/
 
 generated/
 public/content/sample-course/
+public/content/_sized/
 
 # parallel checkouts
 .claude/worktrees/
