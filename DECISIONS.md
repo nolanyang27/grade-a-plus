@@ -240,5 +240,5 @@ One line each: date, decision, why.
   copyrighted (Nickelodeon), not public domain or CC. Like the AP Bio picture, Nolan chose it knowingly as the course tile, an exception
   to the image rule for this one picture. Images inside units still follow the public domain or CC rule.
 - 2026-12-21: The Calc AB course picture is now a "Regular Dude" still from The Fairly OddParents, which Nolan picked. It is copyrighted
-  (Nickelodeon), the same knowing one-off exception as the AP Bio and AP Precalc pictures. It was padded to a square with white;
-  nothing else changed.
+  (Nickelodeon), the same knowing one-off exception as the AP Bio and AP Precalc pictures. Nolan asked for it to be cropped to a square
+  by trimming the left and right edges equally (480x384 to 384x384); nothing else changed.
