@@ -534,3 +534,47 @@
     kind: "web"
     url: "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
     accessed: "2026-12-20"
+- id: "integral-curve"
+  term: "Integral curve"
+  definition: "The graph of one antiderivative of a function; the others are vertical shifts of it"
+  whyItMatters: "A starting point picks out which curve you're on"
+  topic: "5-2-indefinite-integrals"
+  mustKnow: false
+  kind: "concept"
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: "textbook"
+    locator: "Section 5.2, pp. 263–264"
+- id: "slope-field"
+  term: "Slope field"
+  definition: "A grid of short segments showing the slope a solution curve has at each point"
+  whyItMatters: "You can sketch solutions without solving"
+  topic: "5-2-indefinite-integrals"
+  mustKnow: false
+  kind: "concept"
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: "textbook"
+    locator: "Section 5.2, pp. 264–265"
+- id: "integrable"
+  term: "Integrable"
+  definition: "A function whose Riemann sums approach one number as the pieces shrink"
+  whyItMatters: "Continuous functions always are; unbounded ones are not"
+  topic: "5-5-definite-integral"
+  mustKnow: false
+  kind: "concept"
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: "textbook"
+    locator: "Section 5.5, pp. 286–291"
+- id: "free-fall"
+  term: "Free fall"
+  definition: "Motion where gravity is the only force, so acceleration is constant: −32 ft/s² or −9.8 m/s²"
+  whyItMatters: "It turns motion problems into the constant acceleration formulas"
+  topic: "5-7-motion"
+  mustKnow: false
+  kind: "concept"
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: "textbook"
+    locator: "Section 5.7, pp. 310–311"

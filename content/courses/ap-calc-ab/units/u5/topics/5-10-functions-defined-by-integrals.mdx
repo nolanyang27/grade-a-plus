@@ -30,6 +30,9 @@ sources:
   kind: "web"
   url: "https://tutorial.math.lamar.edu/classes/calcI/DefnOfDefiniteIntegral.aspx"
   accessed: "2026-12-20"
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: "textbook"
+  locator: "Section 5.10, pp. 325–336"
 ---
 
 ## A function with no formula
@@ -62,6 +65,19 @@ sources:
 
 - <Term id="number-e">e</Term> is the number with <Formula tex="\ln e=1" />: the area under <Formula tex="\frac1t" /> from 1 to <Formula tex="e" /> is exactly 1.<Cite n="1" />
 - <Formula tex="\ln x" /> is one-to-one, so it has an inverse. That inverse is <Formula tex="e^x" />. So <Formula tex="\ln(e^x)=x" /> and <Formula tex="e^{\ln x}=x" />.<Cite n="1" />
+
+## Other bases
+
+- <Formula tex="b^x=e^{x\ln b}" /> for <Formula tex="b>0" />, and <Formula tex="\log_bx=\frac{\ln x}{\ln b}" />.<Cite n="4" />
+- So <Formula tex="\frac{d}{dx}b^x=b^x\ln b" /> and <Formula tex="\frac{d}{dx}\log_bx=\frac{1}{x\ln b}" />.
+
+## Solving with an integral
+
+- <Formula tex="\frac{dy}{dx}=f(x)" /> with <Formula tex="y(x_0)=y_0" /> is solved by<Cite n="4" />
+
+<Formula tex="y(x)=y_0+\int_{x_0}^xf(t)\,dt" />
+
+- This works even when <Formula tex="f" /> has no antiderivative you can write, like <Formula tex="e^{-t^2}" />.
 
 ## Derivatives of these functions
 
