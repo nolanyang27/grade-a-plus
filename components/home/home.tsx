@@ -239,6 +239,8 @@ export async function Home({ user }: { user: User }) {
     dailyView(
       user,
       state.enrollments.map((e) => e.course),
+      // A topic id starts with its unit's, like "apush.u5.5-3", and a level is saved once they've practiced it.
+      new Set(Object.keys(state.practicedAt).map((topic) => topic.split(".").slice(0, 2).join("."))),
     ),
   ]);
   const mine = state.enrollments.flatMap((e) => courses.find((c) => c.id === e.course) ?? []);

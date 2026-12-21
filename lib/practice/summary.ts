@@ -25,7 +25,7 @@ export function summary(view: QuizView, results: Results): string {
   const missed = answers.filter((f) => f.kind !== "frq" && !f.correct);
   const written = answers.filter((f) => f.kind === "frq");
   const low = written.filter((f) => !f.correct).length;
-  const topics = [...new Set(missed.map((f) => f.topic.label.replace(/^\S+ /, "")))];
+  const topics = [...new Set(missed.flatMap((f) => (f.topic ? [f.topic.label.replace(/^\S+ /, "")] : [])))];
   const on = topics.length === 1 ? ` on ${topics[0]}` : "";
   const score = missed.length
     ? `You missed ${missed.length === 1 ? "one" : missed.length}${on}, so ${missed.length === 1 ? "it's" : "they're"} in your review list.`

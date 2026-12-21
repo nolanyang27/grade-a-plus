@@ -216,3 +216,11 @@ One line each: date, decision, why.
   teacher's 5.1 to 5.5 videos, and an AP Bio Penguins review. Where the videos differ from the textbook (green vs yellow peas, "test cross",
   what triggers the arctic fox's coat change), the notes give the textbook's version and a TeacherNote. Chi-square uses the textbook's
   critical value of 7.82 for 3 degrees of freedom.
+- 2026-12-21: The question of the day now mixes in questions about Bellarmine, every day, as Nolan asked. The pools take turns a day each:
+  each course the student takes, and the school. A course only counts once the student has finished a quiz or test in at least one of its
+  units, and then only those units are used, since classes haven't reached most units yet. With nothing practiced, it's a Bellarmine
+  question every day. School questions live in `content/school.yaml`, not in a course, and every fact comes from a public page (mostly
+  bcp.org), checked twice. Nolan asked to leave out stats that change each year, like AP score shares. Who holds a job (department chairs,
+  principal) is phrased "as of 2026-27" and has an `until` date, after which it stops being asked until someone checks it again. A wrong
+  answer on a school question doesn't go on the review list, and its XP counts for no course. Each pool now walks through all of its own
+  questions; before, with three courses, a course could only ever reach a third of them.

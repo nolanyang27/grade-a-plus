@@ -188,9 +188,11 @@ export function Answered({ q, f, brief = false }: { q: PublicQuestion; f: Feedba
         </div>
       )}
       <div className="mt-4 flex flex-wrap items-center gap-x-5">
-        <Link href={f.topic.href} className="link text-13 text-muted inline-flex min-h-11 items-center">
-          From topic {f.topic.label}
-        </Link>
+        {f.topic && (
+          <Link href={f.topic.href} className="link text-13 text-muted inline-flex min-h-11 items-center">
+            From topic {f.topic.label}
+          </Link>
+        )}
         <ReportMistake target={q.id} />
       </div>
     </>

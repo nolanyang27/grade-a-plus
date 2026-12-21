@@ -1,4 +1,5 @@
 import { compile } from "../lib/content/compile";
+import { compileSchool } from "../lib/content/school";
 
 const { courses, errors, warnings } = compile(
   [
@@ -7,6 +8,9 @@ const { courses, errors, warnings } = compile(
   ],
   "public",
 );
+const school = compileSchool("content/school.yaml");
+errors.push(...school.errors);
+warnings.push(...school.warnings);
 const count = (status: string) => {
   const units = courses.filter((c) => !c.isFixture).flatMap((c) => c.units);
   const is = (x: { status: string }) => x.status === status;
@@ -20,6 +24,10 @@ const count = (status: string) => {
 };
 console.log("Real content (the sample course is checked too, but not counted):");
 console.table({ verified: count("verified"), review: count("review"), draft: count("draft") });
+const asked = school.school?.questions ?? [];
+console.log(
+  `School questions: ${asked.filter((q) => q.status === "verified").length} verified of ${asked.length}.`,
+);
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
 if (errors.length) {

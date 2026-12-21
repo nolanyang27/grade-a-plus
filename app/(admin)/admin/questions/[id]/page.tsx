@@ -8,7 +8,7 @@ import { KINDS } from "@/lib/admin/queue";
 import { statusName } from "@/lib/admin/status";
 import { adminTitle } from "@/lib/admin/title";
 import { requireAdmin } from "@/lib/auth";
-import { findQuestion } from "@/lib/content";
+import { findQuestion, findSchoolQuestion } from "@/lib/content";
 import { ago } from "@/lib/format";
 import type { Question } from "@/lib/content/types";
 
@@ -17,10 +17,15 @@ export const generateMetadata = () => adminTitle("Question");
 /** One question with its answer key, so an admin can check a report. Nothing here can be changed. */
 export default async function QuestionPage({ params }: PageProps<"/admin/questions/[id]">) {
   await requireAdmin();
-  const found = await findQuestion((await params).id, true);
-  if (!found) notFound();
-  const { question: q, topic } = found;
-  const [place, reports] = await Promise.all([placeOf(topic.id), loadReportsOn(q.id)]);
+  const id = (await params).id;
+  const found = await findQuestion(id, true);
+  const school = found ? null : await findSchoolQuestion(id, true);
+  const q = found?.question ?? school;
+  if (!q) notFound();
+  const [place, reports] = await Promise.all([
+    found ? placeOf(found.topic.id) : { label: "School question", href: null },
+    loadReportsOn(q.id),
+  ]);
   return (
     <Frame path="/admin/content" title={`Question ${q.id.split(".").at(-1)}`}>
       <p className="text-muted mt-1">

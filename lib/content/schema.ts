@@ -173,6 +173,33 @@ export const QuestionFile = z
       fail("image needs alt, credit, and license");
   });
 
+/**
+ * Questions about the school itself, for the question of the day. Plain text, multiple choice. A fact that changes, like
+ * who chairs a department, gets an `until` date. After that day it's never asked, so a stale answer can't go out.
+ */
+export const SchoolFile = z.strictObject({
+  name: short(60),
+  checks: z.strictObject({ pass1: Check.optional(), pass2: Check.optional() }).default({}),
+  questions: z.array(
+    z
+      .strictObject({
+        id: z.string().regex(/^school\.q\d{3}$/, 'looks like "school.q001"'),
+        prompt: short(400),
+        choices: z.array(z.strictObject({ id: Letter, text: short(200), explanation: short(400) })),
+        answer: Letter,
+        until: day.optional(),
+        sources: z.array(Source).min(1),
+        status: Status,
+      })
+      .superRefine((q, ctx) => {
+        if (q.choices.map((c) => c.id).join("") !== "ABCD")
+          ctx.addIssue({ code: "custom", message: "needs exactly four choices, A to D in order" });
+        const texts = q.choices.map((c) => c.text.toLowerCase());
+        if (new Set(texts).size !== texts.length) ctx.addIssue({ code: "custom", message: "has duplicate choices" });
+      }),
+  ),
+});
+
 export type Status = z.infer<typeof Status>;
 export type Source = z.infer<typeof Source>;
 export type QuestionInput = z.infer<typeof QuestionFile>;
