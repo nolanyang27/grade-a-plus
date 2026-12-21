@@ -6,6 +6,17 @@ test("signed-out visitors see the landing page and can't open a course", async (
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Study for your Bellarmine classes");
   await expectAccessible(page);
+  // The examples move on their own, and picking one holds it.
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(3);
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true", { timeout: 8000 });
+  await tabs.nth(2).click();
+  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel").getByRole("img", { name: /APUSH topic 6.2/ })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(4500);
+  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("table", { name: "Leaderboard, this week" }).getByRole("row")).toHaveCount(6);
   await page.goto(UNIT);
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   await expectAccessible(page);
