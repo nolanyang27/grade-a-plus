@@ -9,6 +9,9 @@ const schema = z.object({
   ALLOWED_EMAIL_DOMAIN: z.string().default("bcp.org"),
   SIGN_UP: z.string().optional(),
   JOIN_CODE: z.string().optional(),
+  // Both set means each class request is emailed to that address. Either missing means no email.
+  RESEND_API_KEY: z.string().optional(),
+  REQUEST_EMAIL_TO: z.string().optional(),
 });
 
 let cached: z.infer<typeof schema> | undefined;
