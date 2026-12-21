@@ -31,6 +31,9 @@ sources:
   kind: "web"
   url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
   accessed: "2026-12-21"
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 7.3"
 ---
 
 ## Double-angle formulas
@@ -73,6 +76,13 @@ sources:
 
 - The sign depends on the quadrant of <Formula tex="\frac u2" />, not of <Formula tex="u" />.<Cite n="2" />
 - The two tangent forms have no <Formula tex="\pm" />. The sign takes care of itself.<Cite n="2" />
+
+## Inverse trig inside
+
+- To find something like <Formula tex="\sin(2\cos^{-1}x)" />, name the inside angle: <Formula tex="u=\cos^{-1}x" />, so <Formula tex="\cos u=x" /> with <Formula tex="0\le u\le\pi" />.<Cite n="4" />
+- A triangle or the Pythagorean identity gives the other value. Here <Formula tex="\sin u=\sqrt{1-x^2}" />, positive because <Formula tex="u" /> is in Quadrant I or II.<Cite n="4" />
+- Then use a double-angle formula: <Formula tex="\sin(2\cos^{-1}x)=2\sin u\cos u=2x\sqrt{1-x^2}" />.<Cite n="4" />
+- With a number: <Formula tex="\cos\left(2\sin^{-1}\frac13\right)=1-2\left(\frac13\right)^2=\frac79" />.<Cite n="4" />
 
 <WorkedExample title="An exact half-angle value">
 

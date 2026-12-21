@@ -5,7 +5,7 @@ title: "More trig equations"
 focus: "How do you solve trig equations that need factoring, a quadratic, or an identity first, and how do you solve a trig inequality?"
 points:
 - "Move everything to one side and factor; set each factor to 0"
-- "Never divide by a trig function or a variable, since that can lose solutions"
+- "Don't divide by a trig function or a variable that can be 0 at a solution, since that loses solutions"
 - "Treat an equation like \\(2\\sin^2x-\\sin x-1=0\\) as a quadratic in \\(\\sin x\\)"
 - "Use an identity to get one function of one angle, like \\(\\sin2x=2\\sin x\\cos x\\)"
 - "Squaring both sides can add false solutions, so check every answer"
@@ -32,13 +32,17 @@ sources:
   kind: "ced"
   locator: "Unit 3, Topic 3.10"
   url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Sections 7.4 and 7.5"
 ---
 
 ## Factor, don't divide
 
 - Get 0 on one side and factor. Each factor gives a basic equation.<Cite n="1" />
 - <Formula tex="2\cos6y+11\cos6y\sin3y=0" /> factors as <Formula tex="\cos6y(2+11\sin3y)=0" />.<Cite n="1" />
-- **Don't divide by** <Formula tex="\cos x" /> or by <Formula tex="x" />. In <Formula tex="5x\tan8x=3x" />, dividing by <Formula tex="x" /> loses <Formula tex="x=0" />. Factor instead: <Formula tex="x(5\tan8x-3)=0" />.<Cite n="1" />
+- **Don't divide by** <Formula tex="\cos x" /> or by <Formula tex="x" /> when it could be 0 at a solution. In <Formula tex="5x\tan8x=3x" />, dividing by <Formula tex="x" /> loses <Formula tex="x=0" />. Factor instead: <Formula tex="x(5\tan8x-3)=0" />.<Cite n="1" />
+- Dividing is safe only if the divisor can't be 0 at a solution. In <Formula tex="\sin x=\cos x" />, <Formula tex="\cos x=0" /> would make <Formula tex="\sin x=\pm1" />, so dividing loses nothing: <Formula tex="\tan x=1" /> and <Formula tex="x=\frac{\pi}{4}+\pi n" />.<Cite n="4" />
 - <Formula tex="\sin x\cos x=\sin x" /> becomes <Formula tex="\sin x(\cos x-1)=0" />, so <Formula tex="\sin x=0" /> or <Formula tex="\cos x=1" />. On <Formula tex="[0,2\pi)" />: <Formula tex="x=0" /> and <Formula tex="\pi" />.<Cite n="2" />
 
 ## Quadratic form
@@ -61,7 +65,7 @@ sources:
 
 - Squaring both sides can create <Term id="extraneous-solution">extraneous solutions</Term> that don't solve the original equation.<Cite n="2" />
 - Example: <Formula tex="\cos x+1=\sin x" />. Squaring and using <Formula tex="\sin^2x=1-\cos^2x" /> gives <Formula tex="2\cos x(\cos x+1)=0" />, so <Formula tex="x=\frac{\pi}{2}" />, <Formula tex="\frac{3\pi}{2}" />, or <Formula tex="\pi" />.
-- Check each: <Formula tex="\frac{3\pi}{2}" /> gives <Formula tex="0+1=-1" />, false. Only <Formula tex="\frac{\pi}{2}" /> and <Formula tex="\pi" /> work.
+- Check each: <Formula tex="\frac{3\pi}{2}" /> gives <Formula tex="0+1=1" />, but <Formula tex="\sin\frac{3\pi}{2}=-1" />, so it fails. Only <Formula tex="\frac{\pi}{2}" /> and <Formula tex="\pi" /> work.
 
 ## Inequalities
 

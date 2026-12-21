@@ -86,7 +86,7 @@
   - "\\(\\sin kx\\): divide **all** of it by k, \\(2\\pi n\\) too"
 - "title": "Harder equations"
   "points":
-  - "Factor; **never divide** by a trig function"
+  - "Factor; don't divide by a trig function that can be 0 at a solution"
   - "Quadratic in sin x: factor or quadratic formula"
   - "Throw out roots outside \\([-1,1]\\)"
   - "After squaring, check every answer"

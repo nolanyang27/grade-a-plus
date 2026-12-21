@@ -69,10 +69,9 @@
   "kind": "formula"
   "sources":
   - &id003
-    "label": "Paul's Online Notes, Algebra/Trig Review: Trig Formulas"
-    "kind": "web"
-    "url": "https://tutorial.math.lamar.edu/Extras/AlgebraTrigReview/TrigFormulas.aspx"
-    "accessed": "2026-12-21"
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.3"
 - "id": "power-reducing-formulas"
   "term": "Power-reducing formulas"
   "definition": "\\(\\sin^2x=\\frac{1-\\cos2x}{2}\\) and \\(\\cos^2x=\\frac{1+\\cos2x}{2}\\)"
@@ -100,10 +99,9 @@
   "kind": "formula"
   "sources":
   - &id004
-    "label": "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
-    "kind": "web"
-    "url": "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
-    "accessed": "2026-12-21"
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.3"
 - "id": "sum-to-product"
   "term": "Sum-to-product formulas"
   "definition": "Rewrite sums like \\(\\sin x+\\sin y\\) as \\(2\\sin\\frac{x+y}2\\cos\\frac{x-y}2\\)"
@@ -122,10 +120,9 @@
   "kind": "concept"
   "sources":
   - &id005
-    "label": "Paul's Online Notes, Calculus I: Solving Trig Equations"
-    "kind": "web"
-    "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations.aspx"
-    "accessed": "2026-12-21"
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.4"
 - "id": "general-solution"
   "term": "General solution"
   "definition": "Every solution of a trig equation, written as the solutions in one period plus a multiple of the period, like \\(\\frac\\pi6+2\\pi n\\)"
@@ -143,7 +140,6 @@
   "mustKnow": true
   "kind": "concept"
   "sources":
-  - "label": "Paul's Online Notes, Calculus I: Solving Trig Equations with Calculators, Part I"
-    "kind": "web"
-    "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations_CalcII.aspx"
-    "accessed": "2026-12-21"
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Sections 7.4 and 7.5"
