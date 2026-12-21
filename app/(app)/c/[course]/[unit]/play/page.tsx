@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Empty } from "@/components/ui/empty";
 import { requireUser } from "@/lib/auth";
-import { getUnit } from "@/lib/content";
+import { getUnit, unitIdOf } from "@/lib/content";
 import { GAMES } from "@/lib/play/games";
 import { supported } from "@/lib/play/round";
-import { unitState } from "@/lib/state";
+import { early, unitState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]/[unit]/play">;
 
@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Play({ params }: Props) {
-  const [user, { course, unit }] = await Promise.all([requireUser(), params]);
+  const { course, unit } = await params;
+  await early(() => unitState(unitIdOf(course, unit)));
+  const user = await requireUser();
   const found = await getUnit(course, unit, user.isAdmin);
   if (!found) notFound();
   const games = supported(found.unit);

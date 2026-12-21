@@ -73,5 +73,11 @@ export type Unit = Omit<z.infer<typeof UnitFile>, "id" | "topics" | "bigPicture"
   processes: { id: string; title: string; steps: string[]; topicId: string }[];
   formulas: { id: string; name: string; html: string; note?: Rich; topicId: string }[];
 };
-export type Course = Omit<z.infer<typeof CourseFile>, "units" | "exam"> & { units: Unit[]; exam?: Exam; isFixture: boolean };
+export type Course = Omit<z.infer<typeof CourseFile>, "units" | "exam"> & {
+  units: Unit[];
+  exam?: Exam;
+  isFixture: boolean;
+  /** The picture and its smaller copies, as an img srcset. Written by content:build. */
+  imageSet?: string;
+};
 export type { Source, Status };

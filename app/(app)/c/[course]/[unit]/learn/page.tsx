@@ -5,9 +5,9 @@ import { LearnFrame } from "@/components/learn/frame";
 import { RichText } from "@/components/learn/prose";
 import { Timeline } from "@/components/learn/timeline";
 import { requireUser } from "@/lib/auth";
-import { getUnit } from "@/lib/content";
+import { getUnit, unitIdOf } from "@/lib/content";
 import { guideMinutes, guideTopics } from "@/lib/content/guide";
-import { unitState } from "@/lib/state";
+import { early, unitState } from "@/lib/state";
 import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/learn">;
@@ -22,7 +22,9 @@ const BREAK = "mt-8 border-t pt-6 print:mt-3 print:pt-3";
 const SERIF = "text-17 font-serif leading-relaxed print:text-15 print:leading-snug";
 
 export default async function StudyGuide({ params }: Props) {
-  const [user, { course, unit: slug }] = await Promise.all([requireUser(), params]);
+  const { course, unit: slug } = await params;
+  await early(() => unitState(unitIdOf(course, slug)));
+  const user = await requireUser();
   const found = await getUnit(course, slug, user.isAdmin);
   if (!found) notFound();
   const { unit } = found;

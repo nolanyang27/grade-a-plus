@@ -1,4 +1,5 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { cache } from "react";
 import type { MasteryMap } from "@/lib/learning/mastery";
 import { userClient } from "@/lib/supabase/server";
@@ -50,3 +51,15 @@ export const courseState = cache((courseId: string) =>
   call<CourseState>("get_course_state", { p_course: courseId }),
 );
 export const homeState = cache(() => call<HomeState>("get_home_state"));
+
+/**
+ * Starts a page's reads while requireUser() is still checking the student, so the page waits for one database trip
+ * instead of two. They run as the student, so row-level security still applies, and the page uses them only once
+ * requireUser() passes. Each read must be cached for the request, like the ones above, so the page's own call gets the
+ * same answer. An error still reaches the page when it awaits the read. Skipped without a session cookie, where they
+ * could only fail.
+ */
+export async function early(...reads: (() => Promise<unknown>)[]) {
+  if (!(await cookies()).getAll().some((c) => c.name.includes("-auth-token"))) return;
+  for (const read of reads) read().catch(() => {});
+}
