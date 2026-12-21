@@ -1,0 +1,59 @@
+- id: "gamete-combinations"
+  front: "How many chromosome combinations can a gamete have from independent assortment alone?"
+  back: "\\(2^n\\), where n is the number of chromosome pairs. For humans, \\(2^{23}\\), over 8 million"
+  topic: "5-4-sources-of-variation"
+  mustKnow: true
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "chi-square-formula"
+  front: "What is the chi-square formula, and when do you reject the null hypothesis?"
+  back: "\\(\\chi^2=\\sum\\frac{(o-e)^2}{e}\\). Reject when it's above the critical value for your degrees of freedom"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: true
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+- id: "critical-values"
+  front: "What are the chi-square critical values at p = 0.05 for 1, 2 and 3 degrees of freedom?"
+  back: "3.84, 5.99 and 7.82"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: false
+  sources:
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+- id: "cross-ratios"
+  front: "What phenotype ratios do a monohybrid cross, a dihybrid cross and a dihybrid test cross give with unlinked genes and complete dominance?"
+  back: "3:1, 9:3:3:1 and 1:1:1:1"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+- id: "nondisjunction-outcomes"
+  front: "What gametes come from nondisjunction in meiosis I and in meiosis II?"
+  back: "Meiosis I: two n + 1 and two n - 1. Meiosis II: one n + 1, one n - 1 and two normal"
+  topic: "5-5-nondisjunction"
+  mustKnow: true
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+- id: "mitosis-meiosis-summary"
+  front: "Mitosis versus meiosis in one line each?"
+  back: "Mitosis: one division, two identical diploid cells. Meiosis: two divisions, four different haploid cells"
+  topic: "5-3-meiosis-vs-mitosis"
+  mustKnow: true
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "abo-genotypes"
+  front: "Which genotypes give each ABO blood type?"
+  back: "A: IᴬIᴬ or Iᴬi. B: IᴮIᴮ or Iᴮi. AB: IᴬIᴮ. O: ii"
+  topic: "5-8-beyond-dominance"
+  mustKnow: false
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+- id: "where-variation-happens"
+  front: "When in meiosis do crossing over and independent assortment happen?"
+  back: "Crossing over in prophase I, independent assortment in metaphase I"
+  topic: "5-4-sources-of-variation"
+  mustKnow: true
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }

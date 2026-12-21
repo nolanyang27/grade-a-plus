@@ -1,0 +1,90 @@
+- id: "ap-bio.u5.qf1"
+  topic: "5-5-nondisjunction"
+  kind: "frq"
+  prompt: "A cell from an organism with 2n = 8 goes through meiosis.\n\na. Describe what happens to homologous chromosomes in anaphase I, and explain how this makes the daughter cells haploid.\n\nb. Explain how nondisjunction in meiosis I and nondisjunction in meiosis II lead to different numbers of abnormal gametes.\n\nc. An egg with 5 chromosomes from this organism is fertilized by a normal sperm. Predict the chromosome number of the zygote and name this condition."
+  explanation: "a. Each homologous pair separates, and one homolog of each pair moves to each pole while its sister chromatids stay joined. Each daughter cell ends with one chromosome from each pair, one set, so it is haploid (n = 4).\n\nb. If a pair fails to separate in meiosis I, both daughter cells are wrong from the start, so all four gametes are abnormal: two n + 1 and two n - 1. If sister chromatids fail to separate in meiosis II, only one of the two cells is affected, so two gametes are normal, one is n + 1, and one is n - 1.\n\nc. 5 + 4 = 9 chromosomes. The zygote has one extra chromosome, a trisomy, which is a kind of aneuploidy."
+  rubric:
+  - point: "Says homologs separate to opposite poles while sister chromatids stay together"
+  - point: "Explains that each daughter cell gets one of each pair, so one set (n = 4)"
+  - point: "States that a meiosis I error makes all four gametes abnormal"
+  - point: "States that a meiosis II error makes two normal gametes and two abnormal ones"
+  - point: "Predicts 9 chromosomes and names it a trisomy (or aneuploidy)"
+  terms: [nondisjunction, aneuploidy]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "ap-bio.u5.qf2"
+  topic: "5-10-linked-genes"
+  kind: "frq"
+  prompt: "In a plant, allele P (purple stem) is dominant to p (green stem), and allele T (tall) is dominant to t (short). A PpTt plant whose mother was PPTT and whose father was pptt is crossed with a pptt plant. The offspring are shown below.\n\nPurple, tall: 354\nGreen, short: 346\nPurple, short: 52\nGreen, tall: 48\n\na. Identify which offspring classes are recombinants.\n\nb. Calculate the recombination frequency between the two genes, and state the map distance.\n\nc. The expected result if the genes assorted independently is 200 of each class. Explain how the data support the claim that the genes are linked.\n\nd. Explain why some recombinant offspring appear even though the genes are linked."
+  explanation: "a. Purple short (Pptt) and green tall (ppTt) are recombinants, because the PpTt parent got P with T and p with t.\n\nb. (52 + 48) / 800 × 100 = 12.5%, so the genes are 12.5 map units apart.\n\nc. Independent assortment predicts four equal classes of 200. Instead 700 of 800 offspring keep the parental combinations, so P and T tend to travel together, which happens when they are on the same chromosome.\n\nd. In prophase I, crossing over between non-sister chromatids can swap the segment between the two genes, putting P with t and p with T in some gametes."
+  rubric:
+  - point: "Identifies purple short and green tall as the recombinants"
+  - point: "Calculates 12.5% from 100 of 800"
+  - point: "States 12.5 map units"
+  - point: "Compares the data with four equal classes and says most offspring are parental types"
+  - point: "Explains that crossing over in prophase I makes the recombinants"
+  terms: [linked-genes, recombination-frequency, map-unit]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.1 Chromosomal Theory and Genetic Linkages", kind: "textbook", locator: "Genetic Linkage and Distances" }
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "ap-bio.u5.qf3"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "frq"
+  prompt: "Red-green color blindness is X-linked recessive. A woman with normal vision whose father was color-blind has children with a man with normal vision.\n\na. Give the woman's genotype, and explain how you know it.\n\nb. Predict the chance that a son of this couple is color-blind, and the chance that a daughter is color-blind.\n\nc. Explain why color blindness is far more common in males than in females.\n\nd. A different disorder in this family is passed by mothers to all of their children and never by fathers. Describe where the gene for that disorder is located and explain the pattern."
+  explanation: "a. XᴮXᵇ. She has normal vision, so she has at least one Xᴮ, and she must have gotten her father's only X, which carries Xᵇ.\n\nb. A son gets his X from her, so he has a 1/2 chance of being color-blind. A daughter gets the father's Xᴮ, so the chance is 0 (she has a 1/2 chance of being a carrier).\n\nc. Males have one X and are hemizygous, so one recessive allele is expressed. Females need two copies, one from each parent.\n\nd. In mitochondrial DNA. Mitochondria pass to children in the egg's cytoplasm, and sperm don't pass theirs on, so an affected mother passes it to every child and an affected father to none."
+  rubric:
+  - point: "Gives XᴮXᵇ and explains she got Xᵇ from her color-blind father"
+  - point: "Predicts a 1/2 chance for a son"
+  - point: "Predicts 0 for a daughter"
+  - point: "Explains males are hemizygous, so one recessive allele shows"
+  - point: "Places the gene in mitochondria and explains it passes only through the egg"
+  terms: [x-linked, hemizygous, maternal-inheritance]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "NHS Genomics Education Programme, Mitochondrial inheritance", kind: "reference", url: "https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/mitochondrial-conditions/", accessed: "2026-12-21" }
+- id: "ap-bio.u5.qf4"
+  topic: "5-11-environment-and-phenotype"
+  kind: "frq"
+  prompt: "A gardener claims that a hydrangea's flower color is set entirely by its genes.\n\na. Describe an experiment using cuttings from one hydrangea that would test the claim. Identify the independent variable and one variable to hold constant.\n\nb. Predict the results if the claim is wrong, based on what is known about hydrangeas.\n\nc. Explain how one genotype can produce two flower colors."
+  explanation: "a. Take several cuttings from one plant, so they share a genotype. Grow half in acidic soil and half in alkaline soil. The independent variable is soil pH. Hold light, water, and temperature the same, and record flower color.\n\nb. Cuttings in acidic soil would bloom blue, and those in alkaline soil pink.\n\nc. The environment changes gene expression and pigment chemistry. Soil pH changes how much aluminum the plant takes up, which changes the flower's color. This is phenotypic plasticity."
+  rubric:
+  - point: "Uses cuttings from one plant so the genotype is the same"
+  - point: "Identifies soil pH as the independent variable"
+  - point: "Names a variable held constant, such as light or water"
+  - point: "Predicts blue in acidic soil and pink in alkaline soil"
+  - point: "Explains that the environment changes gene expression, so one genotype gives different phenotypes"
+  terms: [phenotypic-plasticity]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Albert, Environmental Effects on Phenotype: AP Biology Review", kind: "web", url: "https://www.albert.io/blog/environmental-effects-on-phenotype-ap-biology-review/", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }
+- id: "ap-bio.u5.qf5"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "frq"
+  prompt: "Two pea plants heterozygous for seed color and seed shape (YyRr) are crossed. The offspring are 300 yellow round, 110 yellow wrinkled, 95 green round and 35 green wrinkled.\n\na. State the null hypothesis for a chi-square test of these data.\n\nb. Calculate the expected count for each class.\n\nc. Calculate chi-square. Round to two decimal places.\n\nd. The critical value at p = 0.05 with 3 degrees of freedom is 7.82. State whether to reject the null hypothesis, and explain what that means about the genes."
+  explanation: "a. There is no significant difference between the observed counts and a 9:3:3:1 ratio.\n\nb. Total 540. Expected: 9/16 × 540 = 303.75, 3/16 × 540 = 101.25 for each of the middle classes, and 1/16 × 540 = 33.75.\n\nc. (300 - 303.75)²/303.75 = 0.046; (110 - 101.25)²/101.25 = 0.756; (95 - 101.25)²/101.25 = 0.386; (35 - 33.75)²/33.75 = 0.046. The sum is about 1.23.\n\nd. 1.23 is below 7.82, so fail to reject the null. The data fit 9:3:3:1, which is consistent with the two genes assorting independently."
+  rubric:
+  - point: "States a null of no significant difference from 9:3:3:1"
+  - point: "Gives expected counts of 303.75, 101.25, 101.25 and 33.75"
+  - point: "Calculates chi-square of about 1.23"
+  - point: "Fails to reject because 1.23 is below 7.82"
+  - point: "Says the data are consistent with independent assortment"
+  terms: [chi-square, degrees-of-freedom, null-hypothesis]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }

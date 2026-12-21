@@ -1,0 +1,505 @@
+- id: "somatic-cell"
+  term: "Somatic cell"
+  definition: "Any body cell of a multicellular organism except gametes and the cells that make them"
+  whyItMatters: "In most animals and plants these cells are diploid and divide by mitosis"
+  topic: "5-1-chromosome-sets"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "diploid"
+  term: "Diploid (2n)"
+  definition: "Having two sets of chromosomes, one inherited from each parent"
+  whyItMatters: "Human body cells have 46 chromosomes, or two sets of 23"
+  topic: "5-1-chromosome-sets"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+- id: "haploid"
+  term: "Haploid (n)"
+  definition: "Having one set of chromosomes, as in gametes and spores"
+  whyItMatters: "Fusing two of these cells at fertilization restores the full chromosome number"
+  topic: "5-1-chromosome-sets"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+- id: "homologous-chromosomes"
+  term: "Homologous chromosomes"
+  definition: "A matched pair of chromosomes, one from each parent, with the same genes in the same order but possibly different alleles"
+  whyItMatters: "They pair up and then separate in meiosis I"
+  topic: "5-1-chromosome-sets"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+- id: "sister-chromatids"
+  term: "Sister chromatids"
+  definition: "The two identical copies of a chromosome made in S phase and held together at the centromere by cohesin"
+  whyItMatters: "They separate in anaphase II of meiosis and in anaphase of mitosis"
+  topic: "5-1-chromosome-sets"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "fertilization"
+  term: "Fertilization"
+  definition: "The fusion of two haploid gametes into a diploid zygote"
+  whyItMatters: "It alternates with meiosis in every sexual life cycle"
+  topic: "5-1-chromosome-sets"
+  mustKnow: false
+  kind: "event"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 11.2 Sexual Reproduction", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-2-sexual-reproduction", accessed: "2026-12-21" }
+- id: "meiosis"
+  term: "Meiosis"
+  definition: "A nuclear division with one round of DNA copying and two divisions, making four haploid cells that differ genetically"
+  whyItMatters: "It makes gametes or spores and halves the chromosome number before fertilization"
+  topic: "5-1-chromosome-sets"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+- id: "meiosis-one"
+  term: "Meiosis I"
+  definition: "The first meiotic division, which separates homologous chromosomes"
+  whyItMatters: "All the steps unique to meiosis, like synapsis and crossing over, happen here"
+  topic: "5-2-steps-of-meiosis"
+  mustKnow: false
+  kind: "event"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "synapsis"
+  term: "Synapsis"
+  definition: "The tight pairing of homologous chromosomes along their length in prophase I, held by the synaptonemal complex"
+  whyItMatters: "It lines up matching genes so non-sister chromatids can cross over"
+  topic: "5-2-steps-of-meiosis"
+  mustKnow: true
+  kind: "event"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "crossing-over"
+  term: "Crossing over"
+  definition: "Exchange of matching segments between non-sister chromatids of homologous chromosomes in prophase I"
+  whyItMatters: "It makes recombinant chromosomes, so sister chromatids are no longer identical"
+  topic: "5-2-steps-of-meiosis"
+  mustKnow: true
+  kind: "event"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "tetrad"
+  term: "Tetrad"
+  definition: "A pair of replicated homologous chromosomes, four chromatids in all, held together in prophase I and metaphase I"
+  whyItMatters: "Tetrads line up at the metaphase plate in metaphase I"
+  topic: "5-2-steps-of-meiosis"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "reduction-division"
+  term: "Reduction division"
+  definition: "A nuclear division that leaves each daughter nucleus with half as many chromosome sets as the parent"
+  whyItMatters: "Meiosis I is one; meiosis II is not"
+  topic: "5-2-steps-of-meiosis"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+- id: "mitosis"
+  term: "Mitosis"
+  definition: "A single nuclear division that makes two nuclei genetically identical to the parent nucleus"
+  whyItMatters: "It drives growth, repair and asexual reproduction"
+  topic: "5-3-meiosis-vs-mitosis"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+- id: "spindle"
+  term: "Spindle"
+  definition: "Microtubules from the centrosomes that attach to kinetochores and move chromosomes"
+  whyItMatters: "Both mitosis and meiosis depend on it"
+  topic: "5-3-meiosis-vs-mitosis"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "independent-assortment"
+  term: "Independent assortment"
+  definition: "Random, separate orientation of each homologous pair at the metaphase I plate"
+  whyItMatters: "With n pairs it gives 2ⁿ chromosome combinations in gametes"
+  topic: "5-4-sources-of-variation"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "recombinant"
+  term: "Recombinant chromosome"
+  definition: "A chromosome carrying a new mix of maternal and paternal alleles after crossing over"
+  whyItMatters: "It is why gametes from one person differ even within a chromosome"
+  topic: "5-4-sources-of-variation"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "random-fertilization"
+  term: "Random fertilization"
+  definition: "The idea that any sperm can fuse with any egg"
+  whyItMatters: "It multiplies the combinations made by each parent's meiosis"
+  topic: "5-4-sources-of-variation"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "mutation"
+  term: "Mutation"
+  definition: "A change in the DNA sequence"
+  whyItMatters: "It is the original source of new alleles; meiosis only reshuffles them"
+  topic: "5-4-sources-of-variation"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.2 Sexual Reproduction", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-2-sexual-reproduction", accessed: "2026-12-21" }
+- id: "nondisjunction"
+  term: "Nondisjunction"
+  definition: "Failure of homologs in meiosis I or sister chromatids in meiosis II to separate"
+  whyItMatters: "It makes gametes with an extra or a missing chromosome"
+  topic: "5-5-nondisjunction"
+  mustKnow: true
+  kind: "event"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "aneuploidy"
+  term: "Aneuploidy"
+  definition: "An abnormal number of chromosomes in a cell or individual"
+  whyItMatters: "Most autosomal cases in humans don't survive to birth"
+  topic: "5-5-nondisjunction"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "trisomy"
+  term: "Trisomy"
+  definition: "Having three copies of one chromosome (2n + 1)"
+  whyItMatters: "Trisomy 21 causes Down syndrome"
+  topic: "5-5-nondisjunction"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+- id: "polyploidy"
+  term: "Polyploidy"
+  definition: "Having more than two complete sets of chromosomes"
+  whyItMatters: "Common in plants, rare in animals"
+  topic: "5-5-nondisjunction"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+- id: "karyotype"
+  term: "Karyotype"
+  definition: "A display of a cell's chromosomes sorted into pairs by size, banding and centromere position"
+  whyItMatters: "It reveals extra or missing chromosomes"
+  topic: "5-5-nondisjunction"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+- id: "allele"
+  term: "Allele"
+  definition: "One version of a gene"
+  whyItMatters: "A diploid organism has two at each locus, one from each parent"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "dominant-allele"
+  term: "Dominant allele"
+  definition: "An allele whose trait shows when only one copy is present"
+  whyItMatters: "It masks a recessive allele in a heterozygote"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "genotype"
+  term: "Genotype"
+  definition: "The alleles an organism has for a gene, such as Yy"
+  whyItMatters: "It determines the phenotype, along with the environment"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "phenotype"
+  term: "Phenotype"
+  definition: "The observable trait, such as yellow seeds"
+  whyItMatters: "Different genotypes, like YY and Yy, can share one"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "heterozygous"
+  term: "Heterozygous"
+  definition: "Having two different alleles of a gene"
+  whyItMatters: "With complete dominance these individuals show the dominant trait"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "law-of-segregation"
+  term: "Law of segregation"
+  definition: "Mendel's law that the two alleles of a gene separate so each gamete gets one, with equal odds"
+  whyItMatters: "Its physical basis is homologs separating in anaphase I"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "law"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "monohybrid-cross"
+  term: "Monohybrid cross"
+  definition: "A cross between two individuals heterozygous for one gene, like Aa × Aa"
+  whyItMatters: "It gives 3:1 phenotypes and 1:2:1 genotypes with complete dominance"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "dihybrid-cross"
+  term: "Dihybrid cross"
+  definition: "A cross between two individuals heterozygous for two genes, like AaBb × AaBb"
+  whyItMatters: "With unlinked genes it gives a 9:3:3:1 phenotype ratio"
+  topic: "5-6-mendels-laws"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "test-cross"
+  term: "Test cross"
+  definition: "Crossing an individual with the dominant phenotype to a homozygous recessive"
+  whyItMatters: "It shows whether the dominant-looking parent is homozygous or heterozygous"
+  topic: "5-6-mendels-laws"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "product-rule"
+  term: "Product rule"
+  definition: "For independent events that both happen, multiply their probabilities"
+  whyItMatters: "It lets you solve multi-gene crosses one gene at a time"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: true
+  kind: "law"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+- id: "sum-rule"
+  term: "Sum rule"
+  definition: "For outcomes that can't happen together, add their probabilities"
+  whyItMatters: "Use it when an outcome can happen more than one way"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: true
+  kind: "law"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+- id: "pedigree"
+  term: "Pedigree"
+  definition: "A family tree that tracks one trait across generations"
+  whyItMatters: "It shows inheritance patterns in people, where test crosses are unethical"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+- id: "chi-square"
+  term: "Chi-square test"
+  definition: "A test that compares observed counts with expected counts: the sum of (o - e)² / e"
+  whyItMatters: "It tells you whether a difference from a predicted ratio is bigger than chance"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: true
+  kind: "formula"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+- id: "degrees-of-freedom"
+  term: "Degrees of freedom"
+  definition: "For a chi-square test of a genetic cross, the number of phenotype classes minus 1"
+  whyItMatters: "It picks which critical value to compare against"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "null-hypothesis"
+  term: "Null hypothesis"
+  definition: "The claim that there's no significant difference between observed and expected results"
+  whyItMatters: "A chi-square test either rejects it or fails to reject it"
+  topic: "5-7-probability-and-pedigrees"
+  mustKnow: false
+  kind: "concept"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+- id: "incomplete-dominance"
+  term: "Incomplete dominance"
+  definition: "A pattern where the heterozygote's phenotype is in between the two homozygotes"
+  whyItMatters: "It gives a 1:2:1 phenotype ratio in an F2, like red, pink and white snapdragons"
+  topic: "5-8-beyond-dominance"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "codominance"
+  term: "Codominance"
+  definition: "A pattern where both alleles are fully expressed in the heterozygote"
+  whyItMatters: "Type AB blood shows both A and B surface molecules"
+  topic: "5-8-beyond-dominance"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "multiple-alleles"
+  term: "Multiple alleles"
+  definition: "More than two alleles of a gene existing in a population"
+  whyItMatters: "ABO blood has three; each person still carries only two"
+  topic: "5-8-beyond-dominance"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+- id: "pleiotropy"
+  term: "Pleiotropy"
+  definition: "One gene affecting several traits that can look unrelated"
+  whyItMatters: "The sickle-cell allele affects red blood cell shape, anemia and malaria resistance"
+  topic: "5-8-beyond-dominance"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "Introduction to Genetics (ROTEL), Pleiotropy", kind: "textbook", url: "https://rotel.pressbooks.pub/genetics/chapter/pleiotropy/", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "x-linked"
+  term: "X-linked gene"
+  definition: "A gene on the X chromosome with no copy on the Y"
+  whyItMatters: "Recessive traits from these genes are far more common in males"
+  topic: "5-9-sex-linked-and-maternal"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "hemizygous"
+  term: "Hemizygous"
+  definition: "Having only one copy of a gene, as XY males do for X-linked genes"
+  whyItMatters: "A single recessive allele is expressed"
+  topic: "5-9-sex-linked-and-maternal"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+- id: "carrier"
+  term: "Carrier"
+  definition: "A heterozygote who has a recessive allele but doesn't show the trait"
+  whyItMatters: "Carrier mothers pass X-linked recessive traits to half their sons"
+  topic: "5-9-sex-linked-and-maternal"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "maternal-inheritance"
+  term: "Maternal inheritance"
+  definition: "Inheritance of genes in mitochondria or chloroplasts, which pass only through the egg or ovule"
+  whyItMatters: "An affected mother passes the trait to all her children, an affected father to none"
+  topic: "5-9-sex-linked-and-maternal"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "NHS Genomics Education Programme, Mitochondrial inheritance", kind: "reference", url: "https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/mitochondrial-conditions/", accessed: "2026-12-21" }
+- id: "linked-genes"
+  term: "Linked genes"
+  definition: "Genes close together on the same chromosome that tend to be inherited together"
+  whyItMatters: "They break the law of independent assortment"
+  topic: "5-10-linked-genes"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "parental-type"
+  term: "Parental type"
+  definition: "An offspring with the same allele combination as one of its parents"
+  whyItMatters: "With linked genes, these are the large classes in a test cross"
+  topic: "5-10-linked-genes"
+  mustKnow: false
+  kind: "term"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.1 Chromosomal Theory and Genetic Linkages", kind: "textbook", locator: "Genetic Linkage and Distances" }
+- id: "recombination-frequency"
+  term: "Recombination frequency"
+  definition: "The share of offspring that are recombinant, times 100"
+  whyItMatters: "It measures how far apart two linked genes are"
+  topic: "5-10-linked-genes"
+  mustKnow: true
+  kind: "formula"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "map-unit"
+  term: "Map unit (centimorgan)"
+  definition: "The distance between genes that gives 1% recombination"
+  whyItMatters: "Gene maps are built from these distances"
+  topic: "5-10-linked-genes"
+  mustKnow: true
+  kind: "term"
+  sources:
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+- id: "phenotypic-plasticity"
+  term: "Phenotypic plasticity"
+  definition: "The ability of one genotype to produce different phenotypes in different environments"
+  whyItMatters: "Examples include hydrangea color and seasonal coats"
+  topic: "5-11-environment-and-phenotype"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }
+  - { label: "Albert, Environmental Effects on Phenotype: AP Biology Review", kind: "web", url: "https://www.albert.io/blog/environmental-effects-on-phenotype-ap-biology-review/", accessed: "2026-12-21" }
+- id: "temperature-dependent-sex"
+  term: "Temperature-dependent sex determination"
+  definition: "Sex set by the temperature an egg develops at, not by sex chromosomes"
+  whyItMatters: "In sea turtles warmer sand gives more females"
+  topic: "5-11-environment-and-phenotype"
+  mustKnow: true
+  kind: "concept"
+  sources:
+  - { label: "NOAA National Ocean Service, What determines whether a sea turtle hatches male or female?", kind: "reference", url: "https://oceanservice.noaa.gov/facts/turtle-hatch.html", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }

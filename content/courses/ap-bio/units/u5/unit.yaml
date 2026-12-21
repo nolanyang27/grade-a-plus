@@ -1,0 +1,102 @@
+id: "u5"
+number: 5
+title: "Heredity"
+subtitle: "Meiosis, Mendel's laws, and the patterns that break them"
+bigPicture:
+  - title: "Meiosis halves the chromosome number"
+    body: "Body cells are diploid, with one set of chromosomes from each parent. Meiosis copies DNA once and divides twice, so it makes four haploid gametes, and fertilization restores the diploid number."
+  - title: "Meiosis and fertilization shuffle alleles"
+    body: "Crossing over in prophase I, random orientation of homologs in metaphase I, and random fertilization make nearly every gamete and zygote different. When chromosomes fail to separate, gametes get the wrong number."
+  - title: "Mendel's laws follow from chromosome behavior"
+    body: "Alleles segregate because homologs separate in anaphase I, and genes on different chromosomes assort independently because each pair lines up on its own. Probability rules, Punnett squares and pedigrees predict offspring, and chi-square tests the fit."
+  - title: "Many traits break the simple rules"
+    body: "Incomplete dominance, codominance, multiple alleles and pleiotropy change the ratios. X-linked genes show up more in males, organelle genes come only from the mother, and linked genes travel together unless crossing over splits them."
+  - title: "The environment shapes the phenotype"
+    body: "Genotype isn't the whole story. Temperature, soil pH, day length and chemical signals change gene expression, so one genotype can produce different phenotypes."
+topics:
+  - "5-1-chromosome-sets"
+  - "5-2-steps-of-meiosis"
+  - "5-3-meiosis-vs-mitosis"
+  - "5-4-sources-of-variation"
+  - "5-5-nondisjunction"
+  - "5-6-mendels-laws"
+  - "5-7-probability-and-pedigrees"
+  - "5-8-beyond-dominance"
+  - "5-9-sex-linked-and-maternal"
+  - "5-10-linked-genes"
+  - "5-11-environment-and-phenotype"
+processes:
+  - id: "meiosis-order"
+    title: "Meiosis, start to finish"
+    topic: "5-2-steps-of-meiosis"
+    steps:
+      - "S phase copies each chromosome into two sister chromatids"
+      - "Prophase I: homologs pair up and cross over"
+      - "Metaphase I: homologous pairs line up at the plate"
+      - "Anaphase I: homologs move to opposite poles"
+      - "Telophase I: two haploid cells form"
+      - "Metaphase II: chromosomes line up single file"
+      - "Anaphase II: sister chromatids separate"
+      - "Telophase II: four haploid cells form"
+  - id: "chi-square-steps"
+    title: "Running a chi-square test on a cross"
+    topic: "5-7-probability-and-pedigrees"
+    steps:
+      - "State the null hypothesis: no real difference from the expected ratio"
+      - "Find each class's expected count from the ratio and the total"
+      - "For each class, find (o - e)² / e"
+      - "Add them up to get chi-square"
+      - "Find degrees of freedom: classes minus 1"
+      - "Compare with the critical value at p = 0.05 and decide"
+  - id: "map-genes"
+    title: "Mapping two linked genes"
+    topic: "5-10-linked-genes"
+    steps:
+      - "Test cross the double heterozygote with a double recessive"
+      - "Sort offspring into parental and recombinant classes"
+      - "Divide recombinants by total offspring and multiply by 100"
+      - "Read the percent as map units"
+categories:
+  - id: "which-division"
+    title: "Meiosis I, meiosis II, or both?"
+    buckets: ["Meiosis I", "Meiosis II", "Both"]
+    items:
+      - { text: "Homologs pair up in synapsis", bucket: "Meiosis I" }
+      - { text: "Crossing over between non-sister chromatids", bucket: "Meiosis I" }
+      - { text: "Tetrads line up at the plate", bucket: "Meiosis I" }
+      - { text: "Homologous chromosomes separate", bucket: "Meiosis I" }
+      - { text: "Ploidy drops from 2n to n", bucket: "Meiosis I" }
+      - { text: "Sister chromatids separate", bucket: "Meiosis II" }
+      - { text: "Starts with haploid cells", bucket: "Meiosis II" }
+      - { text: "Ends with four cells", bucket: "Meiosis II" }
+      - { text: "Chromosomes line up single file", bucket: "Meiosis II" }
+      - { text: "A spindle moves the chromosomes", bucket: "Both" }
+      - { text: "Nondisjunction can happen", bucket: "Both" }
+      - { text: "Nuclear envelope breaks down", bucket: "Both" }
+  - id: "which-pattern"
+    title: "Which inheritance pattern?"
+    buckets: ["Incomplete dominance", "Codominance", "Sex-linked"]
+    items:
+      - { text: "Pink snapdragons from red and white parents", bucket: "Incomplete dominance" }
+      - { text: "F2 of pink × pink is 1 red : 2 pink : 1 white", bucket: "Incomplete dominance" }
+      - { text: "Type AB blood shows both A and B molecules", bucket: "Codominance" }
+      - { text: "MN blood type in an LᴹLᴺ person", bucket: "Codominance" }
+      - { text: "Color blindness far more common in men", bucket: "Sex-linked" }
+      - { text: "Carrier mother, half her sons affected", bucket: "Sex-linked" }
+      - { text: "White-eyed sons from white-eyed fly mothers", bucket: "Sex-linked" }
+      - { text: "Red and white hairs side by side on a roan calf", bucket: "Codominance" }
+      - { text: "Heterozygote looks in between the two parents", bucket: "Incomplete dominance" }
+      - { text: "Hemophilia in half the sons of a carrier", bucket: "Sex-linked" }
+      - { text: "Never passed from father to son", bucket: "Sex-linked" }
+formulas:
+  - { id: "gamete-combos", name: "Chromosome combinations in gametes", tex: "2^n", note: "n is the number of homologous pairs. Humans: \\(2^{23}\\), over 8 million", topic: "5-4-sources-of-variation" }
+  - { id: "product-rule", name: "Product rule", tex: "P(A\\text{ and }B)=P(A)\\times P(B)", note: "For independent events", topic: "5-7-probability-and-pedigrees" }
+  - { id: "sum-rule", name: "Sum rule", tex: "P(A\\text{ or }B)=P(A)+P(B)", note: "For outcomes that can't both happen", topic: "5-7-probability-and-pedigrees" }
+  - { id: "chi-square", name: "Chi-square", tex: "\\chi^2=\\sum\\frac{(o-e)^2}{e}", note: "Degrees of freedom = classes minus 1. At p = 0.05: 3.84 (1), 5.99 (2), 7.82 (3)", topic: "5-7-probability-and-pedigrees" }
+  - { id: "recombination", name: "Recombination frequency", tex: "\\frac{\\text{recombinants}}{\\text{total offspring}}\\times100", note: "1% = 1 map unit (centimorgan). Never above 50%", topic: "5-10-linked-genes" }
+status: "verified"
+sources:
+  - { label: "OpenStax Biology for AP Courses, Chapters 11 to 13", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, AP Biology Unit 5 videos (Updated 2025-2026)", kind: "resource" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Unit 5" }

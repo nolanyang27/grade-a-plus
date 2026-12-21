@@ -1,0 +1,2137 @@
+- id: "ap-bio.u5.q0001"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "A plant species has 2n = 18. How many chromosomes are in one of its gametes, and how many are in a zygote formed when two gametes fuse?"
+  choices:
+  - id: A
+    text: "18 in each gamete, 36 in the zygote"
+    explanation: "This skips the halving step. Diploid gametes would double the number every generation."
+  - id: B
+    text: "9 in each gamete, 9 in the zygote"
+    explanation: "The gametes are right, but fusing two haploid cells gives a diploid zygote, not a haploid one."
+  - id: C
+    text: "9 in each gamete, 18 in the zygote"
+    explanation: "Gametes are haploid (n = 9), and fertilization restores 2n = 18."
+  - id: D
+    text: "18 in each gamete, 18 in the zygote"
+    explanation: "A gamete can't carry the full diploid number if the zygote is to stay at 2n."
+  answer: C
+  terms: [haploid, diploid, fertilization]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0002"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "Which statement best describes the two copies of chromosome 7 in one of your skin cells?"
+  choices:
+  - id: A
+    text: "They are identical copies made in S phase and joined at one centromere"
+    explanation: "That describes sister chromatids, which are copies of one chromosome."
+  - id: B
+    text: "They came from the same parent but carry different sets of genes"
+    explanation: "Homologs come one from each parent, and they carry the same genes."
+  - id: C
+    text: "They carry the same genes in the same order, came from different parents, and may carry different alleles"
+    explanation: "That is what makes them homologous chromosomes."
+  - id: D
+    text: "They carry identical alleles at every locus because one was copied from the other"
+    explanation: "Homologs come from two parents, so their alleles can differ at many loci."
+  answer: C
+  terms: [homologous-chromosomes, sister-chromatids, somatic-cell]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0003"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "A cell under a microscope has 6 chromosomes. Each is made of two sister chromatids, and no two of them match in size or centromere position. Which conclusion is best supported?"
+  choices:
+  - id: A
+    text: "The cell is diploid, because every chromosome is present in two copies"
+    explanation: "The two copies are sister chromatids of one chromosome, not a second set."
+  - id: B
+    text: "The cell is in mitosis of a diploid cell with 2n = 6"
+    explanation: "A diploid cell would show matching pairs of homologs."
+  - id: C
+    text: "The cell is haploid with n = 3, because its 12 chromatids form three sets"
+    explanation: "Sets are counted in chromosomes, not chromatids. There are 6 unmatched chromosomes, so n = 6."
+  - id: D
+    text: "The cell is haploid with n = 6, likely between meiosis I and anaphase II"
+    explanation: "No homologous pairs means one set, so it's haploid even though each chromosome is replicated."
+  answer: D
+  terms: [haploid, sister-chromatids]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0004"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "Why would a sexually reproducing species fail to keep a steady chromosome number if it had no meiosis?"
+  choices:
+  - id: A
+    text: "Fertilization would leave each chromosome with an extra chromatid that must be removed"
+    explanation: "Fertilization adds chromosomes from a second parent. It doesn't add chromatids."
+  - id: B
+    text: "Gametes must carry two sets so the zygote has a full copy from each parent"
+    explanation: "The zygote gets one set from each parent, so each gamete needs only one."
+  - id: C
+    text: "Without meiosis, cells could not copy their DNA before forming gametes"
+    explanation: "DNA is copied in S phase of interphase, not in meiosis."
+  - id: D
+    text: "Fusing two gametes with the full chromosome number would double that number each generation"
+    explanation: "Meiosis halves the sets so fertilization can restore them."
+  answer: D
+  terms: [meiosis, fertilization]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0005"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "Which set of chromosomes does a normal human sperm cell carry?"
+  choices:
+  - id: A
+    text: "22 autosomes and either an X or a Y"
+    explanation: "A sperm is haploid: one of each autosome plus one sex chromosome."
+  - id: B
+    text: "22 autosomes and both an X and a Y"
+    explanation: "X and Y are a pair, so they go to different sperm."
+  - id: C
+    text: "23 homologous pairs of chromosomes"
+    explanation: "That's the diploid set in a body cell."
+  - id: D
+    text: "44 autosomes and one sex chromosome"
+    explanation: "That's 45 chromosomes, almost the diploid number."
+  answer: A
+  terms: [haploid]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0006"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "In a bread mold, the zygote divides by meiosis right away. The spores grow into the mold's main body by mitosis. Which describes the cells of that main body?"
+  choices:
+  - id: A
+    text: "Diploid, made by mitosis"
+    explanation: "Only the zygote is diploid. Meiosis made haploid spores before the body grew."
+  - id: B
+    text: "Haploid, made by meiosis"
+    explanation: "They are haploid, but the body grows by mitosis from a spore."
+  - id: C
+    text: "Diploid, made by meiosis"
+    explanation: "Meiosis makes haploid cells, not diploid ones."
+  - id: D
+    text: "Haploid, made by mitosis"
+    explanation: "Spores are haploid, and mitosis keeps the chromosome number the same."
+  answer: D
+  terms: [haploid]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.2 Sexual Reproduction", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-2-sexual-reproduction", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0007"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "A human liver cell in G2 has finished copying its DNA. How many chromatids does it have, and how many chromosome sets?"
+  choices:
+  - id: A
+    text: "92 chromatids and 4 sets"
+    explanation: "Copying DNA doubles the chromatids, not the sets."
+  - id: B
+    text: "92 chromatids and 2 sets"
+    explanation: "46 chromosomes, each with two chromatids, still make up two sets."
+  - id: C
+    text: "46 chromatids and 2 sets"
+    explanation: "After S phase each of the 46 chromosomes has two chromatids."
+  - id: D
+    text: "46 chromatids and 1 set"
+    explanation: "Liver cells are diploid, and G2 comes after DNA copying."
+  answer: B
+  terms: [diploid, sister-chromatids, somatic-cell]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0008"
+  topic: "5-1-chromosome-sets"
+  kind: "mcq"
+  prompt: "Most genes on the human X chromosome have no match on the Y. How are X and Y still able to pair in prophase I?"
+  choices:
+  - id: A
+    text: "The Y is a copy of the X made during S phase"
+    explanation: "Copies made in S phase are sister chromatids. The Y came from the father."
+  - id: B
+    text: "They share a small region of matching sequence, and they pair there"
+    explanation: "A partial synaptonemal complex forms only where they match."
+  - id: C
+    text: "The spindle pulls them together before synapsis starts"
+    explanation: "Pairing comes from matching sequences, and the spindle attaches later."
+  - id: D
+    text: "They carry the same genes, so they're homologous along their whole length"
+    explanation: "Most of their genes differ, so they match only in a small region."
+  answer: B
+  terms: [homologous-chromosomes]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0009"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "Which event happens in prophase I of meiosis but not in prophase of mitosis?"
+  choices:
+  - id: A
+    text: "Chromosomes condense and the nuclear envelope breaks down"
+    explanation: "This happens in both."
+  - id: B
+    text: "Sister chromatids separate and move toward opposite poles"
+    explanation: "Sisters separate in anaphase II or mitotic anaphase, not prophase."
+  - id: C
+    text: "Homologous chromosomes pair along their length and swap segments"
+    explanation: "Synapsis and crossing over happen only in meiosis I."
+  - id: D
+    text: "Spindle fibers grow from centrosomes at opposite poles"
+    explanation: "The spindle forms in both kinds of division."
+  answer: C
+  terms: [synapsis, crossing-over]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0010"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "A cell from an organism with 2n = 4 shows two tetrads lined up across the middle of the cell. Which phase is it in?"
+  choices:
+  - id: A
+    text: "Metaphase I"
+    explanation: "Homologous pairs line up together only in metaphase I."
+  - id: B
+    text: "Metaphase II"
+    explanation: "In metaphase II chromosomes line up one at a time, with no homolog partner."
+  - id: C
+    text: "Metaphase of mitosis"
+    explanation: "In mitosis homologs line up separately, not as pairs."
+  - id: D
+    text: "Prophase II"
+    explanation: "Tetrads are gone by meiosis II, because homologs separated in anaphase I."
+  answer: A
+  terms: [tetrad]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0011"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "A drug keeps the cohesin at each centromere from breaking down but affects nothing else. At which step would meiosis first get stuck?"
+  choices:
+  - id: A
+    text: "Anaphase I, because homologs couldn't separate"
+    explanation: "Homologs separate in anaphase I while their sister chromatids stay joined at the centromere."
+  - id: B
+    text: "Prophase I, because homologs couldn't pair"
+    explanation: "The drug only stops cohesin from being removed, which isn't needed until anaphase II, so pairing isn't blocked."
+  - id: C
+    text: "Anaphase II, because sister chromatids couldn't separate"
+    explanation: "Cohesin at the centromere holds sisters together until anaphase II."
+  - id: D
+    text: "Telophase II, because nuclear envelopes couldn't form"
+    explanation: "The block comes earlier: chromatids can't reach the poles to be enclosed."
+  answer: C
+  terms: [sister-chromatids]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0012"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "Which describes each cell at the end of telophase I?"
+  choices:
+  - id: A
+    text: "Diploid, with each chromosome still made of two sister chromatids"
+    explanation: "Losing one homolog of each pair makes the cell haploid."
+  - id: B
+    text: "Haploid, with each chromosome made of one chromatid"
+    explanation: "Sister chromatids don't separate until anaphase II."
+  - id: C
+    text: "Haploid, with each chromosome still made of two sister chromatids"
+    explanation: "Homologs separated, but sister chromatids haven't yet."
+  - id: D
+    text: "Diploid, with each chromosome made of one chromatid"
+    explanation: "This describes a daughter of mitosis, not of meiosis I."
+  answer: C
+  terms: [reduction-division, meiosis-one]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0013"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "Why does each cell made by meiosis hold half as much DNA as a G1 cell of the same organism?"
+  choices:
+  - id: A
+    text: "Crossing over removes about half of each chromosome"
+    explanation: "Crossing over swaps matching segments. It doesn't remove DNA."
+  - id: B
+    text: "DNA is copied once, and then the cell divides twice"
+    explanation: "One doubling and two halvings leave half the G1 amount."
+  - id: C
+    text: "Meiosis I copies the DNA, and meiosis II throws half of it away"
+    explanation: "DNA is copied in S phase before meiosis, and nothing is discarded."
+  - id: D
+    text: "Interkinesis has an S phase that copies only one set"
+    explanation: "Interkinesis has no S phase at all."
+  answer: B
+  terms: [meiosis]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.1 Meiosis, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=T--q_xwo704" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0014"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "In a mutant yeast, one pair of homologous chromosomes never forms a chiasma. Which result is most likely?"
+  choices:
+  - id: A
+    text: "That pair may fail to separate properly in anaphase I, so some gametes get the wrong number of that chromosome"
+    explanation: "At least one chiasma per pair is needed for homologs to separate properly."
+  - id: B
+    text: "That pair separates normally, but its sister chromatids fail to separate in anaphase II"
+    explanation: "Chiasmata hold homologs together for meiosis I. Sister separation uses centromere cohesin."
+  - id: C
+    text: "That pair crosses over during prophase II instead"
+    explanation: "Crossing over happens only in prophase I, when homologs are paired."
+  - id: D
+    text: "The cell copies that chromosome again during interkinesis"
+    explanation: "Interkinesis has no S phase."
+  answer: A
+  terms: [crossing-over, synapsis, nondisjunction]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0015"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "In telophase I, an onion cell builds a cell plate while a frog cell pinches in with a cleavage furrow. What does each finish with?"
+  choices:
+  - id: A
+    text: "Two diploid cells"
+    explanation: "Meiosis I separates homologs, which makes the cells haploid."
+  - id: B
+    text: "Four haploid cells"
+    explanation: "Four cells come only after meiosis II."
+  - id: C
+    text: "One cell with two haploid nuclei"
+    explanation: "Cytokinesis splits the cytoplasm, so there are two cells."
+  - id: D
+    text: "Two haploid cells"
+    explanation: "The method of cytokinesis differs, but meiosis I gives two haploid cells in both."
+  answer: D
+  terms: [reduction-division]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0016"
+  topic: "5-2-steps-of-meiosis"
+  kind: "mcq"
+  prompt: "Which sequence of events in meiosis is in the correct order?"
+  choices:
+  - id: A
+    text: "Homologs line up in pairs, synapsis, sister chromatids separate, homologs separate"
+    explanation: "Homologs must pair before they line up, and they separate before sisters do."
+  - id: B
+    text: "Synapsis, homologs line up in pairs, homologs separate, sister chromatids separate"
+    explanation: "Prophase I, metaphase I, anaphase I, then anaphase II."
+  - id: C
+    text: "Synapsis, sister chromatids separate, homologs line up in pairs, homologs separate"
+    explanation: "Sister chromatids separate last, in anaphase II."
+  - id: D
+    text: "Sister chromatids separate, synapsis, homologs line up in pairs, homologs separate"
+    explanation: "Sisters stay together through all of meiosis I."
+  answer: B
+  terms: [synapsis, tetrad]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0017"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  prompt: "A cell with 2n = 24 divides. Which result shows the division was meiosis?"
+  choices:
+  - id: A
+    text: "Four cells with 12 chromosomes each"
+    explanation: "Meiosis gives four haploid cells."
+  - id: B
+    text: "Two cells with 24 chromosomes each"
+    explanation: "That is mitosis: two cells that match the parent."
+  - id: C
+    text: "Four cells with 24 chromosomes each"
+    explanation: "Four diploid cells would need a second round of DNA copying."
+  - id: D
+    text: "Two cells with 48 chromosomes each"
+    explanation: "Neither division doubles the chromosome number."
+  answer: A
+  terms: [mitosis, meiosis]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0018"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  stimulus:
+    type: "table"
+    content: "Point | DNA per cell (pg)\nG1 | 10\nAfter S phase | 20\nAfter first division | 10\nAfter second division | 5"
+    source: { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  prompt: "The table shows the DNA per cell at four points in one cell line. Which process does it show?"
+  choices:
+  - id: A
+    text: "Mitosis, because the cells end with the same DNA as at the start"
+    explanation: "They end with 5 pg, half the starting 10 pg."
+  - id: B
+    text: "Mitosis, because each division halves the DNA"
+    explanation: "Mitosis halves it once after S phase, returning to 10 pg, not 5."
+  - id: C
+    text: "Meiosis, because one doubling is followed by two halvings"
+    explanation: "10 to 20 in S phase, then 10, then 5."
+  - id: D
+    text: "Binary fission, because DNA is copied only once"
+    explanation: "Binary fission is one division, and it would end at 10 pg."
+  answer: C
+  skill: "Data analysis"
+  terms: [meiosis, reduction-division]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0019"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  prompt: "Which statement is true of both mitosis and meiosis II?"
+  choices:
+  - id: A
+    text: "The dividing cells are diploid"
+    explanation: "Cells in meiosis II are haploid."
+  - id: B
+    text: "Homologous chromosomes pair before lining up"
+    explanation: "Homologs pair only in meiosis I."
+  - id: C
+    text: "Sister chromatids are pulled to opposite poles"
+    explanation: "Anaphase II works like mitotic anaphase."
+  - id: D
+    text: "The two daughter cells are always genetically identical"
+    explanation: "After crossing over, meiosis II daughters differ."
+  answer: C
+  terms: [sister-chromatids, mitosis]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0020"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  prompt: "A drug stops spindle microtubules from attaching to kinetochores. Which cell divisions would it block?"
+  choices:
+  - id: A
+    text: "Only mitosis, because meiosis moves chromosomes by synapsis"
+    explanation: "Synapsis pairs homologs but doesn't move them to the poles."
+  - id: B
+    text: "Both mitosis and meiosis, because both move chromosomes with a spindle"
+    explanation: "Every division here uses kinetochore microtubules."
+  - id: C
+    text: "Only meiosis, because only meiosis has a second division"
+    explanation: "Mitosis needs the spindle too."
+  - id: D
+    text: "Only meiosis II, because meiosis I separates homologs without kinetochores"
+    explanation: "Homologs are pulled apart by microtubules attached at their kinetochores in anaphase I."
+  answer: B
+  terms: [spindle]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0021"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  prompt: "Why is meiosis II not a reduction division?"
+  choices:
+  - id: A
+    text: "Cells start and end it with one set of chromosomes"
+    explanation: "The sets were already halved in meiosis I."
+  - id: B
+    text: "Cells start it diploid and end it haploid"
+    explanation: "That describes meiosis I."
+  - id: C
+    text: "No chromosomes move during meiosis II"
+    explanation: "Sister chromatids move to opposite poles in anaphase II."
+  - id: D
+    text: "It doubles the number of chromosome sets"
+    explanation: "No division in meiosis adds sets."
+  answer: A
+  terms: [reduction-division]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0022"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  prompt: "An aspen grove spreads by new trunks growing from one root system through mitosis. Nearby oaks reproduce from seeds. Which prediction is best supported?"
+  choices:
+  - id: A
+    text: "The aspens are more varied, because mitosis makes more cells than meiosis"
+    explanation: "Number of cells doesn't create genetic differences."
+  - id: B
+    text: "Both groups are equally varied, because both use a spindle"
+    explanation: "Sharing a spindle doesn't make the outcomes alike."
+  - id: C
+    text: "Trees in the aspen grove share one genotype, apart from new mutations, while the oaks differ from each other"
+    explanation: "Mitosis copies one genotype; meiosis and fertilization shuffle alleles."
+  - id: D
+    text: "Each oak matches its parents exactly, because it got half its DNA from each"
+    explanation: "Getting half from each parent makes offspring different from both."
+  answer: C
+  terms: [mitosis, meiosis]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 11.2 Sexual Reproduction", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-2-sexual-reproduction", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0023"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "mcq"
+  prompt: "An organism has 2n = 6. One of its cells is in metaphase of mitosis and another is in metaphase II. How many chromatids does each have?"
+  choices:
+  - id: A
+    text: "12 in both cells"
+    explanation: "The metaphase II cell is haploid, with only 3 chromosomes."
+  - id: B
+    text: "12 in the mitotic cell and 6 in the metaphase II cell"
+    explanation: "6 replicated chromosomes give 12; 3 replicated chromosomes give 6."
+  - id: C
+    text: "6 in the mitotic cell and 3 in the metaphase II cell"
+    explanation: "Both cells' chromosomes are still replicated, so double those counts."
+  - id: D
+    text: "12 in the mitotic cell and 3 in the metaphase II cell"
+    explanation: "The metaphase II cell has 3 chromosomes but 6 chromatids."
+  answer: B
+  terms: [sister-chromatids, diploid]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0024"
+  topic: "5-3-meiosis-vs-mitosis"
+  kind: "numeric"
+  prompt: "A cell from an organism with 2n = 16 is in prophase I. How many chromatids are in the cell?"
+  numeric:
+    value: 32
+    tolerance: 0
+    unit: "chromatids"
+  explanation: "16 chromosomes, each copied in S phase, gives 16 × 2 = 32 chromatids, arranged as 8 tetrads."
+  terms: [tetrad]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.1" }
+- id: "ap-bio.u5.q0025"
+  topic: "5-4-sources-of-variation"
+  kind: "numeric"
+  prompt: "An organism has 2n = 12. Ignoring crossing over, how many different chromosome combinations can its gametes have?"
+  numeric:
+    value: 64
+    tolerance: 0
+    unit: "combinations"
+  explanation: "n = 6 pairs. Each pair can face either way, so \\(2^6 = 64\\)."
+  terms: [independent-assortment]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0026"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "A woman passes her son a chromosome 3 that carries some alleles from her mother and some from her father. Which process made that chromosome?"
+  choices:
+  - id: A
+    text: "Independent assortment in metaphase I"
+    explanation: "That shuffles whole chromosomes, so each one stays all from one grandparent."
+  - id: B
+    text: "Crossing over in prophase I"
+    explanation: "Swapping segments between non-sister chromatids makes a recombinant chromosome."
+  - id: C
+    text: "Random fertilization"
+    explanation: "Fertilization combines chromosomes from two parents but doesn't change any one chromosome."
+  - id: D
+    text: "Separation of sister chromatids in anaphase II"
+    explanation: "That divides copies; it doesn't mix grandparents' alleles."
+  answer: B
+  terms: [crossing-over, recombinant]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0027"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "An organism has n = 2 and no crossing over. What fraction of its gametes carry its maternal chromosome 1 together with its paternal chromosome 2?"
+  choices:
+  - id: A
+    text: "1/2"
+    explanation: "That's the chance for one chromosome alone. Both must be chosen."
+  - id: B
+    text: "1/4"
+    explanation: "2² = 4 equally likely combinations, and this is one of them."
+  - id: C
+    text: "1/8"
+    explanation: "That would be the answer for n = 3."
+  - id: D
+    text: "1/16"
+    explanation: "That squares the count again. With two pairs there are only 4 combinations."
+  answer: B
+  terms: [independent-assortment]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0028"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "Which observation best supports the idea that homologous pairs orient independently of each other in metaphase I?"
+  choices:
+  - id: A
+    text: "Each gamete carries only maternal chromosomes or only paternal ones"
+    explanation: "That would mean all pairs line up together, the opposite of independence."
+  - id: B
+    text: "The sister chromatids in each gamete are identical"
+    explanation: "With crossing over they usually aren't, and it says nothing about orientation."
+  - id: C
+    text: "Gametes carry every mix of maternal and paternal chromosomes in about equal numbers"
+    explanation: "Each pair's orientation doesn't depend on the others, so all mixes are equally likely."
+  - id: D
+    text: "Gametes have half as many chromosomes as body cells"
+    explanation: "True, but it shows reduction, not random orientation."
+  answer: C
+  terms: [independent-assortment]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0029"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "Each parent can make over 8 million chromosome combinations in gametes. Which process brings the number of possible zygotes to about 70 trillion?"
+  choices:
+  - id: A
+    text: "Crossing over, because it doubles the kinds of chromosomes"
+    explanation: "Crossing over adds even more variety, but the 70 trillion comes from pairing the two parents' gametes."
+  - id: B
+    text: "Independent assortment during the zygote's first mitosis"
+    explanation: "Mitosis doesn't assort homologs."
+  - id: C
+    text: "Random fertilization, because any sperm can fuse with any egg"
+    explanation: "\\(2^{23}\\times2^{23}\\), about 8.4 million times 8.4 million, is about 70 trillion."
+  - id: D
+    text: "Nondisjunction, because it adds chromosomes to some gametes"
+    explanation: "Nondisjunction is an error and isn't counted in this figure."
+  answer: C
+  terms: [random-fertilization]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0030"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "A lake has sexual and asexual snails of one species. A new strain of parasite arrives. Which prediction best fits the advantage of sexual reproduction?"
+  choices:
+  - id: A
+    text: "Sexual snails are more likely to include some with allele combinations that resist the new strain"
+    explanation: "Reshuffling makes more varied offspring, so some may survive."
+  - id: B
+    text: "Asexual snails will adapt faster because each copies a successful genotype"
+    explanation: "Copies of one genotype share the same weakness."
+  - id: C
+    text: "Sexual snails will make new resistance alleles through meiosis when they're needed"
+    explanation: "Meiosis reshuffles alleles. New ones come from random mutation, not need."
+  - id: D
+    text: "Both groups are equally likely to resist, because mutation is their only source of variation"
+    explanation: "Only the asexual snails rely on mutation alone."
+  answer: A
+  terms: [mutation, random-fertilization]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.2 Sexual Reproduction", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-2-sexual-reproduction", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0031"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "What is the original source of new alleles in a sexually reproducing population?"
+  choices:
+  - id: A
+    text: "Crossing over"
+    explanation: "It makes new combinations of alleles that already exist."
+  - id: B
+    text: "Independent assortment"
+    explanation: "It sorts whole chromosomes, not new alleles."
+  - id: C
+    text: "Mutation"
+    explanation: "Changes in DNA make new alleles. Meiosis and fertilization shuffle them."
+  - id: D
+    text: "Random fertilization"
+    explanation: "It pairs existing gametes."
+  answer: C
+  terms: [mutation]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.2 Sexual Reproduction", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-2-sexual-reproduction", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0032"
+  topic: "5-4-sources-of-variation"
+  kind: "mcq"
+  prompt: "In one cell, a single crossover happens between two non-sister chromatids of chromosome 5. After meiosis, how many of the four cells carry a recombinant chromosome 5?"
+  choices:
+  - id: A
+    text: "All four, because the whole tetrad exchanged segments"
+    explanation: "A crossover involves only two of the four chromatids."
+  - id: B
+    text: "Two, because only two of the tetrad's four chromatids swapped segments"
+    explanation: "The other two chromatids keep their original combinations."
+  - id: C
+    text: "One, because a crossover changes only one chromatid"
+    explanation: "The swap is reciprocal, so both chromatids involved change."
+  - id: D
+    text: "None, because recombinant chromatids are destroyed in meiosis II"
+    explanation: "Recombinant chromatids go into gametes like any other."
+  answer: B
+  terms: [recombinant, tetrad, crossing-over]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 11.1 The Process of Meiosis", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/11-1-the-process-of-meiosis", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0033"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "One homologous pair fails to separate in anaphase I, and meiosis II goes normally. What gametes result?"
+  choices:
+  - id: A
+    text: "One with n + 1, one with n - 1, and two normal"
+    explanation: "That's the result of nondisjunction in meiosis II."
+  - id: B
+    text: "Two with n + 1 and two with n - 1"
+    explanation: "Both meiosis I cells carry the error into meiosis II."
+  - id: C
+    text: "All four with n + 1"
+    explanation: "The missing chromosome has to end up somewhere: one cell gets both, the other none."
+  - id: D
+    text: "Two normal and two with n + 1"
+    explanation: "A meiosis I error leaves no normal gametes."
+  answer: B
+  terms: [nondisjunction]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0034"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "A normal human sperm fertilizes an egg that has 24 chromosomes. What is the zygote?"
+  choices:
+  - id: A
+    text: "A monosomy with 45 chromosomes"
+    explanation: "A monosomy comes from a gamete missing a chromosome."
+  - id: B
+    text: "A triploid with 69 chromosomes"
+    explanation: "Triploid means a whole extra set, not one extra chromosome."
+  - id: C
+    text: "A normal zygote with 46, because the extra chromosome is lost at the first mitosis"
+    explanation: "Mitosis copies the chromosome number; it doesn't fix it."
+  - id: D
+    text: "A trisomy with 47 chromosomes"
+    explanation: "23 + 24 = 47, one chromosome in three copies."
+  answer: D
+  terms: [trisomy, aneuploidy]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0035"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "A karyotype shows 45 chromosomes: 22 pairs of autosomes and a single X. Which is the best explanation?"
+  choices:
+  - id: A
+    text: "Klinefelter syndrome, from a gamete with an extra X"
+    explanation: "Klinefelter is XXY, with 47 chromosomes."
+  - id: B
+    text: "Down syndrome, from an extra chromosome 21"
+    explanation: "The autosomes here are all normal pairs."
+  - id: C
+    text: "Turner syndrome, from a gamete that had no sex chromosome"
+    explanation: "XO results when one gamete carries no X or Y."
+  - id: D
+    text: "A typical male, because the Y is too small to see"
+    explanation: "A karyotype shows the Y, and there are 45 chromosomes, not 46."
+  answer: C
+  terms: [aneuploidy, karyotype]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0036"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "A plant has four complete sets of its 7 chromosomes. Which term describes it?"
+  choices:
+  - id: A
+    text: "Trisomic"
+    explanation: "Trisomy is one extra chromosome, not extra sets."
+  - id: B
+    text: "Monosomic"
+    explanation: "Monosomy is one missing chromosome."
+  - id: C
+    text: "Hemizygous"
+    explanation: "That means one copy of a gene, as in XY males."
+  - id: D
+    text: "Polyploid"
+    explanation: "More than two whole sets."
+  answer: D
+  terms: [polyploidy]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0037"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "Which statement about Down syndrome is accurate?"
+  choices:
+  - id: A
+    text: "It is a monosomy that is passed down like a recessive allele"
+    explanation: "It's an extra chromosome 21, usually from nondisjunction."
+  - id: B
+    text: "It is trisomy 21, and its risk rises with the mother's age, sharply after 35"
+    explanation: "Nondisjunction becomes more likely as the mother ages."
+  - id: C
+    text: "It is caused by an extra X chromosome in males"
+    explanation: "That describes Klinefelter syndrome."
+  - id: D
+    text: "It happens only when nondisjunction occurs in the father"
+    explanation: "The risk is tied most strongly to the mother's age."
+  answer: B
+  terms: [trisomy]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0038"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "A man with Klinefelter syndrome (XXY) got both his X and his Y from one sperm. When did nondisjunction happen?"
+  choices:
+  - id: A
+    text: "Meiosis I in his father, when the X and Y failed to separate"
+    explanation: "X and Y are a homologous pair, and pairs separate in meiosis I."
+  - id: B
+    text: "Meiosis II in his father, when the Y's sister chromatids failed to separate"
+    explanation: "That would make a YY sperm, not XY."
+  - id: C
+    text: "Meiosis II in his mother"
+    explanation: "The extra sex chromosome came in the sperm."
+  - id: D
+    text: "The first mitosis of the zygote"
+    explanation: "The sperm already carried both, before the zygote formed."
+  answer: A
+  terms: [nondisjunction]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.2 Meiosis and Genetic Diversity, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=82eDJ06tN6A" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0039"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "Why are human babies with a monosomy of an autosome almost never born?"
+  choices:
+  - id: A
+    text: "Monosomy happens only to sex chromosomes"
+    explanation: "Nondisjunction can make n - 1 gametes for any chromosome."
+  - id: B
+    text: "The single copy is quickly duplicated in the zygote"
+    explanation: "Cells don't restore a lost chromosome."
+  - id: C
+    text: "Zygotes missing an autosome generally don't develop to birth"
+    explanation: "Losing a whole autosome removes too many genes."
+  - id: D
+    text: "Nondisjunction never makes gametes missing a chromosome"
+    explanation: "It makes both n + 1 and n - 1 gametes."
+  answer: C
+  terms: [aneuploidy]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0040"
+  topic: "5-5-nondisjunction"
+  kind: "mcq"
+  prompt: "A triploid (3n) plant grows well but makes almost no viable seeds. Which explanation is best?"
+  choices:
+  - id: A
+    text: "Three copies of each chromosome can't all pair evenly in meiosis, so gametes get unbalanced numbers"
+    explanation: "Odd-numbered polyploids are usually sterile for this reason."
+  - id: B
+    text: "Triploid cells can't divide by mitosis, so the plant can't grow seeds"
+    explanation: "The plant grows, so mitosis works."
+  - id: C
+    text: "Its gametes are normal haploids, but they can't be fertilized"
+    explanation: "Uneven pairing means its gametes aren't normal haploids."
+  - id: D
+    text: "Each of its sets is missing one chromosome"
+    explanation: "3n means three complete sets."
+  answer: A
+  terms: [polyploidy]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.2 Chromosomal Basis of Inherited Disorders", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/13-2-chromosomal-basis-of-inherited-disorders", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.2" }
+- id: "ap-bio.u5.q0041"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "True-breeding purple and white pea plants are crossed, and every F1 plant is purple. The F1 self-fertilize, giving 705 purple and 224 white plants. Which conclusion is best supported?"
+  choices:
+  - id: A
+    text: "The colors blended in the F1 and separated again in the F2"
+    explanation: "No F1 plant was a blend, and white came back unchanged."
+  - id: B
+    text: "White is dominant but was hidden in the F1"
+    explanation: "A dominant trait shows with one copy, so it wouldn't vanish in the F1."
+  - id: C
+    text: "Purple is dominant, and the F1 plants were heterozygous"
+    explanation: "About 3:1 in the F2 means both F1 parents carried a hidden white allele."
+  - id: D
+    text: "The F1 plants were homozygous for purple"
+    explanation: "Homozygous purple parents couldn't produce white offspring."
+  answer: C
+  terms: [dominant-allele, heterozygous]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0042"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "A breeder wants to know whether a pea plant with round seeds is RR or Rr. Which cross answers the question?"
+  choices:
+  - id: A
+    text: "Cross it with a plant that has wrinkled seeds (rr)"
+    explanation: "A test cross reveals any hidden r allele."
+  - id: B
+    text: "Cross it with another round-seeded plant"
+    explanation: "The other plant's genotype is also unknown."
+  - id: C
+    text: "Cross it with an RR plant"
+    explanation: "All offspring would be round no matter what."
+  - id: D
+    text: "Grow more of its seeds and count only the round ones"
+    explanation: "Ignoring wrinkled seeds throws away the evidence."
+  answer: A
+  terms: [test-cross]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0043"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "A round-seeded plant is test crossed with a wrinkled (rr) plant, giving 52 round and 48 wrinkled offspring. What is the round parent's genotype?"
+  choices:
+  - id: A
+    text: "Homozygous dominant, RR"
+    explanation: "An RR parent would give all round offspring."
+  - id: B
+    text: "Homozygous recessive, rr"
+    explanation: "An rr parent would have wrinkled seeds itself."
+  - id: C
+    text: "Either RR or Rr; a test cross can't tell"
+    explanation: "This is exactly the result a test cross is designed to sort out."
+  - id: D
+    text: "Heterozygous, Rr"
+    explanation: "About 1:1 means it gave r to half its offspring."
+  answer: D
+  terms: [test-cross, genotype]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0044"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "Which event in meiosis is the physical basis of Mendel's law of segregation?"
+  choices:
+  - id: A
+    text: "Sister chromatids separate in anaphase II, so each gamete gets two alleles"
+    explanation: "Each gamete ends with one allele, and sister chromatids carry copies of the same one."
+  - id: B
+    text: "Homologs pair in prophase I, so the two alleles blend"
+    explanation: "Alleles don't blend; they stay distinct."
+  - id: C
+    text: "Homologs separate in anaphase I, so each gamete gets one allele of each gene"
+    explanation: "The two alleles sit on the two homologs."
+  - id: D
+    text: "Crossing over swaps the two alleles of every gene"
+    explanation: "Crossing over affects some segments and isn't what separates alleles."
+  answer: C
+  terms: [law-of-segregation, allele]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0045"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "In peas, yellow (Y) is dominant to green and round (R) is dominant to wrinkled. Two YyRr plants are crossed and give 320 offspring. About how many are yellow and wrinkled?"
+  choices:
+  - id: A
+    text: "20"
+    explanation: "That's 1/16, the share that is green and wrinkled."
+  - id: B
+    text: "180"
+    explanation: "That's 9/16, the share that is yellow and round."
+  - id: C
+    text: "120"
+    explanation: "That's 6/16, adding the two single-dominant classes together."
+  - id: D
+    text: "60"
+    explanation: "Yellow is 3/4 and wrinkled is 1/4, so 3/16 × 320 = 60."
+  answer: D
+  terms: [dihybrid-cross]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0046"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "In a cross of Aa × Aa with complete dominance, what are the expected genotype and phenotype ratios?"
+  choices:
+  - id: A
+    text: "3 AA : 1 aa, and 1 dominant : 2 mixed : 1 recessive"
+    explanation: "That swaps the two ratios."
+  - id: B
+    text: "1 AA : 2 Aa : 1 aa, and 3 dominant : 1 recessive"
+    explanation: "Two genotypes share the dominant phenotype."
+  - id: C
+    text: "1 AA : 1 Aa : 1 aa, and 2 dominant : 1 recessive"
+    explanation: "Aa can form two ways, so it is twice as common."
+  - id: D
+    text: "1 AA : 2 Aa : 1 aa, and 1 dominant : 2 mixed : 1 recessive"
+    explanation: "With complete dominance Aa looks like AA."
+  answer: B
+  terms: [monohybrid-cross, genotype, phenotype]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0047"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "Genes A and B are on different chromosomes. Which gametes does an AaBb individual make?"
+  choices:
+  - id: A
+    text: "Only AB and ab"
+    explanation: "That would happen only if the genes were tightly linked."
+  - id: B
+    text: "AB, Ab, aB and ab in equal numbers"
+    explanation: "Each gene's alleles separate independently of the other's."
+  - id: C
+    text: "AB, Ab, aB and ab in a 9:3:3:1 ratio"
+    explanation: "9:3:3:1 is the offspring phenotype ratio, not the gamete ratio."
+  - id: D
+    text: "Aa and Bb"
+    explanation: "A gamete carries one allele of each gene, not two of one."
+  answer: B
+  terms: [independent-assortment, allele]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0048"
+  topic: "5-6-mendels-laws"
+  kind: "mcq"
+  prompt: "Why did Mendel's use of true-breeding plants make his results easy to interpret?"
+  choices:
+  - id: A
+    text: "He knew each parent was homozygous, so he could trace F1 and F2 ratios to known alleles"
+    explanation: "True-breeding lines always give offspring like themselves."
+  - id: B
+    text: "True-breeding plants cross-pollinate, so traits mix easily"
+    explanation: "Peas normally self-fertilize; Mendel cross-pollinated them by hand."
+  - id: C
+    text: "True-breeding plants are heterozygous, so they show both traits"
+    explanation: "They breed true because they are homozygous."
+  - id: D
+    text: "True-breeding plants skip meiosis, so no alleles are lost"
+    explanation: "Every pea plant makes gametes by meiosis."
+  answer: A
+  terms: [genotype]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0049"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "numeric"
+  prompt: "Two AaBbCc plants are crossed. The genes assort independently. On average, 1 in how many offspring will be AABBCC?"
+  numeric:
+    value: 64
+    tolerance: 0
+  explanation: "Each gene gives AA with chance 1/4. Multiply: \\(\\frac14\\times\\frac14\\times\\frac14=\\frac{1}{64}\\), so 1 in 64."
+  terms: [product-rule]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0050"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "Two Aa parents have a child. What is the chance the child shows the dominant phenotype?"
+  choices:
+  - id: A
+    text: "1/2"
+    explanation: "That's the chance of Aa alone; AA also shows the dominant trait."
+  - id: B
+    text: "3/4"
+    explanation: "AA (1/4) plus Aa (1/2): the sum rule."
+  - id: C
+    text: "1/4"
+    explanation: "That's the chance of the recessive phenotype."
+  - id: D
+    text: "9/16"
+    explanation: "That's a two-gene answer, for both dominant traits in a dihybrid cross."
+  answer: B
+  terms: [sum-rule]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0051"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "Two parents are both carriers of cystic fibrosis, a recessive disorder. They plan three children. What is the chance that all three are unaffected?"
+  choices:
+  - id: A
+    text: "27/64"
+    explanation: "Each child is unaffected with chance 3/4, and (3/4)³ = 27/64."
+  - id: B
+    text: "3/4"
+    explanation: "That's the chance for one child, not all three."
+  - id: C
+    text: "9/16"
+    explanation: "That's two children, (3/4)²."
+  - id: D
+    text: "1/64"
+    explanation: "That's the chance all three are affected, (1/4)³."
+  answer: A
+  terms: [product-rule]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0052"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "Two unaffected parents have a son with an autosomal recessive disorder. Their daughter is unaffected. What is the chance she is a carrier?"
+  choices:
+  - id: A
+    text: "1/2"
+    explanation: "That's the chance of Aa among all children, but she is known to be unaffected."
+  - id: B
+    text: "1/4"
+    explanation: "That's the chance of being affected."
+  - id: C
+    text: "2/3"
+    explanation: "Both parents are Aa. Among unaffected children, AA : Aa is 1 : 2."
+  - id: D
+    text: "3/4"
+    explanation: "That's the chance of being unaffected, not of being a carrier."
+  answer: C
+  terms: [pedigree, sum-rule]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0053"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "In a family, an affected father and an unaffected mother have four children: an affected son, an affected daughter, and two unaffected sons. The affected daughter and an unaffected man have three children, two of them affected. One unaffected son and an unaffected woman have four children, none affected. Which pattern fits with the fewest assumptions?"
+  choices:
+  - id: A
+    text: "Autosomal recessive"
+    explanation: "Possible only if both people who married in were carriers. Dominance needs no such luck."
+  - id: B
+    text: "Autosomal dominant"
+    explanation: "Every affected person has an affected parent, it passes father to son, and the unaffected son's line is clear."
+  - id: C
+    text: "Maternal (mitochondrial)"
+    explanation: "An affected father passed it on, which maternal inheritance never does."
+  - id: D
+    text: "Y-linked"
+    explanation: "A daughter is affected, and daughters get no Y."
+  answer: B
+  skill: "Data analysis"
+  terms: [pedigree]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0054"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "numeric"
+  prompt: "A test cross is expected to give four phenotypes in a 1:1:1:1 ratio. Of 400 offspring, the observed counts are 110, 90, 95 and 105. Calculate chi-square."
+  numeric:
+    value: 2.5
+    tolerance: 0.05
+  explanation: "Expected is 100 for each class. \\(\\chi^2=\\frac{10^2}{100}+\\frac{10^2}{100}+\\frac{5^2}{100}+\\frac{5^2}{100}=1+1+0.25+0.25=2.5\\)"
+  skill: "Data analysis"
+  terms: [chi-square]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0055"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "A student tests whether an F2 fits 9:3:3:1 and gets chi-square = 9.2. The critical value at p = 0.05 with 3 degrees of freedom is 7.82. What should the student conclude?"
+  choices:
+  - id: A
+    text: "Reject the null hypothesis; the gap is larger than chance alone usually explains"
+    explanation: "9.2 is above 7.82."
+  - id: B
+    text: "Fail to reject the null hypothesis; the data fit 9:3:3:1"
+    explanation: "Fail to reject only when chi-square is below the critical value."
+  - id: C
+    text: "Reject the null hypothesis, which proves the two genes are linked"
+    explanation: "Rejecting shows a real difference, but not which cause produced it."
+  - id: D
+    text: "Fail to reject the null hypothesis, because 9.2 is close to the 9 in 9:3:3:1"
+    explanation: "Chi-square is compared to the critical value, not to the ratio."
+  answer: A
+  skill: "Data analysis"
+  terms: [chi-square, degrees-of-freedom, null-hypothesis]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0056"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "A chi-square test checks whether an F2 with a dominant and a recessive phenotype fits 3:1. What are the degrees of freedom and the critical value at p = 0.05?"
+  choices:
+  - id: A
+    text: "1 degree of freedom, critical value 3.84"
+    explanation: "Two classes minus 1 is 1."
+  - id: B
+    text: "2 degrees of freedom, critical value 5.99"
+    explanation: "Degrees of freedom are the classes minus 1."
+  - id: C
+    text: "1 degree of freedom, critical value 5.99"
+    explanation: "5.99 goes with 2 degrees of freedom."
+  - id: D
+    text: "2 degrees of freedom, critical value 3.84"
+    explanation: "3.84 goes with 1 degree of freedom."
+  answer: A
+  terms: [degrees-of-freedom]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0057"
+  topic: "5-7-probability-and-pedigrees"
+  kind: "mcq"
+  prompt: "Before running a chi-square test on an F2 that should be 3:1, what is the null hypothesis?"
+  choices:
+  - id: A
+    text: "The observed counts will be exactly 3:1"
+    explanation: "Real counts almost never land exactly on a ratio."
+  - id: B
+    text: "The two alleles are linked"
+    explanation: "Linkage needs two genes; this is one."
+  - id: C
+    text: "There is a significant difference between observed and expected counts"
+    explanation: "That's the alternative hypothesis."
+  - id: D
+    text: "There is no significant difference between the observed counts and a 3:1 ratio"
+    explanation: "The null says any gap is due to chance."
+  answer: D
+  terms: [null-hypothesis]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+- id: "ap-bio.u5.q0058"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "In snapdragons, flower color shows incomplete dominance. What offspring come from a pink × white cross?"
+  choices:
+  - id: A
+    text: "1/2 pink and 1/2 white"
+    explanation: "CʳCʷ × CʷCʷ gives half CʳCʷ (pink) and half CʷCʷ (white)."
+  - id: B
+    text: "All pink"
+    explanation: "That's red × white."
+  - id: C
+    text: "3/4 pink and 1/4 white"
+    explanation: "That would need pink to be dominant."
+  - id: D
+    text: "1/4 red, 1/2 pink and 1/4 white"
+    explanation: "That's pink × pink."
+  answer: A
+  terms: [incomplete-dominance]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0059"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "In one breed of cattle, a red parent and a white parent have a calf whose coat is a mix of separate red hairs and white hairs. Which pattern does this show?"
+  choices:
+  - id: A
+    text: "Codominance"
+    explanation: "Both alleles are fully expressed, side by side."
+  - id: B
+    text: "Incomplete dominance"
+    explanation: "That would give one in-between color, like pink hairs."
+  - id: C
+    text: "Pleiotropy"
+    explanation: "Pleiotropy is one gene affecting several traits."
+  - id: D
+    text: "X-linked inheritance"
+    explanation: "Nothing here depends on the calf's sex."
+  answer: A
+  terms: [codominance]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0060"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "A type A mother and a type B father have a type O child. What are the parents' genotypes?"
+  choices:
+  - id: A
+    text: "IᴬIᴬ and IᴮIᴮ"
+    explanation: "Neither parent would have an i to pass on."
+  - id: B
+    text: "IᴬIᴮ and ii"
+    explanation: "Those genotypes are types AB and O, not A and B."
+  - id: C
+    text: "Iᴬi and IᴮIᴮ"
+    explanation: "The father would have no i to pass on."
+  - id: D
+    text: "Iᴬi and Iᴮi"
+    explanation: "Each parent must carry an i to give the child ii."
+  answer: D
+  terms: [multiple-alleles, codominance]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0061"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "Parents with genotypes Iᴬi and Iᴮi have a child. What is the chance the child has type AB blood?"
+  choices:
+  - id: A
+    text: "1/2"
+    explanation: "That's the chance for one allele, not both."
+  - id: B
+    text: "0"
+    explanation: "AB is possible, since each parent carries one of the needed alleles."
+  - id: C
+    text: "1/4"
+    explanation: "1/2 chance of Iᴬ from mom times 1/2 chance of Iᴮ from dad."
+  - id: D
+    text: "3/4"
+    explanation: "That's the chance the child is not type O."
+  answer: C
+  terms: [multiple-alleles]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0062"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "One allele causes sickle-shaped red blood cells, anemia, and greater resistance to malaria. Which term describes this?"
+  choices:
+  - id: A
+    text: "Codominance"
+    explanation: "Codominance is about how two alleles show in a heterozygote."
+  - id: B
+    text: "Multiple alleles"
+    explanation: "That's about how many alleles exist in a population."
+  - id: C
+    text: "Pleiotropy"
+    explanation: "One gene affecting several traits."
+  - id: D
+    text: "Incomplete dominance"
+    explanation: "That's an in-between phenotype for one trait."
+  answer: C
+  terms: [pleiotropy]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "Introduction to Genetics (ROTEL), Pleiotropy", kind: "textbook", url: "https://rotel.pressbooks.pub/genetics/chapter/pleiotropy/", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0063"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "A gene codes for an enzyme that makes a pigment. Why might Aa look the same as AA?"
+  choices:
+  - id: A
+    text: "One working allele makes enough enzyme for normal pigment"
+    explanation: "The recessive allele makes little or no working enzyme, and it isn't needed."
+  - id: B
+    text: "The dominant allele switches off the recessive allele"
+    explanation: "Both alleles can be expressed; the recessive one just makes no working enzyme."
+  - id: C
+    text: "Dominant alleles are more common, so they show more often"
+    explanation: "How common an allele is has nothing to do with dominance."
+  - id: D
+    text: "The recessive allele is lost from cells during development"
+    explanation: "Both alleles stay in every cell."
+  answer: A
+  terms: [dominant-allele]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0064"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "Rabbit coat color has four alleles. The brown allele (C) is dominant to all the others, and Himalayan (cʰ) is dominant to albino (c). A Ccʰ rabbit is crossed with a cʰc rabbit. What phenotype ratio is expected?"
+  choices:
+  - id: A
+    text: "3 brown : 1 Himalayan"
+    explanation: "That treats it like Aa × Aa, but only one parent carries C."
+  - id: B
+    text: "1 brown : 1 Himalayan"
+    explanation: "Offspring are Ccʰ, Cc (both brown), cʰcʰ and cʰc (both Himalayan)."
+  - id: C
+    text: "2 brown : 1 Himalayan : 1 albino"
+    explanation: "Albino needs cc, and the Ccʰ parent has no c to give."
+  - id: D
+    text: "1 brown : 2 Himalayan : 1 albino"
+    explanation: "Only the half that get C are brown. The rest are Himalayan, and none are albino since the Ccʰ parent has no c."
+  answer: B
+  terms: [multiple-alleles]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0065"
+  topic: "5-8-beyond-dominance"
+  kind: "mcq"
+  prompt: "In the MN blood group, Lᴹ and Lᴺ are codominant. Two LᴹLᴺ parents have many children. What phenotype ratio is expected?"
+  choices:
+  - id: A
+    text: "3 M : 1 N"
+    explanation: "That assumes M is dominant."
+  - id: B
+    text: "All MN"
+    explanation: "Parents can each pass either allele, so M and N children appear too."
+  - id: C
+    text: "1 M : 1 N"
+    explanation: "Heterozygous MN children are the most common class."
+  - id: D
+    text: "1 M : 2 MN : 1 N"
+    explanation: "Each genotype has its own phenotype."
+  answer: D
+  terms: [codominance]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0066"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "A woman who carries an X-linked recessive allele has children with an unaffected man. What is expected?"
+  choices:
+  - id: A
+    text: "A quarter of all children affected, sons and daughters alike"
+    explanation: "X-linked traits don't split evenly between sexes."
+  - id: B
+    text: "All sons affected, and half the daughters carriers"
+    explanation: "Each son has only a 1/2 chance of getting her recessive X."
+  - id: C
+    text: "Half of their sons affected, and no daughters affected"
+    explanation: "Sons get one X from her; daughters also get their father's normal X."
+  - id: D
+    text: "Half of their daughters affected, and no sons affected"
+    explanation: "Daughters get their father's normal X, so they can't be affected."
+  answer: C
+  terms: [x-linked, hemizygous]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0067"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "A man with hemophilia (X-linked recessive) and a woman who carries the allele have a daughter. What is the chance she has hemophilia?"
+  choices:
+  - id: A
+    text: "0"
+    explanation: "Daughters can be affected when the father is affected and the mother is a carrier."
+  - id: B
+    text: "1/4"
+    explanation: "Here only the mother's X varies, so a daughter's chance is 1/2, not 1/4."
+  - id: C
+    text: "1"
+    explanation: "The mother passes her normal X half the time."
+  - id: D
+    text: "1/2"
+    explanation: "She gets the father's Xʰ for sure and a 1/2 chance of the mother's Xʰ."
+  answer: D
+  terms: [x-linked]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0068"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "Why are X-linked recessive traits much more common in males?"
+  choices:
+  - id: A
+    text: "The Y carries a dominant copy that only females lack"
+    explanation: "The Y has no copy of most X-linked genes."
+  - id: B
+    text: "Males inherit their X from their father"
+    explanation: "Males get their X from their mother."
+  - id: C
+    text: "Recessive alleles are expressed only in males"
+    explanation: "Females with two copies show the trait too."
+  - id: D
+    text: "Males have one X, so a single recessive allele is expressed"
+    explanation: "Males are hemizygous for X-linked genes."
+  answer: D
+  terms: [hemizygous]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0069"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "White-eyed female fruit flies crossed with red-eyed males give red-eyed daughters and white-eyed sons. The reverse cross, red-eyed females with white-eyed males, gives all red-eyed offspring. What best explains this?"
+  choices:
+  - id: A
+    text: "The eye-color gene is on the X chromosome"
+    explanation: "Sons get their X from their mother, so they show her allele."
+  - id: B
+    text: "The gene is on an autosome, and red is dominant"
+    explanation: "Reciprocal crosses would then give matching results."
+  - id: C
+    text: "The gene is in mitochondria and passes through the mother"
+    explanation: "Then the first cross would give all white offspring."
+  - id: D
+    text: "The red and white alleles are codominant"
+    explanation: "Codominance would give flies showing both, not a sex difference."
+  answer: A
+  terms: [x-linked]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0070"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "A man has a rare trait. None of his children have it, but two of his daughters' sons do. None of his sons' children have it. Which pattern fits best?"
+  choices:
+  - id: A
+    text: "Autosomal dominant"
+    explanation: "His children would show it, since one copy is enough."
+  - id: B
+    text: "Maternal (mitochondrial)"
+    explanation: "Fathers don't pass on mitochondria."
+  - id: C
+    text: "Y-linked"
+    explanation: "His sons would all have it."
+  - id: D
+    text: "X-linked recessive"
+    explanation: "His daughters are carriers, and they pass the X to some sons."
+  answer: D
+  skill: "Data analysis"
+  terms: [x-linked, carrier]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0071"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "A woman has a disorder caused by a mitochondrial gene. She and an unaffected man have four children. What is expected?"
+  choices:
+  - id: A
+    text: "About half, sons and daughters equally"
+    explanation: "That's a pattern for one copy of a nuclear allele."
+  - id: B
+    text: "All four children inherit the disorder"
+    explanation: "All their mitochondria come from her egg."
+  - id: C
+    text: "Only the sons"
+    explanation: "Mitochondrial genes aren't tied to the X or the Y."
+  - id: D
+    text: "None, because mitochondria come from the father"
+    explanation: "Sperm don't pass on their mitochondria."
+  answer: B
+  terms: [maternal-inheritance]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "NHS Genomics Education Programme, Mitochondrial inheritance", kind: "reference", url: "https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/mitochondrial-conditions/", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0072"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "In a plant, leaf striping always matches the plant that gave the ovule, never the pollen parent. Which explanation is best?"
+  choices:
+  - id: A
+    text: "The trait is X-linked, so it is passed only by the female parent"
+    explanation: "Fathers pass their X to daughters, so X-linked traits come from both parents."
+  - id: B
+    text: "The trait shows incomplete dominance between the two parents' alleles"
+    explanation: "That would give in-between offspring, with alleles from both parents."
+  - id: C
+    text: "Pollen carries the trait, but its allele is recessive to the ovule's"
+    explanation: "A recessive allele from pollen would be hidden at first but show up in later generations, not always follow the ovule parent."
+  - id: D
+    text: "The trait is coded in chloroplast DNA, which passes in the ovule's cytoplasm"
+    explanation: "Chloroplasts, like mitochondria, come from the female parent."
+  answer: D
+  terms: [maternal-inheritance]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0073"
+  topic: "5-9-sex-linked-and-maternal"
+  kind: "mcq"
+  prompt: "Can a man pass an X-linked recessive allele to his son?"
+  choices:
+  - id: A
+    text: "Yes, half the time"
+    explanation: "Sons always get the Y from their father."
+  - id: B
+    text: "No. A son gets his father's Y, so his X comes from his mother"
+    explanation: "Father-to-son passing never happens for X-linked genes."
+  - id: C
+    text: "Yes, every son of an affected man gets it"
+    explanation: "He gives his X only to daughters."
+  - id: D
+    text: "No, because X-linked alleles are lost during the father's meiosis"
+    explanation: "They aren't lost; they go into the sperm that carry an X."
+  answer: B
+  terms: [x-linked, hemizygous]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0074"
+  topic: "5-10-linked-genes"
+  kind: "numeric"
+  prompt: "A test cross of a double heterozygote gives 418 and 417 parental-type offspring and 83 and 82 recombinants. How many map units apart are the two genes?"
+  numeric:
+    value: 16.5
+    tolerance: 0.1
+    unit: "map units"
+  explanation: "Recombinants: 83 + 82 = 165 of 1,000. \\(\\frac{165}{1000}\\times100=16.5\\%\\), so 16.5 map units."
+  terms: [recombination-frequency, map-unit]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0075"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  stimulus:
+    type: "table"
+    content: "Phenotype | Offspring\nGray body, long wings | 412\nBlack body, vestigial wings | 403\nGray body, vestigial wings | 93\nBlack body, long wings | 92"
+    source: { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  prompt: "A fruit fly heterozygous for body color and wing shape, whose mother was gray with long wings and whose father was black with vestigial wings, is test crossed. The offspring are shown. What do the data support?"
+  choices:
+  - id: A
+    text: "The genes are on different chromosomes, because all four classes appear"
+    explanation: "Unlinked genes would give about 250 of each."
+  - id: B
+    text: "The genes are linked, and about 18.5% of offspring are recombinants"
+    explanation: "Most offspring match the parental types, and 185 of 1,000 are new combinations."
+  - id: C
+    text: "The genes are linked and never cross over"
+    explanation: "The 185 recombinants show crossing over happened."
+  - id: D
+    text: "The genes are linked, and about 50% of offspring are recombinants"
+    explanation: "Only 185 of 1,000 are recombinant."
+  answer: B
+  skill: "Data analysis"
+  terms: [linked-genes, recombination-frequency, parental-type]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.1 Chromosomal Theory and Genetic Linkages", kind: "textbook", locator: "Genetic Linkage and Distances" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0076"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  prompt: "Recombination frequencies are A to B 12%, B to C 7%, and A to C 5%. What is the gene order?"
+  choices:
+  - id: A
+    text: "A, C, B"
+    explanation: "A to C (5) plus C to B (7) equals A to B (12), so C is in the middle."
+  - id: B
+    text: "A, B, C"
+    explanation: "Then A to C would be the largest distance, but it's the smallest."
+  - id: C
+    text: "B, A, C"
+    explanation: "Then B to C would be the largest, but it's 7."
+  - id: D
+    text: "C, A, B"
+    explanation: "Then C to B would be the largest, but A to B is."
+  answer: A
+  terms: [map-unit]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0077"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  prompt: "Why are two genes far apart on one chromosome recombined more often than two genes close together?"
+  choices:
+  - id: A
+    text: "Genes far apart are on different homologs"
+    explanation: "Both genes are on each homolog; it's their alleles that differ."
+  - id: B
+    text: "There's more room between them for a crossover to happen"
+    explanation: "Crossovers can happen anywhere, so a longer stretch catches more."
+  - id: C
+    text: "Distant genes separate in anaphase II instead of anaphase I"
+    explanation: "Crossing over happens in prophase I for all genes."
+  - id: D
+    text: "Crossing over happens only at the ends of chromosomes"
+    explanation: "It can happen along the whole length."
+  answer: B
+  terms: [crossing-over, linked-genes]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0078"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  prompt: "Two genes give 50% recombinant offspring in a test cross. Which conclusion is justified?"
+  choices:
+  - id: A
+    text: "They assort independently, so they may be on different chromosomes or far apart on one"
+    explanation: "50% is the most recombination possible, and it matches unlinked genes."
+  - id: B
+    text: "They are 50 map units apart, so they must be on the same chromosome"
+    explanation: "50% looks the same as genes on different chromosomes, so you can't tell."
+  - id: C
+    text: "They are tightly linked"
+    explanation: "Tight linkage gives very few recombinants."
+  - id: D
+    text: "Crossing over never happens between them"
+    explanation: "No crossing over would mean nearly no recombinants."
+  answer: A
+  terms: [recombination-frequency]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0079"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  prompt: "An AaBb individual got A and B on one chromosome from one parent and a and b from the other. It is test crossed with aabb. Which offspring are recombinants?"
+  choices:
+  - id: A
+    text: "AaBb and aabb, the two largest classes"
+    explanation: "These are parental types."
+  - id: B
+    text: "AaBb only"
+    explanation: "AaBb has the parental AB combination."
+  - id: C
+    text: "All four classes equally"
+    explanation: "Linked genes give mostly parental types."
+  - id: D
+    text: "Aabb and aaBb, the new allele combinations"
+    explanation: "These combinations weren't on either parental chromosome."
+  answer: D
+  terms: [parental-type, recombinant]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.1 Chromosomal Theory and Genetic Linkages", kind: "textbook", locator: "Genetic Linkage and Distances" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0080"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  prompt: "What does one map unit, or centimorgan, equal?"
+  choices:
+  - id: A
+    text: "The length of one gene"
+    explanation: "Map units measure recombination, not physical length."
+  - id: B
+    text: "One crossover per chromosome"
+    explanation: "A chromosome often has more than one crossover."
+  - id: C
+    text: "1% recombination between two genes"
+    explanation: "Map distance is defined from recombination frequency."
+  - id: D
+    text: "1% of the chromosome's total length"
+    explanation: "Map units come from crosses, not from measuring the chromosome."
+  answer: C
+  terms: [map-unit]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0081"
+  topic: "5-10-linked-genes"
+  kind: "mcq"
+  prompt: "Which observation helped scientists propose the chromosomal theory of inheritance?"
+  choices:
+  - id: A
+    text: "Homologous chromosomes separate in meiosis the same way Mendel's alleles segregate"
+    explanation: "Chromosome behavior matched Mendel's laws."
+  - id: B
+    text: "Mendel studied seven pea characteristics, each with two clear forms"
+    explanation: "That's about Mendel's choice of traits, not about chromosomes."
+  - id: C
+    text: "Genes on the same chromosome always give a 9:3:3:1 ratio in a dihybrid cross"
+    explanation: "Linked genes don't give 9:3:3:1."
+  - id: D
+    text: "Mitochondria and chloroplasts carry DNA of their own"
+    explanation: "That's about genes outside the nucleus."
+  answer: A
+  terms: [law-of-segregation]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "OpenStax Biology for AP Courses, 13.1 Chromosomal Theory and Genetic Linkages", kind: "textbook", locator: "Genetic Linkage and Distances" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+- id: "ap-bio.u5.q0082"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "Two cuttings from the same hydrangea grow in different gardens. One blooms blue and one pink. The blue one is most likely growing in what kind of soil?"
+  choices:
+  - id: A
+    text: "Alkaline soil"
+    explanation: "Alkaline soil gives pink flowers."
+  - id: B
+    text: "Neutral soil with a different genotype"
+    explanation: "Cuttings from one plant share a genotype."
+  - id: C
+    text: "Acidic soil"
+    explanation: "Hydrangeas turn blue in acidic soil and pink in alkaline soil."
+  - id: D
+    text: "Any soil, because flower color is set by genotype alone"
+    explanation: "The color depends on soil pH."
+  answer: C
+  terms: [phenotypic-plasticity]
+  difficulty: 1
+  status: "verified"
+  sources:
+  - { label: "Albert, Environmental Effects on Phenotype: AP Biology Review", kind: "web", url: "https://www.albert.io/blog/environmental-effects-on-phenotype-ap-biology-review/", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0083"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "Nesting beaches warm by a few degrees over several decades. What effect on sea turtle hatchlings is most likely?"
+  choices:
+  - id: A
+    text: "More males hatch"
+    explanation: "Cooler sand gives more males."
+  - id: B
+    text: "No change, because sex is set by sex chromosomes"
+    explanation: "Sea turtle sex depends on nest temperature."
+  - id: C
+    text: "Equal numbers of each, because temperature only changes hatch time"
+    explanation: "Temperature changes the sex ratio."
+  - id: D
+    text: "More females hatch"
+    explanation: "Warmer sand gives more females."
+  answer: D
+  terms: [temperature-dependent-sex]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "NOAA National Ocean Service, What determines whether a sea turtle hatches male or female?", kind: "reference", url: "https://oceanservice.noaa.gov/facts/turtle-hatch.html", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0084"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "A Himalayan rabbit is white except for dark ears, nose, paws and tail. A patch on its back is shaved, and an ice pack is kept on the patch as the fur grows back. What will the new fur look like?"
+  choices:
+  - id: A
+    text: "White, because the back's genotype codes for white fur"
+    explanation: "Every cell has the same genotype, which includes the heat-sensitive enzyme."
+  - id: B
+    text: "Dark everywhere on the body"
+    explanation: "Only the cooled patch changes."
+  - id: C
+    text: "Bare, because cold stops hair growth"
+    explanation: "The experiment changes pigment, not growth."
+  - id: D
+    text: "Dark, because its pigment enzyme works in cooler skin"
+    explanation: "The genotype is the same, but cold lets the enzyme work."
+  answer: D
+  terms: [phenotypic-plasticity]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Albert, Environmental Effects on Phenotype: AP Biology Review", kind: "web", url: "https://www.albert.io/blog/environmental-effects-on-phenotype-ap-biology-review/", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0085"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "Which observation is the best evidence that a trait is phenotypically plastic?"
+  choices:
+  - id: A
+    text: "Offspring of two heterozygous parents show the trait in a 3:1 ratio"
+    explanation: "That's Mendelian dominance, not plasticity."
+  - id: B
+    text: "The trait appears in every generation of one family, from parent to child"
+    explanation: "That points to a dominant allele."
+  - id: C
+    text: "Siblings with different genotypes, raised in one home, look different"
+    explanation: "Different genotypes are expected to look different."
+  - id: D
+    text: "Genetically identical individuals raised in different conditions show different forms of the trait"
+    explanation: "Same genotype, different phenotype."
+  answer: D
+  terms: [phenotypic-plasticity]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }
+  - { label: "Albert, Environmental Effects on Phenotype: AP Biology Review", kind: "web", url: "https://www.albert.io/blog/environmental-effects-on-phenotype-ap-biology-review/", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0086"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "Identical twins raised in different homes differ in height by several centimeters. Which is the best explanation?"
+  choices:
+  - id: A
+    text: "Crossing over happened in one twin's body cells"
+    explanation: "Crossing over happens in meiosis, not in body cells."
+  - id: B
+    text: "Independent assortment happened after the embryo split"
+    explanation: "The twins came from one zygote with one genotype."
+  - id: C
+    text: "One twin inherited different height alleles"
+    explanation: "Identical twins have the same alleles."
+  - id: D
+    text: "Environment, such as nutrition, changed how their identical genes were expressed"
+    explanation: "They share a genotype, so the difference is environmental."
+  answer: D
+  terms: [phenotypic-plasticity]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0087"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "Water fleas from one clone are raised in two tanks. Only one tank has water that held predators. Only the fleas in that tank grow protective helmets. What does this show?"
+  choices:
+  - id: A
+    text: "Predator chemicals cause mutations that add helmet genes"
+    explanation: "A clone already shares the genes; nothing new is added."
+  - id: B
+    text: "The same genotype produces a helmet when predator chemicals are present"
+    explanation: "The cue changes gene expression, not the genes."
+  - id: C
+    text: "The two groups had different helmet alleles"
+    explanation: "They're from one clone, so their alleles match."
+  - id: D
+    text: "Helmets are inherited only through the mother"
+    explanation: "The difference came from the tank, not from parents."
+  answer: B
+  terms: [phenotypic-plasticity]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Albert, Environmental Effects on Phenotype: AP Biology Review", kind: "web", url: "https://www.albert.io/blog/environmental-effects-on-phenotype-ap-biology-review/", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0088"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "An arctic fox's coat turns white each winter. Which explanation fits best?"
+  choices:
+  - id: A
+    text: "Shorter days change which pigment genes are expressed"
+    explanation: "Hours of daylight trigger the change."
+  - id: B
+    text: "The fox's fur genes mutate every fall"
+    explanation: "Mutations are random and don't reverse each spring."
+  - id: C
+    text: "The fox gets a new allele each winter"
+    explanation: "An animal's alleles don't change during its life."
+  - id: D
+    text: "Cold permanently kills its pigment cells"
+    explanation: "The coat darkens again in summer."
+  answer: A
+  terms: [phenotypic-plasticity]
+  difficulty: 2
+  status: "verified"
+  sources:
+  - { label: "University of Alaska Fairbanks, Alaska Science Forum, White creatures changing with the season", kind: "reference", url: "https://www.gi.alaska.edu/alaska-science-forum/white-creatures-changing-season", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
+- id: "ap-bio.u5.q0089"
+  topic: "5-11-environment-and-phenotype"
+  kind: "mcq"
+  prompt: "A yeast cell exposed to a mating pheromone changes shape and prepares to mate, while a genetically identical cell without the pheromone keeps dividing by mitosis. What does this show?"
+  choices:
+  - id: A
+    text: "The pheromone changed the base sequence of the cell's DNA"
+    explanation: "Signals change expression, not sequence."
+  - id: B
+    text: "The two cells must have had different genotypes from the start"
+    explanation: "The cells are genetically identical."
+  - id: C
+    text: "The pheromone doubled the cell's chromosome number"
+    explanation: "Getting ready to mate doesn't change the cell's chromosome number."
+  - id: D
+    text: "A signal from the environment changed which genes the cell expresses"
+    explanation: "Same genotype, different phenotype after a signal."
+  answer: D
+  terms: [phenotypic-plasticity]
+  difficulty: 3
+  status: "verified"
+  sources:
+  - { label: "Mr. Poser, 5.5 Environmental Effects on Phenotype, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=DEBy_PxPV_k" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.5" }
