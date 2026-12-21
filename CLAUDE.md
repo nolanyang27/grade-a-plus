@@ -48,5 +48,5 @@ Every admin action is logged.
 
 ## Workflow
 Branch from `main` → small commits → pull request → CI passes → check the preview → squash merge.
-Put `[migration]` in the title of any pull request that changes the database. Log choices in `DECISIONS.md`.
+Put `[migration]` in the title of any pull request that changes the database. Log choices in the private decision log, never in the repo.
 Run the tests before saying something works.
