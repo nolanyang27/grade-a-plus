@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { QuizPage } from "@/components/practice/quiz-page";
 import { StartCard } from "@/components/practice/start-card";
@@ -8,7 +9,7 @@ import { getCourse } from "@/lib/content";
 import { mondayOf, pacificToday } from "@/lib/format";
 import { pickWeekly } from "@/lib/practice/choose";
 import { param } from "@/lib/practice/params";
-import { onlyTry } from "@/lib/practice/session";
+import { weeklyPicks } from "@/lib/practice/session";
 
 type Props = PageProps<"/c/[course]/weekly">;
 
@@ -29,8 +30,31 @@ export default async function Weekly({ params, searchParams }: Props) {
       </div>
     );
   const monday = mondayOf(pacificToday());
-  const started = await onlyTry(user, "weekly", `${course.id}:${monday}`);
+  const picks = await weeklyPicks(user, monday);
+  const started = picks.find((p) => p.ref === `${course.id}:${monday}`);
   if (started) redirect(`/c/${course.id}/weekly?session=${started.id}`);
+  // Students pick one course's challenge a week.
+  const picked =
+    picks[0] && (await getCourse(picks[0].ref.slice(0, picks[0].ref.lastIndexOf(":")), user.isAdmin));
+  if (picks[0])
+    return (
+      <div className="page">
+        <h1 className="text-28">{course.shortTitle} weekly challenge</h1>
+        <div className="mt-8">
+          <Empty
+            action={
+              picked && (
+                <Link href={`/c/${picked.id}/weekly`} className="btn">
+                  Open {picked.shortTitle}
+                </Link>
+              )
+            }
+          >
+            You picked the {picked?.shortTitle ?? "other"} challenge this week. New questions Monday.
+          </Empty>
+        </div>
+      </div>
+    );
   const size = pickWeekly(
     course.id,
     course.units.flatMap((u) => u.questions),
@@ -42,7 +66,7 @@ export default async function Weekly({ params, searchParams }: Props) {
         <StartCard
           title={`${course.shortTitle} weekly challenge`}
           questions={size}
-          note="One try. New questions Monday."
+          note="One try, and one course a week. New questions Monday."
           input={{ kind: "weekly", course: course.id }}
           back={{ href: "/", label: "Back" }}
         />
