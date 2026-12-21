@@ -228,3 +228,8 @@ One line each: date, decision, why.
   "Protegent Yes" meme, from an animated ad for Protegent antivirus, so it is copyrighted and not public domain or CC. Nolan chose it
   knowingly as the course tile, an exception to the image rule for this one picture. It was padded to a square with white; nothing else
   changed. Images inside units still follow the public domain or CC rule.
+- 2026-12-21: AP Precalculus starts with three units that follow the class textbook (Stewart, Redlin, and Watson, *Precalculus:
+  Mathematics for Calculus*), so the unit ids are the book's chapter numbers: u5 unit circle trig, u6 right triangle trig, u7 analytic
+  trig. Nolan sent the book from 4.5 to partway into 7.2, so 7.3 to 7.6 come from Paul's Online Notes and OpenStax Precalculus 2e. The
+  book teaches the laws of sines and cosines and the product-sum formulas, which aren't in the AP framework; the notes keep them and say so.
+  The course has no picture yet.

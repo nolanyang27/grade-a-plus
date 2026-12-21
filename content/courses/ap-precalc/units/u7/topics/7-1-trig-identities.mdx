@@ -1,0 +1,86 @@
+---
+id: "7-1-trig-identities"
+number: "7.1"
+title: "Trigonometric identities"
+focus: "How do you simplify a trig expression, and how do you prove that two expressions are always equal?"
+points:
+- "An identity is true for every value where both sides are defined"
+- "The basics: reciprocal, Pythagorean, even-odd, and cofunction identities"
+- "Simplify with algebra: common denominators, factoring, and rewriting in sin and cos"
+- "Prove an identity by turning one side into the other, usually starting with the messier side"
+- "Never do the same thing to both sides; squaring can make a false equation look true"
+- "One value that fails, like \\(x=\\frac\\pi4\\), shows an equation isn't an identity"
+cedRef: "Topic 3.12"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 7.1"
+- label: "OpenStax Precalculus 2e, 7.1 Simplifying and Verifying Trigonometric Identities"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-1-simplifying-and-verifying-trigonometric-identities"
+  accessed: "2026-12-21"
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+---
+
+## What an identity is
+
+- An <Term id="identity">identity</Term> is an equation that's true for every value of the variable where both sides are defined.<Cite n="1" />
+- <Formula tex="\sin^2x+\cos^2x=1" /> is one. <Formula tex="\sin x+\cos x=1" /> isn't: at <Formula tex="x=\frac{\pi}{4}" /> the left side is <Formula tex="\sqrt2" />.<Cite n="1" />
+- One value that fails is enough to show something is **not** an identity.
+
+## The fundamental identities
+
+- **Reciprocal:** <Formula tex="\csc x=\frac{1}{\sin x}" />, <Formula tex="\sec x=\frac{1}{\cos x}" />, <Formula tex="\cot x=\frac{1}{\tan x}" />, <Formula tex="\tan x=\frac{\sin x}{\cos x}" />, <Formula tex="\cot x=\frac{\cos x}{\sin x}" />.<Cite n="1" />
+- **Pythagorean:** <Formula tex="\sin^2x+\cos^2x=1" />, <Formula tex="\tan^2x+1=\sec^2x" />, <Formula tex="1+\cot^2x=\csc^2x" />.<Cite n="1" />
+- **Even-odd:** <Formula tex="\sin(-x)=-\sin x" />, <Formula tex="\cos(-x)=\cos x" />, <Formula tex="\tan(-x)=-\tan x" />.<Cite n="1" />
+- <Term id="cofunction-identities">Cofunction</Term>: a function of an angle equals its cofunction of the complement.<Cite n="1" /><Cite n="3" />
+
+<Formula tex="\sin\left(\frac{\pi}{2}-x\right)=\cos x\qquad\tan\left(\frac{\pi}{2}-x\right)=\cot x\qquad\sec\left(\frac{\pi}{2}-x\right)=\csc x" />
+
+- The same holds with each pair swapped, like <Formula tex="\cos\left(\frac{\pi}{2}-x\right)=\sin x" />.
+
+## Simplifying
+
+- Use the same algebra as always: factor, find common denominators, and cancel. Add the identities on top.<Cite n="1" />
+- Rewriting everything in sine and cosine often shows the way.<Cite n="1" />
+- Example: <Formula tex="\cos t+\tan t\sin t=\frac{\cos^2t+\sin^2t}{\cos t}=\frac{1}{\cos t}=\sec t" />.<Cite n="1" />
+
+## Proving an identity
+
+- Guidelines:<Cite n="1" />
+  1. **Start with one side**, usually the more complicated one.
+  2. **Use algebra and known identities** to change it until it matches the other side.
+  3. **If stuck, convert to sines and cosines.**
+- Or change each side separately into the same expression.<Cite n="1" />
+- **Don't work on both sides at once** as if solving an equation. Squaring <Formula tex="\sin x=-\sin x" />, which is false, gives <Formula tex="\sin^2x=\sin^2x" />, which is true. Only steps you can undo keep an identity an identity.<Cite n="1" />
+- Graphing both sides can confirm an identity, but it isn't a proof.<Cite n="2" />
+
+## Tricks
+
+- **Multiply by a conjugate.** <Formula tex="(1-\sin u)(1+\sin u)=1-\sin^2u=\cos^2u" />, so multiplying top and bottom by <Formula tex="1+\sin u" /> clears a <Formula tex="1-\sin u" />.<Cite n="1" />
+- **Factor a difference of squares:** <Formula tex="\sec^2u-1=\tan^2u" /> and <Formula tex="\tan^2u" /> over <Formula tex="\sec u-1" /> simplifies to <Formula tex="\sec u+1" />.<Cite n="1" />
+- <Term id="trig-substitution">Trig substitution</Term>: put <Formula tex="x=\sin\theta" /> into <Formula tex="\sqrt{1-x^2}" /> to get <Formula tex="\sqrt{\cos^2\theta}=\cos\theta" /> for <Formula tex="0\le\theta\le\frac{\pi}{2}" />. Calculus uses this.<Cite n="1" />
+
+<WorkedExample title="Multiply by something extra">
+
+Prove <Formula tex="\frac{\cos u}{1-\sin u}=\sec u+\tan u" />.
+
+1. Multiply the left side by <Formula tex="\frac{1+\sin u}{1+\sin u}" />: <Formula tex="\frac{\cos u(1+\sin u)}{1-\sin^2u}" />.
+2. <Formula tex="1-\sin^2u=\cos^2u" />, so it's <Formula tex="\frac{\cos u(1+\sin u)}{\cos^2u}=\frac{1+\sin u}{\cos u}" />.
+3. Split: <Formula tex="\frac{1}{\cos u}+\frac{\sin u}{\cos u}=\sec u+\tan u" />.
+
+</WorkedExample>
+
+<Check q="Simplify \(\cos\theta(\sec\theta-\cos\theta)\)." a="\(1-\cos^2\theta=\sin^2\theta\)." />
+<Check q="Is \(\tan^2x=\sec^2x\) an identity?" a="No. \(\tan^2x=\sec^2x-1\). At \(x=0\) it reads \(0=1\)." />

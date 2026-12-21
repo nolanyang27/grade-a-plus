@@ -1,0 +1,46 @@
+- "id": "ap-precalc.u6.qf1"
+  "topic": "6-6-law-of-cosines"
+  "kind": "frq"
+  "prompt": "A plane leaves an airport flying N 20° E at 200 mi/h. After 1 hour it turns to N 40° E and flies for 30 more minutes, then lands.\n\n(a) Draw the path and find the angle between the two legs at the turn.\n\n(b) Find the distance from the airport to the landing spot.\n\n(c) Find the bearing from the airport to the landing spot."
+  "explanation": "(a) The legs are 200 mi and 100 mi. The plane turns \\(20^\\circ\\) to the right, so the angle inside the triangle at the turn is \\(180^\\circ-20^\\circ=160^\\circ\\).\n\n(b) \\(b^2=200^2+100^2-2(200)(100)\\cos160^\\circ\\approx87{,}588\\), so \\(b\\approx296\\) mi.\n\n(c) Law of sines for the angle at the airport: \\(\\sin A=\\frac{100\\sin160^\\circ}{296}\\approx0.1156\\), so \\(A\\approx6.6^\\circ\\). The bearing is about \\(20^\\circ+6.6^\\circ\\), or N 26.6° E."
+  "rubric":
+  - "point": "Finds the \\(160^\\circ\\) angle at the turn"
+  - "point": "Sets up the law of cosines with 200, 100, and the 160° angle"
+  - "point": "Gets about 296 mi"
+  - "point": "Uses the law of sines to get about 6.6° and gives a bearing of about N 26.6° E"
+  "terms":
+  - "bearing"
+  - "law-of-cosines"
+  - "law-of-sines"
+  "difficulty": 3
+  "status": "verified"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.6"
+  - &id001
+    "label": "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+    "accessed": "2026-12-21"
+- "id": "ap-precalc.u6.qf2"
+  "topic": "6-5-law-of-sines"
+  "kind": "frq"
+  "prompt": "In triangle ABC, \\(A=43.1^\\circ\\), \\(a=186.2\\), and \\(b=248.6\\).\n\n(a) Use the law of sines to find \\(\\sin B\\).\n\n(b) Explain why there are two possible triangles.\n\n(c) For each triangle, find angle \\(C\\) and side \\(c\\)."
+  "explanation": "(a) \\(\\sin B=\\frac{248.6\\sin43.1^\\circ}{186.2}\\approx0.912\\).\n\n(b) \\(\\sin B\\lt1\\), so \\(B\\approx65.8^\\circ\\) or its supplement \\(114.2^\\circ\\). Both add to less than \\(180^\\circ\\) with \\(43.1^\\circ\\), so both make triangles.\n\n(c) Triangle 1: \\(C\\approx180^\\circ-43.1^\\circ-65.8^\\circ=71.1^\\circ\\), \\(c=\\frac{186.2\\sin71.1^\\circ}{\\sin43.1^\\circ}\\approx257.8\\). Triangle 2: \\(C\\approx22.7^\\circ\\), \\(c\\approx105.2\\)."
+  "rubric":
+  - "point": "Gets \\(\\sin B\\approx0.912\\)"
+  - "point": "Gives both 65.8° and 114.2° and checks the angle sum for each"
+  - "point": "Gets C ≈ 71.1° and c ≈ 257.8 for the first triangle"
+  - "point": "Gets C ≈ 22.7° and c ≈ 105.2 for the second triangle"
+  "terms":
+  - "ambiguous-case"
+  - "law-of-sines"
+  - "supplement"
+  "difficulty": 3
+  "status": "verified"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.5"
+  - *id001

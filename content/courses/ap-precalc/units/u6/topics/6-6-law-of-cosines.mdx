@@ -1,0 +1,102 @@
+---
+id: "6-6-law-of-cosines"
+number: "6.6"
+title: "The law of cosines"
+focus: "How do you solve a triangle from three sides, or two sides and the angle between them?"
+points:
+- "\\(c^2=a^2+b^2-2ab\\cos C\\), and the same for the other two sides"
+- "Use it for SSS and SAS, where the law of sines can't start"
+- "Solving for an angle: \\(\\cos C=\\frac{a^2+b^2-c^2}{2ab}\\), which has one answer between 0° and 180°"
+- "A bearing like N 30° E is an acute angle measured from north or south toward east or west"
+- "Heron's formula: area \\(=\\sqrt{s(s-a)(s-b)(s-c)}\\), with \\(s\\) half the perimeter"
+cedRef: "Not in the CED"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.6"
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+---
+
+## The law
+
+- The <Term id="law-of-cosines">law of cosines</Term>:<Cite n="1" /><Cite n="2" />
+
+<Formula tex="a^2=b^2+c^2-2bc\cos A" />
+
+<Formula tex="b^2=a^2+c^2-2ac\cos B\qquad c^2=a^2+b^2-2ab\cos C" />
+
+- When <Formula tex="C=90^\circ" />, <Formula tex="\cos C=0" /> and it becomes the Pythagorean theorem.
+- Use it when no angle-and-opposite-side pair is known:<Cite n="1" />
+  - **SAS**: two sides and the angle between them.
+  - **SSS**: all three sides.
+
+## SAS: find the third side
+
+- Example: a tunnel through a mountain, with sides 212 ft and 388 ft meeting at <Formula tex="82.4^\circ" />.<Cite n="1" />
+
+<Formula tex="c^2=212^2+388^2-2(212)(388)\cos82.4^\circ\approx173{,}730" />
+
+- So <Formula tex="c\approx416.8" />, a tunnel of about 417 ft.<Cite n="1" />
+
+## SSS: find the angles
+
+- Solve the law for the cosine:<Cite n="1" />
+
+<Formula tex="\cos A=\frac{b^2+c^2-a^2}{2bc}" />
+
+- For sides 5, 8, 12: <Formula tex="\cos A=\frac{64+144-25}{192}\approx0.953" />, so <Formula tex="A\approx18^\circ" />. The same way, <Formula tex="B\approx29^\circ" /> and <Formula tex="C\approx133^\circ" />.<Cite n="1" />
+- A negative cosine means an obtuse angle. The largest angle is across from the longest side.
+- Every angle from <Formula tex="0^\circ" /> to <Formula tex="180^\circ" /> has its own cosine, so there's no second answer to check. That makes the law of cosines safer than the law of sines for the remaining angles.<Cite n="1" />
+
+## Bearings
+
+- A <Term id="bearing">bearing</Term> is an acute angle from due north or due south, toward east or west. N 30° E points <Formula tex="30^\circ" /> east of north.<Cite n="1" />
+- A pilot flies N 20° E for 200 mi, then N 40° E for 100 mi. The turn is <Formula tex="20^\circ" />, so the angle between the legs is <Formula tex="160^\circ" />.<Cite n="1" />
+
+<Formula tex="b^2=200^2+100^2-2(200)(100)\cos160^\circ\approx87{,}588" />
+
+- So <Formula tex="b\approx296" /> mi. The law of sines then gives the bearing, about N 26.6° E.<Cite n="1" />
+
+## Heron's formula
+
+- With three sides and <Term id="semiperimeter">semiperimeter</Term> <Formula tex="s=\frac{a+b+c}{2}" />:<Cite n="1" />
+
+<Formula tex="\mathcal{A}=\sqrt{s(s-a)(s-b)(s-c)}" />
+
+- It comes from <Formula tex="\frac12ab\sin C" /> with the law of cosines put in for <Formula tex="\cos C" />.<Cite n="1" />
+- A lot with sides 125, 280, and 315 ft has <Formula tex="s=360" /> and area about 17,452 square feet.<Cite n="1" />
+
+<Difference title="Which law?">
+
+| Given | Start with |
+|---|---|
+| ASA or SAA | Law of sines |
+| SSA | Law of sines, then check for 0, 1, or 2 triangles |
+| SAS | Law of cosines |
+| SSS | Law of cosines |
+
+</Difference>
+
+<WorkedExample title="SAS, then the angles">
+
+<Formula tex="A=46.5^\circ" />, <Formula tex="b=10.5" />, <Formula tex="c=18.0" />.
+
+1. <Formula tex="a^2=10.5^2+18^2-2(10.5)(18)\cos46.5^\circ\approx174.05" />, so <Formula tex="a\approx13.2" />.
+2. <Formula tex="\cos B=\frac{a^2+c^2-b^2}{2ac}\approx0.816" />, so <Formula tex="B\approx35.3^\circ" />.
+3. <Formula tex="C=180^\circ-46.5^\circ-35.3^\circ\approx98.2^\circ" />.
+
+</WorkedExample>
+
+<Check q="Find the largest angle of a triangle with sides 7, 8, and 13." a="Across from 13: \(\cos C=(49+64-169)/112=-0.5\), so \(C=120^\circ\)." />
+<Check q="Find the area of a triangle with sides 3, 4, and 5 by Heron's formula." a="\(s=6\), area \(\sqrt{6\cdot3\cdot2\cdot1}=6\)." />

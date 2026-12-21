@@ -1,0 +1,92 @@
+---
+id: "5-2-trig-functions-of-real-numbers"
+number: "5.2"
+title: "Trig functions of real numbers"
+focus: "How do the coordinates of a terminal point give all six trig functions, and how do you find them for any t?"
+points:
+- "If t lands on \\((x,y)\\): \\(\\sin t=y\\), \\(\\cos t=x\\), \\(\\tan t=\\frac yx\\)"
+- "csc, sec, and cot are the reciprocals of sin, cos, and tan"
+- "Signs by quadrant: all positive in I, sin in II, tan in III, cos in IV"
+- "Value at t = value at the reference number, with the quadrant's sign"
+- "Sine, tangent, cosecant, and cotangent are odd; cosine and secant are even"
+- "\\(\\sin^2t+\\cos^2t=1\\) turns one known value into all six"
+cedRef: "Topics 3.2, 3.3, and 3.11"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 5.2"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topics 3.2, 3.3, and 3.11"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## The six functions
+
+- Let <Formula tex="P(x,y)" /> be the terminal point of <Formula tex="t" />. Then<Cite n="1" />
+
+<Formula tex="\sin t=y\qquad\cos t=x\qquad\tan t=\frac{y}{x}" />
+
+<Formula tex="\csc t=\frac{1}{y}\qquad\sec t=\frac{1}{x}\qquad\cot t=\frac{x}{y}" />
+
+- **Sine** is the height of the point and **cosine** is how far right it is.
+- These are the same functions you get from right triangles when the angle is in radians.<Cite n="1" />
+
+## Domains and ranges
+
+- sin and cos are defined for every real number. Their range is <Formula tex="[-1,1]" />, since they're coordinates on the unit circle.<Cite n="1" />
+- tan and sec divide by <Formula tex="x" />, so they're undefined where <Formula tex="x=0" />: at <Formula tex="t=\frac{\pi}{2}+n\pi" />.
+- cot and csc divide by <Formula tex="y" />, so they're undefined at <Formula tex="t=n\pi" />.<Cite n="1" />
+
+## Signs and reference numbers
+
+| Quadrant | Positive | Negative |
+|---|---|---|
+| I | all six | none |
+| II | sin, csc | cos, sec, tan, cot |
+| III | tan, cot | sin, csc, cos, sec |
+| IV | cos, sec | sin, csc, tan, cot |
+
+- To evaluate any trig function at <Formula tex="t" />:<Cite n="1" />
+  1. Find the reference number <Formula tex="\bar t" />.
+  2. Find the sign from the quadrant.
+  3. Take the value at <Formula tex="\bar t" /> with that sign.
+- Example: <Formula tex="\frac{2\pi}{3}" /> is in Quadrant II with <Formula tex="\bar t=\frac{\pi}{3}" />, so <Formula tex="\cos\frac{2\pi}{3}=-\frac12" />.<Cite n="1" />
+- For any other value, use a calculator in **radian mode**. Get csc, sec, and cot as reciprocals.<Cite n="1" />
+
+## Even and odd
+
+- <Formula tex="-t" /> lands on <Formula tex="(x,-y)" />, the mirror of <Formula tex="t" /> across the x-axis.<Cite n="1" />
+- So <Formula tex="\sin(-t)=-\sin t" />, <Formula tex="\tan(-t)=-\tan t" />, and <Formula tex="\cos(-t)=\cos t" />.
+- Sine, cosecant, tangent, and cotangent are <Term id="odd-function">odd</Term>. Cosine and secant are <Term id="even-function">even</Term>.<Cite n="1" />
+
+## Fundamental identities
+
+- **Reciprocal:** <Formula tex="\csc t=\frac{1}{\sin t}" />, <Formula tex="\sec t=\frac{1}{\cos t}" />, <Formula tex="\cot t=\frac{1}{\tan t}" />, <Formula tex="\tan t=\frac{\sin t}{\cos t}" />.<Cite n="1" />
+- <Term id="pythagorean-identities">Pythagorean identities</Term>, from <Formula tex="x^2+y^2=1" />:<Cite n="1" />
+
+<Formula tex="\sin^2t+\cos^2t=1\qquad\tan^2t+1=\sec^2t\qquad1+\cot^2t=\csc^2t" />
+
+- <Formula tex="\sin^2t" /> means <Formula tex="(\sin t)^2" />.
+- Know one value and the quadrant, and you can get the other five.<Cite n="1" />
+
+<WorkedExample title="All six from one">
+
+<Formula tex="\cos t=\frac35" /> and <Formula tex="t" /> is in Quadrant IV.
+
+1. <Formula tex="\sin^2t=1-\frac{9}{25}=\frac{16}{25}" />, so <Formula tex="\sin t=\pm\frac45" />.
+2. Sine is negative in Quadrant IV: <Formula tex="\sin t=-\frac45" />.
+3. <Formula tex="\tan t=\frac{-4/5}{3/5}=-\frac43" />, <Formula tex="\csc t=-\frac54" />, <Formula tex="\sec t=\frac53" />, <Formula tex="\cot t=-\frac34" />.
+
+</WorkedExample>
+
+<Check q="Find \(\sin(19\pi/4)\)." a="\(19\pi/4=4\pi+3\pi/4\). Quadrant II, reference \(\pi/4\), sine positive: \(\sqrt2/2\)." />
+<Check q="Is \(\tan 4\) positive or negative?" a="Positive. \(\pi\approx3.14\lt4\lt4.71\approx3\pi/2\), so 4 lands in Quadrant III." />

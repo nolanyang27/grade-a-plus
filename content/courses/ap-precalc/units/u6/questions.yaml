@@ -1,0 +1,995 @@
+- "id": "ap-precalc.u6.q0001"
+  "topic": "6-1-angle-measure"
+  "kind": "mcq"
+  "prompt": "What is \\(\\frac{7\\pi}{9}\\) radians in degrees?"
+  "choices":
+  - "id": "A"
+    "text": "\\(252^\\circ\\)"
+    "explanation": "That's \\(\\frac{7\\pi}{5}\\) read as degrees: \\(\\frac{7}{5}\\cdot180=252\\). The denominator is 9, not 5."
+  - "id": "B"
+    "text": "\\(70^\\circ\\)"
+    "explanation": "That uses \\(\\frac{90}{\\pi}\\). The factor is \\(\\frac{180}{\\pi}\\)."
+  - "id": "C"
+    "text": "\\(0.0427^\\circ\\)"
+    "explanation": "That multiplies by \\(\\frac{\\pi}{180}\\), which converts the other way."
+  - "id": "D"
+    "text": "\\(140^\\circ\\)"
+    "explanation": "\\(\\frac{7\\pi}{9}\\cdot\\frac{180}{\\pi}=7\\cdot20=140^\\circ\\)."
+  "answer": "D"
+  "terms":
+  - "radian"
+  "difficulty": 1
+  "status": "verified"
+  "sources": &id001
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.1"
+  - &id002
+    "label": "College Board, AP Precalculus Course and Exam Description"
+    "kind": "ced"
+    "locator": "Unit 3"
+    "url": "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+- "id": "ap-precalc.u6.q0002"
+  "topic": "6-1-angle-measure"
+  "kind": "mcq"
+  "prompt": "Which angle is coterminal with \\(-\\frac{5\\pi}{6}\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\frac{17\\pi}{6}\\)"
+    "explanation": "That's \\(\\frac{5\\pi}{6}+2\\pi\\), coterminal with \\(\\frac{5\\pi}{6}\\), not \\(-\\frac{5\\pi}{6}\\)."
+  - "id": "B"
+    "text": "\\(\\frac{7\\pi}{6}\\)"
+    "explanation": "\\(-\\frac{5\\pi}{6}+2\\pi=\\frac{7\\pi}{6}\\)."
+  - "id": "C"
+    "text": "\\(\\frac{\\pi}{6}\\)"
+    "explanation": "That adds \\(\\pi\\), a half turn, which lands on the opposite ray."
+  - "id": "D"
+    "text": "\\(\\frac{5\\pi}{6}\\)"
+    "explanation": "That's the reflection across the x-axis, in Quadrant II."
+  "answer": "B"
+  "terms":
+  - "coterminal-angles"
+  - "standard-position"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0003"
+  "topic": "6-1-angle-measure"
+  "kind": "mcq"
+  "prompt": "Which angle between \\(0^\\circ\\) and \\(360^\\circ\\) is coterminal with \\(-1000^\\circ\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(80^\\circ\\)"
+    "explanation": "\\(-1000+3\\cdot360=80\\)."
+  - "id": "B"
+    "text": "\\(100^\\circ\\)"
+    "explanation": "That adds only \\(1100^\\circ\\), not a multiple of 360."
+  - "id": "C"
+    "text": "\\(260^\\circ\\)"
+    "explanation": "That's \\(-1000+1260\\). 1260 isn't a multiple of 360."
+  - "id": "D"
+    "text": "\\(280^\\circ\\)"
+    "explanation": "That's \\(1000-720\\), coterminal with \\(+1000^\\circ\\)."
+  "answer": "A"
+  "terms":
+  - "coterminal-angles"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0004"
+  "topic": "6-1-angle-measure"
+  "kind": "numeric"
+  "prompt": "Find the length of the arc cut off by a \\(30^\\circ\\) central angle in a circle of radius 10 m. Round to two decimal places."
+  "numeric":
+    "value": 5.24
+    "tolerance": 0.02
+    "unit": "m"
+  "explanation": "\\(30^\\circ=\\frac\\pi6\\), so \\(s=r\\theta=10\\cdot\\frac\\pi6\\approx5.24\\) m."
+  "terms":
+  - "arc-length"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0005"
+  "topic": "6-1-angle-measure"
+  "kind": "mcq"
+  "prompt": "A sector of a circle with radius 3 m has a \\(60^\\circ\\) central angle. What is its area?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\pi\\) square meters"
+    "explanation": "That's the arc length, \\(3\\cdot\\frac\\pi3\\), not the area."
+  - "id": "B"
+    "text": "\\(\\frac{3\\pi}{2}\\) square meters"
+    "explanation": "\\(60^\\circ=\\frac\\pi3\\). \\(A=\\frac12(9)\\frac\\pi3=\\frac{3\\pi}{2}\\)."
+  - "id": "C"
+    "text": "\\(270\\) square meters"
+    "explanation": "That uses \\(\\theta=60\\) in degrees. The formula needs radians."
+  - "id": "D"
+    "text": "\\(3\\pi\\) square meters"
+    "explanation": "That leaves out the \\(\\frac12\\)."
+  "answer": "B"
+  "terms":
+  - "sector-area"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0006"
+  "topic": "6-1-angle-measure"
+  "kind": "numeric"
+  "prompt": "A ceiling fan blade tip is 1.5 ft from the center and turns at 300 rpm. Find the tip's linear speed in feet per minute, to the nearest whole number."
+  "numeric":
+    "value": 2827
+    "tolerance": 2
+    "unit": "ft/min"
+  "explanation": "\\(\\omega=2\\pi\\cdot300=600\\pi\\) rad/min. \\(v=r\\omega=1.5\\cdot600\\pi\\approx2827\\) ft/min."
+  "terms":
+  - "linear-speed"
+  - "angular-speed"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0007"
+  "topic": "6-1-angle-measure"
+  "kind": "mcq"
+  "prompt": "Two kids ride a merry-go-round, one 2 m from the center and one 4 m out. Which is true?"
+  "choices":
+  - "id": "A"
+    "text": "Same linear speed; the outer kid has twice the angular speed"
+    "explanation": "That's backwards. They turn together, so \\(\\omega\\) matches."
+  - "id": "B"
+    "text": "Same angular speed and same linear speed, since they turn together"
+    "explanation": "Angular speed matches, but the outer kid covers a bigger circle in the same time."
+  - "id": "C"
+    "text": "The outer kid has twice both the angular and the linear speed"
+    "explanation": "Angular speed doesn't depend on radius."
+  - "id": "D"
+    "text": "Same angular speed; the outer kid has twice the linear speed"
+    "explanation": "Both turn through the same angle in the same time. \\(v=r\\omega\\), so double the radius doubles the speed."
+  "answer": "D"
+  "terms":
+  - "angular-speed"
+  - "linear-speed"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0008"
+  "topic": "6-1-angle-measure"
+  "kind": "mcq"
+  "prompt": "A wheel turns 15 times in 10 seconds. What is its angular speed?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\frac{2\\pi}{3}\\) rad/s"
+    "explanation": "That's \\(\\frac{10\\cdot2\\pi}{30}\\), time over angle, upside down."
+  - "id": "B"
+    "text": "\\(1.5\\) rad/s"
+    "explanation": "That's 1.5 revolutions per second. Each revolution is \\(2\\pi\\) radians."
+  - "id": "C"
+    "text": "\\(3\\pi\\) rad/s"
+    "explanation": "15 turns is \\(30\\pi\\) radians. \\(\\frac{30\\pi}{10}=3\\pi\\)."
+  - "id": "D"
+    "text": "\\(1.5\\pi\\) rad/s"
+    "explanation": "That uses \\(\\pi\\) radians per turn. A full turn is \\(2\\pi\\)."
+  "answer": "C"
+  "terms":
+  - "angular-speed"
+  - "radian"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id001
+- "id": "ap-precalc.u6.q0009"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "mcq"
+  "prompt": "In a right triangle, \\(\\cos\\alpha=\\frac{3}{4}\\). What is \\(\\csc\\alpha\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\frac{4}{\\sqrt7}\\)"
+    "explanation": "Adjacent 3, hypotenuse 4, so opposite \\(\\sqrt{16-9}=\\sqrt7\\). \\(\\csc\\alpha=\\frac{\\text{hyp}}{\\text{opp}}=\\frac{4}{\\sqrt7}\\)."
+  - "id": "B"
+    "text": "\\(\\frac{\\sqrt7}{4}\\)"
+    "explanation": "That's \\(\\sin\\alpha\\). Cosecant is its reciprocal."
+  - "id": "C"
+    "text": "\\(\\frac{4}{3}\\)"
+    "explanation": "That's \\(\\sec\\alpha\\), hypotenuse over adjacent."
+  - "id": "D"
+    "text": "\\(\\frac{4}{5}\\)"
+    "explanation": "The third side isn't 5 here. With hypotenuse 4, it's \\(\\sqrt7\\)."
+  "answer": "A"
+  "terms":
+  - "sohcahtoa"
+  "difficulty": 2
+  "status": "verified"
+  "sources": &id003
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.2"
+  - *id002
+- "id": "ap-precalc.u6.q0010"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "mcq"
+  "prompt": "A right triangle has hypotenuse 20 and an acute angle of \\(60^\\circ\\). How long is the leg next to that angle?"
+  "choices":
+  - "id": "A"
+    "text": "\\(10\\)"
+    "explanation": "Adjacent leg \\(=r\\cos\\theta=20\\cos60^\\circ=20\\cdot\\frac12=10\\)."
+  - "id": "B"
+    "text": "\\(10\\sqrt3\\)"
+    "explanation": "That's \\(20\\sin60^\\circ\\), the leg across from the angle."
+  - "id": "C"
+    "text": "\\(20\\sqrt3\\)"
+    "explanation": "That's \\(20\\tan60^\\circ\\). Tangent compares the legs, not a leg to the hypotenuse."
+  - "id": "D"
+    "text": "\\(40\\)"
+    "explanation": "That's \\(\\frac{20}{\\cos60^\\circ}\\). The leg is shorter than the hypotenuse."
+  "answer": "A"
+  "terms":
+  - "sohcahtoa"
+  - "solve-a-triangle"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0011"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "numeric"
+  "prompt": "From 120 ft away from a building, the angle of elevation to its top is \\(38^\\circ\\). How tall is the building, to the nearest foot?"
+  "numeric":
+    "value": 94
+    "tolerance": 1
+    "unit": "ft"
+  "explanation": "\\(h=120\\tan38^\\circ\\approx120(0.7813)\\approx94\\) ft."
+  "terms":
+  - "angle-of-elevation"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0012"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "mcq"
+  "prompt": "From the top of a 60-m cliff, a boat is seen at an angle of depression of \\(25^\\circ\\). Which gives the boat's distance from the base of the cliff?"
+  "choices":
+  - "id": "A"
+    "text": "\\(60\\cos25^\\circ\\)"
+    "explanation": "The cliff is a leg, not the hypotenuse."
+  - "id": "B"
+    "text": "\\(\\frac{60}{\\tan25^\\circ}\\)"
+    "explanation": "The angle at the boat is also \\(25^\\circ\\). The cliff is opposite it and the distance is adjacent: \\(d=\\frac{60}{\\tan25^\\circ}\\approx129\\) m."
+  - "id": "C"
+    "text": "\\(\\frac{60}{\\sin25^\\circ}\\)"
+    "explanation": "That's the straight-line distance from the boat to the clifftop."
+  - "id": "D"
+    "text": "\\(60\\tan25^\\circ\\)"
+    "explanation": "That puts the cliff next to the \\(25^\\circ\\) angle. At the boat, the cliff is across from it."
+  "answer": "B"
+  "terms":
+  - "angle-of-depression"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0013"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "mcq"
+  "prompt": "Which value is the largest?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\sin60^\\circ\\)"
+    "explanation": "\\(\\frac{\\sqrt3}{2}\\approx0.87\\)."
+  - "id": "B"
+    "text": "\\(\\tan45^\\circ\\)"
+    "explanation": "That's exactly 1."
+  - "id": "C"
+    "text": "\\(\\tan60^\\circ\\)"
+    "explanation": "\\(\\tan60^\\circ=\\sqrt3\\approx1.73\\). The others are at most 1."
+  - "id": "D"
+    "text": "\\(\\cos30^\\circ\\)"
+    "explanation": "Also \\(\\frac{\\sqrt3}{2}\\approx0.87\\)."
+  "answer": "C"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0014"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "numeric"
+  "prompt": "A kite string is 150 ft long and makes a \\(40^\\circ\\) angle with the ground. How high is the kite, to the nearest foot?"
+  "numeric":
+    "value": 96
+    "tolerance": 1
+    "unit": "ft"
+  "explanation": "The string is the hypotenuse, and the height is across from the angle: \\(150\\sin40^\\circ\\approx96\\) ft."
+  "terms":
+  - "sohcahtoa"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0015"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "mcq"
+  "prompt": "A calculator gives \\(\\sin1\\approx0.0175\\). What happened?"
+  "choices":
+  - "id": "A"
+    "text": "It found \\(\\sin^{-1}1\\) instead of \\(\\sin1\\)"
+    "explanation": "\\(\\sin^{-1}1=90^\\circ\\) or \\(\\frac\\pi2\\), not 0.0175."
+  - "id": "B"
+    "text": "It was in radian mode, so it found the sine of 1 radian"
+    "explanation": "\\(\\sin(1\\text{ rad})\\approx0.841\\)."
+  - "id": "C"
+    "text": "It was in degree mode, so it found the sine of 1°"
+    "explanation": "In degrees, 1 is a tiny angle with a tiny sine. In radian mode, \\(\\sin1\\approx0.841\\)."
+  - "id": "D"
+    "text": "It found \\(\\frac{1}{\\sin1}\\), the cosecant of 1 radian"
+    "explanation": "\\(\\csc1\\approx1.19\\), which is bigger than 1."
+  "answer": "C"
+  "difficulty": 1
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0016"
+  "topic": "6-2-right-triangle-trig"
+  "kind": "mcq"
+  "prompt": "Two right triangles each have a \\(35^\\circ\\) angle. One has hypotenuse 4 and the other hypotenuse 12. Which is true?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\sin35^\\circ\\) is the same in both"
+    "explanation": "They're similar, so every side ratio matches. Only the side lengths scale by 3."
+  - "id": "B"
+    "text": "Their legs are equal, but their hypotenuses differ"
+    "explanation": "All three sides triple."
+  - "id": "C"
+    "text": "\\(\\tan35^\\circ\\) matches, but \\(\\sin35^\\circ\\) doesn't"
+    "explanation": "Every ratio matches in similar triangles."
+  - "id": "D"
+    "text": "\\(\\sin35^\\circ\\) is three times as big in the larger one"
+    "explanation": "The sides triple, but the ratio of opposite to hypotenuse doesn't change."
+  "answer": "A"
+  "terms":
+  - "similar-triangles"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id003
+- "id": "ap-precalc.u6.q0017"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "The point \\((-5,12)\\) is on the terminal side of \\(\\theta\\). What is \\(\\cos\\theta\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\frac{5}{13}\\)"
+    "explanation": "\\(x\\) is negative, so cosine is negative."
+  - "id": "B"
+    "text": "\\(-\\frac{5}{12}\\)"
+    "explanation": "That's \\(\\frac xy\\), the cotangent."
+  - "id": "C"
+    "text": "\\(-\\frac{5}{13}\\)"
+    "explanation": "\\(r=\\sqrt{25+144}=13\\), so \\(\\cos\\theta=\\frac xr=-\\frac{5}{13}\\)."
+  - "id": "D"
+    "text": "\\(\\frac{12}{13}\\)"
+    "explanation": "That's \\(\\sin\\theta=\\frac yr\\)."
+  "answer": "C"
+  "difficulty": 2
+  "status": "verified"
+  "sources": &id004
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.3"
+  - *id002
+- "id": "ap-precalc.u6.q0018"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "What is the reference angle for \\(\\theta=\\frac{5\\pi}{3}\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(-\\frac{\\pi}{3}\\)"
+    "explanation": "That's coterminal with \\(\\frac{5\\pi}{3}\\). A reference angle is positive and acute."
+  - "id": "B"
+    "text": "\\(\\frac{\\pi}{3}\\)"
+    "explanation": "\\(\\frac{5\\pi}{3}\\) is in Quadrant IV, so \\(2\\pi-\\frac{5\\pi}{3}=\\frac\\pi3\\)."
+  - "id": "C"
+    "text": "\\(\\frac{2\\pi}{3}\\)"
+    "explanation": "That's \\(\\frac{5\\pi}{3}-\\pi\\). In Quadrant IV, measure to the positive x-axis."
+  - "id": "D"
+    "text": "\\(\\frac{\\pi}{6}\\)"
+    "explanation": "That's the angle to the y-axis."
+  "answer": "B"
+  "terms":
+  - "reference-angle"
+  "difficulty": 1
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0019"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "Find \\(\\sec\\left(-\\frac{\\pi}{4}\\right)\\)."
+  "choices":
+  - "id": "A"
+    "text": "\\(-\\sqrt2\\)"
+    "explanation": "Secant is positive in Quadrant IV."
+  - "id": "B"
+    "text": "\\(\\sqrt2\\)"
+    "explanation": "Quadrant IV, reference \\(\\frac\\pi4\\). Cosine and secant are positive there: \\(\\sec\\frac\\pi4=\\sqrt2\\)."
+  - "id": "C"
+    "text": "\\(-1\\)"
+    "explanation": "That's \\(\\tan\\left(-\\frac\\pi4\\right)\\)."
+  - "id": "D"
+    "text": "\\(\\frac{\\sqrt2}{2}\\)"
+    "explanation": "That's \\(\\cos\\left(-\\frac\\pi4\\right)\\). Secant is its reciprocal."
+  "answer": "B"
+  "terms":
+  - "reference-angle"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0020"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "Find \\(\\sin\\frac{16\\pi}{3}\\)."
+  "choices":
+  - "id": "A"
+    "text": "\\(-\\frac12\\)"
+    "explanation": "That's \\(\\cos\\frac{4\\pi}{3}\\)."
+  - "id": "B"
+    "text": "\\(-\\frac{\\sqrt2}{2}\\)"
+    "explanation": "That's for reference angle \\(\\frac\\pi4\\). Here it's \\(\\frac\\pi3\\)."
+  - "id": "C"
+    "text": "\\(\\frac{\\sqrt3}{2}\\)"
+    "explanation": "\\(\\frac{4\\pi}{3}\\) is in Quadrant III, where sine is negative."
+  - "id": "D"
+    "text": "\\(-\\frac{\\sqrt3}{2}\\)"
+    "explanation": "\\(\\frac{16\\pi}{3}-4\\pi=\\frac{4\\pi}{3}\\): Quadrant III, reference \\(\\frac\\pi3\\), sine negative."
+  "answer": "D"
+  "terms":
+  - "reference-angle"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0021"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "\\(\\sec\\theta=2\\) and \\(\\theta\\) is in Quadrant IV. What is \\(\\tan\\theta\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(-\\frac{\\sqrt3}{3}\\)"
+    "explanation": "That's \\(\\cot\\theta\\)."
+  - "id": "B"
+    "text": "\\(\\sqrt3\\)"
+    "explanation": "Tangent is negative in Quadrant IV."
+  - "id": "C"
+    "text": "\\(-\\frac{\\sqrt3}{2}\\)"
+    "explanation": "That's \\(\\sin\\theta\\)."
+  - "id": "D"
+    "text": "\\(-\\sqrt3\\)"
+    "explanation": "\\(\\cos\\theta=\\frac12\\), so the reference angle is \\(60^\\circ\\). Tangent is negative in Quadrant IV: \\(-\\sqrt3\\)."
+  "answer": "D"
+  "terms":
+  - "reference-angle"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0022"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "Which is undefined?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\cot90^\\circ\\)"
+    "explanation": "\\(\\cot90^\\circ=\\frac xy=\\frac01=0\\)."
+  - "id": "B"
+    "text": "\\(\\csc180^\\circ\\)"
+    "explanation": "\\(180^\\circ\\) is on the negative x-axis, where \\(y=0\\). \\(\\csc=\\frac ry\\)."
+  - "id": "C"
+    "text": "\\(\\sec180^\\circ\\)"
+    "explanation": "\\(\\sec180^\\circ=\\frac{r}{x}=-1\\)."
+  - "id": "D"
+    "text": "\\(\\cos270^\\circ\\)"
+    "explanation": "Cosine is defined at every angle. \\(\\cos270^\\circ=0\\)."
+  "answer": "B"
+  "terms":
+  - "quadrantal-angle"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0023"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "numeric"
+  "prompt": "Find the area of a triangle with sides 8 cm and 11 cm and an included angle of \\(130^\\circ\\). Round to one decimal place."
+  "numeric":
+    "value": 33.7
+    "tolerance": 0.1
+    "unit": "cm²"
+  "explanation": "\\(\\frac12(8)(11)\\sin130^\\circ=44\\sin50^\\circ\\approx33.7\\) square cm."
+  "terms":
+  - "triangle-area"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0024"
+  "topic": "6-3-trig-functions-of-angles"
+  "kind": "mcq"
+  "prompt": "Two triangles each have sides 6 and 10. In one the angle between them is \\(40^\\circ\\), and in the other it's \\(140^\\circ\\). How do their areas compare?"
+  "choices":
+  - "id": "A"
+    "text": "The \\(40^\\circ\\) one is bigger"
+    "explanation": "\\(\\sin40^\\circ\\) and \\(\\sin140^\\circ\\) are equal."
+  - "id": "B"
+    "text": "They're equal"
+    "explanation": "\\(\\sin140^\\circ=\\sin40^\\circ\\), since \\(140^\\circ\\) has reference angle \\(40^\\circ\\). So \\(\\frac12(6)(10)\\sin\\theta\\) is the same."
+  - "id": "C"
+    "text": "The \\(140^\\circ\\) one has negative area"
+    "explanation": "\\(\\sin140^\\circ\\) is positive, since \\(140^\\circ\\) is in Quadrant II."
+  - "id": "D"
+    "text": "The \\(140^\\circ\\) one is bigger"
+    "explanation": "A wider angle doesn't always mean more area. Sine peaks at \\(90^\\circ\\) and is the same at \\(40^\\circ\\) and \\(140^\\circ\\)."
+  "answer": "B"
+  "terms":
+  - "triangle-area"
+  - "reference-angle"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id004
+- "id": "ap-precalc.u6.q0025"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "mcq"
+  "prompt": "Find \\(\\cos^{-1}\\left(-\\frac{\\sqrt3}{2}\\right)\\) in degrees."
+  "choices":
+  - "id": "A"
+    "text": "\\(120^\\circ\\)"
+    "explanation": "\\(\\cos120^\\circ=-\\frac12\\)."
+  - "id": "B"
+    "text": "\\(210^\\circ\\)"
+    "explanation": "Its cosine is right, but it's outside \\([0^\\circ,180^\\circ]\\)."
+  - "id": "C"
+    "text": "\\(150^\\circ\\)"
+    "explanation": "The angle in \\([0^\\circ,180^\\circ]\\) with cosine \\(-\\frac{\\sqrt3}2\\) is \\(150^\\circ\\)."
+  - "id": "D"
+    "text": "\\(-30^\\circ\\)"
+    "explanation": "\\(\\cos^{-1}\\) never gives a negative angle."
+  "answer": "C"
+  "difficulty": 1
+  "status": "verified"
+  "sources": &id005
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.4"
+  - *id002
+- "id": "ap-precalc.u6.q0026"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "numeric"
+  "prompt": "A 40-ft ladder leans against a wall with its foot 6 ft from the wall. Find the angle between the ladder and the wall, in degrees, to one decimal place."
+  "numeric":
+    "value": 8.6
+    "tolerance": 0.1
+    "unit": "°"
+  "explanation": "The 6-ft distance is across from the angle at the wall, and the ladder is the hypotenuse: \\(\\sin\\theta=\\frac{6}{40}\\), so \\(\\theta=\\sin^{-1}0.15\\approx8.6^\\circ\\)."
+  "terms":
+  - "sohcahtoa"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id005
+- "id": "ap-precalc.u6.q0027"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "mcq"
+  "prompt": "How many angles \\(\\theta\\) with \\(0^\\circ\\lt\\theta\\lt180^\\circ\\) have \\(\\sin\\theta=0.7\\)?"
+  "choices":
+  - "id": "A"
+    "text": "One"
+    "explanation": "That's true for cosine, which is one-to-one on this interval. Sine isn't."
+  - "id": "B"
+    "text": "None"
+    "explanation": "0.7 is between \\(-1\\) and 1, so there are solutions."
+  - "id": "C"
+    "text": "Four"
+    "explanation": "Sine hits 0.7 only twice in a full turn, once in Quadrant I and once in II. This interval holds just those two."
+  - "id": "D"
+    "text": "Two"
+    "explanation": "\\(\\sin^{-1}0.7\\approx44.4^\\circ\\) and its supplement \\(135.6^\\circ\\) both have sine 0.7."
+  "answer": "D"
+  "terms":
+  - "supplement"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id005
+- "id": "ap-precalc.u6.q0028"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "mcq"
+  "prompt": "Which pair lists every angle between \\(0^\\circ\\) and \\(180^\\circ\\) with \\(\\sin\\theta=0.4\\)?"
+  "choices":
+  - "id": "A"
+    "text": "\\(23.6^\\circ\\) and \\(156.4^\\circ\\)"
+    "explanation": "\\(\\sin^{-1}0.4\\approx23.6^\\circ\\), and \\(180^\\circ-23.6^\\circ=156.4^\\circ\\)."
+  - "id": "B"
+    "text": "\\(23.6^\\circ\\) and \\(66.4^\\circ\\)"
+    "explanation": "\\(66.4^\\circ\\) is \\(90^\\circ-23.6^\\circ\\). Its cosine is 0.4, not its sine."
+  - "id": "C"
+    "text": "\\(66.4^\\circ\\) and \\(113.6^\\circ\\)"
+    "explanation": "Those have sine about 0.92."
+  - "id": "D"
+    "text": "\\(23.6^\\circ\\) and \\(203.6^\\circ\\)"
+    "explanation": "\\(203.6^\\circ\\) is past \\(180^\\circ\\), and its sine is negative."
+  "answer": "A"
+  "terms":
+  - "supplement"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id005
+- "id": "ap-precalc.u6.q0029"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "mcq"
+  "prompt": "Find \\(\\cos\\left(\\sin^{-1}\\frac{3}{5}\\right)\\)."
+  "choices":
+  - "id": "A"
+    "text": "\\(\\frac{3}{5}\\)"
+    "explanation": "That's the sine you started with."
+  - "id": "B"
+    "text": "\\(\\frac{3}{4}\\)"
+    "explanation": "That's the tangent."
+  - "id": "C"
+    "text": "\\(\\frac{4}{5}\\)"
+    "explanation": "Triangle with opposite 3 and hypotenuse 5 has adjacent 4."
+  - "id": "D"
+    "text": "\\(-\\frac{4}{5}\\)"
+    "explanation": "\\(\\sin^{-1}\\frac35\\) is an acute angle, where cosine is positive."
+  "answer": "C"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id005
+- "id": "ap-precalc.u6.q0030"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "mcq"
+  "prompt": "Write \\(\\tan(\\sin^{-1}x)\\) in terms of \\(x\\), for \\(-1\\lt x\\lt1\\)."
+  "choices":
+  - "id": "A"
+    "text": "\\(\\frac{x}{\\sqrt{1+x^2}}\\)"
+    "explanation": "That's \\(\\sin(\\tan^{-1}x)\\). Its hypotenuse is \\(\\sqrt{1+x^2}\\), not 1."
+  - "id": "B"
+    "text": "\\(\\frac{\\sqrt{1-x^2}}{x}\\)"
+    "explanation": "That's adjacent over opposite, \\(\\cot(\\sin^{-1}x)\\)."
+  - "id": "C"
+    "text": "\\(\\frac{x}{\\sqrt{1-x^2}}\\)"
+    "explanation": "Opposite \\(x\\), hypotenuse 1, adjacent \\(\\sqrt{1-x^2}\\). Tangent is opposite over adjacent."
+  - "id": "D"
+    "text": "\\(\\sqrt{1-x^2}\\)"
+    "explanation": "That's \\(\\cos(\\sin^{-1}x)\\)."
+  "answer": "C"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id005
+- "id": "ap-precalc.u6.q0031"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "kind": "mcq"
+  "prompt": "A lighthouse is 2 mi from a straight shore. Its beam hits the shore at a point \\(d\\) mi from the point nearest the lighthouse. Which gives the angle \\(\\theta\\) between the beam and the shore?"
+  "choices":
+  - "id": "A"
+    "text": "\\(\\theta=\\tan^{-1}\\frac{d}{2}\\)"
+    "explanation": "That's the angle at the lighthouse, between the beam and the perpendicular from the lighthouse to shore."
+  - "id": "B"
+    "text": "\\(\\theta=\\sin^{-1}\\frac{2}{d}\\)"
+    "explanation": "\\(d\\) is a leg, not the hypotenuse."
+  - "id": "C"
+    "text": "\\(\\theta=\\cos^{-1}\\frac{2}{d}\\)"
+    "explanation": "Neither 2 nor \\(d\\) is the hypotenuse."
+  - "id": "D"
+    "text": "\\(\\theta=\\tan^{-1}\\frac{2}{d}\\)"
+    "explanation": "At the spot on the shore, 2 mi is across from \\(\\theta\\) and \\(d\\) is next to it."
+  "answer": "D"
+  "terms":
+  - "sohcahtoa"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id005
+- "id": "ap-precalc.u6.q0032"
+  "topic": "6-5-law-of-sines"
+  "kind": "numeric"
+  "prompt": "In triangle ABC, \\(A=40^\\circ\\), \\(C=65^\\circ\\), and \\(c=12\\). Find \\(a\\), to one decimal place."
+  "numeric":
+    "value": 8.5
+    "tolerance": 0.1
+  "explanation": "\\(\\frac{a}{\\sin40^\\circ}=\\frac{12}{\\sin65^\\circ}\\), so \\(a=\\frac{12\\sin40^\\circ}{\\sin65^\\circ}\\approx8.5\\)."
+  "terms":
+  - "law-of-sines"
+  "difficulty": 2
+  "status": "verified"
+  "sources": &id006
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.5"
+  - &id007
+    "label": "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+    "accessed": "2026-12-21"
+- "id": "ap-precalc.u6.q0033"
+  "topic": "6-5-law-of-sines"
+  "kind": "mcq"
+  "prompt": "In triangle ABC, \\(A=35^\\circ\\), \\(a=6\\), and \\(b=9\\). How many triangles fit?"
+  "choices":
+  - "id": "A"
+    "text": "None"
+    "explanation": "\\(\\sin B\\approx0.86\\) is less than 1, so a triangle exists."
+  - "id": "B"
+    "text": "One, a right triangle"
+    "explanation": "That needs \\(\\sin B=1\\) exactly."
+  - "id": "C"
+    "text": "One"
+    "explanation": "Check the supplement too. \\(35^\\circ\\) plus the obtuse choice is still under \\(180^\\circ\\)."
+  - "id": "D"
+    "text": "Two"
+    "explanation": "\\(\\sin B=\\frac{9\\sin35^\\circ}{6}\\approx0.860\\). \\(B\\approx59.4^\\circ\\) or \\(120.6^\\circ\\), and both add to less than \\(180^\\circ\\) with \\(35^\\circ\\)."
+  "answer": "D"
+  "terms":
+  - "ambiguous-case"
+  - "law-of-sines"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id006
+- "id": "ap-precalc.u6.q0034"
+  "topic": "6-5-law-of-sines"
+  "kind": "mcq"
+  "prompt": "In triangle ABC, \\(A=42^\\circ\\), \\(a=70\\), and \\(b=122\\). What happens when you solve it?"
+  "choices":
+  - "id": "A"
+    "text": "No triangle: \\(\\sin B\\approx1.17\\)"
+    "explanation": "\\(\\sin B=\\frac{122\\sin42^\\circ}{70}\\approx1.17\\). No sine is above 1."
+  - "id": "B"
+    "text": "One triangle, with \\(B\\approx49.4^\\circ\\)"
+    "explanation": "No angle fits. The law gives \\(\\sin B\\approx1.17\\), and no sine is above 1."
+  - "id": "C"
+    "text": "One right triangle with \\(B=90^\\circ\\)"
+    "explanation": "That needs \\(\\sin B=1\\) exactly."
+  - "id": "D"
+    "text": "Two triangles, with \\(B\\) acute or obtuse"
+    "explanation": "Two triangles need \\(\\sin B\\lt1\\)."
+  "answer": "A"
+  "terms":
+  - "ambiguous-case"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id006
+- "id": "ap-precalc.u6.q0035"
+  "topic": "6-5-law-of-sines"
+  "kind": "mcq"
+  "prompt": "In triangle ABC, \\(A=45^\\circ\\), \\(a=7\\sqrt2\\), and \\(b=7\\). Why is \\(B=150^\\circ\\) ruled out?"
+  "choices":
+  - "id": "A"
+    "text": "Side \\(b\\) would have to be longer than \\(a\\)"
+    "explanation": "The two side lengths are given. The problem is the angle sum."
+  - "id": "B"
+    "text": "The law of sines only gives acute angles"
+    "explanation": "It gives a sine, which fits an acute angle and its supplement."
+  - "id": "C"
+    "text": "\\(\\sin150^\\circ\\) is negative"
+    "explanation": "\\(150^\\circ\\) is in Quadrant II, where sine is positive: \\(\\sin150^\\circ=\\frac12\\)."
+  - "id": "D"
+    "text": "\\(45^\\circ+150^\\circ\\) is more than \\(180^\\circ\\)"
+    "explanation": "\\(\\sin B=\\frac12\\) allows \\(30^\\circ\\) or \\(150^\\circ\\), but a triangle's angles add to \\(180^\\circ\\)."
+  "answer": "D"
+  "terms":
+  - "ambiguous-case"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id006
+- "id": "ap-precalc.u6.q0036"
+  "topic": "6-5-law-of-sines"
+  "kind": "mcq"
+  "prompt": "Which set of given parts can lead to two different triangles?"
+  "choices":
+  - "id": "A"
+    "text": "\\(a=6\\), \\(b=10\\), \\(c=12\\)"
+    "explanation": "Three sides fix one triangle."
+  - "id": "B"
+    "text": "\\(a=6\\), \\(b=10\\), \\(C=30^\\circ\\)"
+    "explanation": "Two sides and the angle between them fix one triangle."
+  - "id": "C"
+    "text": "\\(A=30^\\circ\\), \\(a=6\\), \\(b=10\\)"
+    "explanation": "SSA with \\(a\\) shorter than \\(b\\) but longer than \\(b\\sin A=5\\): two triangles."
+  - "id": "D"
+    "text": "\\(A=30^\\circ\\), \\(B=70^\\circ\\), \\(a=6\\)"
+    "explanation": "Two angles and a side fix one triangle."
+  "answer": "C"
+  "terms":
+  - "ambiguous-case"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id006
+- "id": "ap-precalc.u6.q0037"
+  "topic": "6-5-law-of-sines"
+  "kind": "numeric"
+  "prompt": "Stations A and B are 340 mi apart. A satellite between them has angle of elevation \\(60^\\circ\\) from A and \\(75^\\circ\\) from B. How far is the satellite from B, to the nearest mile?"
+  "numeric":
+    "value": 416
+    "tolerance": 1
+    "unit": "mi"
+  "explanation": "The angle at the satellite is \\(180^\\circ-60^\\circ-75^\\circ=45^\\circ\\). The side from B to the satellite is across from A's \\(60^\\circ\\): \\(\\frac{340\\sin60^\\circ}{\\sin45^\\circ}\\approx416\\) mi."
+  "terms":
+  - "law-of-sines"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id006
+- "id": "ap-precalc.u6.q0038"
+  "topic": "6-5-law-of-sines"
+  "kind": "mcq"
+  "prompt": "In triangle ABC, \\(B=30^\\circ\\), \\(b=4\\), and \\(c=10\\). How many triangles are there?"
+  "choices":
+  - "id": "A"
+    "text": "One"
+    "explanation": "Solve for \\(\\sin C\\) first. It comes out above 1."
+  - "id": "B"
+    "text": "None"
+    "explanation": "\\(\\sin C=\\frac{10\\sin30^\\circ}{4}=1.25\\), which is more than 1."
+  - "id": "C"
+    "text": "Two"
+    "explanation": "Two triangles need \\(\\sin C\\) less than 1. Here it's 1.25."
+  - "id": "D"
+    "text": "One, a right triangle"
+    "explanation": "That needs \\(\\sin C=1\\) exactly, which would take \\(b=5\\)."
+  "answer": "B"
+  "terms":
+  - "ambiguous-case"
+  - "law-of-sines"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id006
+- "id": "ap-precalc.u6.q0039"
+  "topic": "6-6-law-of-cosines"
+  "kind": "numeric"
+  "prompt": "Two sides of a triangle are 8 and 11, with a \\(50^\\circ\\) angle between them. Find the third side, to one decimal place."
+  "numeric":
+    "value": 8.5
+    "tolerance": 0.1
+  "explanation": "\\(c^2=64+121-176\\cos50^\\circ\\approx71.87\\), so \\(c\\approx8.5\\)."
+  "terms":
+  - "law-of-cosines"
+  "difficulty": 2
+  "status": "verified"
+  "sources": &id008
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.6"
+  - *id007
+- "id": "ap-precalc.u6.q0040"
+  "topic": "6-6-law-of-cosines"
+  "kind": "mcq"
+  "prompt": "A triangle has sides 6, 9, and 13. What kind of angle is across from the side of length 13?"
+  "choices":
+  - "id": "A"
+    "text": "Obtuse"
+    "explanation": "\\(\\cos C=\\frac{36+81-169}{108}\\approx-0.481\\). A negative cosine means more than \\(90^\\circ\\)."
+  - "id": "B"
+    "text": "Acute"
+    "explanation": "\\(13^2=169\\) is more than \\(6^2+9^2=117\\), so the cosine is negative."
+  - "id": "C"
+    "text": "It can't be found without another angle"
+    "explanation": "Three sides are enough. The law of cosines gives each angle."
+  - "id": "D"
+    "text": "Right"
+    "explanation": "A right angle needs \\(169=117\\)."
+  "answer": "A"
+  "terms":
+  - "law-of-cosines"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id008
+- "id": "ap-precalc.u6.q0041"
+  "topic": "6-6-law-of-cosines"
+  "kind": "mcq"
+  "prompt": "You know all three sides of a triangle. Why is the law of cosines safer than the law of sines for finding the last two angles?"
+  "choices":
+  - "id": "A"
+    "text": "Cosine is one-to-one from 0° to 180°, so one angle fits"
+    "explanation": "\\(\\cos^{-1}\\) gives the one angle. A sine could fit an angle or its supplement."
+  - "id": "B"
+    "text": "The law of cosines doesn't need a calculator"
+    "explanation": "It usually does. The point is that it never gives two possible angles."
+  - "id": "C"
+    "text": "Cosines are always positive in a triangle"
+    "explanation": "An obtuse angle has a negative cosine. That's how the law of cosines finds it."
+  - "id": "D"
+    "text": "The law of sines can't be used once you know three sides"
+    "explanation": "It can, once one angle is known. It just leaves an acute-or-obtuse choice."
+  "answer": "A"
+  "terms":
+  - "law-of-cosines"
+  - "law-of-sines"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id008
+- "id": "ap-precalc.u6.q0042"
+  "topic": "6-6-law-of-cosines"
+  "kind": "numeric"
+  "prompt": "Find the area of a triangle with sides 5, 6, and 7 using Heron's formula. Round to two decimal places."
+  "numeric":
+    "value": 14.7
+    "tolerance": 0.01
+  "explanation": "\\(s=\\frac{5+6+7}{2}=9\\). Area \\(=\\sqrt{9\\cdot4\\cdot3\\cdot2}=\\sqrt{216}\\approx14.70\\)."
+  "terms":
+  - "herons-formula"
+  - "semiperimeter"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id008
+- "id": "ap-precalc.u6.q0043"
+  "topic": "6-6-law-of-cosines"
+  "kind": "mcq"
+  "prompt": "A ship sails 30 mi on bearing N 50° E, then turns and sails 40 mi on bearing S 40° E. What angle is between the two legs at the turn?"
+  "choices":
+  - "id": "A"
+    "text": "\\(10^\\circ\\)"
+    "explanation": "That subtracts the bearings. They're measured from different directions, north and south."
+  - "id": "B"
+    "text": "\\(270^\\circ\\)"
+    "explanation": "Angles in a triangle are less than \\(180^\\circ\\)."
+  - "id": "C"
+    "text": "\\(90^\\circ\\)"
+    "explanation": "Coming back along the first leg points S 50° W. From there to S 40° E is \\(50^\\circ+40^\\circ=90^\\circ\\)."
+  - "id": "D"
+    "text": "\\(130^\\circ\\)"
+    "explanation": "That's \\(180^\\circ-50^\\circ\\), which ignores the second bearing."
+  "answer": "C"
+  "terms":
+  - "bearing"
+  "difficulty": 3
+  "status": "verified"
+  "sources": *id008
+- "id": "ap-precalc.u6.q0044"
+  "topic": "6-6-law-of-cosines"
+  "kind": "mcq"
+  "prompt": "Which bearing points in the same direction as an angle of \\(120^\\circ\\) measured clockwise from north?"
+  "choices":
+  - "id": "A"
+    "text": "S 60° E"
+    "explanation": "\\(120^\\circ\\) clockwise from north is \\(30^\\circ\\) past east, which is \\(60^\\circ\\) east of south."
+  - "id": "B"
+    "text": "N 120° E"
+    "explanation": "A bearing uses an acute angle from north or south."
+  - "id": "C"
+    "text": "S 30° E"
+    "explanation": "That's \\(150^\\circ\\) clockwise from north."
+  - "id": "D"
+    "text": "N 60° E"
+    "explanation": "That's only \\(60^\\circ\\) clockwise from north."
+  "answer": "A"
+  "terms":
+  - "bearing"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id008
+- "id": "ap-precalc.u6.q0045"
+  "topic": "6-6-law-of-cosines"
+  "kind": "mcq"
+  "prompt": "For a triangle with sides 7, 8, and 13, which angle is largest and what is it?"
+  "choices":
+  - "id": "A"
+    "text": "The one across from 7, \\(120^\\circ\\)"
+    "explanation": "The smallest side is across from the smallest angle."
+  - "id": "B"
+    "text": "The one across from 8, \\(90^\\circ\\)"
+    "explanation": "\\(7^2+13^2\\ne8^2\\). And 8 isn't the longest side."
+  - "id": "C"
+    "text": "The one across from 13, \\(60^\\circ\\)"
+    "explanation": "\\(\\cos C=-\\frac12\\), not \\(+\\frac12\\). The angle is obtuse."
+  - "id": "D"
+    "text": "The one across from 13, \\(120^\\circ\\)"
+    "explanation": "The largest angle is across from the longest side. \\(\\cos C=\\frac{49+64-169}{112}=-\\frac12\\), so \\(120^\\circ\\)."
+  "answer": "D"
+  "terms":
+  - "law-of-cosines"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id008
+- "id": "ap-precalc.u6.q0046"
+  "topic": "6-6-law-of-cosines"
+  "kind": "mcq"
+  "prompt": "Which given parts call for the law of cosines first?"
+  "choices":
+  - "id": "A"
+    "text": "\\(A=40^\\circ\\), \\(B=60^\\circ\\), \\(a=8\\)"
+    "explanation": "SAA: angle A and side a are a pair. Use the law of sines."
+  - "id": "B"
+    "text": "\\(b=10.5\\), \\(c=18\\), \\(A=46.5^\\circ\\)"
+    "explanation": "Two sides and the angle between them, SAS. No angle-side pair is known."
+  - "id": "C"
+    "text": "\\(A=30^\\circ\\), \\(a=6\\), \\(b=10\\)"
+    "explanation": "SSA: A and a are a pair. Use the law of sines."
+  - "id": "D"
+    "text": "\\(A=50^\\circ\\), \\(C=70^\\circ\\), \\(b=12\\)"
+    "explanation": "ASA: find B first, then B and b are a pair for the law of sines."
+  "answer": "B"
+  "terms":
+  - "law-of-cosines"
+  "difficulty": 2
+  "status": "verified"
+  "sources": *id008

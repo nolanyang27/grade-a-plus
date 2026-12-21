@@ -1,0 +1,80 @@
+---
+id: "5-1-unit-circle"
+number: "5.1"
+title: "The unit circle"
+focus: "Where on the unit circle does a real number t land, and how do you find that point fast?"
+points:
+- "The unit circle is \\(x^2+y^2=1\\): radius 1, centered at the origin"
+- "Walk a distance \\(t\\) from \\((1,0)\\), counterclockwise if \\(t\\) is positive, to reach the terminal point"
+- "Once around is \\(2\\pi\\), so \\(t\\) and \\(t\\pm2\\pi\\) land on the same point"
+- "Memorize the points for \\(\\frac\\pi6\\), \\(\\frac\\pi4\\), and \\(\\frac\\pi3\\)"
+- "The reference number is the shortest distance along the circle from the terminal point to the x-axis"
+- "Any terminal point is the reference number's point with signs set by the quadrant"
+cedRef: "Topics 3.2 and 3.3"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 5.1"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topics 3.2 and 3.3"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## The circle
+
+- The <Term id="unit-circle">unit circle</Term> is the circle of radius 1 centered at the origin.<Cite n="1" />
+
+<Formula tex="x^2+y^2=1" />
+
+- A point is on it exactly when its coordinates fit that equation.
+- Given one coordinate and the quadrant, solve for the other and pick the sign the quadrant needs.<Cite n="1" />
+
+## Terminal points
+
+- Start at <Formula tex="(1,0)" /> and walk a distance <Formula tex="|t|" /> along the circle: counterclockwise if <Formula tex="t\gt0" />, clockwise if <Formula tex="t\lt0" />. Where you stop is the <Term id="terminal-point">terminal point</Term> <Formula tex="P(x,y)" /> of <Formula tex="t" />.<Cite n="1" />
+- The circumference is <Formula tex="2\pi" />, so a quarter turn is <Formula tex="\frac{\pi}{2}" /> and a half turn is <Formula tex="\pi" />.
+- Quarter-turn points: <Formula tex="t=0" /> gives <Formula tex="(1,0)" />, <Formula tex="\frac{\pi}{2}" /> gives <Formula tex="(0,1)" />, <Formula tex="\pi" /> gives <Formula tex="(-1,0)" />, and <Formula tex="\frac{3\pi}{2}" /> gives <Formula tex="(0,-1)" />.<Cite n="1" />
+- Different values of <Formula tex="t" /> can share a terminal point. Adding or subtracting <Formula tex="2\pi" /> any number of times doesn't change it.<Cite n="1" />
+
+## The special points
+
+| t | Terminal point |
+|---|---|
+| <Formula tex="\frac{\pi}{6}" /> | <Formula tex="\left(\frac{\sqrt3}{2},\frac12\right)" /> |
+| <Formula tex="\frac{\pi}{4}" /> | <Formula tex="\left(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\right)" /> |
+| <Formula tex="\frac{\pi}{3}" /> | <Formula tex="\left(\frac12,\frac{\sqrt3}{2}\right)" /> |
+
+- <Formula tex="\frac{\pi}{4}" /> is halfway to <Formula tex="(0,1)" />, so its point sits on <Formula tex="y=x" />. Putting <Formula tex="y=x" /> into <Formula tex="x^2+y^2=1" /> gives <Formula tex="x=\frac{\sqrt2}{2}" />.<Cite n="1" />
+- <Formula tex="\frac{\pi}{6}" /> and <Formula tex="\frac{\pi}{3}" /> swap coordinates.
+
+## The reference number
+
+- The <Term id="reference-number">reference number</Term> <Formula tex="\bar t" /> is the shortest distance along the circle from the terminal point of <Formula tex="t" /> to the x-axis.<Cite n="1" />
+- Quadrant II: <Formula tex="\bar t=\pi-t" />. Quadrant III: <Formula tex="\bar t=t-\pi" />. Quadrant IV: <Formula tex="\bar t=2\pi-t" />, for <Formula tex="t" /> between 0 and <Formula tex="2\pi" />.
+- To find any terminal point:<Cite n="1" />
+  1. Find <Formula tex="\bar t" />.
+  2. Find the point <Formula tex="(a,b)" /> for <Formula tex="\bar t" />.
+  3. The answer is <Formula tex="(\pm a,\pm b)" />, with signs set by the quadrant.
+- For a large <Formula tex="t" />, first subtract multiples of <Formula tex="2\pi" />.
+
+<WorkedExample title="A large t">
+
+Find the terminal point of <Formula tex="t=\frac{29\pi}{6}" />.
+
+1. <Formula tex="\frac{29\pi}{6}=4\pi+\frac{5\pi}{6}" />, so it lands where <Formula tex="\frac{5\pi}{6}" /> does.
+2. <Formula tex="\frac{5\pi}{6}" /> is in Quadrant II with <Formula tex="\bar t=\pi-\frac{5\pi}{6}=\frac{\pi}{6}" />.
+3. The point for <Formula tex="\frac{\pi}{6}" /> is <Formula tex="\left(\frac{\sqrt3}{2},\frac12\right)" />. In Quadrant II, x is negative: <Formula tex="\left(-\frac{\sqrt3}{2},\frac12\right)" />.
+
+</WorkedExample>
+
+<Check q="What is the terminal point of \(t=-\pi/2\)?" a="\((0,-1)\). Walk a quarter turn clockwise from \((1,0)\)." />
+<Check q="What is the reference number for \(t=7\pi/4\)?" a="\(2\pi-7\pi/4=\pi/4\). The point is in Quadrant IV." />

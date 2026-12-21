@@ -1,0 +1,234 @@
+- "id": "unit-circle"
+  "term": "Unit circle"
+  "definition": "The circle \\(x^2+y^2=1\\): radius 1, centered at the origin"
+  "whyItMatters": "Its points define sine and cosine"
+  "topic": "5-1-unit-circle"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - &id001
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.1"
+- "id": "terminal-point"
+  "term": "Terminal point"
+  "definition": "The point you reach by walking a distance \\(t\\) around the unit circle from \\((1,0)\\), counterclockwise for positive \\(t\\)"
+  "whyItMatters": "Its coordinates are \\(\\cos t\\) and \\(\\sin t\\)"
+  "topic": "5-1-unit-circle"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "reference-number"
+  "term": "Reference number"
+  "definition": "The shortest distance along the unit circle from the terminal point of \\(t\\) to the x-axis"
+  "whyItMatters": "It turns any value into a first-quadrant one with a sign"
+  "topic": "5-1-unit-circle"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "sine-cosine-def"
+  "term": "Sine and cosine of t"
+  "definition": "The y- and x-coordinates of the terminal point of \\(t\\) on the unit circle"
+  "whyItMatters": "Every other trig function is built from these two"
+  "topic": "5-2-trig-functions-of-real-numbers"
+  "mustKnow": true
+  "kind": "concept"
+  "aliases":
+  - "sin t and cos t"
+  "sources":
+  - &id002
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.2"
+- "id": "reciprocal-identities"
+  "term": "Reciprocal identities"
+  "definition": "\\(\\csc t=\\frac1{\\sin t}\\), \\(\\sec t=\\frac1{\\cos t}\\), \\(\\cot t=\\frac1{\\tan t}\\)"
+  "whyItMatters": "They give csc, sec, and cot on a calculator"
+  "topic": "5-2-trig-functions-of-real-numbers"
+  "mustKnow": false
+  "kind": "formula"
+  "sources":
+  - *id002
+- "id": "pythagorean-identities"
+  "term": "Pythagorean identities"
+  "definition": "\\(\\sin^2t+\\cos^2t=1\\), \\(\\tan^2t+1=\\sec^2t\\), \\(1+\\cot^2t=\\csc^2t\\)"
+  "whyItMatters": "Find one trig value from another"
+  "topic": "5-2-trig-functions-of-real-numbers"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id002
+- "id": "odd-function"
+  "term": "Odd function"
+  "definition": "A function with \\(f(-x)=-f(x)\\), like sine, tangent, cosecant, and cotangent"
+  "whyItMatters": "Flips the sign of a negative input: \\(\\sin(-t)=-\\sin t\\)"
+  "topic": "5-2-trig-functions-of-real-numbers"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id002
+- "id": "even-function"
+  "term": "Even function"
+  "definition": "A function with \\(f(-x)=f(x)\\), like cosine and secant"
+  "whyItMatters": "Lets you drop the sign: \\(\\cos(-t)=\\cos t\\)"
+  "topic": "5-2-trig-functions-of-real-numbers"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id002
+- "id": "periodic-function"
+  "term": "Periodic function"
+  "definition": "A function with \\(f(t+p)=f(t)\\) for every \\(t\\), so it repeats"
+  "whyItMatters": "Sine and cosine are the main ones"
+  "topic": "5-3-sine-and-cosine-graphs"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - &id003
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.3"
+- "id": "period"
+  "term": "Period"
+  "definition": "The smallest positive \\(p\\) with \\(f(t+p)=f(t)\\) for all \\(t\\)"
+  "whyItMatters": "For \\(a\\sin kx\\) it's \\(\\frac{2\\pi}{k}\\)"
+  "topic": "5-3-sine-and-cosine-graphs"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id003
+- "id": "amplitude"
+  "term": "Amplitude"
+  "definition": "\\(|a|\\) in \\(y=a\\sin kx\\): the distance from the midline to a max"
+  "whyItMatters": "Sets how tall the wave is"
+  "topic": "5-3-sine-and-cosine-graphs"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id003
+- "id": "horizontal-shift"
+  "term": "Horizontal shift"
+  "definition": "The number \\(b\\) in \\(y=a\\sin k(x-b)\\); the curve moves right by \\(b\\)"
+  "whyItMatters": "Read it only after factoring out k"
+  "topic": "5-3-sine-and-cosine-graphs"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id003
+- "id": "midline"
+  "term": "Midline"
+  "definition": "The horizontal line \\(y=d\\) halfway between the max and min of a sinusoid"
+  "whyItMatters": "It's the average value of the wave"
+  "topic": "5-3-sine-and-cosine-graphs"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id003
+- "id": "vertical-asymptote"
+  "term": "Vertical asymptote"
+  "definition": "A vertical line the graph approaches as the function goes to \\(\\pm\\infty\\)"
+  "whyItMatters": "tan and sec have them where \\(\\cos x=0\\). cot and csc have them where \\(\\sin x=0\\)."
+  "topic": "5-4-more-trig-graphs"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.4"
+- "id": "inverse-sine"
+  "term": "Inverse sine"
+  "definition": "\\(\\sin^{-1}x\\): the number in \\([-\\frac\\pi2,\\frac\\pi2]\\) whose sine is \\(x\\), for \\(-1\\le x\\le1\\)"
+  "whyItMatters": "Undoes sine on its restricted piece"
+  "topic": "5-5-inverse-trig-functions"
+  "mustKnow": true
+  "kind": "concept"
+  "aliases":
+  - "arcsin"
+  "sources":
+  - &id004
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.5"
+- "id": "inverse-cosine"
+  "term": "Inverse cosine"
+  "definition": "\\(\\cos^{-1}x\\): the number in \\([0,\\pi]\\) whose cosine is \\(x\\), for \\(-1\\le x\\le1\\)"
+  "whyItMatters": "Its outputs are never negative"
+  "topic": "5-5-inverse-trig-functions"
+  "mustKnow": true
+  "kind": "concept"
+  "aliases":
+  - "arccos"
+  "sources":
+  - *id004
+- "id": "inverse-tangent"
+  "term": "Inverse tangent"
+  "definition": "\\(\\tan^{-1}x\\): the number in \\((-\\frac\\pi2,\\frac\\pi2)\\) whose tangent is \\(x\\), for any real \\(x\\)"
+  "whyItMatters": "It has horizontal asymptotes \\(y=\\pm\\frac\\pi2\\)"
+  "topic": "5-5-inverse-trig-functions"
+  "mustKnow": true
+  "kind": "concept"
+  "aliases":
+  - "arctan"
+  "sources":
+  - *id004
+- "id": "cancellation-properties"
+  "term": "Cancellation properties"
+  "definition": "\\(\\sin(\\sin^{-1}x)=x\\) on \\([-1,1]\\), but \\(\\sin^{-1}(\\sin x)=x\\) only on \\([-\\frac\\pi2,\\frac\\pi2]\\)"
+  "whyItMatters": "Tells you when an inverse undoes a function"
+  "topic": "5-5-inverse-trig-functions"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id004
+- "id": "simple-harmonic-motion"
+  "term": "Simple harmonic motion"
+  "definition": "Motion with displacement \\(y=a\\sin\\omega t\\) or \\(y=a\\cos\\omega t\\)"
+  "whyItMatters": "Models springs, sound, and alternating current"
+  "topic": "5-6-harmonic-motion"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - &id005
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.6"
+- "id": "frequency"
+  "term": "Frequency"
+  "definition": "Cycles per unit of time, \\(\\frac{\\omega}{2\\pi}\\); the reciprocal of the period"
+  "whyItMatters": "Hertz means cycles per second"
+  "topic": "5-6-harmonic-motion"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id005
+- "id": "damped-harmonic-motion"
+  "term": "Damped harmonic motion"
+  "definition": "Motion with \\(y=ke^{-ct}\\sin\\omega t\\) or \\(ke^{-ct}\\cos\\omega t\\), \\(c\\gt0\\), whose swings shrink"
+  "whyItMatters": "Models a plucked string or a car's shocks"
+  "topic": "5-6-harmonic-motion"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id005
+- "id": "damping-constant"
+  "term": "Damping constant"
+  "definition": "The \\(c\\) in \\(ke^{-ct}\\); a bigger value makes the motion die down faster"
+  "whyItMatters": "Found by comparing amplitudes at two times"
+  "topic": "5-6-harmonic-motion"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - *id005
+- "id": "phase"
+  "term": "Phase"
+  "definition": "The number \\(b\\) in \\(y=A\\sin(kt-b)\\), the starting angle of the motion"
+  "whyItMatters": "Two waves are in phase when theirs differ by a multiple of \\(2\\pi\\)"
+  "topic": "5-6-harmonic-motion"
+  "mustKnow": false
+  "kind": "concept"
+  "aliases":
+  - "Phase angle"
+  "sources":
+  - *id005

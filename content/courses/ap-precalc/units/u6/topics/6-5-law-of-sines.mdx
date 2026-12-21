@@ -1,0 +1,96 @@
+---
+id: "6-5-law-of-sines"
+number: "6.5"
+title: "The law of sines"
+focus: "How do you solve a triangle that isn't a right triangle when you know an angle and the side across from it?"
+points:
+- "\\(\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c}\\): each side pairs with the angle across from it"
+- "Use it for ASA and SAA, which always give one triangle"
+- "SSA is the ambiguous case: it can give no triangle, one, or two"
+- "If \\(\\sin B\\gt1\\) there's no triangle; otherwise test B and \\(180^\\circ-B\\)"
+- "Keep a candidate only if the angles add to less than 180°"
+cedRef: "Not in the CED"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.5"
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## The law
+
+- Name the angles <Formula tex="A" />, <Formula tex="B" />, <Formula tex="C" /> and the sides across from them <Formula tex="a" />, <Formula tex="b" />, <Formula tex="c" />.<Cite n="1" />
+- The <Term id="law-of-sines">law of sines</Term>:<Cite n="1" /><Cite n="2" />
+
+<Formula tex="\frac{\sin A}{a}=\frac{\sin B}{b}=\frac{\sin C}{c}" />
+
+- You need one full pair, an angle and its opposite side, plus one more piece.
+- The angles of any triangle add to <Formula tex="180^\circ" />, so two angles give the third.<Cite n="1" />
+
+<TeacherNote>
+The law of sines and the law of cosines are in the class textbook but not in the College Board's AP Precalculus course framework, which covers triangles only through right-triangle ratios.<Cite n="3" />
+</TeacherNote>
+
+## ASA and SAA
+
+- Two angles and any side fix exactly one triangle.<Cite n="1" />
+- Example: <Formula tex="A=20^\circ" />, <Formula tex="C=25^\circ" />, <Formula tex="c=80.4" />. Then <Formula tex="B=135^\circ" />, and<Cite n="1" />
+
+<Formula tex="a=\frac{c\sin A}{\sin C}=\frac{80.4\sin20^\circ}{\sin25^\circ}\approx65.1" />
+
+- Two stations 340 mi apart see a satellite at <Formula tex="60^\circ" /> and <Formula tex="75^\circ" /> elevation. The third angle is <Formula tex="45^\circ" />, and the law of sines gives the distances.<Cite n="1" />
+
+## The ambiguous case
+
+- <Term id="ambiguous-case">SSA</Term>: two sides and an angle that isn't between them. The given angle <Formula tex="A" /> and sides <Formula tex="a" />, <Formula tex="b" /> can make<Cite n="1" />
+  - **no triangle**, when <Formula tex="a" /> is too short to reach,
+  - **one right triangle**, when <Formula tex="a" /> just reaches,
+  - **two triangles**, when <Formula tex="a" /> can swing to two spots,
+  - **one triangle** otherwise.
+- The work:<Cite n="1" />
+  1. Find <Formula tex="\sin B=\frac{b\sin A}{a}" />.
+  2. If it's more than 1, there's no triangle.
+  3. Otherwise try <Formula tex="B=\sin^{-1}(\sin B)" /> and <Formula tex="180^\circ-B" />.
+  4. Keep each one where <Formula tex="A+B\lt180^\circ" />.
+
+<Difference title="Three SSA cases from the textbook">
+
+| Given | sin B | Result |
+|---|---|---|
+| <Formula tex="A=45^\circ,\ a=7\sqrt2,\ b=7" /> | <Formula tex="\frac12" /> | One: <Formula tex="B=30^\circ" />, since <Formula tex="150^\circ" /> is too big |
+| <Formula tex="A=43.1^\circ,\ a=186.2,\ b=248.6" /> | 0.912 | Two: <Formula tex="B\approx65.8^\circ" /> or <Formula tex="114.2^\circ" /> |
+| <Formula tex="A=42^\circ,\ a=70,\ b=122" /> | 1.17 | None |
+
+</Difference>
+
+## Triangulation
+
+- Surveyors measure one baseline, then only angles, and use the law of sines to get every other distance. Angles are easier to measure than distances.<Cite n="1" />
+
+<WorkedExample title="Two triangles">
+
+<Formula tex="A=43.1^\circ" />, <Formula tex="a=186.2" />, <Formula tex="b=248.6" />.
+
+1. <Formula tex="\sin B=\frac{248.6\sin43.1^\circ}{186.2}\approx0.912" />, so <Formula tex="B_1\approx65.8^\circ" /> or <Formula tex="B_2\approx114.2^\circ" />.
+2. <Formula tex="C_1\approx71.1^\circ" /> and <Formula tex="c_1=\frac{186.2\sin71.1^\circ}{\sin43.1^\circ}\approx257.8" />.
+3. <Formula tex="C_2\approx22.7^\circ" /> and <Formula tex="c_2\approx105.2" />. Both triangles work.
+
+</WorkedExample>
+
+<Check q="In triangle ABC, \(A=30^\circ\), \(a=5\), \(b=10\). How many triangles are there?" a="One. \(\sin B=10(0.5)/5=1\), so \(B=90^\circ\): a right triangle." />
+<Check q="Why can't SAA give two triangles?" a="Two angles fix the third, so the shape is set. The one side then sets the size." />
