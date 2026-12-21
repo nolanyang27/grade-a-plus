@@ -342,6 +342,11 @@ describe("the question of the day", () => {
     expect(new Set([from(0), from(1)])).toEqual(new Set(["a", "b"]));
     expect(from(2)).toBe(from(0));
   });
+  it("reaches every question in each pool when pools take turns", () => {
+    const pools = [course("a", 6), course("b", 6), course("school", 6)];
+    const ids = Array.from({ length: 18 }, (_, i) => pickDaily(pools, day(i))!.id);
+    expect(new Set(ids).size).toBe(18);
+  });
   it("is only multiple choice with nothing to read first", () => {
     const stimulus = { type: "text" as const, content: "", source: "" };
     const long = make("a", 2).map((q) => ({ ...q, stimulus }));

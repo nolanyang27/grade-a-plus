@@ -1,6 +1,7 @@
 import type { Page, Response } from "@playwright/test";
 import type { Question } from "@/lib/content/types";
 import sample from "../support/sample";
+import school from "../support/school";
 import { admin, expect, expectAccessible, signInAs, test } from "../support/e2e";
 import { DAY_LIMIT, SLOW_DOWN } from "@/lib/messages";
 import { setCount, spend } from "../support/account";
@@ -923,15 +924,18 @@ test("the weekly challenge is one try, and the dashboard keeps the score", async
 });
 
 test("the question of the day is answered once on the dashboard", async ({ page, student }) => {
+  // Nothing practiced yet, so it comes from the school's questions, not the course.
   await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });
   await page.goto("/");
   const daily = page.getByRole("region", { name: "Question of the day" });
   await expect(daily).toContainText("20 XP");
+  await expect(daily).toContainText(school.name);
   await expect(daily.getByRole("button", { name: "Submit" })).toBeDisabled();
   await expectAccessible(page);
 
   const asked = plain(await daily.locator("#daily-prompt").textContent());
-  const q = [...questions.values()].find((q) => q.kind === "mcq" && plain(q.prompt) === asked)!;
+  const q = school.questions.find((q) => plain(q.prompt) === asked)!;
+  expect(q).toBeDefined();
   const right = plain(q.choices!.find((c) => c.id === q.answer)!.text);
   // The page never holds an explanation before they answer.
   expect(await page.content()).not.toContain(plain(q.choices![0]!.explanation));
@@ -941,6 +945,8 @@ test("the question of the day is answered once on the dashboard", async ({ page,
   await expect(daily).toContainText("New tomorrow");
   await expect(daily).toContainText(/Why [A-D]: /);
   await expect(page.getByText("1 day off left")).toBeVisible();
+  // A school question belongs to no topic, so there's no topic to link to.
+  await expect(daily.getByRole("link", { name: /From topic/ })).toHaveCount(0);
 
   // Coming back shows how it went, folded, and there's no second try.
   await page.reload();
@@ -957,4 +963,24 @@ test("the question of the day is answered once on the dashboard", async ({ page,
     .eq("kind", "daily");
   expect(data).toHaveLength(1);
   expect(data![0]).toMatchObject({ score: 1, finished_at: expect.any(String) });
+});
+
+test("the question of the day draws on units the student has practiced", async ({ page, student }) => {
+  await admin.from("enrollments").insert({ user_id: student.id, course_id: "sample-course" });
+  const unit = sample.units[0]!;
+  await admin.from("topic_mastery").insert({
+    user_id: student.id,
+    topic_id: unit.topics[0]!.id,
+    unit_id: unit.id,
+    course_id: sample.id,
+    level: "familiar",
+  });
+  await page.goto("/");
+  const daily = page.getByRole("region", { name: "Question of the day" });
+  const asked = plain(await daily.locator("#daily-prompt").textContent());
+  // The course and the school take turns by day, so either can come up. Never a unit they haven't practiced.
+  const fromUnit = unit.questions.some((q) => plain(q.prompt) === asked);
+  const fromSchool = school.questions.some((q) => plain(q.prompt) === asked);
+  expect(fromUnit || fromSchool).toBe(true);
+  await expect(daily).toContainText(fromUnit ? sample.title : school.name);
 });

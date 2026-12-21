@@ -28,7 +28,8 @@ export type PublicQuestion = {
 export type Answer = { choice: number } | { value: string } | { text: string };
 
 export type TopicLink = { label: string; href: string };
-type Graded = { correct: boolean; xp: number; capped?: boolean; topic: TopicLink };
+/** `topic` is missing for questions that belong to no topic, like the ones about the school. */
+type Graded = { correct: boolean; xp: number; capped?: boolean; topic?: TopicLink };
 /** Sent only after the question is answered. */
 export type Feedback = Graded &
   (

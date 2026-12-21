@@ -1,6 +1,7 @@
-// Writes generated/: one module per course, plus an index. Only server code may import it.
+// Writes generated/: one module per course, the school questions, plus an index. Only server code may import it.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { compile, filterCourse } from "../lib/content/compile";
+import { compileSchool } from "../lib/content/school";
 import type { Status } from "../lib/content/types";
 
 if (existsSync(".env.local") && !process.env.VERCEL) process.loadEnvFile(".env.local");
@@ -18,6 +19,8 @@ const { courses, errors } = compile(
   ],
   "public",
 );
+const school = compileSchool("content/school.yaml");
+errors.push(...school.errors);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -37,6 +40,15 @@ writeFileSync(
   `import "server-only";\nexport const loaders: Record<string, () => Promise<{ default: unknown }>> = {\n${kept
     .map((c) => `  ${JSON.stringify(c.id)}: () => import("./${c.id}"),`)
     .join("\n")}\n};\n`,
+);
+// Always written, so the server can import it even when there are no school questions.
+const asked = school.school && {
+  ...school.school,
+  questions: school.school.questions.filter((q) => allowed.includes(q.status)),
+};
+writeFileSync(
+  "generated/school.ts",
+  `import "server-only";\nconst data: unknown = JSON.parse(${JSON.stringify(JSON.stringify(asked))});\nexport default data;\n`,
 );
 console.log(
   `Built ${kept.length} course${kept.length === 1 ? "" : "s"}${fixtures ? " (sample course included)" : ""}.`,

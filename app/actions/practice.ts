@@ -18,7 +18,7 @@ import {
   STARRED,
   ULTRA_PACE,
 } from "@/lib/practice/choose";
-import { dailyQuestion, enrolledIn, openDaily } from "@/lib/practice/daily";
+import { dailyQuestion, enrolledIn, openDaily, practicedUnits, type Asked } from "@/lib/practice/daily";
 import { feedback, grade, guide, selfScorePassed, type Response } from "@/lib/practice/grade";
 import { levelsAfter, scoreOf, XP } from "@/lib/practice/outcome";
 import {
@@ -240,26 +240,38 @@ type Recorded =
   | { correct: boolean; xp: number; capped: boolean; repeat: false };
 
 /** Saves once. A second submit gets the first one's result back, so a retry can't change an answer or pay twice. */
+/** A question in a course, as quizzes find it. */
+const inCourse = (found: NonNullable<Awaited<ReturnType<typeof findQuestion>>>): Asked => ({
+  question: found.question,
+  label: found.course.title,
+  courseId: found.course.id,
+  unitId: found.unit.id,
+  topicId: found.topic.id,
+  link: topicLink(found),
+});
+
 async function record(
   user: User,
   row: SessionRow,
-  found: NonNullable<Awaited<ReturnType<typeof findQuestion>>>,
+  asked: Asked,
   correct: boolean,
   response: Response,
 ): Promise<Problem | { feedback: Feedback }> {
-  const { question, topic, unit, course } = found;
+  const { question } = asked;
   const written = question.kind === "frq";
+  // Only course questions go on the review list. A school question has no unit to review it in.
+  const inUnit = asked.unitId !== null && asked.courseId !== null;
   const saved = await rpc<Recorded>("record_answer", {
     p_user: user.id,
     p_session: row.id,
     p_question: question.id,
-    p_topic: topic.id,
-    p_unit: unit.id,
-    p_course: course.id,
+    p_topic: asked.topicId,
+    p_unit: asked.unitId,
+    p_course: asked.courseId,
     p_correct: correct,
     p_response: response,
     p_xp: written ? 0 : XP[row.kind as QuizKind],
-    p_track_mistake: !written,
+    p_track_mistake: !written && inUnit,
   });
   if ("error" in saved)
     return {
@@ -270,7 +282,7 @@ async function record(
     }[saved.error];
   revalidatePath("/", "layout");
   const attempt = saved.repeat ? saved : { ...saved, response };
-  return { feedback: feedback(question, orderOf(row, question), attempt, topicLink(found)) };
+  return { feedback: feedback(question, orderOf(row, question), attempt, asked.link) };
 }
 
 const Submission = z.object({
@@ -308,7 +320,7 @@ export async function answerQuestion(
   }
   const graded = grade(q, orderOf(row, q), answer);
   if (!graded) return { error: q.kind === "numeric" ? "Enter a number, like 3.5." : BAD_INPUT };
-  return record(user, row, found, graded.correct, graded.response);
+  return record(user, row, inCourse(found), graded.correct, graded.response);
 }
 
 const SelfScore = z.object({ session: z.uuid(), question: id, points: z.array(z.boolean()).max(30) });
@@ -329,7 +341,7 @@ export async function selfScore(input: z.input<typeof SelfScore>): Promise<Probl
   if (row.finished_at) return FINISHED;
   const text = row.result?.drafts?.[question];
   if (!text) return { error: "Write your answer first." };
-  return record(user, row, found, selfScorePassed(points), { text, points });
+  return record(user, row, inCourse(found), selfScorePassed(points), { text, points });
 }
 
 /** Closes a quiz once every question is answered and works out the level changes. */
@@ -374,13 +386,14 @@ export async function answerDaily(input: z.input<typeof Daily>): Promise<Problem
   const parsed = Daily.safeParse(input);
   if (!parsed.success) return { error: BAD_INPUT };
   const { question, choice } = parsed.data;
-  const daily = await dailyQuestion(user, await enrolledIn());
+  const [enrolled, practiced] = await Promise.all([enrolledIn(), practicedUnits()]);
+  const daily = await dailyQuestion(user, enrolled, practiced);
   // The day, their courses, or the questions changed while the page was open.
-  if (daily?.found.question.id !== question) return { error: "There's a new question. Refresh the page." };
+  if (daily?.asked.question.id !== question) return { error: "There's a new question. Refresh the page." };
   const row = daily.row ?? (await openDaily(user, daily));
-  const graded = grade(daily.found.question, orderOf(row, daily.found.question), { choice });
+  const graded = grade(daily.asked.question, orderOf(row, daily.asked.question), { choice });
   if (!graded) return { error: BAD_INPUT };
-  const saved = await record(user, row, daily.found, graded.correct, graded.response);
+  const saved = await record(user, row, daily.asked, graded.correct, graded.response);
   if ("error" in saved) return saved;
   await rpc("finish_session", {
     p_user: user.id,

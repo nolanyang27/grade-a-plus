@@ -1,0 +1,826 @@
+# Questions about Bellarmine for the question of the day. Every fact is from a public page, listed under sources.
+# A fact that changes each year (who holds a job) has an `until` date. After it, the question isn't asked until someone
+# checks it again and moves the date. Never add anything about a student.
+name: "Bellarmine"
+checks:
+  pass1: { by: "Claude (Opus), read every source", at: "2026-12-21" }
+  pass2: { by: "Claude (Haiku), answered from the sources before seeing the key", at: "2026-12-21" }
+questions:
+  - id: "school.q001"
+    prompt: "The school that became Bellarmine was founded in what year?"
+    choices:
+      - id: A
+        text: "1928"
+        explanation: "That's when it took the name Bellarmine. It began in 1851."
+      - id: B
+        text: "1789"
+        explanation: "Too early. The school began as Santa Clara College in 1851."
+      - id: C
+        text: "1851"
+        explanation: "Jesuits founded Santa Clara College, where Bellarmine began, in 1851."
+      - id: D
+        text: "1906"
+        explanation: "Too late. The school began as Santa Clara College in 1851."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q002"
+    prompt: "What was Bellarmine called when it was founded?"
+    choices:
+      - id: A
+        text: "Mission Valley Academy"
+        explanation: "Not its name. It began as Santa Clara College."
+      - id: B
+        text: "Santa Clara College"
+        explanation: "It began as Santa Clara College, a school for both high school and college students."
+      - id: C
+        text: "San Jose College"
+        explanation: "Not its name. It began as Santa Clara College."
+      - id: D
+        text: "Hedding Street School"
+        explanation: "Hedding Street is where the school is now. It began as Santa Clara College."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q003"
+    prompt: "Who founded Santa Clara College, the school Bellarmine grew out of?"
+    choices:
+      - id: A
+        text: "St. Robert Bellarmine"
+        explanation: "The school was named for him in 1928. He lived centuries earlier."
+      - id: B
+        text: "St. Ignatius of Loyola"
+        explanation: "He founded the Society of Jesus in 1540, not this school."
+      - id: C
+        text: "Fr. John Nobili, S.J."
+        explanation: "Fr. John Nobili and his Jesuit companions founded it in 1851."
+      - id: D
+        text: "The Bishop of San Jose"
+        explanation: "No. Fr. John Nobili founded Santa Clara College in 1851."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q004"
+    prompt: "In what year did the school take the name Bellarmine College Preparatory?"
+    choices:
+      - id: A
+        text: "1928"
+        explanation: "It was renamed in 1928, a few years after moving to its College Park campus."
+      - id: B
+        text: "1900"
+        explanation: "Too early. It was still part of Santa Clara College then."
+      - id: C
+        text: "1851"
+        explanation: "That's when the school was founded, as Santa Clara College."
+      - id: D
+        text: "1951"
+        explanation: "Too late. The name dates from 1928."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q005"
+    prompt: "St. Robert Bellarmine, the school's namesake, was what?"
+    choices:
+      - id: A
+        text: "The first Jesuit in California"
+        explanation: "No. He was a 16th-century Jesuit cardinal."
+      - id: B
+        text: "A founder of the Jesuit order"
+        explanation: "St. Ignatius of Loyola founded the Jesuits. Bellarmine was a later Jesuit cardinal."
+      - id: C
+        text: "Santa Clara College's founder"
+        explanation: "Fr. John Nobili founded Santa Clara College."
+      - id: D
+        text: "A 16th-century Jesuit cardinal"
+        explanation: "He was Robert Cardinal Bellarmine, a 16th-century Jesuit."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+  - id: "school.q006"
+    prompt: "Bellarmine and which university started out as one school?"
+    choices:
+      - id: A
+        text: "Santa Clara University"
+        explanation: "Santa Clara College split into Santa Clara University and the high school that became Bellarmine."
+      - id: B
+        text: "Stanford University"
+        explanation: "No. Bellarmine split from Santa Clara College, now Santa Clara University."
+      - id: C
+        text: "University of San Francisco"
+        explanation: "No. Bellarmine split from Santa Clara College, now Santa Clara University."
+      - id: D
+        text: "San Jose State University"
+        explanation: "No. Bellarmine split from Santa Clara College, now Santa Clara University."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q007"
+    prompt: "Bellarmine is the ___ oldest Jesuit high school west of the Mississippi River."
+    choices:
+      - id: A
+        text: "Oldest"
+        explanation: "Close, but the school says it is the second oldest."
+      - id: B
+        text: "Third"
+        explanation: "Bellarmine is the second oldest, not the third."
+      - id: C
+        text: "Second"
+        explanation: "Bellarmine calls itself the second oldest Jesuit high school west of the Mississippi."
+      - id: D
+        text: "Fifth"
+        explanation: "Bellarmine is the second oldest, not the fifth."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+  - id: "school.q008"
+    prompt: "The Society of Jesus, the order behind Bellarmine, began in 1540 with how many men?"
+    choices:
+      - id: A
+        text: "Three"
+        explanation: "Too few. The Jesuits began with seven men."
+      - id: B
+        text: "Forty"
+        explanation: "Far too many. The Jesuits began with seven men."
+      - id: C
+        text: "Twelve"
+        explanation: "Too many. The Jesuits began with seven men."
+      - id: D
+        text: "Seven"
+        explanation: "St. Ignatius of Loyola started the Jesuits in 1540 with seven men."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Jesuit education since 1851", kind: "web", url: "https://bcp.org/who-we-are/jesuit-education-1851", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+  - id: "school.q009"
+    prompt: "What does the Jesuit motto Ad Majorem Dei Gloriam mean?"
+    choices:
+      - id: A
+        text: "A faith that does justice"
+        explanation: "That phrase is from Bellarmine's mission, not the Latin motto."
+      - id: B
+        text: "Bells ring for all"
+        explanation: "Not the meaning. AMDG means for the greater glory of God."
+      - id: C
+        text: "Men for and with others"
+        explanation: "That phrase is from Bellarmine's mission, not the Latin motto."
+      - id: D
+        text: "For the greater glory of God"
+        explanation: "Ad Majorem Dei Gloriam, or AMDG, means for the greater glory of God."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Student life", kind: "web", url: "https://bcp.org/student-life", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Our mission", kind: "web", url: "https://www.bcp.org/who-we-are/our-mission", accessed: "2026-12-21" }
+  - id: "school.q010"
+    prompt: "Bellarmine's mission is to form men ___ who live a faith that does justice."
+    choices:
+      - id: A
+        text: "ready to lead the world"
+        explanation: "Not the phrase. The mission says men for and with others."
+      - id: B
+        text: "of courage and character"
+        explanation: "Not the phrase. The mission says men for and with others."
+      - id: C
+        text: "of learning and prayer"
+        explanation: "Not the phrase. The mission says men for and with others."
+      - id: D
+        text: "for and with others"
+        explanation: "The mission is to form men for and with others who live a faith that does justice."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Our mission", kind: "web", url: "https://www.bcp.org/who-we-are/our-mission", accessed: "2026-12-21" }
+      - { label: "Bellarmine 2024-25 student-parent handbook", kind: "primary", url: "https://www.bcp.org/sites/default/files/2025-03/24-25%20Bellarmine%20Student-Parent%20Handbook.pdf", accessed: "2026-12-21" }
+  - id: "school.q011"
+    prompt: "Bellarmine's address is 960 West ___ Street."
+    choices:
+      - id: A
+        text: "Hedding"
+        explanation: "Bellarmine is at 960 West Hedding Street in San Jose."
+      - id: B
+        text: "Taylor"
+        explanation: "Not the street. Bellarmine is on West Hedding Street."
+      - id: C
+        text: "San Carlos"
+        explanation: "Not the street. Bellarmine is on West Hedding Street."
+      - id: D
+        text: "Santa Clara"
+        explanation: "Not the street. Bellarmine is on West Hedding Street."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Bellarmine senior profile, class of 2025", kind: "primary", url: "https://bcp.org/sites/default/files/2024-11/2025%20Senior%20Profile.pdf", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+  - id: "school.q012"
+    prompt: "Which is NOT one of the six qualities in Bellarmine's Profile of the Graduate?"
+    choices:
+      - id: A
+        text: "Naturally Competitive"
+        explanation: "It isn't one. The six include Open to Growth, Intellectually Competent, Religious, Loving, and Committed to Doing Justice."
+      - id: B
+        text: "Open to Growth"
+        explanation: "This is one of the six qualities."
+      - id: C
+        text: "Intellectually Competent"
+        explanation: "This is one of the six qualities."
+      - id: D
+        text: "Committed to Doing Justice"
+        explanation: "This is one of the six qualities."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Bellarmine 2024-25 student-parent handbook", kind: "primary", url: "https://www.bcp.org/sites/default/files/2025-03/24-25%20Bellarmine%20Student-Parent%20Handbook.pdf", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+  - id: "school.q013"
+    prompt: "As of the 2026-27 school year, who chairs Bellarmine's math department?"
+    choices:
+      - id: A
+        text: "Brandon Hernandez"
+        explanation: "Brandon Hernandez is listed as chair of Mathematics."
+      - id: B
+        text: "Matt Delateur"
+        explanation: "He chairs English."
+      - id: C
+        text: "Brad Lindemann"
+        explanation: "He chairs Computer Science."
+      - id: D
+        text: "Steve Flowers"
+        explanation: "He chairs Science."
+    answer: A
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q014"
+    prompt: "As of the 2026-27 school year, who chairs Bellarmine's science department?"
+    choices:
+      - id: A
+        text: "Steve Flowers"
+        explanation: "Steve Flowers is listed as chair of Science."
+      - id: B
+        text: "Ted Turkington"
+        explanation: "He chairs Fitness and Health."
+      - id: C
+        text: "Mark McDougall"
+        explanation: "He chairs Religious Studies."
+      - id: D
+        text: "Laura Martinez Serrania"
+        explanation: "She chairs Modern and Classical Language."
+    answer: A
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q015"
+    prompt: "As of the 2026-27 school year, who chairs Bellarmine's computer science department?"
+    choices:
+      - id: A
+        text: "Mark McDougall"
+        explanation: "He chairs Religious Studies."
+      - id: B
+        text: "Matt Delateur"
+        explanation: "He chairs English."
+      - id: C
+        text: "Brandon Hernandez"
+        explanation: "He chairs Mathematics."
+      - id: D
+        text: "Brad Lindemann"
+        explanation: "Brad Lindemann is listed as chair of Computer Science."
+    answer: D
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q016"
+    prompt: "As of the 2026-27 school year, who chairs Bellarmine's English department?"
+    choices:
+      - id: A
+        text: "Brad Lindemann"
+        explanation: "He chairs Computer Science."
+      - id: B
+        text: "Matt Delateur"
+        explanation: "Matt Delateur is listed as chair of English."
+      - id: C
+        text: "Steve Flowers"
+        explanation: "He chairs Science."
+      - id: D
+        text: "Ted Turkington"
+        explanation: "He chairs Fitness and Health."
+    answer: B
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q017"
+    prompt: "As of the 2026-27 school year, who chairs Bellarmine's religious studies department?"
+    choices:
+      - id: A
+        text: "Mark McDougall"
+        explanation: "Mark McDougall is listed as chair of Religious Studies."
+      - id: B
+        text: "Matt Delateur"
+        explanation: "He chairs English."
+      - id: C
+        text: "Steve Flowers"
+        explanation: "He chairs Science."
+      - id: D
+        text: "Brandon Hernandez"
+        explanation: "He chairs Mathematics."
+    answer: A
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q018"
+    prompt: "As of the 2026-27 school year, who chairs Modern and Classical Language?"
+    choices:
+      - id: A
+        text: "Mark McDougall"
+        explanation: "He chairs Religious Studies."
+      - id: B
+        text: "Laura Martinez Serrania"
+        explanation: "Laura Martinez Serrania is listed as chair of Modern and Classical Language."
+      - id: C
+        text: "Ted Turkington"
+        explanation: "He chairs Fitness and Health."
+      - id: D
+        text: "Brad Lindemann"
+        explanation: "He chairs Computer Science."
+    answer: B
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q019"
+    prompt: "As of the 2026-27 school year, who is Bellarmine's principal?"
+    choices:
+      - id: A
+        text: "Mark Moreno"
+        explanation: "Not the principal. Rod Jemison is."
+      - id: B
+        text: "Chris Meyercord"
+        explanation: "He is the president, not the principal."
+      - id: C
+        text: "Rod Jemison"
+        explanation: "Rod Jemison is the principal."
+      - id: D
+        text: "Nick Creech"
+        explanation: "Not the principal. Rod Jemison is."
+    answer: C
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: School leadership", kind: "web", url: "https://www.bcp.org/who-we-are/school-leadership", accessed: "2026-12-21" }
+      - { label: "Bellarmine senior profile, class of 2025", kind: "primary", url: "https://bcp.org/sites/default/files/2024-11/2025%20Senior%20Profile.pdf", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q020"
+    prompt: "Who is set to become Bellarmine's president on July 1, 2027?"
+    choices:
+      - id: A
+        text: "Fr. Erick Berrelleza, S.J."
+        explanation: "Bellarmine named Fr. Erick Berrelleza, S.J. as its next president, starting July 1, 2027."
+      - id: B
+        text: "Mark Moreno"
+        explanation: "No. Fr. Erick Berrelleza, S.J. is the next president."
+      - id: C
+        text: "Chris Meyercord"
+        explanation: "He is the current president, and 2026-27 is his final year."
+      - id: D
+        text: "Rod Jemison"
+        explanation: "He is the principal."
+    answer: A
+    until: "2027-06-30"
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: School leadership", kind: "web", url: "https://www.bcp.org/who-we-are/school-leadership", accessed: "2026-12-21" }
+  - id: "school.q021"
+    prompt: "How many semesters of religious studies does a student need to graduate?"
+    choices:
+      - id: A
+        text: "Two"
+        explanation: "Too few. The requirement is six semesters."
+      - id: B
+        text: "Eight"
+        explanation: "Too many. The requirement is six semesters."
+      - id: C
+        text: "Six"
+        explanation: "Bellarmine requires six semesters of religious studies."
+      - id: D
+        text: "Four"
+        explanation: "Too few. The requirement is six semesters."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine senior profile, class of 2025", kind: "primary", url: "https://bcp.org/sites/default/files/2024-11/2025%20Senior%20Profile.pdf", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q022"
+    prompt: "Which of these languages does Bellarmine NOT teach?"
+    choices:
+      - id: A
+        text: "American Sign Language"
+        explanation: "Bellarmine teaches ASL."
+      - id: B
+        text: "Latin"
+        explanation: "Bellarmine teaches Latin."
+      - id: C
+        text: "German"
+        explanation: "Bellarmine teaches American Sign Language, French, Latin, Mandarin, and Spanish."
+      - id: D
+        text: "Mandarin"
+        explanation: "Bellarmine teaches Mandarin."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q023"
+    prompt: "What is the name of Bellarmine's library?"
+    choices:
+      - id: A
+        text: "Lokey Library"
+        explanation: "Not the name. The library is Mathewson Library."
+      - id: B
+        text: "Sobrato Library"
+        explanation: "Not the name. The library is Mathewson Library."
+      - id: C
+        text: "Nobili Library"
+        explanation: "Fr. Nobili founded the school, but the library is Mathewson Library."
+      - id: D
+        text: "Mathewson Library"
+        explanation: "The school library is Mathewson Library."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Mathewson Library", kind: "web", url: "https://www.bcp.org/academics/library", accessed: "2026-12-21" }
+      - { label: "Bellarmine: Who we are", kind: "web", url: "https://bcp.org/who-we-are", accessed: "2026-12-21" }
+  - id: "school.q024"
+    prompt: "In Bellarmine's weighted GPA, how much extra does an honors or AP grade count?"
+    choices:
+      - id: A
+        text: "Two points"
+        explanation: "Too much. Each honors or AP grade adds one point."
+      - id: B
+        text: "One point"
+        explanation: "The weighted GPA adds one extra point for each honors or AP grade."
+      - id: C
+        text: "Nothing extra"
+        explanation: "No. In the weighted GPA, each honors or AP grade adds one point."
+      - id: D
+        text: "Half a point"
+        explanation: "Not quite. Each honors or AP grade adds one point."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Bellarmine senior profile, class of 2025", kind: "primary", url: "https://bcp.org/sites/default/files/2024-11/2025%20Senior%20Profile.pdf", accessed: "2026-12-21" }
+  - id: "school.q025"
+    prompt: "How does Bellarmine handle class rank?"
+    choices:
+      - id: A
+        text: "It ranks every student"
+        explanation: "No. Bellarmine doesn't compute class rank."
+      - id: B
+        text: "It ranks seniors only"
+        explanation: "No. Bellarmine doesn't compute class rank."
+      - id: C
+        text: "It doesn't compute one"
+        explanation: "Bellarmine doesn't compute or report class rank."
+      - id: D
+        text: "It ranks only the top tenth"
+        explanation: "No. Bellarmine doesn't compute class rank."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine senior profile, class of 2025", kind: "primary", url: "https://bcp.org/sites/default/files/2024-11/2025%20Senior%20Profile.pdf", accessed: "2026-12-21" }
+  - id: "school.q026"
+    prompt: "Before signing up for an honors or AP class, students go through what?"
+    choices:
+      - id: A
+        text: "A placement draft"
+        explanation: "No draft. Students go through Informed Enrollment."
+      - id: B
+        text: "A course lottery"
+        explanation: "No lottery. Students go through Informed Enrollment."
+      - id: C
+        text: "Open sign-up"
+        explanation: "Not open. Students go through Informed Enrollment."
+      - id: D
+        text: "Informed Enrollment"
+        explanation: "Informed Enrollment is the process for signing up for honors and AP classes."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Course offerings by department", kind: "web", url: "https://www.bcp.org/academics/departments", accessed: "2026-12-21" }
+  - id: "school.q027"
+    prompt: "What is Bellarmine's FRC robotics team, Team 254, called?"
+    choices:
+      - id: A
+        text: "The Circuit Breakers"
+        explanation: "Not the name. Team 254 is the Cheesy Poofs."
+      - id: B
+        text: "The Cheesy Poofs"
+        explanation: "Team 254 is the Cheesy Poofs."
+      - id: C
+        text: "The Robo Bells"
+        explanation: "Not the name. Team 254 is the Cheesy Poofs."
+      - id: D
+        text: "The Bell Ringers"
+        explanation: "Not the name. Team 254 is the Cheesy Poofs."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Robotics", kind: "web", url: "https://www.bcp.org/student-life/robotics", accessed: "2026-12-21" }
+      - { label: "Team 254: About", kind: "web", url: "https://www.team254.com/about/", accessed: "2026-12-21" }
+  - id: "school.q028"
+    prompt: "How many FIRST Robotics world championships has Team 254 won?"
+    choices:
+      - id: A
+        text: "Five"
+        explanation: "Team 254 won in 2011, 2014, 2017, 2018, and 2022."
+      - id: B
+        text: "Two"
+        explanation: "More than that. Team 254 has won five."
+      - id: C
+        text: "Three"
+        explanation: "More than that. Team 254 has won five."
+      - id: D
+        text: "Seven"
+        explanation: "Fewer than that. Team 254 has won five."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Robotics", kind: "web", url: "https://www.bcp.org/student-life/robotics", accessed: "2026-12-21" }
+      - { label: "Team 254: About", kind: "web", url: "https://www.team254.com/about/", accessed: "2026-12-21" }
+  - id: "school.q029"
+    prompt: "Team 254 started in 1998 at which school before moving to Bellarmine?"
+    choices:
+      - id: A
+        text: "Santa Clara University"
+        explanation: "No. The team began at Broadway High School."
+      - id: B
+        text: "Presentation High School"
+        explanation: "No. The team began at Broadway High School."
+      - id: C
+        text: "Lincoln High School"
+        explanation: "No. The team began at Broadway High School."
+      - id: D
+        text: "Broadway High School"
+        explanation: "The team began at Broadway High School and moved to Bellarmine in 2000."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Robotics", kind: "web", url: "https://www.bcp.org/student-life/robotics", accessed: "2026-12-21" }
+      - { label: "Team 254: About", kind: "web", url: "https://www.team254.com/about/", accessed: "2026-12-21" }
+  - id: "school.q030"
+    prompt: "Which organization formed Team 254 in 1998?"
+    choices:
+      - id: A
+        text: "Apple"
+        explanation: "No. NASA Ames Research Center formed the team."
+      - id: B
+        text: "Stanford University"
+        explanation: "No. NASA Ames Research Center formed the team."
+      - id: C
+        text: "NASA Ames Research Center"
+        explanation: "Team 254 was formed by NASA Ames Research Center in 1998."
+      - id: D
+        text: "Santa Clara University"
+        explanation: "No. NASA Ames Research Center formed the team."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Robotics", kind: "web", url: "https://www.bcp.org/student-life/robotics", accessed: "2026-12-21" }
+      - { label: "Team 254: About", kind: "web", url: "https://www.team254.com/about/", accessed: "2026-12-21" }
+  - id: "school.q031"
+    prompt: "What post-season robotics tournament has Team 254 hosted every year since 2014?"
+    choices:
+      - id: A
+        text: "Valley Robot Open"
+        explanation: "Not the name. The tournament is Chezy Champs."
+      - id: B
+        text: "Chezy Champs"
+        explanation: "Team 254 has hosted Chezy Champs every year since 2014."
+      - id: C
+        text: "The Poof Classic"
+        explanation: "Not the name. The tournament is Chezy Champs."
+      - id: D
+        text: "The Bell Bowl"
+        explanation: "Not the name. The tournament is Chezy Champs."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Robotics", kind: "web", url: "https://www.bcp.org/student-life/robotics", accessed: "2026-12-21" }
+  - id: "school.q032"
+    prompt: "What is Bellarmine's yearbook called?"
+    choices:
+      - id: A
+        text: "Bell Tower"
+        explanation: "Not the name. The yearbook is the Carillon."
+      - id: B
+        text: "Carillon"
+        explanation: "The yearbook is the Carillon."
+      - id: C
+        text: "The Cardinal"
+        explanation: "That was the old printed newspaper."
+      - id: D
+        text: "The Bell"
+        explanation: "The Bell Online is the online publication that replaced The Cardinal."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Student communications", kind: "web", url: "https://bcp.org/student-life/communications", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q033"
+    prompt: "The Bell Online replaced which printed student newspaper?"
+    choices:
+      - id: A
+        text: "The Ignatian"
+        explanation: "Not the name. The printed paper was The Cardinal."
+      - id: B
+        text: "The Cardinal"
+        explanation: "The Bell Online replaced The Cardinal, the printed paper for many decades."
+      - id: C
+        text: "The Carillon"
+        explanation: "That's the yearbook."
+      - id: D
+        text: "The Bellwether"
+        explanation: "Not the name. The printed paper was The Cardinal."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Student communications", kind: "web", url: "https://bcp.org/student-life/communications", accessed: "2026-12-21" }
+  - id: "school.q034"
+    prompt: "Where does KBCP, Bellarmine's radio station, broadcast from?"
+    choices:
+      - id: A
+        text: "The gym"
+        explanation: "Not there. KBCP is on the third floor of the Sobrato Center."
+      - id: B
+        text: "The Lokey Academic Center"
+        explanation: "Not there. KBCP is on the third floor of the Sobrato Center."
+      - id: C
+        text: "Mathewson Library"
+        explanation: "Not there. KBCP is on the third floor of the Sobrato Center."
+      - id: D
+        text: "The Sobrato Center"
+        explanation: "KBCP broadcasts from a studio on the third floor of the Sobrato Center."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Student communications", kind: "web", url: "https://bcp.org/student-life/communications", accessed: "2026-12-21" }
+  - id: "school.q035"
+    prompt: "About how many seats does the theater in the Sobrato Center have?"
+    choices:
+      - id: A
+        text: "1,600"
+        explanation: "Far too many. The theater has 440 seats."
+      - id: B
+        text: "900"
+        explanation: "Too many. The theater has 440 seats."
+      - id: C
+        text: "440"
+        explanation: "The Sobrato Center is built around a 440-seat theater."
+      - id: D
+        text: "150"
+        explanation: "Too few. The theater has 440 seats."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Steinberg Hart: Bellarmine Sobrato Center for Humanities and the Arts", kind: "web", url: "https://www.steinberghart.com/design/projects/bellarmine-college-preparatory-high-school-sobrato-center-for-humanities-the-arts/", accessed: "2026-12-21" }
+  - id: "school.q036"
+    prompt: "Which of these is one of Bellarmine's two improv troupes?"
+    choices:
+      - id: A
+        text: "Bell Jesters"
+        explanation: "Not one. The troupes are Sanguine Humours and Nonsensicals."
+      - id: B
+        text: "Cheesy Comedy"
+        explanation: "Not one. The troupes are Sanguine Humours and Nonsensicals."
+      - id: C
+        text: "Sanguine Humours"
+        explanation: "The two troupes are Sanguine Humours and Nonsensicals."
+      - id: D
+        text: "Laughing Bells"
+        explanation: "Not one. The troupes are Sanguine Humours and Nonsensicals."
+    answer: C
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Student life", kind: "web", url: "https://bcp.org/student-life", accessed: "2026-12-21" }
+  - id: "school.q037"
+    prompt: "About how many student-run clubs does Bellarmine have?"
+    choices:
+      - id: A
+        text: "More than 100"
+        explanation: "Bellarmine has more than 100 student-run clubs."
+      - id: B
+        text: "About 25"
+        explanation: "Far more than that. There are more than 100."
+      - id: C
+        text: "More than 300"
+        explanation: "Fewer than that. There are more than 100."
+      - id: D
+        text: "About 50"
+        explanation: "More than that. There are more than 100."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Bellarmine: Student life", kind: "web", url: "https://bcp.org/student-life", accessed: "2026-12-21" }
+  - id: "school.q038"
+    prompt: "Former San Jose mayor Sam Liccardo graduated from Bellarmine in what year?"
+    choices:
+      - id: A
+        text: "2007"
+        explanation: "Twenty years off. He's class of 1987."
+      - id: B
+        text: "1977"
+        explanation: "Ten years off. He's class of 1987."
+      - id: C
+        text: "1997"
+        explanation: "Ten years off. He's class of 1987."
+      - id: D
+        text: "1987"
+        explanation: "Sam Liccardo is Bellarmine class of 1987."
+    answer: D
+    status: "verified"
+    sources:
+      - { label: "Wikipedia: List of Bellarmine College Preparatory alumni", kind: "reference", url: "https://en.wikipedia.org/wiki/List_of_Bellarmine_College_Preparatory_alumni", accessed: "2026-12-21" }
+      - { label: "The Bell: From Bellarmine to Capitol Hill, with Sam Liccardo, class of '87", kind: "web", url: "https://bellonline.org/2024/05/02/from-bellarmine-to-capitol-hill-forming-communities-and-searching-for-common-values-with-former-san-jose-mayor-sam-liccardo-bellarmine-class-of-87/", accessed: "2026-12-21" }
+  - id: "school.q039"
+    prompt: "Bellarmine alum Brian Armstrong founded which company?"
+    choices:
+      - id: A
+        text: "Robinhood"
+        explanation: "No. Brian Armstrong founded Coinbase."
+      - id: B
+        text: "Coinbase"
+        explanation: "Brian Armstrong is the founder and CEO of Coinbase."
+      - id: C
+        text: "Netflix"
+        explanation: "No. Brian Armstrong founded Coinbase."
+      - id: D
+        text: "Zoom"
+        explanation: "No. Brian Armstrong founded Coinbase."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Wikipedia: List of Bellarmine College Preparatory alumni", kind: "reference", url: "https://en.wikipedia.org/wiki/List_of_Bellarmine_College_Preparatory_alumni", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Brian Armstrong (businessman)", kind: "reference", url: "https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)", accessed: "2026-12-21" }
+  - id: "school.q040"
+    prompt: "Alum Viet Thanh Nguyen won the 2016 Pulitzer Prize for fiction for which novel?"
+    choices:
+      - id: A
+        text: "The Quiet Harbor"
+        explanation: "Not his novel. He won for The Sympathizer."
+      - id: B
+        text: "The Sympathizer"
+        explanation: "Viet Thanh Nguyen, class of 1988, won the Pulitzer for The Sympathizer."
+      - id: C
+        text: "Bells of San Jose"
+        explanation: "Not his novel. He won for The Sympathizer."
+      - id: D
+        text: "Hedding Street"
+        explanation: "Not his novel. He won for The Sympathizer."
+    answer: B
+    status: "verified"
+    sources:
+      - { label: "Wikipedia: List of Bellarmine College Preparatory alumni", kind: "reference", url: "https://en.wikipedia.org/wiki/List_of_Bellarmine_College_Preparatory_alumni", accessed: "2026-12-21" }
+      - { label: "Wikipedia: Bellarmine College Preparatory", kind: "reference", url: "https://en.wikipedia.org/wiki/Bellarmine_College_Preparatory", accessed: "2026-12-21" }
+  - id: "school.q041"
+    prompt: "Bellarmine alum Matt Mahan became mayor of which city?"
+    choices:
+      - id: A
+        text: "San Jose"
+        explanation: "Matt Mahan, who attended Bellarmine, became mayor of San Jose."
+      - id: B
+        text: "Palo Alto"
+        explanation: "No. Matt Mahan became mayor of San Jose."
+      - id: C
+        text: "Sunnyvale"
+        explanation: "No. Matt Mahan became mayor of San Jose."
+      - id: D
+        text: "Santa Clara"
+        explanation: "No. Matt Mahan became mayor of San Jose."
+    answer: A
+    status: "verified"
+    sources:
+      - { label: "Wikipedia: Matt Mahan", kind: "reference", url: "https://en.wikipedia.org/wiki/Matt_Mahan", accessed: "2026-12-21" }
+      - { label: "Wikipedia: List of Bellarmine College Preparatory alumni", kind: "reference", url: "https://en.wikipedia.org/wiki/List_of_Bellarmine_College_Preparatory_alumni", accessed: "2026-12-21" }

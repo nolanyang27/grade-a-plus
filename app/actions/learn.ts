@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { actor, BAD_INPUT, NOT_SAVED, type Failure } from "@/lib/action";
 import { normalize } from "@/lib/community/text";
-import { findQuestion, findTopic, findUnit } from "@/lib/content";
+import { findQuestion, findSchoolQuestion, findTopic, findUnit } from "@/lib/content";
 import { whyNotSent } from "@/lib/requests";
 import { rpc } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
@@ -37,6 +37,7 @@ export async function reportMistake(input: z.input<typeof Report>): Promise<Fail
   const known =
     (await findTopic(target, user.isAdmin)) ??
     (await findQuestion(target, user.isAdmin)) ??
+    (await findSchoolQuestion(target, user.isAdmin)) ??
     (target.split(".").length === 2 && (await findUnit(target, user.isAdmin)));
   if (!known) return { error: BAD_INPUT };
   const { error } = await rpc<{ error?: string }>("send_report", {

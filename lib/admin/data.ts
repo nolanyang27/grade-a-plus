@@ -1,6 +1,6 @@
 import "server-only";
 import { topicName } from "@/lib/format";
-import { findQuestion, findTopic, findUnit } from "@/lib/content";
+import { findQuestion, findSchoolQuestion, findTopic, findUnit } from "@/lib/content";
 import type { ClassStatus } from "@/lib/requests";
 import { adminClient, rpc } from "@/lib/supabase/admin";
 import { parseTarget } from "./log";
@@ -138,6 +138,8 @@ export async function placeOf(id: string): Promise<Place> {
       label: `Question ${id.split(".").at(-1)} in ${topicName(question.topic)}`,
       href: `/admin/questions/${id}`,
     };
+  const school = await findSchoolQuestion(id, true);
+  if (school) return { label: `School question ${id.split(".").at(-1)}`, href: `/admin/questions/${id}` };
   const topic = await findTopic(id, true);
   if (topic)
     return {

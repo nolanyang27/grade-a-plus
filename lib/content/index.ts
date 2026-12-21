@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { loaders } from "@/generated";
 import { filterCourse } from "./compile-filter";
+import type { School, SchoolQuestion } from "./school";
 import type { Course, Question, Topic, Unit } from "./types";
 
 const PUBLIC = ["verified"] as const;
@@ -46,4 +47,15 @@ export async function findTopic(id: string, admin = false) {
   const found = await findUnit(id, admin);
   const topic = found?.unit.topics.find((t) => t.id === id);
   return found && topic ? { ...found, topic } : null;
+}
+
+/** Questions about the school, for the question of the day. Admins also see ones under review. */
+export async function getSchool(admin = false): Promise<School | null> {
+  const school = (await import("@/generated/school")).default as School | null;
+  if (!school) return null;
+  const allowed: string[] = process.env.NODE_ENV === "development" ? ["draft", "review", "verified"] : admin ? [...ADMIN] : [...PUBLIC];
+  return { ...school, questions: school.questions.filter((q) => allowed.includes(q.status)) };
+}
+export async function findSchoolQuestion(id: string, admin = false): Promise<SchoolQuestion | null> {
+  return (await getSchool(admin))?.questions.find((q) => q.id === id) ?? null;
 }

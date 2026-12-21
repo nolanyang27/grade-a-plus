@@ -69,10 +69,10 @@ export const guide = (q: Question, text: string): Guide => ({
 });
 
 /** Everything about the answer. Only for a question this student has already answered. */
-export function feedback(q: Question, order: string, attempt: Attempt, topic: TopicLink): Feedback {
+export function feedback(q: Question, order: string, attempt: Attempt, topic?: TopicLink): Feedback {
   const { correct, xp, capped } = attempt;
   const r = attempt.response ?? {};
-  const base = { correct, xp, capped, topic };
+  const base = { correct, xp, capped, ...(topic && { topic }) };
   if (q.kind === "mcq")
     return {
       ...base,

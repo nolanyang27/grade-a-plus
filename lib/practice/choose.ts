@@ -196,12 +196,13 @@ export function pickWeekly<T extends Leveled>(courseId: string, questions: T[], 
 
 type Daily = Item & Pick<Question, "stimulus">;
 /**
- * The question of the day, the same for everyone in a course. A student in several courses gets one course a day, in
- * turn. Only multiple choice with nothing to read first, so it fits on the dashboard. Null when there's none.
+ * The question of the day. Each pool is a course (only the units this student has practiced) or the school's questions.
+ * The pools take turns, a day each, and each walks through its own questions in a fixed shuffled order. Only multiple
+ * choice with nothing to read first, so it fits on the dashboard. Null when there's none.
  */
-export function pickDaily<T extends Daily>(courses: { id: string; questions: T[] }[], day: string): T | null {
+export function pickDaily<T extends Daily>(pools: { id: string; questions: T[] }[], day: string): T | null {
   const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : 1);
-  const open = courses
+  const open = pools
     .map(({ id, questions }) => ({
       id,
       pool: questions.filter((q) => q.kind === "mcq" && !q.stimulus).sort(byId),
@@ -211,7 +212,8 @@ export function pickDaily<T extends Daily>(courses: { id: string; questions: T[]
   if (!open.length) return null;
   const count = Math.floor(Date.parse(day) / 86_400_000);
   const { id, pool } = open[count % open.length]!;
-  return shuffle(pool, seeded(`${id}:daily`))[count % pool.length]!;
+  // Counting this pool's own turns, so with three pools it still reaches every question, not one in three.
+  return shuffle(pool, seeded(`${id}:daily`))[Math.floor(count / open.length) % pool.length]!;
 }
 
 /** The order a student sees the day's choices in. Worked out again when they answer, so nothing is saved before then. */
