@@ -224,3 +224,7 @@ One line each: date, decision, why.
   principal) is phrased "as of 2026-27" and has an `until` date, after which it stops being asked until someone checks it again. A wrong
   answer on a school question doesn't go on the review list, and its XP counts for no course. Each pool now walks through all of its own
   questions; before, with three courses, a course could only ever reach a third of them.
+- 2026-12-21: The AP Bio course picture is a meme Nolan picked ("Mitochondria is the powerhouse of the cell"). Its cartoon frame is the
+  "Protegent Yes" meme, from an animated ad for Protegent antivirus, so it is copyrighted and not public domain or CC. Nolan chose it
+  knowingly as the course tile, an exception to the image rule for this one picture. It was padded to a square with white; nothing else
+  changed. Images inside units still follow the public domain or CC rule.
