@@ -13,6 +13,8 @@ commit, so a second person's work wouldn't ship. A public repo works for everyon
 
 If the repo ever goes private, it needs Vercel Pro with everyone who commits on the team.
 
+Admin, backup, and recovery steps aren't in this repo. The founders keep them privately.
+
 ## What this is
 
 Grade A+ is a study site for Bellarmine College Preparatory students in honors and AP classes. Students create an
@@ -90,10 +92,8 @@ first. Each script prints how busy the computer was.
 Deployments, and use Instant Rollback on the last good one.
 
 Change the database only with a new file in `supabase/migrations/`. Merging one doesn't change the live database. Make a
-backup (below), then run `pnpm exec supabase db push --remote --dry-run` to see what would happen, and the same command
+backup first, then run `pnpm exec supabase db push --remote --dry-run` to see what would happen, and the same command
 without `--dry-run` to do it.
-
-Write down choices other people will wonder about in `DECISIONS.md`.
 
 ## Work on several branches at once
 
@@ -144,159 +144,6 @@ the new dates, check every one against those pages, and change `checked` to that
 
 A course shows its exam date when its `course.yaml` names the exam, like `exam: Biology`.
 
-## When the collaborator joins
-
-Nolan does the first four steps:
-
-1. Invite him to the repo, then he accepts the email from GitHub:
-   ```sh
-   gh api --method PUT repos/nolanyang27/grade-a-plus/collaborators/HIS_USERNAME -f permission=push
-   ```
-2. In Supabase, open Organization settings → Team → Invite, and enter his email.
-3. Share the "Grade A+ resources" Google Drive folder with him.
-4. Add his username to every line of `.github/CODEOWNERS`. Then, in GitHub → Settings → Branches → `main`, turn on "Require
-   review from Code Owners." Do it in that order. GitHub doesn't let you approve your own pull request, so if Nolan is the
-   only owner, his changes to those files get stuck.
-
-The collaborator clones the repo, opens Claude Code in it, and runs `/setup`. He doesn't need a Vercel account, because
-Vercel deploys whatever reaches `main`.
-
-## Who can create an account
-
-Two settings in Vercel (Settings → Environment Variables) decide. Redeploy after you change one.
-
-| `SIGN_UP` | Who can create an account |
-| --- | --- |
-| `code` | Anyone who types an `@bcp.org` address and the join code in `JOIN_CODE` |
-| `open` | Anyone who types an `@bcp.org` address |
-| Anything else, or no setting | Nobody. The page says "Sign-up isn't open yet" |
-
-Students who already have an account can always sign in.
-
-To open sign-up for the first time, go in this order: run the database migration, merge, apply the sign-in settings with
-`./scripts/push-auth-config.sh --yes`, then set `SIGN_UP=open` and redeploy.
-
-The live site is meant to use `open`. To switch to a join code later, set `JOIN_CODE`, change `SIGN_UP` to `code`, redeploy, and
-give the code out at school. To stop new accounts in a hurry, delete `SIGN_UP` and redeploy.
-
-`JOIN_CODE` needs at least 8 characters, or sign-up stays closed. Pick something nobody would guess, like three random words
-with dashes. Capital letters don't matter. Change it if it gets out. That doesn't affect anyone who already has an account.
-
-**The site sends no email, so it can't check that someone owns the address they type.** While sign-up is open, anyone on the
-internet can make an account, as many as they like up to 300 an hour from one network, and can use another student's address.
-Never treat the email on an account as proof of who someone is, or that they go to Bellarmine.
-
-## Forgotten passwords and taken emails
-
-Both work the same way. Check in person who the student is and that the school email is theirs. Then, in Admin → Students:
-
-1. Search for the whole email. You can't see students' emails, and part of one finds nothing.
-2. Click "Set a temporary password." The old password stops working, and everyone using the account is signed out.
-3. Give them the password you see. It's shown once. They have to pick their own when they sign in.
-
-If someone else had signed up with their email, the account now belongs to the real student. They can change the nickname in
-Settings, or delete the account there and create a new one. If the account is muted and the real student did nothing wrong,
-unmute it first, because a mute comes back when the same email signs up again.
-
-### Suspend an account
-
-A mute (Admin → Students) stops someone from posting. To keep them out completely, set a temporary password and don't give it to
-anyone. They're signed out everywhere, can't get back in, and can't sign up again with that email. Their comments stay until
-you delete them. While sign-up is open, they can still make a new account with a different address.
-
-### If an admin forgets their password
-
-Admins can't do this to each other. Run this in the Supabase SQL Editor, then have them
-change the password in Settings:
-
-```sql
-update auth.users set encrypted_password = extensions.crypt('TEMPORARY PASSWORD', extensions.gen_salt('bf', 10))
-where email = lower('someone@bcp.org');
-```
-
-## Make someone an admin
-
-There's no button for this on purpose. They need an account first. **Check that the account is really theirs**, because someone
-else could have signed up with their email: ask them to open Settings and read you their nickname. Then, in the Supabase
-dashboard, open the production project's SQL Editor and run this with their school email and that nickname:
-
-```sql
-update public.profiles set role = 'admin'
-where nickname = 'Their Nickname' and id = (select id from auth.users where email = lower('someone@bcp.org'));
-```
-
-It should say one row changed. Zero rows means there's no account with that email and nickname. To undo it, run the same thing
-with `'student'`.
-
-## Back up the database
-
-The free Supabase plan doesn't make backups, so do this yourself. Once a week is a good habit, and always do it before a
-migration. Docker has to be running.
-
-```sh
-pnpm exec supabase login
-pnpm exec supabase link --project-ref PROJECT_REF
-mkdir -p ~/grade-a-plus-backups && chmod 700 ~/grade-a-plus-backups
-pnpm exec supabase db dump --remote --data-only --use-copy -f ~/grade-a-plus-backups/$(date +%F).sql
-```
-
-`PROJECT_REF` is the 20-letter id in the project's dashboard address. Leaving out `--remote` backs up your local test
-database instead. Check that the file has real data in it: `grep -c '@bcp.org' ~/grade-a-plus-backups/$(date +%F).sql`
-should print more than 0.
-
-The file holds students' emails, answers, and sign-in sessions. Keep it on an encrypted disk, outside this repo, and never
-in a shared folder. Delete old copies, because they still include students who have since deleted their accounts.
-
-The backup has data only. The tables and rules are already in `supabase/migrations/`.
-
-## Restore a backup
-
-Nobody has rehearsed this yet. Practice before you need it: run `pnpm exec supabase db reset`, which erases your local
-database, then do step 4 with `postgresql://postgres:postgres@127.0.0.1:55322/postgres` as the address.
-
-A backup goes into a new, empty project. Leave the old one alone until the new one works.
-
-1. Install `psql` with `brew install libpq`.
-2. Create a new Supabase project in the same region. The free plan allows two active projects, so you may have to pause the
-   broken one first.
-3. Link to it and create the tables:
-   ```sh
-   pnpm exec supabase link --project-ref NEW_PROJECT_REF
-   pnpm exec supabase db push --remote --dry-run    # shows what it would do
-   pnpm exec supabase db push --remote
-   ```
-4. Load the data. In the dashboard, click Connect and copy the "Session pooler" address. Take the password out of it, and
-   `psql` will ask for it instead of saving it in your shell history.
-   ```sh
-   "$(brew --prefix libpq)/bin/psql" --single-transaction --variable ON_ERROR_STOP=1 \
-     --file ~/grade-a-plus-backups/2026-12-19.sql --dbname "SESSION_POOLER_ADDRESS"
-   ```
-   If anything fails, nothing is saved, so you can fix it and run it again.
-5. A backup doesn't include the sign-in settings. Put the new project's id in `project_id` under `remotes` → `production` in
-   `supabase/config.jsonc`, then run `./scripts/push-auth-config.sh --diff` to see the changes and
-   `./scripts/push-auth-config.sh --yes` to apply them.
-6. In Vercel, change `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `SUPABASE_SECRET_KEY`, then redeploy. Students will have
-   to sign in again.
-7. Delete the accounts of anyone who deleted theirs after the backup was made.
-
-## Roll back a bad deploy
-
-In Vercel, open the project and click **Instant Rollback** on the production deployment. Or:
-
-```sh
-vercel rollback DEPLOYMENT_URL
-```
-
-The free plan only goes back one deployment. A rollback changes the site and leaves the database alone, so it won't undo a
-migration. To undo one, write a new migration.
-
-After a rollback, new merges to `main` **stop going live**. Revert the bad pull request, let CI pass, and merge. Then promote
-that new deployment, which turns automatic deploys back on:
-
-```sh
-vercel promote NEW_DEPLOYMENT_URL
-```
-
 ## Where things are
 
 | Folder | What's in it |
@@ -308,4 +155,3 @@ vercel promote NEW_DEPLOYMENT_URL
 | `supabase/migrations/` | The database, as SQL |
 | `scripts/`, `tests/` | Checks and tests |
 | `CLAUDE.md` | Rules every Claude Code session follows |
-| `FOUNDER_TODO.md` | Things only a founder can do |

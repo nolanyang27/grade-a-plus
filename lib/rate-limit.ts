@@ -9,7 +9,7 @@ const DAY = 86400;
 
 /**
  * [max, window in seconds]. The ones ending in Ip are per network address. They're high because the whole school
- * may share one. DECISIONS.md explains the sign-in numbers.
+ * may share one.
  */
 const LIMITS = {
   signInEmail: [10, 10 * MINUTE],
