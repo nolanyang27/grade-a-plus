@@ -211,3 +211,8 @@ One line each: date, decision, why.
   chapter itself, so Nolan asked for it to be written from the other sources for now: the official course description's topic list, the 2024
   and 2025 examiners' reports, Paul's Online Notes, and OpenStax. No claim cites the textbook. It gets compared with the chapter once Nolan
   shares it. Every answer was computed by a script and solved again by a separate checker.
+- 2026-12-21: AP Bio starts with Unit 5, Heredity, as Nolan asked. It follows the 2025 course description, where the unit has five topics
+  and nondisjunction moved into 5.2. Our 11 topics come from the class textbook (OpenStax Biology for AP Courses, chapters 11 to 13), the
+  teacher's 5.1 to 5.5 videos, and an AP Bio Penguins review. Where the videos differ from the textbook (green vs yellow peas, "test cross",
+  what triggers the arctic fox's coat change), the notes give the textbook's version and a TeacherNote. Chi-square uses the textbook's
+  critical value of 7.82 for 3 degrees of freedom.

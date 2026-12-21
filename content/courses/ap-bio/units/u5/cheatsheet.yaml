@@ -1,0 +1,96 @@
+thesis: "Meiosis halves the chromosomes and shuffles them, so every gamete is new. Mendel's laws follow from how chromosomes move, and linkage, sex chromosomes, organelles and the environment explain the exceptions."
+rows: "Pattern"
+columns: ["What you see", "Why"]
+changes:
+  - ["Complete dominance", "3:1 in an F2", "One working allele is enough"]
+  - ["Incomplete dominance", "1:2:1, heterozygote in between", "Neither allele masks the other"]
+  - ["Codominance", "1:2:1, both traits show", "Both alleles fully expressed (AB blood)"]
+  - ["X-linked recessive", "Mostly males, never father to son", "Males are hemizygous"]
+  - ["Maternal", "Affected mother, all children affected", "Mitochondria come in the egg"]
+  - ["Linked genes", "Mostly parental types, few recombinants", "Same chromosome, split only by crossing over"]
+  - ["Plasticity", "Same genotype, different phenotypes", "Environment changes gene expression"]
+sections:
+  - title: "Chromosome sets"
+    points:
+      - "**Diploid (2n)**: two sets, one per parent. Humans 46"
+      - "**Haploid (n)**: one set, gametes. Humans 23"
+      - "**Homologs**: same genes, maybe different alleles"
+      - "**Sister chromatids**: copies made in S phase, still one chromosome"
+  - title: "Meiosis I"
+    points:
+      - "**Prophase I**: synapsis, tetrads, crossing over at chiasmata"
+      - "**Metaphase I**: pairs at the plate, random orientation"
+      - "**Anaphase I**: homologs split, sisters stay joined"
+      - "**Result**: two haploid cells (reduction division)"
+  - title: "Meiosis II"
+    points:
+      - "No S phase before it"
+      - "**Metaphase II**: single file"
+      - "**Anaphase II**: sister chromatids split"
+      - "**Result**: four haploid cells, usually all different"
+  - title: "Mitosis vs meiosis"
+    points:
+      - "**Both**: one S phase, a spindle, the same phase names"
+      - "**Mitosis**: 1 division, 2 identical 2n cells"
+      - "**Meiosis**: 2 divisions, 4 different n cells (usually)"
+      - "Pairing and crossing over: meiosis I only"
+  - title: "Counting, 2n = 8"
+    points:
+      - "After S: 8 chromosomes, 16 chromatids"
+      - "After meiosis I: 4 chromosomes, 8 chromatids"
+      - "After meiosis II: 4 chromosomes, 4 chromatids"
+  - title: "Sources of variation"
+    points:
+      - "**Crossing over** (prophase I): recombinant chromatids"
+      - "**Independent assortment** (metaphase I): \\(2^n\\) combinations"
+      - "**Random fertilization**: about 70 trillion possible zygotes in humans"
+      - "**Mutation**: the only source of new alleles"
+  - title: "Nondisjunction"
+    points:
+      - "**Meiosis I** error: all 4 gametes abnormal"
+      - "**Meiosis II** error: 2 normal, 1 n + 1, 1 n - 1"
+      - "**Trisomy 21**: Down syndrome, risk rises with mother's age"
+      - "**XO** Turner, **XXY** Klinefelter"
+  - title: "Mendel"
+    points:
+      - "True-breeding P → all-dominant F1 → 3:1 F2"
+      - "**Segregation**: one allele per gamete (anaphase I)"
+      - "**Independent assortment**: unlinked genes (metaphase I)"
+      - "**Test cross** with aa: all offspring dominant means AA, half means Aa"
+  - title: "Probability"
+    points:
+      - "**And**: multiply. **Or**: add"
+      - "Multi-gene: one gene at a time, then multiply"
+      - "Unaffected child of Aa × Aa is a carrier 2/3 of the time"
+  - title: "Pedigrees"
+    points:
+      - "Unaffected parents, affected child: **recessive**"
+      - "Every generation, affected parent each time: **dominant**"
+      - "Mostly males, no father to son: **X-linked recessive**"
+      - "Only through mothers, to all children: **maternal**"
+  - title: "Chi-square"
+    points:
+      - "\\(\\chi^2=\\sum\\frac{(o-e)^2}{e}\\)"
+      - "Degrees of freedom = classes - 1"
+      - "p = 0.05: 3.84, 5.99, 7.82 for 1, 2, 3"
+      - "Above critical: reject the null"
+  - title: "Other patterns"
+    points:
+      - "**Multiple alleles**: ABO has Iᴬ, Iᴮ, i"
+      - "**Pleiotropy**: sickle-cell allele, anemia and malaria resistance"
+      - "**X-linked**: carrier mom → 1/2 sons affected"
+  - title: "Linkage"
+    points:
+      - "Recombination frequency = recombinants / total × 100"
+      - "1% = 1 map unit; 50% = looks unlinked"
+      - "Biggest distance spans the ends; the middle gene adds up"
+  - title: "Environment"
+    points:
+      - "**Hydrangea**: acidic soil blue, alkaline pink"
+      - "**Sea turtles**: warm sand → more females"
+      - "**Seasonal coats**: day length triggers the change"
+      - "**Himalayan rabbit**: dark only where it's cool"
+status: "verified"
+checks:
+  pass1: { by: "Claude, writing session", at: "2026-12-21" }
+  pass2: { by: "Claude Haiku, fresh checking session", at: "2026-12-21" }

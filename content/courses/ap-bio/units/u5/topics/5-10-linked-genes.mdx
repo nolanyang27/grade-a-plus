@@ -1,0 +1,65 @@
+---
+id: "5-10-linked-genes"
+number: "5.10"
+title: "Linked genes and gene maps"
+focus: "Why do genes on the same chromosome break the law of independent assortment, and how do crossover rates map them?"
+points:
+  - "Linked genes sit close together on one chromosome and tend to be inherited together"
+  - "A test cross of a double heterozygote gives mostly parental types and a few recombinants"
+  - "Recombination frequency = recombinants divided by total offspring, times 100"
+  - "1 map unit (centimorgan) = 1% recombination; the farther apart two genes are, the more often they cross over"
+  - "Recombination frequency tops out at 50%, which looks the same as genes on different chromosomes"
+cedRef: "Topic 5.4"
+status: "verified"
+checks:
+  pass1: { by: "Claude, writing session", at: "2026-12-21" }
+  pass2: { by: "Claude Haiku, fresh checking session", at: "2026-12-21" }
+sources:
+  - { label: "OpenStax Biology for AP Courses, 13.1 Chromosomal Theory and Genetic Linkages", kind: "textbook", locator: "Genetic Linkage and Distances" }
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.4 Non-Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=do6k-OCwuhQ" }
+  - { label: "Introduction to Genetics (Singh), 11.2 Genetic Mapping", kind: "textbook", url: "https://opengenetics.pressbooks.tru.ca/?p=1046", accessed: "2026-12-21" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.4" }
+---
+
+## Chromosomes carry genes
+
+- 1902: Walter Sutton and Theodor Boveri tie Mendel's laws to how chromosomes behave in meiosis. This is the **chromosomal theory of inheritance**.<Cite n="1" />
+- Thomas Hunt Morgan's fruit fly crosses gave the evidence for it.<Cite n="1" />
+- Each chromosome carries hundreds or thousands of genes, so many genes must share one.<Cite n="2" />
+
+## Linkage
+
+- <Term id="linked-genes">Linked genes</Term> are close together on the same chromosome, so they tend to travel into gametes as a pair.<Cite n="2" />
+- They don't assort independently, so a dihybrid cross doesn't give 9:3:3:1, and a test cross doesn't give 1:1:1:1.<Cite n="2" /><Cite n="3" />
+- Crossing over in prophase I can still separate them.<Cite n="1" /><Cite n="2" />
+- **Parental types**: offspring with the same allele combination as a parent. **Recombinants**: new combinations made by crossing over.<Cite n="1" />
+- Test cross AaBb × aabb, with A and B on one homolog: 950 offspring AaBb or aabb, but 50 Aabb or aaBb. Mostly parental, a few recombinant.<Cite n="1" />
+- Mendel didn't report linkage. The pea has seven chromosome pairs, and some have suggested his choice of seven traits wasn't a coincidence.<Cite n="2" />
+
+## Mapping
+
+- <Term id="recombination-frequency">Recombination frequency</Term>: the share of offspring that are recombinant.<Cite n="2" /><Cite n="3" />
+
+<Formula tex="\text{recombination frequency}=\frac{\text{recombinants}}{\text{total offspring}}\times100" />
+
+- The farther apart two genes are, the more room for a crossover between them, so the more recombinants.<Cite n="2" /><Cite n="3" />
+- 1913: Alfred Sturtevant, in Morgan's lab, used these rates to work out the order and spacing of linked genes.<Cite n="1" />
+- 1 <Term id="map-unit">map unit</Term>, or centimorgan, is 1% recombination.<Cite n="3" /><Cite n="4" />
+- Recombination frequency can't go above 50%. That's what unlinked genes give, so 50% looks the same as genes on different chromosomes.<Cite n="4" />
+- Morgan's flies: body color (b) and wing shape (vg) showed about 17% recombinants, so about 17 map units apart.<Cite n="3" />
+- Map distances roughly add, which gives gene order. They're most reliable for short distances.<Cite n="4" />
+
+<WorkedExample title="Ordering three genes">
+
+Recombination frequencies: A to B is 8%, B to C is 12%, A to C is 20%.
+
+1. The biggest distance, A to C (20), spans the whole stretch, so A and C are on the ends.
+2. B is between them: 8 + 12 = 20.
+3. Order: **A, B, C**, with A 8 map units from B and B 12 map units from C.
+
+</WorkedExample>
+
+<Check q="A test cross gives 410 parental and 90 recombinant offspring. How far apart are the genes?" a="\(90 / 500 = 0.18\), so 18 map units." />
+<Check q="Two genes on the same chromosome show 50% recombination. Do they look linked?" a="No. 50% is what unlinked genes give, so they're far enough apart to sort as if they were on different chromosomes." />

@@ -1,0 +1,79 @@
+---
+id: "5-7-probability-and-pedigrees"
+number: "5.7"
+title: "Probability, pedigrees and chi-square"
+focus: "How do you predict offspring with probability, read a pedigree, and test whether data fit a prediction?"
+points:
+  - "Product rule: multiply for independent events that both happen (A and B)"
+  - "Sum rule: add for outcomes that can't happen together (A or B)"
+  - "Pedigrees: unaffected parents with an affected child means a recessive trait"
+  - "A dominant trait shows in every generation and each affected child has an affected parent"
+  - "Chi-square compares observed counts with expected ones; degrees of freedom = categories minus 1"
+  - "If chi-square is above the critical value at p = 0.05, reject the null hypothesis"
+cedRef: "Topic 5.3"
+status: "verified"
+checks:
+  pass1: { by: "Claude, writing session", at: "2026-12-21" }
+  pass2: { by: "Claude Haiku, fresh checking session", at: "2026-12-21" }
+sources:
+  - { label: "OpenStax Biology for AP Courses, 12.1 Mendel's Experiments and the Laws of Probability", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-1-mendels-experiments-and-the-laws-of-probability", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 12.2 Characteristics and Traits", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-2-characteristics-and-traits", accessed: "2026-12-21" }
+  - { label: "OpenStax Biology for AP Courses, 12.3 Laws of Inheritance", kind: "textbook", url: "https://openstax.org/books/biology-ap-courses/pages/12-3-laws-of-inheritance", accessed: "2026-12-21" }
+  - { label: "Mr. Poser, 5.3 Mendelian Genetics, AP Biology (Updated 2025-2026)", kind: "resource", url: "https://www.youtube.com/watch?v=sMyBH76E7g4" }
+  - { label: "AP Bio Penguins, Unit 5 Heredity review", kind: "resource", url: "https://apbiopenguins.weebly.com/unit-5-heredity.html", accessed: "2026-12-21" }
+  - { label: "AP Biology Course and Exam Description (2025)", kind: "ced", locator: "Topic 5.3" }
+  - { label: "OpenStax Biology for AP Courses, Chapter 12 Science Practice Challenge Questions", kind: "textbook", locator: "Chi-square table" }
+---
+
+## Two rules of probability
+
+- <Term id="product-rule">Product rule</Term>: for independent events that both happen, multiply. Aa × Aa, chance of aa = 1/2 × 1/2 = 1/4.<Cite n="1" />
+- <Term id="sum-rule">Sum rule</Term>: for outcomes that can't happen together, add. Chance of Aa = A egg with a sperm (1/4) + a egg with A sperm (1/4) = 1/2.<Cite n="1" />
+- Chance of the dominant phenotype in Aa × Aa: AA (1/4) + Aa (1/2) = 3/4.<Cite n="5" />
+- Many genes at once: do each gene as its own monohybrid cross, then multiply. That only works if the genes assort independently.<Cite n="3" /><Cite n="5" />
+- Big samples land close to these odds. Small ones can stray by chance.<Cite n="1" />
+
+<WorkedExample title="Three genes, no Punnett square">
+
+AaBbCc × AaBbCc. What is the chance of an offspring that is aa, shows B, and is Cc?
+
+1. aa from Aa × Aa: 1/4.
+2. Dominant B phenotype from Bb × Bb: 3/4.
+3. Cc from Cc × Cc: 1/2.
+4. Multiply: <Formula tex="\frac14\times\frac34\times\frac12=\frac{3}{32}" />
+
+</WorkedExample>
+
+## Reading a pedigree
+
+- A <Term id="pedigree">pedigree</Term> is a family tree for one trait. Squares are males, circles are females, and filled shapes are affected.<Cite n="2" /><Cite n="4" />
+- Geneticists use pedigrees because test crosses in people are unethical and impractical.<Cite n="2" />
+- **Autosomal recessive**: two unaffected parents can have an affected child, so both must be **carriers** (Aa). It can skip generations.<Cite n="2" /><Cite n="5" />
+- **Autosomal dominant**: shows in every generation. An affected child always has at least one affected parent, barring a new mutation.<Cite n="4" /><Cite n="5" />
+- Autosomal traits affect males and females at about equal rates.<Cite n="5" />
+- Examples: Huntington's disease is dominant. Cystic fibrosis, albinism and Tay-Sachs disease are recessive.<Cite n="2" />
+
+## Chi-square
+
+- <Term id="chi-square">Chi-square</Term> tests whether observed counts differ from expected counts by more than chance.<Cite n="5" /><Cite n="7" />
+
+<Formula tex="\chi^2=\sum\frac{(o-e)^2}{e}" />
+
+- **Null hypothesis**: no real difference between observed and expected. Any gap is chance.<Cite n="5" />
+- <Term id="degrees-of-freedom">Degrees of freedom</Term> = number of categories minus 1.<Cite n="5" />
+- The AP exam gives the critical values. At p = 0.05: 3.84 for 1 degree of freedom, 5.99 for 2.<Cite n="7" />
+- Chi-square above the critical value: reject the null, so something besides chance is going on. Below it: fail to reject.<Cite n="5" />
+
+<WorkedExample title="Does an F2 fit 3:1?">
+
+An F2 has 290 violet and 110 white flowers. Expected 3:1 of 400 is 300 and 100.
+
+1. Violet: <Formula tex="\frac{(290-300)^2}{300}=0.33" />
+2. White: <Formula tex="\frac{(110-100)^2}{100}=1.00" />
+3. <Formula tex="\chi^2=1.33" />, with 2 categories so 1 degree of freedom.
+4. 1.33 is below 3.84, so fail to reject the null. The data fit 3:1.
+
+</WorkedExample>
+
+<Check q="Two unaffected parents have an affected daughter. Could the trait be autosomal dominant?" a="No, barring a new mutation. Under dominance, an affected child needs an affected parent. It must be recessive, and both parents are carriers." />
+<Check q="A cross gives 4 phenotype classes. How many degrees of freedom does its chi-square test have?" a="3, one less than the number of classes." />
