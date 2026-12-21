@@ -1,0 +1,83 @@
+---
+id: 8-6-logistic-models
+number: "8.6"
+title: "Logistic models"
+focus: "What happens to growth when the environment can only hold so much?"
+points:
+- "The logistic equation is \\(\\frac{dy}{dt}=ky\\left(1-\\frac{y}{L}\\right)\\), where \\(L\\) is the carrying capacity"
+- "Any positive starting value heads to \\(L\\) as \\(t\\to\\infty\\)"
+- "Growth is fastest when \\(y=\\frac{L}{2}\\), which is where the solution curve changes concavity"
+- "The solution is \\(y=\\frac{L}{1+Ae^{-kt}}\\), with \\(A=\\frac{L-y_0}{y_0}\\)"
+- "You can read \\(L\\), \\(k\\), and the long-run behavior straight from the equation"
+cedRef: "Topic 7.9"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 8.1, pp. 483–487, 496"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Topic 7.9"
+- label: "Paul's Online Notes, Differential Equations: Equilibrium Solutions"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/EquilibriumSolutions.aspx
+  accessed: "2026-12-20"
+- label: "Albert, AP Calculus BC Unit 7 Cheat Sheet"
+  kind: web
+  url: https://www.albert.io/blog/ap-calculus-bc-unit-7-cheat-sheet/
+  accessed: "2026-12-20"
+---
+
+## The model
+
+- Real populations run out of food and room. The most an environment can hold is its <Term id="carrying-capacity">carrying capacity</Term> <Formula tex="L" />.<Cite n="1" />
+- Below <Formula tex="L" /> the population grows. Above <Formula tex="L" /> it shrinks. At <Formula tex="L" /> it holds still.
+- The <Term id="logistic-equation">logistic equation</Term> does all three:
+
+<Formula tex="\frac{dy}{dt}=ky\left(1-\frac{y}{L}\right)" />
+
+- P. F. Verhulst described it in **1838**.<Cite n="1" />
+- Same thing: <Formula tex="\frac{dy}{dt}=\frac{k}{L}\,y(L-y)" />. The rate is jointly proportional to <Formula tex="y" /> and <Formula tex="L-y" />.<Cite n="2" />
+- Small <Formula tex="y" />: <Formula tex="\frac{dy}{dt}\approx ky" />, close to exponential.
+- Spread of a disease through <Formula tex="L" /> people, <Formula tex="\frac{dy}{dt}=ky(L-y)" />, is logistic with constant <Formula tex="kL" />.<Cite n="1" />
+
+## Reading the equation
+
+- Factor until it looks like <Formula tex="ky\left(1-\frac{y}{L}\right)" />. <Formula tex="\;\frac{dP}{dt}=0.4P-0.002P^2=0.4P\left(1-\frac{P}{200}\right)" />, so <Formula tex="L=200" />.
+- Equilibria: <Formula tex="y=0" />, which is unstable, and <Formula tex="y=L" />, which is stable.<Cite n="3" />
+- If <Formula tex="y_0>0" />, then <Formula tex="\lim_{t\to\infty}y=L" />.<Cite n="2" />
+- If <Formula tex="y_0>L" />, <Formula tex="y" /> falls toward <Formula tex="L" /> without crossing it.
+
+## Fastest growth
+
+- <Formula tex="\frac{dy}{dt}=ky-\frac{k}{L}y^2" /> is a downward parabola in <Formula tex="y" />, highest at <Formula tex="y=\frac{L}{2}" />.<Cite n="2" />
+- The top rate is <Formula tex="\frac{kL}{4}" />.
+- <Formula tex="\frac{d^2y}{dt^2}=k\left(1-\frac{2y}{L}\right)\frac{dy}{dt}" />, which is 0 at <Formula tex="y=\frac L2" />.
+- Below <Formula tex="\frac L2" /> the curve is concave up. Above, it's concave down. So <Formula tex="y=\frac L2" /> is the inflection point of the S-curve.
+
+## The solution
+
+- Separating with partial fractions gives the <Term id="logistic-solution">logistic solution</Term>:<Cite n="1" />
+
+<Formula tex="y=\frac{L}{1+Ae^{-kt}},\qquad A=\frac{L-y_0}{y_0}" />
+
+- The top is <Formula tex="L" /> and the exponent gives <Formula tex="k" />. <Formula tex="\;y=\frac{60}{5+7e^{-t}}=\frac{12}{1+1.4e^{-t}}" />, so <Formula tex="L=12" />, <Formula tex="k=1" />, <Formula tex="y(0)=5" />.<Cite n="1" />
+- Shapes: <Formula tex="y_0>L" /> falls to <Formula tex="L" />. <Formula tex="\;y_0=L" /> is flat. <Formula tex="\;\frac L2\lt y_0\lt L" /> rises, concave down. <Formula tex="\;0\lt y_0\lt\frac L2" /> makes the full S.<Cite n="1" />
+
+<WorkedExample title="A fish pond">
+
+<Formula tex="\dfrac{dF}{dt}=0.6F\left(1-\dfrac{F}{900}\right)" />, with <Formula tex="F(0)=100" />.
+
+1. <Formula tex="L=900" />, so <Formula tex="\lim_{t\to\infty}F=900" />.
+2. Fastest growth at <Formula tex="F=450" />, at a rate of <Formula tex="\frac{0.6\cdot900}{4}=135" /> fish per unit of time.
+3. <Formula tex="A=\frac{900-100}{100}=8" />, so <Formula tex="F=\frac{900}{1+8e^{-0.6t}}" />.
+4. <Formula tex="F=450" /> when <Formula tex="8e^{-0.6t}=1" />: <Formula tex="t=\frac{\ln8}{0.6}\approx3.47" />
+
+</WorkedExample>

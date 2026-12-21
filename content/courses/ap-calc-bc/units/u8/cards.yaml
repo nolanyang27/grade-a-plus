@@ -1,0 +1,75 @@
+- id: carbon-half-life
+  front: "Half-life of carbon-14"
+  back: "About 5730 years, so \\(k\\approx0.000121\\)"
+  topic: 8-5-exponential-models
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: logistic-fastest
+  front: "In a logistic model, when is the population growing fastest?"
+  back: "At \\(y=\\frac L2\\), half the carrying capacity"
+  topic: 8-6-logistic-models
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: logistic-rate
+  front: "What is the fastest rate of a logistic model \\(\\frac{dy}{dt}=ky\\left(1-\\frac yL\\right)\\)?"
+  back: "\\(\\frac{kL}{4}\\), reached at \\(y=\\frac L2\\)"
+  topic: 8-6-logistic-models
+  mustKnow: false
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: euler-concavity
+  front: "Euler's method on a concave up solution gives what kind of estimate?"
+  back: "An underestimate. Concave down gives an overestimate"
+  topic: 8-3-eulers-method
+  mustKnow: true
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: mixing-rate
+  front: "Rate out of a tank of volume \\(V\\) holding \\(y\\) lb of salt, draining at \\(r\\) gal/min"
+  back: "\\(\\frac{y}{V}\\cdot r\\) lb/min"
+  topic: 8-7-linear-equations
+  mustKnow: false
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: jointly
+  front: "Write: the rate is jointly proportional to \\(y\\) and \\(100-y\\)"
+  back: "\\(\\frac{dy}{dt}=ky(100-y)\\)"
+  topic: 8-1-writing-differential-equations
+  mustKnow: false
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"

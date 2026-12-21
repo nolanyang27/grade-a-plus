@@ -8,5 +8,6 @@ description: Everything in AB, plus series and parametric functions
 order: 3
 image: ap-calc-bc/icon.webp
 units:
+- u8
 - u9
 status: verified

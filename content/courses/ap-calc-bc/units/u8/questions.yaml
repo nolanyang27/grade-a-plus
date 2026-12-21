@@ -1,0 +1,2088 @@
+- id: ap-calc-bc.u8.q0001
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "A rumor spreads through a school of 1200 students. The rate at which it spreads is jointly proportional to the number \\(R\\) who have heard it and the number who haven't. Which equation models this?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dR}{dt}=\\dfrac{kR}{1200-R}\\)"
+    explanation: "This divides by the second quantity instead of multiplying by it."
+  - id: B
+    text: "\\(\\dfrac{dR}{dt}=k(1200-R)\\)"
+    explanation: "This uses only the students who haven't heard it."
+  - id: C
+    text: "\\(\\dfrac{dR}{dt}=kR+k(1200-R)\\)"
+    explanation: "Jointly proportional means a product, not a sum. This sum is just \\(1200k\\)."
+  - id: D
+    text: "\\(\\dfrac{dR}{dt}=kR(1200-R)\\)"
+    explanation: "Jointly proportional means proportional to the product of \\(R\\) and \\(1200-R\\)."
+  answer: D
+  terms: [differential-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0002
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "The amount \\(A\\) of a drug in the blood decreases at a rate proportional to the square of the amount present. Which equation fits, with \\(k>0\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dA}{dt}=-k\\sqrt{A}\\)"
+    explanation: "This is proportional to the square root, not the square."
+  - id: B
+    text: "\\(\\dfrac{dA}{dt}=kA^2\\)"
+    explanation: "With \\(k>0\\) this rate is positive, so \\(A\\) would increase."
+  - id: C
+    text: "\\(\\dfrac{dA}{dt}=-kA\\)"
+    explanation: "This is proportional to \\(A\\), not to \\(A^2\\)."
+  - id: D
+    text: "\\(\\dfrac{dA}{dt}=-kA^2\\)"
+    explanation: "Proportional to \\(A^2\\) means \\(kA^2\\), and decreasing makes the rate negative."
+  answer: D
+  terms: [differential-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0003
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "Which function is a solution of \\(y''+4y=0\\)?"
+  choices:
+  - id: A
+    text: "\\(y=\\sin 4x\\)"
+    explanation: "\\(y''=-16\\sin4x\\), so \\(y''+4y=-12\\sin4x\\), which isn't 0."
+  - id: B
+    text: "\\(y=\\cos\\dfrac{x}{2}\\)"
+    explanation: "\\(y''=-\\frac14\\cos\\frac x2\\), so \\(y''+4y=\\frac{15}{4}\\cos\\frac x2\\)."
+  - id: C
+    text: "\\(y=3\\sin 2x\\)"
+    explanation: "\\(y''=-12\\sin2x\\), and \\(-12\\sin2x+4(3\\sin2x)=0\\)."
+  - id: D
+    text: "\\(y=e^{2x}\\)"
+    explanation: "\\(y''+4y=4e^{2x}+4e^{2x}=8e^{2x}\\)."
+  answer: C
+  terms: [differential-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0004
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "\\(y=x^2+\\dfrac{C}{x}\\) is the general solution of which differential equation, for \\(x>0\\)?"
+  choices:
+  - id: A
+    text: "\\(xy'+y=3x^2\\)"
+    explanation: "\\(y'=2x-\\frac{C}{x^2}\\), so \\(xy'+y=2x^2-\\frac Cx+x^2+\\frac Cx=3x^2\\). The \\(C\\) cancels for every \\(C\\)."
+  - id: B
+    text: "\\(xy'-y=x^2\\)"
+    explanation: "\\(xy'-y=x^2-\\frac{2C}{x}\\), which depends on \\(C\\)."
+  - id: C
+    text: "\\(y'+y=3x\\)"
+    explanation: "\\(y'+y=x^2+2x+\\frac Cx-\\frac C{x^2}\\), which isn't \\(3x\\)."
+  - id: D
+    text: "\\(xy'+y=x^2\\)"
+    explanation: "The two pieces add to \\(3x^2\\), not \\(x^2\\)."
+  answer: A
+  terms: [general-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0005
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "For which values of \\(k\\) is \\(y=e^{kx}\\) a solution of \\(y''-y'-6y=0\\)?"
+  choices:
+  - id: A
+    text: "\\(k=-3\\) or \\(k=2\\)"
+    explanation: "These solve \\(k^2+k-6=0\\). The sign of the \\(y'\\) term is flipped."
+  - id: B
+    text: "\\(k=3\\) or \\(k=-2\\)"
+    explanation: "Substituting gives \\(e^{kx}(k^2-k-6)=0\\), so \\((k-3)(k+2)=0\\)."
+  - id: C
+    text: "\\(k=3\\) only"
+    explanation: "\\(k=-2\\) also makes \\(k^2-k-6=0\\)."
+  - id: D
+    text: "\\(k=6\\) or \\(k=-1\\)"
+    explanation: "These come from \\(k^2-5k-6\\), not \\(k^2-k-6\\)."
+  answer: B
+  terms: [differential-equation]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0006
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "What is the order of \\(\\left(\\dfrac{dy}{dx}\\right)^3+y=x\\)?"
+  choices:
+  - id: A
+    text: "2"
+    explanation: "No second derivative appears."
+  - id: B
+    text: "1"
+    explanation: "The highest derivative is the first. The cube is a power, not a higher derivative."
+  - id: C
+    text: "0"
+    explanation: "A derivative appears, so the order is at least 1."
+  - id: D
+    text: "3"
+    explanation: "The 3 is an exponent on \\(y'\\), not the third derivative."
+  answer: B
+  terms: [order]
+  difficulty: 1
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0007
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "\\(y=Ce^{x^2}\\) solves \\(\\dfrac{dy}{dx}=2xy\\). Which particular solution passes through \\((1,2e)\\)?"
+  choices:
+  - id: A
+    text: "\\(y=2e^{x^2}\\)"
+    explanation: "\\(Ce^{1}=2e\\), so \\(C=2\\)."
+  - id: B
+    text: "\\(y=2e^{x}\\)"
+    explanation: "\\(y'=2e^x\\) and \\(2xy=4xe^x\\) don't match, so this isn't a solution."
+  - id: C
+    text: "\\(y=e^{x^2}+e\\)"
+    explanation: "It passes through \\((1,2e)\\), but \\(y'=2xe^{x^2}\\) while \\(2xy=2xe^{x^2}+2xe\\). It isn't a solution."
+  - id: D
+    text: "\\(y=2e\\cdot e^{x^2}\\)"
+    explanation: "At \\(x=1\\) this is \\(2e^2\\). The \\(e\\) from \\(e^{1}\\) was not divided out."
+  answer: A
+  terms: [particular-solution, initial-value-problem]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0008
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "The general solution of a differential equation is \\(y=Ce^{3x}-2\\). Which equation is it?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=3y+2\\)"
+    explanation: "\\(3(y+2)\\) is \\(3y+6\\). The 3 has to multiply the 2 as well."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=3y\\)"
+    explanation: "That would be true only without the \\(-2\\)."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=3y+6\\)"
+    explanation: "\\(y'=3Ce^{3x}=3(y+2)=3y+6\\)."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=3y-6\\)"
+    explanation: "\\(Ce^{3x}=y+2\\), not \\(y-2\\)."
+  answer: C
+  terms: [general-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0009
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "A solution of \\(\\dfrac{dy}{dt}=y(5-y)\\) passes through \\((0,7)\\). What is it doing at \\(t=0\\)?"
+  choices:
+  - id: A
+    text: "Falling, at a rate of 14"
+    explanation: "\\(\\frac{dy}{dt}=7(5-7)=-14\\)."
+  - id: B
+    text: "Rising, at a rate of 35"
+    explanation: "This uses \\(5y\\) instead of \\(y(5-y)\\)."
+  - id: C
+    text: "Rising, at a rate of 14"
+    explanation: "The factor \\(5-7\\) is negative, so the rate is negative."
+  - id: D
+    text: "Falling, at a rate of 2"
+    explanation: "This uses only \\(5-y\\) and leaves out the factor \\(y=7\\)."
+  answer: A
+  terms: [differential-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0010
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "Which initial-value problem has the solution \\(y=2+e^{-x^2}\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=-2xy\\), \\(\\;y(0)=3\\)"
+    explanation: "\\(-2xy=-4x-2xe^{-x^2}\\), which isn't \\(y'\\)."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=-2x(y-2)\\), \\(\\;y(0)=2\\)"
+    explanation: "The equation is right, but \\(e^{0}=1\\), so \\(y(0)=3\\)."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=-2x(y+2)\\), \\(\\;y(0)=3\\)"
+    explanation: "\\(e^{-x^2}=y-2\\), so the factor is \\(y-2\\)."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=-2x(y-2)\\), \\(\\;y(0)=3\\)"
+    explanation: "\\(y'=-2xe^{-x^2}=-2x(y-2)\\), and \\(y(0)=2+1=3\\)."
+  answer: D
+  terms: [initial-value-problem, particular-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0011
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "At every point \\((x,y)\\) of a curve, the tangent line is parallel to the line through \\((x,y)\\) and \\((1,0)\\). Which equation does the curve satisfy?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=\\dfrac{y}{x-1}\\)"
+    explanation: "The slope from \\((1,0)\\) to \\((x,y)\\) is \\(\\frac{y-0}{x-1}\\). Parallel lines have equal slopes."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=-\\dfrac{x-1}{y}\\)"
+    explanation: "This is the perpendicular slope."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=\\dfrac{x-1}{y}\\)"
+    explanation: "This is the reciprocal of the slope."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=\\dfrac{y}{x+1}\\)"
+    explanation: "The run from \\((1,0)\\) is \\(x-1\\), not \\(x+1\\)."
+  answer: A
+  terms: [differential-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0012
+  topic: 8-1-writing-differential-equations
+  kind: numeric
+  prompt: "\\(y=A\\sin3t+B\\cos3t\\) solves \\(y''+9y=0\\) for all \\(A\\) and \\(B\\). If \\(y(0)=2\\) and \\(y'(0)=6\\), what is \\(A+B\\)?"
+  numeric:
+    value: 4
+    tolerance: 0
+  explanation: "\\(y(0)=B=2\\). \\(\\;y'=3A\\cos3t-3B\\sin3t\\), so \\(y'(0)=3A=6\\) and \\(A=2\\). Then \\(A+B=4\\). A second-order equation needs two conditions."
+  terms: [order, initial-condition]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0013
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "What do the integral curves of \\(\\dfrac{dy}{dx}=\\cos x\\) look like?"
+  choices:
+  - id: A
+    text: "Curves that all pass through the origin"
+    explanation: "Only \\(C=0\\) passes through the origin. The rest are higher or lower."
+  - id: B
+    text: "Copies of \\(y=\\sin x\\) shifted left or right"
+    explanation: "A horizontal shift gives \\(\\sin(x-c)\\), whose derivative is \\(\\cos(x-c)\\), not \\(\\cos x\\)."
+  - id: C
+    text: "Copies of \\(y=\\sin x\\) stretched by \\(C\\)"
+    explanation: "\\(y=C\\sin x\\) has derivative \\(C\\cos x\\), which is \\(\\cos x\\) only when \\(C=1\\)."
+  - id: D
+    text: "Copies of \\(y=\\sin x\\) shifted up or down"
+    explanation: "The general solution is \\(y=\\sin x+C\\). Each \\(C\\) moves the curve vertically."
+  answer: D
+  terms: [integral-curve, general-solution]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0014
+  topic: 8-1-writing-differential-equations
+  kind: mcq
+  prompt: "The temperature \\(T\\) of a bottle in a 4°C fridge changes at a rate proportional to the difference between \\(T\\) and 4. The bottle starts at 22°C and cools. Which initial-value problem fits?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dT}{dt}=k(T-4)\\) with \\(k\\lt0\\), \\(\\;T(0)=4\\)"
+    explanation: "The bottle starts at 22°C, not at the fridge temperature."
+  - id: B
+    text: "\\(\\dfrac{dT}{dt}=k(T-4)\\) with \\(k>0\\), \\(\\;T(0)=22\\)"
+    explanation: "With \\(T>4\\) and \\(k>0\\) the rate is positive, so the bottle would warm."
+  - id: C
+    text: "\\(\\dfrac{dT}{dt}=kT\\) with \\(k\\lt0\\), \\(\\;T(0)=22\\)"
+    explanation: "This is proportional to \\(T\\), not to the difference from 4."
+  - id: D
+    text: "\\(\\dfrac{dT}{dt}=k(T-4)\\) with \\(k\\lt0\\), \\(\\;T(0)=22\\)"
+    explanation: "The rate is proportional to \\(T-4\\). Since \\(T>4\\) and \\(T\\) falls, \\(k\\) must be negative."
+  answer: D
+  terms: [initial-value-problem]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0015
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "In a slope field, every row of segments (same \\(y\\)) looks the same. The segments are flat along \\(y=2\\), tilt up below it, and tilt down above it. Which equation fits?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=2-y\\)"
+    explanation: "It depends only on \\(y\\), is 0 at \\(y=2\\), positive for \\(y\\lt2\\), and negative for \\(y>2\\)."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=y-2\\)"
+    explanation: "This is negative below \\(y=2\\) and positive above, the reverse."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=x-2\\)"
+    explanation: "This depends only on \\(x\\), so it is flat along \\(x=2\\) instead."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=2-x\\)"
+    explanation: "This depends on \\(x\\), so the columns would match, not the rows."
+  answer: A
+  terms: [slope-field, autonomous-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0016
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "For which equation are the slope-field segments identical all along every vertical line?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=y^2-1\\)"
+    explanation: "This depends only on \\(y\\), so rows match, not columns."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=xy\\)"
+    explanation: "Along \\(x=1\\) the slope is \\(y\\), which changes up the line."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=x^2-1\\)"
+    explanation: "The slope depends only on \\(x\\), so points with the same \\(x\\) share a slope."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=x-y\\)"
+    explanation: "Along any vertical line the slope still changes with \\(y\\)."
+  answer: C
+  terms: [slope-field]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0017
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "Which equation's slope field has slope 0 at every point on both axes?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=x^2+y^2\\)"
+    explanation: "This is 0 only at the origin."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=x+y\\)"
+    explanation: "At \\((2,0)\\) this is 2, not 0."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=xy\\)"
+    explanation: "\\(xy=0\\) whenever \\(x=0\\) or \\(y=0\\)."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=\\dfrac{y}{x}\\)"
+    explanation: "It's 0 on the \\(x\\)-axis but undefined on the \\(y\\)-axis."
+  answer: C
+  terms: [slope-field]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0018
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "A slope field shows slope 0 at \\((0,0)\\), 1 at \\((1,0)\\), \\(-2\\) at \\((0,2)\\), 1 at \\((2,1)\\), and \\(-1\\) at \\((1,2)\\). Which equation could it come from?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=x-y\\)"
+    explanation: "\\(x-y\\) gives 0, 1, \\(-2\\), 1, and \\(-1\\) at the five points."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=x^2-y\\)"
+    explanation: "At \\((2,1)\\) this is 3, not 1."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=x-y^2\\)"
+    explanation: "At \\((0,2)\\) this is \\(-4\\), not \\(-2\\)."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=y-x\\)"
+    explanation: "At \\((1,0)\\) this is \\(-1\\), not 1."
+  answer: A
+  terms: [slope-field]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0019
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "Classify the equilibrium solutions of \\(\\dfrac{dy}{dt}=y(y-3)^2\\)."
+  choices:
+  - id: A
+    text: "\\(y=0\\) is semi-stable and \\(y=3\\) is unstable"
+    explanation: "The rate changes sign at 0, so 0 can't be semi-stable."
+  - id: B
+    text: "\\(y=0\\) is stable and \\(y=3\\) is unstable"
+    explanation: "Below 0 the rate is negative, so solutions there move away from 0."
+  - id: C
+    text: "\\(y=0\\) is unstable and \\(y=3\\) is semi-stable"
+    explanation: "The rate is negative below 0 and positive on both sides of 3. Solutions leave 0 on both sides, approach 3 from below, and leave it from above."
+  - id: D
+    text: "\\(y=0\\) is unstable and \\(y=3\\) is stable"
+    explanation: "Above 3 the rate is positive, so solutions there move away from 3."
+  answer: C
+  terms: [equilibrium-solution, stable-equilibrium]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0020
+  topic: 8-2-slope-fields
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dt}=(y+1)(2-y)\\) and \\(y(0)=0\\). What is \\(\\displaystyle\\lim_{t\\to\\infty}y(t)\\)?"
+  numeric:
+    value: 2
+    tolerance: 0
+  explanation: "The equilibria are \\(y=-1\\) and \\(y=2\\). Between them the rate is positive, so \\(y\\) rises from 0 toward the stable equilibrium \\(y=2\\)."
+  terms: [stable-equilibrium, equilibrium-solution]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0021
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "\\(y=g(x)\\) solves the autonomous equation \\(\\dfrac{dy}{dx}=f(y)\\). Which of these must also be a solution?"
+  choices:
+  - id: A
+    text: "\\(y=g(x)+3\\)"
+    explanation: "Its derivative is \\(g'(x)=f(g(x))\\), but the equation needs \\(f(g(x)+3)\\)."
+  - id: B
+    text: "\\(y=g(x-3)\\)"
+    explanation: "Its derivative is \\(g'(x-3)=f(g(x-3))\\), so it satisfies the same equation. Autonomous slope fields repeat left to right."
+  - id: C
+    text: "\\(y=3g(x)\\)"
+    explanation: "Its derivative is \\(3f(g(x))\\), which isn't \\(f(3g(x))\\) in general."
+  - id: D
+    text: "\\(y=g(3x)\\)"
+    explanation: "Its derivative is \\(3g'(3x)=3f(g(3x))\\), three times too big."
+  answer: B
+  terms: [autonomous-equation]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0022
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "A solution of \\(\\dfrac{dy}{dx}=x^2-y\\) passes through \\((1,2)\\). What is the solution doing at that point?"
+  choices:
+  - id: A
+    text: "Decreasing and concave down"
+    explanation: "\\(y''=2x-y'\\), and with \\(y'=-1\\) that is \\(3\\), which is positive."
+  - id: B
+    text: "Increasing and concave down"
+    explanation: "Both signs are off: \\(y'=-1\\) and \\(y''=3\\)."
+  - id: C
+    text: "Decreasing and concave up"
+    explanation: "\\(y'=1-2=-1\\). \\(\\;y''=2x-y'=2+1=3>0\\)."
+  - id: D
+    text: "Increasing and concave up"
+    explanation: "\\(y'=1-2=-1\\), so it's decreasing."
+  answer: C
+  terms: [slope-field]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0023
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "The solution of \\(\\dfrac{dy}{dx}=x+y-1\\) through \\((2,-1)\\) has what at \\(x=2\\)?"
+  choices:
+  - id: A
+    text: "No extremum, since the slope isn't zero"
+    explanation: "The slope is \\(2+(-1)-1=0\\)."
+  - id: B
+    text: "A relative minimum"
+    explanation: "The slope is \\(2-1-1=0\\), and \\(y''=1+y'=1>0\\), so it's concave up there."
+  - id: C
+    text: "A relative maximum"
+    explanation: "\\(y''=1+y'=1\\) is positive, so the curve is concave up."
+  - id: D
+    text: "A point of inflection"
+    explanation: "\\(y''=1\\) there, not 0."
+  answer: B
+  terms: [slope-field]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0024
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "Which is an equilibrium solution of \\(\\dfrac{dy}{dx}=(x-2)(y+3)\\)?"
+  choices:
+  - id: A
+    text: "\\(y=2\\)"
+    explanation: "At \\(y=2\\) the right side is \\(5(x-2)\\), which isn't always 0."
+  - id: B
+    text: "\\(y=-3\\)"
+    explanation: "\\(y=-3\\) makes the right side 0 for every \\(x\\), and a constant has derivative 0."
+  - id: C
+    text: "\\(y=3\\)"
+    explanation: "At \\(y=3\\) the right side is \\(6(x-2)\\), which isn't always 0."
+  - id: D
+    text: "\\(x=2\\)"
+    explanation: "That's a vertical line, which isn't a function \\(y(x)\\)."
+  answer: B
+  terms: [equilibrium-solution]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0025
+  topic: 8-2-slope-fields
+  kind: mcq
+  prompt: "Along which line are all the segments in the slope field of \\(\\dfrac{dy}{dx}=y-2x\\) horizontal?"
+  choices:
+  - id: A
+    text: "\\(y=-2x\\)"
+    explanation: "There the slope is \\(-4x\\), not 0."
+  - id: B
+    text: "\\(y=2x\\)"
+    explanation: "Horizontal means slope 0: \\(y-2x=0\\)."
+  - id: C
+    text: "\\(y=\\dfrac{x}{2}\\)"
+    explanation: "That solves \\(2y-x=0\\), not \\(y-2x=0\\)."
+  - id: D
+    text: "\\(x=0\\)"
+    explanation: "On the \\(y\\)-axis the slope is \\(y\\), which isn't always 0."
+  answer: B
+  terms: [slope-field]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0026
+  topic: 8-3-eulers-method
+  kind: numeric
+  prompt: "Use Euler's method with two steps of \\(\\Delta x=0.1\\) to estimate \\(y(0.2)\\) for \\(\\dfrac{dy}{dx}=x+2y\\), \\(\\;y(0)=1\\)."
+  numeric:
+    value: 1.45
+    tolerance: 0.001
+  explanation: "Slope at \\((0,1)\\): 2, so \\(y_1=1+2(0.1)=1.2\\). Slope at \\((0.1,1.2)\\): \\(0.1+2.4=2.5\\), so \\(y_2=1.2+2.5(0.1)=1.45\\)."
+  terms: [eulers-method]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0027
+  topic: 8-3-eulers-method
+  kind: numeric
+  prompt: "\\(f\\) solves \\(\\dfrac{dy}{dx}=3x-y^2\\) with \\(f(1)=2\\). Use the tangent line at \\(x=1\\) to estimate \\(f(1.2)\\)."
+  numeric:
+    value: 1.8
+    tolerance: 0.001
+  explanation: "Slope at \\((1,2)\\): \\(3-4=-1\\). \\(\\;f(1.2)\\approx2+(-1)(0.2)=1.8\\)."
+  terms: [tangent-line-approximation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0028
+  topic: 8-3-eulers-method
+  kind: mcq
+  prompt: "\\(y\\) solves \\(\\dfrac{dy}{dx}=1+y^2\\) with \\(y(0)=1\\). The tangent line at \\(x=0\\) estimates \\(y(0.1)\\). Which is right?"
+  choices:
+  - id: A
+    text: "The estimate is 1.1, and it's too small because \\(y''>0\\)"
+    explanation: "The slope is \\(1+y^2=2\\), not 1."
+  - id: B
+    text: "The estimate is 1.2, and it's too big because \\(y''>0\\)"
+    explanation: "Concave up curves lie above their tangent lines, so the estimate is too small."
+  - id: C
+    text: "The estimate is 1.2, and it's too small because \\(y''>0\\)"
+    explanation: "Slope \\(1+1=2\\) gives \\(1+2(0.1)=1.2\\). \\(\\;y''=2yy'=4>0\\), so the curve is above its tangent."
+  - id: D
+    text: "The estimate is 1.2, and it's too big because \\(y'>0\\)"
+    explanation: "Over or under depends on concavity, not on whether \\(y\\) is increasing."
+  answer: C
+  terms: [tangent-line-approximation]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0029
+  topic: 8-3-eulers-method
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dx}=xy\\) and \\(y(1)=2\\). Use Euler's method with two steps of \\(\\Delta x=-0.5\\) to estimate \\(y(0)\\)."
+  numeric:
+    value: 0.75
+    tolerance: 0.001
+  explanation: "Slope at \\((1,2)\\): 2, so \\(y=2+2(-0.5)=1\\) at \\(x=0.5\\). Slope at \\((0.5,1)\\): 0.5, so \\(y=1+0.5(-0.5)=0.75\\) at \\(x=0\\)."
+  terms: [eulers-method, step-size]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0030
+  topic: 8-3-eulers-method
+  kind: mcq
+  prompt: "In Euler's method for \\(\\dfrac{dy}{dx}=f(x,y)\\) with step size \\(\\Delta x\\), how is \\(y_{n+1}\\) found?"
+  choices:
+  - id: A
+    text: "\\(y_n+\\dfrac{f(x_n,y_n)}{\\Delta x}\\)"
+    explanation: "Change in \\(y\\) is slope times run, not slope divided by run."
+  - id: B
+    text: "\\(y_n+f(x_n,y_n)\\,\\Delta x\\)"
+    explanation: "Each step adds the slope at the start of the step times the step size."
+  - id: C
+    text: "\\(y_n\\cdot f(x_n,y_n)\\,\\Delta x\\)"
+    explanation: "The change is added to \\(y_n\\), not multiplied by it."
+  - id: D
+    text: "\\(y_n+f(x_{n+1},y_n)\\,\\Delta x\\)"
+    explanation: "The slope comes from the point you already know, \\((x_n,y_n)\\)."
+  answer: B
+  terms: [eulers-method]
+  difficulty: 1
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0031
+  topic: 8-3-eulers-method
+  kind: mcq
+  prompt: "Euler's method with \\(\\Delta x=0.2\\) gives \\(y(1)\\approx2.40\\). The exact value is 2.60. About what should \\(\\Delta x=0.1\\) give?"
+  choices:
+  - id: A
+    text: "About 2.70"
+    explanation: "That overshoots the exact value. The estimate moves toward 2.60, not past it."
+  - id: B
+    text: "About 2.40"
+    explanation: "A smaller step size changes the estimate. It usually improves it."
+  - id: C
+    text: "About 2.50"
+    explanation: "Halving the step roughly halves the error, from 0.20 to about 0.10, on the same side."
+  - id: D
+    text: "About 2.60"
+    explanation: "Halving the step roughly halves the error. It doesn't remove it."
+  answer: C
+  terms: [step-size, absolute-error]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0032
+  topic: 8-3-eulers-method
+  kind: numeric
+  prompt: "Use Euler's method with two steps of \\(\\Delta x=0.5\\) to estimate \\(y(1)\\) for \\(\\dfrac{dy}{dx}=-y\\), \\(\\;y(0)=1\\). The exact solution is \\(y=e^{-x}\\). What is the absolute error? Give three decimal places."
+  numeric:
+    value: 0.118
+    tolerance: 0.001
+  explanation: "\\(y_1=1-1(0.5)=0.5\\) and \\(y_2=0.5-0.5(0.5)=0.25\\). The exact value is \\(e^{-1}\\approx0.368\\), so the error is \\(\\lvert0.368-0.25\\rvert\\approx0.118\\)."
+  terms: [absolute-error]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0033
+  topic: 8-3-eulers-method
+  kind: mcq
+  prompt: "Why do Euler's method estimates usually get worse with each step?"
+  choices:
+  - id: A
+    text: "Each step starts from an estimate, so errors feed into later slopes"
+    explanation: "After the first step, the slope comes from an approximate point, and the error builds."
+  - id: B
+    text: "Each slope is taken at the end of its step"
+    explanation: "Euler's method uses the slope at the start of each step."
+  - id: C
+    text: "The step size grows a little with every step"
+    explanation: "The step size stays fixed the whole way."
+  - id: D
+    text: "Rounding is the only thing that makes it inexact"
+    explanation: "Even with exact arithmetic, straight steps miss a curved solution."
+  answer: A
+  terms: [eulers-method]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0034
+  topic: 8-3-eulers-method
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dx}=\\sin(\\pi x)+y\\) and \\(y(0)=1\\). Use Euler's method with two steps of \\(\\Delta x=0.5\\) to estimate \\(y(1)\\)."
+  numeric:
+    value: 2.75
+    tolerance: 0.001
+  explanation: "Slope at \\((0,1)\\): \\(0+1=1\\), so \\(y_1=1.5\\). Slope at \\((0.5,1.5)\\): \\(\\sin\\frac\\pi2+1.5=2.5\\), so \\(y_2=1.5+2.5(0.5)=2.75\\)."
+  terms: [eulers-method]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0035
+  topic: 8-3-eulers-method
+  kind: mcq
+  prompt: "Euler's method is used on \\(\\dfrac{dy}{dx}=4-y\\), \\(\\;y(0)=0\\), for \\(0\\le x\\le1\\). How do the estimates compare with the solution?"
+  choices:
+  - id: A
+    text: "Exact, since the equation is autonomous"
+    explanation: "Euler's method is exact only for straight-line solutions."
+  - id: B
+    text: "Too big, since solutions below \\(y=4\\) are concave down"
+    explanation: "\\(y''=-y'=-(4-y)\\lt0\\) while \\(y\\lt4\\). Tangent steps run above a concave down curve."
+  - id: C
+    text: "Too small, since the solution is increasing"
+    explanation: "Increasing doesn't decide it. Concavity does, and here it's concave down."
+  - id: D
+    text: "Too small, since solutions below \\(y=4\\) are concave down"
+    explanation: "Concave down curves lie below their tangent lines, so the steps overshoot. The estimates are too big."
+  answer: B
+  terms: [eulers-method]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0036
+  topic: 8-3-eulers-method
+  kind: numeric
+  prompt: "\\(\\dfrac{dP}{dt}=0.02P(500-P)\\) and \\(P(0)=100\\). Use the tangent line at \\(t=0\\) to estimate \\(P(0.1)\\)."
+  numeric:
+    value: 180
+    tolerance: 0.01
+  explanation: "Slope at \\(t=0\\): \\(0.02(100)(400)=800\\). \\(\\;P(0.1)\\approx100+800(0.1)=180\\)."
+  terms: [tangent-line-approximation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0037
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Which equation is not separable?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=x^2+y\\)"
+    explanation: "A sum of an \\(x\\) part and a \\(y\\) part can't be written as \\(g(x)h(y)\\)."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=e^{x-y}\\)"
+    explanation: "This is \\(e^x\\cdot e^{-y}\\)."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=\\dfrac{y^2-1}{x+1}\\)"
+    explanation: "This is \\(\\frac{1}{x+1}\\cdot(y^2-1)\\)."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=x+xy\\)"
+    explanation: "This is \\(x(1+y)\\)."
+  answer: A
+  terms: [separable-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0038
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Solve \\(\\dfrac{dy}{dx}=3x^2y\\) with \\(y(0)=4\\)."
+  choices:
+  - id: A
+    text: "\\(y=e^{x^3}+3\\)"
+    explanation: "The constant multiplies \\(e^{x^3}\\). It isn't added after."
+  - id: B
+    text: "\\(y=4e^{3x^2}\\)"
+    explanation: "The exponent is the antiderivative \\(x^3\\), not \\(3x^2\\) itself."
+  - id: C
+    text: "\\(y=4e^{x^3}\\)"
+    explanation: "\\(\\int\\frac{dy}{y}=\\int3x^2dx\\) gives \\(\\ln\\lvert y\\rvert=x^3+C\\), so \\(y=Ae^{x^3}\\) and \\(A=4\\)."
+  - id: D
+    text: "\\(y=x^3+4\\)"
+    explanation: "This integrates the right side as if \\(y\\) were a constant."
+  answer: C
+  terms: [separation-of-variables]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0039
+  topic: 8-4-separation-of-variables
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dx}=\\dfrac{x}{y}\\) and \\(y(1)=2\\). Find \\(y(3)\\). Give three decimal places."
+  numeric:
+    value: 3.464
+    tolerance: 0.001
+  explanation: "\\(\\int y\\,dy=\\int x\\,dx\\) gives \\(y^2=x^2+C\\), and \\(4=1+C\\) gives \\(C=3\\). Since \\(y(1)>0\\), \\(y=\\sqrt{x^2+3}\\), so \\(y(3)=\\sqrt{12}\\approx3.464\\)."
+  terms: [separation-of-variables]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0040
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Solve \\(\\dfrac{dy}{dx}=-\\dfrac{x}{y}\\) with \\(y(0)=-3\\)."
+  choices:
+  - id: A
+    text: "\\(y=\\sqrt{9-x^2}\\)"
+    explanation: "At \\(x=0\\) this is 3, not \\(-3\\)."
+  - id: B
+    text: "\\(y=-\\sqrt{9-x^2}\\)"
+    explanation: "\\(y^2=-x^2+C\\) and \\(C=9\\). The starting \\(y\\) is negative, so take the negative root."
+  - id: C
+    text: "\\(y=-(9-x^2)\\)"
+    explanation: "This forgets the square root after \\(y^2=9-x^2\\)."
+  - id: D
+    text: "\\(y=-\\sqrt{x^2+9}\\)"
+    explanation: "Separating gives \\(y^2=-x^2+9\\). The sign of \\(x^2\\) is flipped."
+  answer: B
+  terms: [particular-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0041
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Solve \\(\\dfrac{dy}{dx}=y^2\\) with \\(y(0)=\\dfrac12\\). On what interval is the particular solution defined?"
+  choices:
+  - id: A
+    text: "\\(x\\lt2\\)"
+    explanation: "\\(-\\frac1y=x+C\\) and \\(C=-2\\), so \\(y=\\frac{1}{2-x}\\). The open interval containing \\(x=0\\) that avoids \\(x=2\\) is \\(x\\lt2\\)."
+  - id: B
+    text: "\\(x\\ne2\\)"
+    explanation: "The solution has to be one interval around the starting \\(x\\). It can't jump over \\(x=2\\)."
+  - id: C
+    text: "\\(x>2\\)"
+    explanation: "That interval doesn't contain the starting point \\(x=0\\)."
+  - id: D
+    text: "All real \\(x\\)"
+    explanation: "\\(y=\\frac{1}{2-x}\\) is undefined at \\(x=2\\)."
+  answer: A
+  terms: [particular-solution, separation-of-variables]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0042
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Find the solution of \\(\\dfrac{dy}{dx}=2x(y-3)^2\\) with \\(y(0)=3\\)."
+  choices:
+  - id: A
+    text: "There is no solution"
+    explanation: "The constant function \\(y=3\\) works."
+  - id: B
+    text: "\\(y=3+x^2\\)"
+    explanation: "\\(y'=2x\\) but \\(2x(y-3)^2=2x^5\\), so it isn't a solution."
+  - id: C
+    text: "\\(y=3\\) for all \\(x\\)"
+    explanation: "\\(y=3\\) makes both sides 0. Separating divides by \\((y-3)^2\\), which loses this constant solution."
+  - id: D
+    text: "\\(y=3-\\dfrac{1}{x^2}\\)"
+    explanation: "This is undefined at \\(x=0\\), so it can't satisfy \\(y(0)=3\\)."
+  answer: C
+  terms: [separation-of-variables, equilibrium-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0043
+  topic: 8-4-separation-of-variables
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dx}=y\\cos x\\) and \\(y(0)=2\\). Find \\(y\\!\\left(\\dfrac{\\pi}{2}\\right)\\). Give three decimal places."
+  numeric:
+    value: 5.437
+    tolerance: 0.001
+  explanation: "\\(\\ln\\lvert y\\rvert=\\sin x+C\\), so \\(y=Ae^{\\sin x}\\) with \\(A=2\\). Then \\(y\\left(\\frac\\pi2\\right)=2e\\approx5.437\\)."
+  terms: [separable-equation]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0044
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Which equation defines the solution of \\(\\dfrac{dy}{dx}=\\dfrac{2x}{3y^2+1}\\) with \\(y(1)=1\\)?"
+  choices:
+  - id: A
+    text: "\\(y^3+y=x^2\\)"
+    explanation: "At \\((1,1)\\) the left side is 2 and the right is 1, so the constant can't be 0."
+  - id: B
+    text: "\\(3y^2+1=2x^2+2\\)"
+    explanation: "This repeats the two sides of the equation instead of integrating them."
+  - id: C
+    text: "\\(y^3=x^2\\)"
+    explanation: "\\(\\int(3y^2+1)\\,dy\\) is \\(y^3+y\\), not \\(y^3\\)."
+  - id: D
+    text: "\\(y^3+y=x^2+1\\)"
+    explanation: "\\(\\int(3y^2+1)\\,dy=\\int2x\\,dx\\) gives \\(y^3+y=x^2+C\\). At \\((1,1)\\): \\(2=1+C\\)."
+  answer: D
+  terms: [separation-of-variables]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0045
+  topic: 8-4-separation-of-variables
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dx}=\\sqrt{1+x^3}\\) and \\(y(0)=2\\). Use a calculator to find \\(y(2)\\). Give three decimal places."
+  numeric:
+    value: 5.241
+    tolerance: 0.001
+  explanation: "\\(y(2)=2+\\int_0^2\\sqrt{1+x^3}\\,dx\\approx2+3.241=5.241\\)."
+  terms: [particular-solution]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0046
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "A student solves \\(\\dfrac{dy}{dx}=xy\\) by writing \\(y=\\dfrac{x^2y}{2}+C\\). What went wrong?"
+  choices:
+  - id: A
+    text: "Nothing. This is a correct implicit solution"
+    explanation: "Differentiating \\(y=\\frac{x^2y}{2}+C\\) doesn't give back \\(y'=xy\\)."
+  - id: B
+    text: "\\(\\int xy\\,dx\\) should be \\(\\frac{x^2y^2}{4}\\)"
+    explanation: "Both variables can't be integrated with respect to \\(x\\). Separate them first."
+  - id: C
+    text: "The \\(+C\\) should have been left off"
+    explanation: "The constant is needed. The real mistake is integrating before separating."
+  - id: D
+    text: "\\(y\\) was treated as a constant. Separate first: \\(\\frac{dy}{y}=x\\,dx\\)"
+    explanation: "\\(y\\) changes with \\(x\\), so \\(\\int xy\\,dx\\) isn't \\(\\frac{x^2y}{2}\\). Separating gives \\(y=Ae^{x^2/2}\\)."
+  answer: D
+  terms: [separation-of-variables]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0047
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Solve \\(\\dfrac{dy}{dx}=xe^{y}\\) with \\(y(0)=0\\). On what interval is the solution defined?"
+  choices:
+  - id: A
+    text: "\\(x\\lt\\sqrt2\\)"
+    explanation: "The log also fails for \\(x\\le-\\sqrt2\\), since the condition is \\(x^2\\lt2\\)."
+  - id: B
+    text: "\\(-2\\lt x\\lt2\\)"
+    explanation: "The log needs \\(1-\\frac{x^2}{2}>0\\), which means \\(x^2\\lt2\\), not \\(x^2\\lt4\\)."
+  - id: C
+    text: "All real \\(x\\)"
+    explanation: "\\(1-\\frac{x^2}{2}\\) is 0 or negative once \\(\\lvert x\\rvert\\ge\\sqrt2\\)."
+  - id: D
+    text: "\\(-\\sqrt2\\lt x\\lt\\sqrt2\\)"
+    explanation: "\\(\\int e^{-y}dy=\\int x\\,dx\\) gives \\(-e^{-y}=\\frac{x^2}{2}-1\\), so \\(y=-\\ln\\left(1-\\frac{x^2}{2}\\right)\\). That needs \\(x^2\\lt2\\)."
+  answer: D
+  terms: [particular-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0048
+  topic: 8-4-separation-of-variables
+  kind: mcq
+  prompt: "Which function is the solution of \\(\\dfrac{dy}{dx}=\\sin\\left(x^2\\right)\\) with \\(y(1)=4\\)?"
+  choices:
+  - id: A
+    text: "\\(y=4+\\displaystyle\\int_0^x\\sin\\left(t^2\\right)dt\\)"
+    explanation: "At \\(x=1\\) this is \\(4+\\int_0^1\\sin(t^2)\\,dt\\), which isn't 4."
+  - id: B
+    text: "\\(y=4+\\displaystyle\\int_1^x\\sin\\left(t^2\\right)dt\\)"
+    explanation: "Its derivative is \\(\\sin(x^2)\\), and at \\(x=1\\) the integral is 0, so \\(y(1)=4\\)."
+  - id: C
+    text: "\\(y=4\\displaystyle\\int_1^x\\sin\\left(t^2\\right)dt\\)"
+    explanation: "Its derivative is \\(4\\sin(x^2)\\), and at \\(x=1\\) it is 0."
+  - id: D
+    text: "\\(y=\\displaystyle\\int_1^x\\sin\\left(t^2\\right)dt-4\\)"
+    explanation: "At \\(x=1\\) this is \\(-4\\), not 4."
+  answer: B
+  terms: [particular-solution]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0049
+  topic: 8-5-exponential-models
+  kind: mcq
+  prompt: "\\(\\dfrac{dy}{dt}=ky\\) and \\(y(0)=y_0\\). What is \\(y(t)\\)?"
+  choices:
+  - id: A
+    text: "\\(y=y_0e^{kt}\\)"
+    explanation: "Separating gives \\(\\ln\\lvert y\\rvert=kt+C\\), so \\(y=Ae^{kt}\\), and \\(A=y(0)=y_0\\)."
+  - id: B
+    text: "\\(y=y_0e^{t/k}\\)"
+    explanation: "The exponent is \\(kt\\), not \\(\\frac tk\\)."
+  - id: C
+    text: "\\(y=y_0+kt\\)"
+    explanation: "That's linear growth, with a constant rate. Here the rate grows with \\(y\\)."
+  - id: D
+    text: "\\(y=e^{kt}+y_0\\)"
+    explanation: "The starting amount multiplies the exponential. It isn't added."
+  answer: A
+  terms: [exponential-model]
+  difficulty: 1
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0050
+  topic: 8-5-exponential-models
+  kind: numeric
+  prompt: "A bacteria culture triples every 2 hours. It starts with 500 bacteria. How many are there after 3 hours? Round to the nearest whole number."
+  numeric:
+    value: 2598
+    tolerance: 1
+  explanation: "\\(y=500\\cdot3^{t/2}\\), so \\(y(3)=500\\cdot3^{1.5}\\approx2598\\)."
+  terms: [exponential-model]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0051
+  topic: 8-5-exponential-models
+  kind: numeric
+  prompt: "A sample loses 25% of its mass every 10 days. What is its half-life in days? Give two decimal places."
+  numeric:
+    value: 24.09
+    tolerance: 0.01
+  explanation: "\\(0.75=e^{10k}\\) gives \\(k=\\frac{\\ln0.75}{10}\\). Half-life \\(=\\frac{\\ln2}{-k}=\\frac{10\\ln2}{\\ln(4/3)}\\approx24.09\\)."
+  terms: [half-life]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0052
+  topic: 8-5-exponential-models
+  kind: numeric
+  prompt: "Carbon-14 has a half-life of 5730 years. A bone has 40% of its original carbon-14. About how old is it? Round to the nearest year."
+  numeric:
+    value: 7575
+    tolerance: 1
+  explanation: "\\(0.4=\\left(\\frac12\\right)^{t/5730}\\), so \\(t=\\frac{5730\\ln2.5}{\\ln2}\\approx7575\\)."
+  terms: [half-life]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0053
+  topic: 8-5-exponential-models
+  kind: mcq
+  prompt: "A population grows with a relative growth rate of 5% per year. About how long does it take to double?"
+  choices:
+  - id: A
+    text: "About 6.9 years"
+    explanation: "That uses a rate of 10%, not 5%."
+  - id: B
+    text: "About 14.4 years"
+    explanation: "That's \\(\\frac{0.72}{0.05}\\), a rule of thumb. The exact time uses \\(\\ln2\\approx0.693\\)."
+  - id: C
+    text: "About 20 years"
+    explanation: "\\(\\frac{1}{0.05}=20\\) leaves out the \\(\\ln2\\)."
+  - id: D
+    text: "About 13.9 years"
+    explanation: "Doubling time \\(=\\frac{\\ln2}{0.05}\\approx13.86\\)."
+  answer: D
+  terms: [doubling-time, relative-growth-rate]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0054
+  topic: 8-5-exponential-models
+  kind: mcq
+  prompt: "What is the relative growth rate of \\(P(t)=200e^{0.03t}\\)?"
+  choices:
+  - id: A
+    text: "3% per unit of time"
+    explanation: "\\(\\frac{P'}{P}=\\frac{6e^{0.03t}}{200e^{0.03t}}=0.03\\)."
+  - id: B
+    text: "It changes over time"
+    explanation: "For an exponential model, \\(\\frac{P'}{P}\\) is the same constant at every \\(t\\)."
+  - id: C
+    text: "6 per unit of time"
+    explanation: "6 is \\(P'(0)\\), the rate itself at \\(t=0\\), not the rate relative to \\(P\\)."
+  - id: D
+    text: "30% per unit of time"
+    explanation: "\\(0.03\\) is 3%, not 30%."
+  answer: A
+  terms: [relative-growth-rate]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0055
+  topic: 8-5-exponential-models
+  kind: numeric
+  prompt: "A cup of coffee at 90°C sits in a 20°C room. After 10 minutes it's 60°C. By Newton's law of cooling, how many minutes after it was poured is it 40°C? Give two decimal places."
+  numeric:
+    value: 22.39
+    tolerance: 0.01
+  explanation: "\\(T-20=70e^{kt}\\). At \\(t=10\\): \\(40=70e^{10k}\\), so \\(e^{10k}=\\frac47\\). For \\(T=40\\): \\(20=70e^{kt}\\), so \\(e^{kt}=\\frac27\\) and \\(t=\\frac{10\\ln(7/2)}{\\ln(7/4)}\\approx22.39\\)."
+  terms: [newtons-law-of-cooling]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0056
+  topic: 8-5-exponential-models
+  kind: mcq
+  prompt: "Which equation is Newton's law of cooling for an object in a room at temperature \\(T_s\\)?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dT}{dt}=k(T-T_s)^2\\)"
+    explanation: "The rate is proportional to the gap, not its square."
+  - id: B
+    text: "\\(\\dfrac{dT}{dt}=kT\\)"
+    explanation: "This leaves out the room temperature."
+  - id: C
+    text: "\\(\\dfrac{dT}{dt}=k(T-T_s)\\)"
+    explanation: "The rate is proportional to the gap between the object and the room."
+  - id: D
+    text: "\\(\\dfrac{dT}{dt}=kT(T-T_s)\\)"
+    explanation: "This is a logistic-style product, not a gap alone."
+  answer: C
+  terms: [newtons-law-of-cooling]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0057
+  topic: 8-5-exponential-models
+  kind: numeric
+  prompt: "A drug has a half-life of 4 hours. A patient takes 80 mg. How many milligrams remain after 10 hours? Give two decimal places."
+  numeric:
+    value: 14.14
+    tolerance: 0.01
+  explanation: "\\(80\\left(\\frac12\\right)^{10/4}=80\\cdot0.5^{2.5}\\approx14.14\\)."
+  terms: [half-life, exponential-model]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0058
+  topic: 8-5-exponential-models
+  kind: mcq
+  prompt: "\\(\\dfrac{dy}{dt}=ky\\). The amount doubles from \\(t=0\\) to \\(t=6\\). How long does it take to go from 3 times the start to 12 times the start?"
+  choices:
+  - id: A
+    text: "12"
+    explanation: "Every doubling takes 6. Going from 3 to 12 is two doublings."
+  - id: B
+    text: "54"
+    explanation: "Times for exponential growth depend on ratios, not differences. \\(12-3=9\\) doesn't matter."
+  - id: C
+    text: "18"
+    explanation: "That treats the jump as three doublings. \\(3\\to6\\to12\\) is two."
+  - id: D
+    text: "24"
+    explanation: "That's the time from 1 to 16, four doublings."
+  answer: A
+  terms: [doubling-time]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0059
+  topic: 8-5-exponential-models
+  kind: mcq
+  prompt: "A turkey at 160°F is set in a 70°F room. Which graph shape fits its temperature over time?"
+  choices:
+  - id: A
+    text: "Decreasing, concave down, and reaching 70 in finite time"
+    explanation: "The gap shrinks like \\(e^{kt}\\), so it never quite reaches 0."
+  - id: B
+    text: "Decreasing along a straight line to 70"
+    explanation: "The rate gets smaller as the gap shrinks, so the graph curves."
+  - id: C
+    text: "Decreasing, concave up, and leveling off at 70"
+    explanation: "\\(T'=k(T-70)\\) with \\(k\\lt0\\) is negative, and \\(T''=kT'>0\\). The gap shrinks toward 0."
+  - id: D
+    text: "Decreasing, concave up, and leveling off at 0"
+    explanation: "It levels off at the room temperature, 70, not at 0."
+  answer: C
+  terms: [newtons-law-of-cooling]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0060
+  topic: 8-5-exponential-models
+  kind: numeric
+  prompt: "\\(\\dfrac{dy}{dt}=-0.2y\\) and \\(y(0)=50\\). Find \\(y(5)\\). Give two decimal places."
+  numeric:
+    value: 18.39
+    tolerance: 0.01
+  explanation: "\\(y=50e^{-0.2t}\\), so \\(y(5)=50e^{-1}\\approx18.39\\)."
+  terms: [exponential-model]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.q0061
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "\\(\\dfrac{dP}{dt}=0.4P\\left(1-\\dfrac{P}{600}\\right)\\) and \\(P(0)=50\\). What is \\(\\displaystyle\\lim_{t\\to\\infty}P(t)\\)?"
+  choices:
+  - id: A
+    text: "It grows without bound"
+    explanation: "The factor \\(1-\\frac{P}{600}\\) shrinks to 0, so growth stops at 600."
+  - id: B
+    text: "600"
+    explanation: "A logistic solution that starts between 0 and the carrying capacity rises toward it."
+  - id: C
+    text: "0.4"
+    explanation: "0.4 is the growth constant \\(k\\)."
+  - id: D
+    text: "300"
+    explanation: "300 is where it grows fastest, not where it ends."
+  answer: B
+  terms: [carrying-capacity, logistic-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0062
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "\\(\\dfrac{dP}{dt}=0.4P\\left(1-\\dfrac{P}{600}\\right)\\). At what population is \\(P\\) growing fastest?"
+  choices:
+  - id: A
+    text: "240"
+    explanation: "\\(0.4\\cdot600=240\\) isn't a population in this model."
+  - id: B
+    text: "150"
+    explanation: "The rate peaks halfway to the carrying capacity, at 300."
+  - id: C
+    text: "600"
+    explanation: "At 600 the growth rate is 0."
+  - id: D
+    text: "300"
+    explanation: "\\(\\frac{dP}{dt}\\) is a downward parabola in \\(P\\) with zeros at 0 and 600, so its top is at \\(P=300\\)."
+  answer: D
+  terms: [logistic-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0063
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "Which is the solution of \\(\\dfrac{dP}{dt}=0.5P\\left(1-\\dfrac{P}{1000}\\right)\\) with \\(P(0)=200\\)?"
+  choices:
+  - id: A
+    text: "\\(P=\\dfrac{1000}{1+5e^{-0.5t}}\\)"
+    explanation: "\\(A=\\frac{L-P_0}{P_0}=4\\). This uses \\(\\frac{L}{P_0}\\)."
+  - id: B
+    text: "\\(P=\\dfrac{1000}{1+4e^{0.5t}}\\)"
+    explanation: "With \\(e^{+0.5t}\\) the population falls to 0 instead of rising."
+  - id: C
+    text: "\\(P=\\dfrac{1000}{1+4e^{-0.5t}}\\)"
+    explanation: "\\(A=\\frac{L-P_0}{P_0}=\\frac{800}{200}=4\\), so \\(P=\\frac{1000}{1+4e^{-0.5t}}\\)."
+  - id: D
+    text: "\\(P=200e^{0.5t}\\)"
+    explanation: "That's exponential growth. It ignores the carrying capacity."
+  answer: C
+  terms: [logistic-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0064
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "\\(\\dfrac{dy}{dt}=2y-0.01y^2\\). What is the carrying capacity?"
+  choices:
+  - id: A
+    text: "2"
+    explanation: "2 is the growth constant \\(k\\)."
+  - id: B
+    text: "200"
+    explanation: "\\(2y-0.01y^2=2y\\left(1-\\frac{y}{200}\\right)\\), which is 0 at \\(y=200\\)."
+  - id: C
+    text: "100"
+    explanation: "100 is where growth is fastest, half the carrying capacity."
+  - id: D
+    text: "0.01"
+    explanation: "\\(0.01=\\frac{k}{L}\\), so \\(L=\\frac{2}{0.01}\\)."
+  answer: B
+  terms: [carrying-capacity]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0065
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "A logistic population has carrying capacity 1200 and starts at 900. Which is true for \\(t>0\\)?"
+  choices:
+  - id: A
+    text: "It increases, is concave up, and then concave down"
+    explanation: "The inflection is at 600, and it starts above 600, so it's concave down the whole time."
+  - id: B
+    text: "It increases without bound"
+    explanation: "It levels off at the carrying capacity, 1200."
+  - id: C
+    text: "It increases, is concave down, and approaches 1200"
+    explanation: "Between \\(\\frac L2=600\\) and \\(L\\), \\(P'>0\\) and \\(P''\\lt0\\)."
+  - id: D
+    text: "It decreases toward 600"
+    explanation: "Below \\(L\\) the rate is positive, so it rises."
+  answer: C
+  terms: [logistic-equation, carrying-capacity]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0066
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "A population with carrying capacity 500 starts at 700. What happens?"
+  choices:
+  - id: A
+    text: "It increases without bound"
+    explanation: "Above \\(L\\) the rate is negative."
+  - id: B
+    text: "It drops to 0"
+    explanation: "It stops at the stable equilibrium 500, which lies between 700 and 0."
+  - id: C
+    text: "It decreases toward 500"
+    explanation: "Above \\(L\\), the factor \\(1-\\frac PL\\) is negative, so \\(P'\\lt0\\). It falls back to the stable equilibrium."
+  - id: D
+    text: "It stays at 700"
+    explanation: "700 isn't an equilibrium. Only 0 and 500 are."
+  answer: C
+  terms: [carrying-capacity, stable-equilibrium]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0067
+  topic: 8-6-logistic-models
+  kind: numeric
+  prompt: "\\(\\dfrac{dP}{dt}=0.3P\\left(1-\\dfrac{P}{400}\\right)\\). What is the largest rate of growth \\(P\\) can have?"
+  numeric:
+    value: 30
+    tolerance: 0.01
+  explanation: "The rate is largest at \\(P=200\\): \\(0.3(200)\\left(1-\\frac12\\right)=30\\)."
+  terms: [logistic-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0068
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "Which equation is logistic?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dt}=3y-\\dfrac{y^2}{50}\\)"
+    explanation: "It factors as \\(3y\\left(1-\\frac{y}{150}\\right)\\), with \\(k=3\\) and \\(L=150\\)."
+  - id: B
+    text: "\\(\\dfrac{dy}{dt}=3y+\\dfrac{y^2}{50}\\)"
+    explanation: "With a plus sign the rate grows faster as \\(y\\) grows. There's no carrying capacity."
+  - id: C
+    text: "\\(\\dfrac{dy}{dt}=3y^2\\)"
+    explanation: "This has no carrying capacity."
+  - id: D
+    text: "\\(\\dfrac{dy}{dt}=3(50-y)\\)"
+    explanation: "This is like Newton's law of cooling. It has no factor of \\(y\\)."
+  answer: A
+  terms: [logistic-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0069
+  topic: 8-6-logistic-models
+  kind: numeric
+  prompt: "\\(P=\\dfrac{800}{1+3e^{-0.25t}}\\). At what time does \\(P\\) reach 400? Give two decimal places."
+  numeric:
+    value: 4.39
+    tolerance: 0.01
+  explanation: "\\(1+3e^{-0.25t}=2\\) gives \\(e^{-0.25t}=\\frac13\\), so \\(t=4\\ln3\\approx4.39\\)."
+  terms: [logistic-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0070
+  topic: 8-6-logistic-models
+  kind: mcq
+  prompt: "How is logistic growth different from exponential growth?"
+  choices:
+  - id: A
+    text: "Its relative growth rate rises as \\(P\\) grows"
+    explanation: "It falls toward 0 as \\(P\\) nears \\(L\\)."
+  - id: B
+    text: "Its relative growth rate falls as \\(P\\) nears \\(L\\)"
+    explanation: "\\(\\frac{P'}{P}=k\\left(1-\\frac PL\\right)\\) shrinks as \\(P\\) grows. In exponential growth \\(\\frac{P'}{P}=k\\) stays fixed."
+  - id: C
+    text: "Its growth rate is always smaller"
+    explanation: "Early on, with \\(P\\) small, the two rates are nearly the same."
+  - id: D
+    text: "It never has an inflection point"
+    explanation: "A logistic curve that starts below \\(\\frac L2\\) has one at \\(\\frac L2\\)."
+  answer: B
+  terms: [logistic-equation, relative-growth-rate]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.q0071
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "What is an integrating factor for \\(\\dfrac{dy}{dx}+\\dfrac{2}{x}y=x\\), \\(\\;x>0\\)?"
+  choices:
+  - id: A
+    text: "\\(x^2\\)"
+    explanation: "\\(\\mu=e^{\\int\\frac2xdx}=e^{2\\ln x}=x^2\\)."
+  - id: B
+    text: "\\(e^{2/x}\\)"
+    explanation: "The exponent is \\(\\int\\frac2x\\,dx\\), not \\(\\frac2x\\)."
+  - id: C
+    text: "\\(\\dfrac{1}{x^2}\\)"
+    explanation: "The sign of the exponent is \\(+\\), since \\(p(x)=+\\frac2x\\)."
+  - id: D
+    text: "\\(2\\ln x\\)"
+    explanation: "That's the exponent. The factor is \\(e^{2\\ln x}\\)."
+  answer: A
+  terms: [integrating-factor]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0072
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "Solve \\(\\dfrac{dy}{dx}+y=e^{x}\\) with \\(y(0)=1\\)."
+  choices:
+  - id: A
+    text: "\\(y=e^{x}\\)"
+    explanation: "\\(y'+y=2e^x\\), not \\(e^x\\)."
+  - id: B
+    text: "\\(y=\\dfrac{e^{x}}{2}+e^{-x}\\)"
+    explanation: "At \\(x=0\\) this is \\(\\frac32\\). \\(C\\) should be \\(\\frac12\\)."
+  - id: C
+    text: "\\(y=xe^{x}+1\\)"
+    explanation: "\\(y'+y=2xe^x+e^x+1\\), which isn't \\(e^x\\)."
+  - id: D
+    text: "\\(y=\\dfrac{e^{x}+e^{-x}}{2}\\)"
+    explanation: "Multiply by \\(e^x\\): \\((e^xy)'=e^{2x}\\), so \\(e^xy=\\frac{e^{2x}}{2}+C\\). Then \\(y(0)=\\frac12+C=1\\) gives \\(C=\\frac12\\)."
+  answer: D
+  terms: [first-order-linear, integrating-factor]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0073
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "Which equation is first-order linear?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=y^2+x\\)"
+    explanation: "\\(y^2\\) makes it nonlinear."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=\\sin y\\)"
+    explanation: "\\(\\sin y\\) makes it nonlinear."
+  - id: C
+    text: "\\(y\\dfrac{dy}{dx}=x\\)"
+    explanation: "\\(y\\) times \\(y'\\) makes it nonlinear."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=x^2y+\\sin x\\)"
+    explanation: "It's \\(y'-x^2y=\\sin x\\): \\(y\\) and \\(y'\\) appear only to the first power."
+  answer: D
+  terms: [first-order-linear]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0074
+  topic: 8-7-linear-equations
+  kind: numeric
+  prompt: "Solve \\(\\dfrac{dy}{dx}+\\dfrac{2}{x}y=x\\) with \\(y(1)=1\\). Find \\(y(2)\\)."
+  numeric:
+    value: 1.1875
+    tolerance: 0.001
+  explanation: "Multiply by \\(x^2\\): \\((x^2y)'=x^3\\), so \\(x^2y=\\frac{x^4}{4}+C\\). At \\(x=1\\): \\(1=\\frac14+C\\), so \\(C=\\frac34\\). Then \\(y=\\frac{x^2}{4}+\\frac{3}{4x^2}\\) and \\(y(2)=1+\\frac{3}{16}=1.1875\\)."
+  terms: [first-order-linear]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0075
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "A 100-gallon tank holds pure water. Brine with 2 lb of salt per gallon flows in at 3 gal/min, and the mixed solution flows out at 3 gal/min. Which equation gives the salt \\(y\\) in pounds?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dt}=6-\\dfrac{3y}{100}\\)"
+    explanation: "Salt in: \\(2\\cdot3=6\\) lb/min. Salt out: the concentration \\(\\frac{y}{100}\\) times 3 gal/min."
+  - id: B
+    text: "\\(\\dfrac{dy}{dt}=3-\\dfrac{2y}{100}\\)"
+    explanation: "The inflow and the concentration are swapped."
+  - id: C
+    text: "\\(\\dfrac{dy}{dt}=6-3y\\)"
+    explanation: "The outflow carries \\(\\frac{y}{100}\\) lb per gallon, not \\(y\\)."
+  - id: D
+    text: "\\(\\dfrac{dy}{dt}=6+\\dfrac{3y}{100}\\)"
+    explanation: "Salt leaves with the outflow, so that term is subtracted."
+  answer: A
+  terms: [first-order-linear]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0076
+  topic: 8-7-linear-equations
+  kind: numeric
+  prompt: "In the tank where \\(\\dfrac{dy}{dt}=6-\\dfrac{3y}{100}\\) and \\(y(0)=0\\), how many pounds of salt are there in the long run?"
+  numeric:
+    value: 200
+    tolerance: 0.01
+  explanation: "The equilibrium is \\(6-\\frac{3y}{100}=0\\), so \\(y=200\\). That's 2 lb/gal times 100 gallons."
+  terms: [first-order-linear]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0077
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "An object falls with \\(\\dfrac{dv}{dt}=9.8-0.2v\\), in m/s. What is its terminal velocity?"
+  choices:
+  - id: A
+    text: "1.96 m/s"
+    explanation: "That's \\(9.8\\cdot0.2\\). Divide instead."
+  - id: B
+    text: "49 m/s"
+    explanation: "Terminal velocity is where \\(\\frac{dv}{dt}=0\\): \\(v=\\frac{9.8}{0.2}=49\\)."
+  - id: C
+    text: "It has none, since \\(v\\) keeps growing"
+    explanation: "Drag grows with \\(v\\), so \\(v\\) levels off at 49."
+  - id: D
+    text: "9.8 m/s"
+    explanation: "9.8 is the acceleration at the start, when \\(v=0\\)."
+  answer: B
+  terms: [terminal-velocity]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0078
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "Solve \\(\\dfrac{dv}{dt}=9.8-0.2v\\) with \\(v(0)=0\\)."
+  choices:
+  - id: A
+    text: "\\(v=49e^{-0.2t}\\)"
+    explanation: "This starts at 49 and falls, but \\(v(0)=0\\)."
+  - id: B
+    text: "\\(v=9.8t\\)"
+    explanation: "That's free fall with no drag."
+  - id: C
+    text: "\\(v=49\\left(1-e^{0.2t}\\right)\\)"
+    explanation: "This goes negative and grows without bound."
+  - id: D
+    text: "\\(v=49\\left(1-e^{-0.2t}\\right)\\)"
+    explanation: "\\((e^{0.2t}v)'=9.8e^{0.2t}\\), so \\(e^{0.2t}v=49e^{0.2t}+C\\) and \\(C=-49\\)."
+  answer: D
+  terms: [terminal-velocity, first-order-linear]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0079
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "Which equation is both separable and first-order linear?"
+  choices:
+  - id: A
+    text: "\\(\\dfrac{dy}{dx}=\\sin(xy)\\)"
+    explanation: "It's neither."
+  - id: B
+    text: "\\(\\dfrac{dy}{dx}=xy^2\\)"
+    explanation: "It's separable, but \\(y^2\\) makes it nonlinear."
+  - id: C
+    text: "\\(\\dfrac{dy}{dx}=x-2y\\)"
+    explanation: "It's linear, but \\(x-2y\\) can't be split into an \\(x\\) part times a \\(y\\) part."
+  - id: D
+    text: "\\(\\dfrac{dy}{dx}=3-2y\\)"
+    explanation: "It's \\(y'+2y=3\\), and also \\(\\frac{dy}{3-2y}=dx\\)."
+  answer: D
+  terms: [first-order-linear, separable-equation]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.q0080
+  topic: 8-7-linear-equations
+  kind: mcq
+  prompt: "After multiplying \\(y'+p(x)y=q(x)\\) by the integrating factor \\(\\mu(x)\\), what does the left side become?"
+  choices:
+  - id: A
+    text: "\\(\\mu(x)\\,\\dfrac{dy}{dx}\\)"
+    explanation: "The \\(p\\mu y\\) term doesn't vanish. It completes a product rule."
+  - id: B
+    text: "\\(\\dfrac{d}{dx}\\big[\\mu(x)\\,y\\big]\\)"
+    explanation: "\\(\\mu\\) is chosen so that \\(\\mu'=p\\mu\\). Then \\(\\mu y'+p\\mu y\\) is the product rule for \\(\\mu y\\)."
+  - id: C
+    text: "\\(\\dfrac{d}{dx}\\big[\\mu(x)\\big]\\,y\\)"
+    explanation: "This is only one of the two terms of the product rule."
+  - id: D
+    text: "\\(\\dfrac{d}{dx}\\big[p(x)\\,y\\big]\\)"
+    explanation: "The product is \\(\\mu y\\), not \\(py\\)."
+  answer: B
+  terms: [integrating-factor]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
