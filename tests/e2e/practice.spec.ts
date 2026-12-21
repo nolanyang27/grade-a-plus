@@ -900,7 +900,7 @@ test("the weekly challenge is one try, and the dashboard keeps the score", async
   const sections = await page.locator("main h2").allTextContents();
   expect(sections.indexOf("My courses")).toBeLessThan(sections.indexOf("Weekly challenge"));
   await weekly.getByRole("link").click();
-  await expect(page.getByText("One try. New questions Monday.")).toBeVisible();
+  await expect(page.getByText("One try, and one course a week. New questions Monday.")).toBeVisible();
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByText("1 of 10")).toBeVisible();
   const url = page.url();
@@ -921,6 +921,33 @@ test("the weekly challenge is one try, and the dashboard keeps the score", async
   await page.getByRole("link", { name: "Back to dashboard" }).click();
   await expect(weekly).toContainText("10 of 10");
   await expect(page.getByText("1 day off left")).toBeVisible();
+});
+
+test("students pick one course's weekly challenge", async ({ page, student }) => {
+  await admin.from("enrollments").insert([
+    { user_id: student.id, course_id: "sample-course" },
+    { user_id: student.id, course_id: "apush" },
+  ]);
+  await page.goto("/");
+  const weekly = page.getByRole("region", { name: "Weekly challenge" });
+  await expect(weekly).toContainText(/Pick one · \d+ days? left/);
+  await expect(weekly.getByRole("link")).toHaveCount(2);
+  await page.goto("/c/sample-course/weekly");
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.getByText("1 of 10")).toBeVisible();
+  await page.goto("/");
+  await expect(weekly.getByRole("link")).toHaveCount(1);
+  await expect(weekly).not.toContainText("Pick one");
+  // The other course says which one they picked, and won't start another.
+  await page.goto("/c/apush/weekly");
+  await expect(page.getByText(/You picked the .+ challenge this week/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+  const tries = await admin
+    .from("activity_sessions")
+    .select("ref")
+    .eq("user_id", student.id)
+    .eq("kind", "weekly");
+  expect(tries.data!.map((t) => t.ref.split(":")[0])).toEqual(["sample-course"]);
 });
 
 test("the question of the day is answered once on the dashboard", async ({ page, student }) => {

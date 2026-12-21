@@ -41,7 +41,7 @@ export function WeeklyChallenge({ courses, state }: { courses: Course[]; state: 
   const today = pacificToday();
   const monday = mondayOf(today);
   const week = Math.floor(Date.parse(monday) / (7 * 86_400_000));
-  const cards = courses.flatMap((course) => {
+  const open = courses.flatMap((course) => {
     const questions = pickWeekly(
       course.id,
       course.units.flatMap((u) => u.questions),
@@ -50,7 +50,11 @@ export function WeeklyChallenge({ courses, state }: { courses: Course[]; state: 
     if (questions.length < WEEKLY) return [];
     return { course, mine: state.weekly.find((w) => w.ref === `${course.id}:${monday}`) };
   });
+  // Students pick one course a week. Once they start it, the others go away until Monday.
+  const picked = open.filter((c) => c.mine);
+  const cards = picked.length ? picked : open;
   if (!cards.length) return null;
+  const left = `${plural(daysToMonday(today), "day")} left`;
   return (
     <section aria-labelledby="weekly" className="mt-12">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
@@ -60,7 +64,9 @@ export function WeeklyChallenge({ courses, state }: { courses: Course[]; state: 
         <p className="text-muted">
           {cards.every((c) => c.mine?.done)
             ? "New questions Monday"
-            : `${plural(daysToMonday(today), "day")} left`}
+            : !picked.length && cards.length > 1
+              ? `Pick one · ${left}`
+              : left}
         </p>
       </div>
       <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4">

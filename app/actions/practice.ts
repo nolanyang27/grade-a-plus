@@ -34,6 +34,7 @@ import {
   seenIn,
   topicLink,
   type SessionRow,
+  weeklyPicks,
 } from "@/lib/practice/session";
 import type { Feedback, Guide, LevelChange, QuizKind, Results } from "@/lib/practice/types";
 import { mondayOf, pacificToday } from "@/lib/format";
@@ -185,6 +186,15 @@ async function plan(user: User, input: z.infer<typeof Start>): Promise<Plan | nu
   };
 }
 
+/** A weekly challenge's ref is the course and the Monday, like "apush:2026-12-14". */
+const weekOf = (ref: string) => ref.slice(ref.lastIndexOf(":") + 1);
+
+/** Said when a student already picked another course's weekly challenge this week. */
+async function pickedAlready(user: User, ref: string) {
+  const course = await getCourse(ref.slice(0, ref.lastIndexOf(":")), user.isAdmin);
+  return `You picked the ${course?.shortTitle ?? "other"} challenge this week. New questions Monday.`;
+}
+
 /** Deals a quiz and returns its address. Opening that address is what loads the questions, now or after a refresh. */
 export async function startQuiz(input: z.input<typeof Start>): Promise<Failure | { href: string }> {
   const user = await actor("quizStart");
@@ -198,6 +208,11 @@ export async function startQuiz(input: z.input<typeof Start>): Promise<Failure |
   if (!quiz.items.length) {
     if (parsed.data.kind === "mistakes") return { error: "No mistakes left here. Nice work." };
     return { error: "There are no questions here yet." };
+  }
+  if (parsed.data.kind === "weekly") {
+    const picks = await weeklyPicks(user, weekOf(quiz.ref));
+    if (picks.length && !picks.some((p) => p.ref === quiz.ref))
+      return { error: await pickedAlready(user, picks[0]!.ref) };
   }
   const { data, error } = await adminClient()
     .from("activity_sessions")
@@ -217,6 +232,15 @@ export async function startQuiz(input: z.input<typeof Start>): Promise<Failure |
   const already = error?.code === "23505" && (await onlyTry(user, "weekly", quiz.ref));
   if (already) return { href: `${quiz.href}?session=${already.id}` };
   if (error) throw new Error(`start: ${error.code}`);
+  // Two starts at once could each miss the other, so the oldest one stays and any other goes.
+  if (parsed.data.kind === "weekly") {
+    const [first] = await weeklyPicks(user, weekOf(quiz.ref));
+    if (first && first.id !== data.id) {
+      const gone = await adminClient().from("activity_sessions").delete().eq("id", data.id);
+      if (gone.error) throw new Error(`start: ${gone.error.code}`);
+      return { error: await pickedAlready(user, first.ref) };
+    }
+  }
   const timer = parsed.data.kind === "unit_test" && parsed.data.timer ? "&timer=1" : "";
   return { href: `${quiz.href}?session=${data.id}${timer}` };
 }
