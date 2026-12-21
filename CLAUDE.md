@@ -4,7 +4,7 @@
 
 A study site for Bellarmine College Preparatory students in honors and AP classes: study guides, practice,
 flashcards, games, and a moderated discussion for each unit. Students create an account with their @bcp.org
-email and a password. The site sends no email, so it can't prove who owns an address. Anyone who types
+email and a password. The site never emails students, so it can't prove who owns an address. Anyone who types
 an @bcp.org address can sign up, so never say or assume that someone here is a confirmed student. Nearly all students are minors, so privacy and safety come first. This repo is **public**.
 
 ## Never

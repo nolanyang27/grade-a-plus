@@ -1,11 +1,13 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { actor, BAD_INPUT, type Failure } from "@/lib/action";
 import { needsSupport, size } from "@/lib/community/harm";
 import { SUPPORT, tooLong } from "@/lib/community/limits";
 import { normalize } from "@/lib/community/text";
 import { getCourses } from "@/lib/content";
+import { sendClassAskMail } from "@/lib/request-alert";
 import { classKey, MAX_CLASS, MAX_CLASS_NOTE, whyNotSent } from "@/lib/requests";
 import { rpc } from "@/lib/supabase/admin";
 
@@ -37,5 +39,6 @@ export async function requestClass(input: z.input<typeof Input>): Promise<Failur
   });
   if (error) return { error: whyNotSent(error, "You already requested that course.") };
   revalidatePath("/courses");
+  after(() => sendClassAskMail({ name, note }));
   return { ok: true };
 }
