@@ -1,0 +1,90 @@
+---
+id: 8-1-writing-differential-equations
+number: "8.1"
+title: "Writing and checking differential equations"
+focus: "How do you turn a sentence about change into an equation, and how do you know a function solves it?"
+points:
+- "A differential equation ties an unknown function to its derivatives, and its solutions are functions"
+- "Proportional to means times a constant: a rate proportional to \\(y\\) is \\(\\frac{dy}{dt}=ky\\)"
+- "To check a solution, differentiate it, substitute, and see that both sides match"
+- "The general solution has a constant \\(C\\), so there are infinitely many solutions"
+- "An initial condition picks the one particular solution through a given point"
+cedRef: "Topics 7.1–7.2"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 8.1, pp. 481–487"
+- label: "Paul's Online Notes, Differential Equations: Definitions"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+  accessed: "2026-12-20"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Topics 7.1–7.2"
+---
+
+## What it is
+
+- A <Term id="differential-equation">differential equation</Term> relates an unknown function to its derivatives: <Formula tex="\frac{dy}{dx}=3y" />, <Formula tex="\;y''+y'=\cos t" />.
+- Its <Term id="order">order</Term> is the highest derivative in it. <Formula tex="y''-6y'+8y=0" /> is second order.<Cite n="1" />
+- A solution is a function, not a number. This unit is about first-order equations, written <Formula tex="\frac{dy}{dx}=f(x,y)" />.
+- In a word problem, time is usually the input: <Formula tex="\frac{dy}{dt}" />.
+
+## Words into equations
+
+- "Rate of change of <Formula tex="y" />" is <Formula tex="\frac{dy}{dt}" />. "Proportional to" means times a constant <Formula tex="k" />.<Cite n="3" />
+
+| Sentence | Equation |
+|---|---|
+| Grows at a rate proportional to its size | <Formula tex="\frac{dy}{dt}=ky" /> |
+| Shrinks at a rate proportional to its size | <Formula tex="\frac{dy}{dt}=-ky" />, with <Formula tex="k>0" /> |
+| Rate proportional to the square root of the amount | <Formula tex="\frac{dy}{dt}=k\sqrt{y}" /> |
+| Rate jointly proportional to <Formula tex="y" /> and <Formula tex="L-y" /> | <Formula tex="\frac{dy}{dt}=ky(L-y)" /> |
+| Rate proportional to the gap from room temperature | <Formula tex="\frac{dT}{dt}=k(T-T_e)" /> |
+
+- "Jointly proportional" means proportional to the product.
+- Decreasing means the rate is negative: a minus sign with <Formula tex="k>0" />, or a <Formula tex="k" /> that is negative.
+- Slope rules are differential equations too. "The tangent at every point <Formula tex="(x,y)" /> has slope <Formula tex="\frac{2x}{y^2}" />" means <Formula tex="\frac{dy}{dx}=\frac{2x}{y^2}" />.<Cite n="1" />
+
+## Checking a solution
+
+- Differentiate the candidate, put it and its derivative into both sides, and simplify.
+- It's a solution if the two sides match for every <Formula tex="x" /> in an open interval.<Cite n="1" />
+- <Formula tex="y=e^{2x}+Ce^x" /> solves <Formula tex="\frac{dy}{dx}-y=e^{2x}" /> for every <Formula tex="C" />:
+
+<Formula tex="\left(2e^{2x}+Ce^x\right)-\left(e^{2x}+Ce^x\right)=e^{2x}" />
+
+- An answer given implicitly, like <Formula tex="x^2+y^2=C" />, is checked by implicit differentiation.<Cite n="2" />
+
+## General and particular
+
+- <Term id="general-solution">General solution</Term>: the whole family, with a constant <Formula tex="C" />. One differential equation has infinitely many solutions.<Cite n="3" />
+- A first-order equation needs one constant. An <Formula tex="n" />th-order equation usually needs <Formula tex="n" />.<Cite n="1" />
+- The graph of one solution is an <Term id="integral-curve">integral curve</Term>. Each <Formula tex="C" /> gives a different curve.
+- An <Term id="initial-condition">initial condition</Term> <Formula tex="y(x_0)=y_0" /> picks the one curve through <Formula tex="(x_0,y_0)" />.
+- The equation and the condition together make an <Term id="initial-value-problem">initial-value problem</Term>. Its answer is a <Term id="particular-solution">particular solution</Term>.<Cite n="1" />
+- With <Formula tex="y(0)=3" /> above: <Formula tex="3=1+C" />, so <Formula tex="y=e^{2x}+2e^x" />.
+
+## Reading it without solving
+
+- The equation hands you the slope at any point. For <Formula tex="\frac{dy}{dx}=x+y" />, the slope at <Formula tex="(1,2)" /> is <Formula tex="3" />.
+- The sign of <Formula tex="\frac{dy}{dt}" /> says whether <Formula tex="y" /> is rising or falling. For <Formula tex="\frac{dy}{dt}=y(5-y)" />, <Formula tex="y" /> rises while <Formula tex="0\lt y\lt5" />.
+
+<WorkedExample title="Testing a candidate">
+
+Does <Formula tex="y=\dfrac{1}{x+C}" /> solve <Formula tex="\dfrac{dy}{dx}=-y^2" />? Which one passes through <Formula tex="\left(0,\tfrac12\right)" />?
+
+1. Left side: <Formula tex="\frac{dy}{dx}=-\frac{1}{(x+C)^2}" />
+2. Right side: <Formula tex="-y^2=-\frac{1}{(x+C)^2}" />
+3. They match, so it's a solution for every <Formula tex="C" />, on any interval that skips <Formula tex="x=-C" />.
+4. Use the point: <Formula tex="\frac12=\frac1C" />, so <Formula tex="C=2" /> and <Formula tex="y=\frac{1}{x+2}" />.
+
+</WorkedExample>

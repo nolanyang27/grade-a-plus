@@ -1,0 +1,88 @@
+---
+id: 8-4-separation-of-variables
+number: "8.4"
+title: "Separation of variables"
+focus: "How do you solve a differential equation exactly when the x's and y's can be pulled apart?"
+points:
+- "A separable equation can be written \\(\\frac{dy}{dx}=g(x)\\,h(y)\\)"
+- "Separate, integrate both sides with one \\(+C\\), use the initial condition, then solve for \\(y\\)"
+- "Use the initial condition to choose the sign of a square root or absolute value"
+- "Dividing by a \\(y\\) expression can lose constant solutions where it equals 0"
+- "A particular solution lives on the largest open interval around the starting \\(x\\) where it's defined"
+cedRef: "Topics 7.6–7.7"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 8.2, pp. 487–490"
+- label: "Paul's Online Notes, Differential Equations: Separable Equations"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+  accessed: "2026-12-20"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Topics 7.6–7.7"
+---
+
+## When it works
+
+- An equation is <Term id="separable-equation">separable</Term> if it can be written <Formula tex="\frac{dy}{dx}=g(x)\,h(y)" />, or <Formula tex="h(y)\frac{dy}{dx}=g(x)" />.<Cite n="1" />
+- Separable: <Formula tex="\frac{dy}{dx}=x^2y^3" />, <Formula tex="\;\frac{dy}{dx}=\frac{x}{y}" />, <Formula tex="\;\frac{dy}{dx}=xy+x=x(y+1)" />.
+- Not separable: <Formula tex="\frac{dy}{dx}=x+y" />, <Formula tex="\;\frac{dy}{dx}=\sin(xy)" />.
+- Factor first. A sum can hide a product.
+
+## The steps
+
+1. Separate: <Formula tex="h(y)\,dy=g(x)\,dx" />
+2. Integrate both sides. One <Formula tex="+C" /> is enough.
+3. Put in the initial condition to find <Formula tex="C" />.
+4. Solve for <Formula tex="y" /> if you can. If not, an implicit answer like <Formula tex="2y^2-\sin y=x^3" /> is fine.<Cite n="1" />
+
+- <Term id="separation-of-variables">Separation of variables</Term> works because the chain rule turns <Formula tex="\int h(y)\frac{dy}{dx}\,dx" /> into <Formula tex="\int h(y)\,dy" />.<Cite n="1" />
+- Find <Formula tex="C" /> right after integrating, while the algebra is simplest.<Cite n="3" />
+- Not every fraction is a log. <Formula tex="\int\frac{dy}{y^2}=-\frac1y" />. Only <Formula tex="\int\frac{dy}{y}" /> gives <Formula tex="\ln\lvert y\rvert" />.
+
+## Logs, exponents, and signs
+
+- <Formula tex="\ln\lvert y\rvert=x^2+C" /> becomes <Formula tex="y=Ae^{x^2}" />, where <Formula tex="A=\pm e^C" />. Then <Formula tex="y(0)" /> gives <Formula tex="A" />.
+- <Formula tex="y^2=4-x^2" /> with <Formula tex="y(0)=-2" /> means <Formula tex="y=-\sqrt{4-x^2}" />. The starting point picks the root.
+- The answer can come out as <Formula tex="x" /> in terms of <Formula tex="y" />: <Formula tex="x=\sqrt[3]{2y^2-\sin y}" />.<Cite n="1" />
+
+## Lost solutions
+
+- Dividing by <Formula tex="h(y)" /> assumes <Formula tex="h(y)\ne0" />.
+- <Formula tex="\frac{dy}{dx}=-4xy^2" /> gives <Formula tex="y=\frac{1}{2x^2-C}" />. No <Formula tex="C" /> gives <Formula tex="y=0" />, yet <Formula tex="y=0" /> is a solution. It was lost when we divided by <Formula tex="y^2" />.<Cite n="1" />
+- So <Formula tex="y(0)=0" /> needs the constant solution <Formula tex="y=0" />.
+
+## Domain
+
+- A particular solution is defined on the largest open interval that contains the starting <Formula tex="x" /> and keeps everything defined.<Cite n="2" /><Cite n="3" />
+- <Formula tex="\frac{dy}{dx}=2xy^2" />, <Formula tex="y(0)=1" /> gives <Formula tex="y=\frac{1}{1-x^2}" />, so the solution lives on <Formula tex="-1\lt x\lt1" />.
+- Watch for zero denominators, logs of numbers at or below zero, and even roots of negatives.<Cite n="2" />
+
+## When there's no formula
+
+- For <Formula tex="\frac{dy}{dx}=f(x)" /> with <Formula tex="y(a)=y_0" />, the particular solution is
+
+<Formula tex="y=y_0+\int_a^x f(t)\,dt" />
+
+- That works even for <Formula tex="f(t)=e^{-t^2}" />, which has no simple antiderivative.<Cite n="3" />
+
+<WorkedExample title="A solution with a domain">
+
+Solve <Formula tex="\dfrac{dy}{dx}=x\left(1+y^2\right)" /> with <Formula tex="y(0)=1" />.
+
+1. Separate: <Formula tex="\frac{dy}{1+y^2}=x\,dx" />
+2. Integrate: <Formula tex="\arctan y=\frac{x^2}{2}+C" />
+3. At <Formula tex="(0,1)" />: <Formula tex="\frac{\pi}{4}=C" />
+4. Solve: <Formula tex="y=\tan\left(\frac{x^2}{2}+\frac{\pi}{4}\right)" />
+5. The tangent blows up when <Formula tex="\frac{x^2}{2}+\frac{\pi}{4}=\frac{\pi}{2}" />, so the domain is <Formula tex="\lvert x\rvert\lt\sqrt{\pi/2}" />.
+
+</WorkedExample>

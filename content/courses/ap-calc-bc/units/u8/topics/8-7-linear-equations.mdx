@@ -1,0 +1,81 @@
+---
+id: 8-7-linear-equations
+number: "8.7"
+title: "Linear equations and mixing"
+focus: "How do you solve a first-order equation that won't separate?"
+points:
+- "A first-order linear equation looks like \\(\\frac{dy}{dx}+p(x)y=q(x)\\)"
+- "Multiply by the integrating factor \\(e^{\\int p(x)\\,dx}\\) and the left side becomes the derivative of a product"
+- "For a tank, the rate of change of the amount is rate in minus rate out"
+- "Rate out is the concentration in the tank times the outflow rate"
+- "With drag proportional to speed, a falling object approaches a terminal velocity"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 8.4, pp. 504–511"
+- label: "Paul's Online Notes, Differential Equations: Linear Equations"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Differential Equations: Modeling with First Order Differential Equations"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/Modeling.aspx
+  accessed: "2026-12-20"
+---
+
+## Linear form
+
+- A <Term id="first-order-linear">first-order linear</Term> equation can be written <Formula tex="\frac{dy}{dx}+p(x)y=q(x)" />.<Cite n="1" />
+- <Formula tex="\frac{dy}{dx}+5y=2" /> and <Formula tex="\frac{dy}{dx}+x^2y=e^x" /> are linear.
+- <Formula tex="x\frac{dy}{dx}-y=x" /> is too. Divide by <Formula tex="x" /> first: <Formula tex="\frac{dy}{dx}-\frac1xy=1" />.
+- <Formula tex="y'-y=e^{2x}" /> is linear but not separable, so it needs this method.
+
+## Integrating factor
+
+1. Find the <Term id="integrating-factor">integrating factor</Term> <Formula tex="\mu=e^{\int p(x)\,dx}" />. Leave out the constant.<Cite n="1" />
+2. Multiply through. The left side becomes <Formula tex="\frac{d}{dx}(\mu y)" />.
+3. Integrate both sides, with <Formula tex="+C" />, then divide by <Formula tex="\mu" />.<Cite n="1" /><Cite n="2" />
+
+- It works because <Formula tex="\mu'=\mu p" />, so the product rule gives <Formula tex="(\mu y)'=\mu y'+\mu p y" />.
+- Keep the sign of <Formula tex="p" />: for <Formula tex="y'-y=e^{2x}" />, <Formula tex="\mu=e^{-x}" />.
+- That gives <Formula tex="(e^{-x}y)'=e^{x}" />, so <Formula tex="y=e^{2x}+Ce^x" />.<Cite n="1" />
+- Add <Formula tex="C" /> before dividing by <Formula tex="\mu" />. Otherwise you lose the <Formula tex="Ce^x" /> part.
+
+## Mixing problems
+
+- <Formula tex="y" /> is the amount of salt in a tank:<Cite n="1" /><Cite n="3" />
+
+<Formula tex="\frac{dy}{dt}=\text{rate in}-\text{rate out}" />
+
+- Rate in = incoming concentration × inflow rate.
+- Rate out = <Formula tex="\frac{y}{V}" /> × outflow rate, where <Formula tex="V" /> is the volume now.
+- If inflow and outflow differ, the volume changes: <Formula tex="V=V_0+(\text{in}-\text{out})\,t" />.<Cite n="3" />
+- 100 gal holding 4 lb of salt, with 2 lb/gal brine in and mixture out at 5 gal/min: <Formula tex="\frac{dy}{dt}=10-\frac{y}{20}" />.
+- Solution <Formula tex="y=200-196e^{-t/20}" />, so <Formula tex="y(10)\approx81.1" /> lb.<Cite n="1" />
+- In the long run, <Formula tex="y\to200" />: the tank's 100 gal at the incoming 2 lb/gal.
+
+## Air resistance
+
+- Drag proportional to velocity: <Formula tex="m\frac{dv}{dt}=-mg-cv" />, so <Formula tex="\frac{dv}{dt}+\frac cmv=-g" />.<Cite n="1" />
+- <Formula tex="v\to-\frac{mg}{c}" />, the <Term id="terminal-velocity">terminal velocity</Term>. The speed <Formula tex="\frac{mg}{c}" /> is the terminal speed.
+- Shortcut: set <Formula tex="\frac{dv}{dt}=0" /> and solve for <Formula tex="v" />.<Cite n="1" />
+
+<WorkedExample title="Using an integrating factor">
+
+Solve <Formula tex="\dfrac{dy}{dx}+\dfrac{2}{x}y=x" /> for <Formula tex="x>0" />, with <Formula tex="y(1)=1" />.
+
+1. <Formula tex="\mu=e^{\int 2/x\,dx}=e^{2\ln x}=x^2" />
+2. Multiply: <Formula tex="\frac{d}{dx}\left(x^2y\right)=x^3" />
+3. Integrate: <Formula tex="x^2y=\frac{x^4}{4}+C" />
+4. At <Formula tex="(1,1)" />: <Formula tex="1=\frac14+C" />, so <Formula tex="C=\frac34" />
+5. <Formula tex="y=\frac{x^2}{4}+\frac{3}{4x^2}" />
+
+</WorkedExample>

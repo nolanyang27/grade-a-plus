@@ -1,0 +1,130 @@
+- id: ap-calc-bc.u8.qf1
+  topic: 8-1-writing-differential-equations
+  kind: frq
+  prompt: "Consider \\(\\dfrac{dy}{dx}=x-y\\).\n\n(a) Show that \\(y=Ce^{-x}+x-1\\) is a solution for every constant \\(C\\).\n\n(b) Find the particular solution with \\(y(0)=3\\).\n\n(c) Which solution is a straight line? Explain."
+  explanation: "(a) \\(y'=-Ce^{-x}+1\\), and \\(x-y=x-Ce^{-x}-x+1=1-Ce^{-x}\\). They match for every \\(C\\).\n\n(b) \\(C-1=3\\), so \\(C=4\\): \\(y=4e^{-x}+x-1\\).\n\n(c) \\(C=0\\) gives \\(y=x-1\\). Every other \\(C\\) leaves an \\(e^{-x}\\) term, which isn't linear."
+  rubric:
+  - point: "Finds \\(y'=-Ce^{-x}+1\\)"
+  - point: "Shows that \\(x-y\\) simplifies to the same expression"
+  - point: "Uses \\(y(0)=3\\) to get \\(C=4\\)"
+  - point: "Writes \\(y=4e^{-x}+x-1\\)"
+  - point: "Names \\(y=x-1\\), from \\(C=0\\)"
+  terms: [general-solution, particular-solution]
+  difficulty: 2
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.qf2
+  topic: 8-2-slope-fields
+  kind: frq
+  prompt: "Consider \\(\\dfrac{dy}{dx}=(y-2)(y+1)\\).\n\n(a) Find the equilibrium solutions and say whether each is stable or unstable.\n\n(b) A solution has \\(y(0)=0\\). Find \\(\\displaystyle\\lim_{x\\to\\infty}y(x)\\). Explain.\n\n(c) Find \\(\\dfrac{d^2y}{dx^2}\\) in terms of \\(y\\).\n\n(d) Is the solution in (b) concave up or concave down at \\(x=0\\)?"
+  explanation: "(a) \\(y=2\\) and \\(y=-1\\). For \\(-1\\lt y\\lt2\\) the rate is negative, and outside that range it's positive. So solutions move toward \\(-1\\) (stable) and away from 2 (unstable).\n\n(b) \\(-1\\). At \\(y=0\\) the rate is \\(-2\\), so \\(y\\) falls toward the stable equilibrium \\(-1\\) and can't cross it.\n\n(c) \\(\\frac{d^2y}{dx^2}=(2y-1)\\frac{dy}{dx}=(2y-1)(y-2)(y+1)\\).\n\n(d) At \\(y=0\\): \\((-1)(-2)(1)=2>0\\), so concave up."
+  rubric:
+  - point: "Names \\(y=2\\) and \\(y=-1\\)"
+  - point: "Says \\(-1\\) is stable and 2 is unstable, with a sign reason"
+  - point: "Gets the limit \\(-1\\) with a reason"
+  - point: "Uses the chain rule to get \\((2y-1)(y-2)(y+1)\\)"
+  - point: "Evaluates to 2 and says concave up"
+  terms: [equilibrium-solution, stable-equilibrium, slope-field]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.qf3
+  topic: 8-4-separation-of-variables
+  kind: frq
+  prompt: "\\(y=f(x)\\) solves \\(\\dfrac{dy}{dx}=(3-y)\\cos x\\) with \\(f(0)=1\\).\n\n(a) Find \\(\\dfrac{d^2y}{dx^2}\\) at \\((0,1)\\).\n\n(b) Use the tangent line at \\(x=0\\) to estimate \\(f(0.2)\\). Is it too big or too small? Explain.\n\n(c) Use Euler's method with two steps of \\(\\Delta x=0.1\\) to estimate \\(f(0.2)\\).\n\n(d) Find \\(y=f(x)\\) by separating variables."
+  explanation: "(a) \\(y''=-y'\\cos x-(3-y)\\sin x\\). At \\((0,1)\\): \\(y'=2\\), so \\(y''=-2\\).\n\n(b) \\(1+2(0.2)=1.4\\). Too big, because \\(f\\) is concave down near \\(x=0\\), so it lies below its tangent.\n\n(c) \\(y_1=1+2(0.1)=1.2\\). The slope at \\((0.1,1.2)\\) is \\(1.8\\cos0.1\\approx1.791\\), so \\(y_2\\approx1.2+0.1791=1.379\\).\n\n(d) \\(\\int\\frac{dy}{3-y}=\\int\\cos x\\,dx\\) gives \\(-\\ln\\lvert3-y\\rvert=\\sin x+C\\). At \\((0,1)\\): \\(C=-\\ln2\\). So \\(3-y=2e^{-\\sin x}\\) and \\(f(x)=3-2e^{-\\sin x}\\)."
+  rubric:
+  - point: "Gets \\(y''=-2\\) at \\((0,1)\\)"
+  - point: "Gets 1.4 and says too big because \\(y''\\lt0\\)"
+  - point: "Gets 1.2 after one step"
+  - point: "Gets about 1.379 after two steps"
+  - point: "Separates, uses \\(f(0)=1\\), and gets \\(3-2e^{-\\sin x}\\)"
+  terms: [separation-of-variables, eulers-method, tangent-line-approximation]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: ap-calc-bc.u8.qf4
+  topic: 8-5-exponential-models
+  kind: frq
+  prompt: "A pie at 180°C is put in a 20°C kitchen. After 10 minutes it's 120°C. Its temperature \\(T\\) follows Newton's law of cooling.\n\n(a) Write the differential equation and solve it for \\(T(t)\\).\n\n(b) When will the pie be 40°C?\n\n(c) How fast is it cooling at \\(t=0\\)?\n\n(d) Find \\(\\displaystyle\\lim_{t\\to\\infty}T(t)\\)."
+  explanation: "(a) \\(\\frac{dT}{dt}=k(T-20)\\), so \\(T=20+160e^{kt}\\). From \\(120=20+160e^{10k}\\): \\(k=\\frac{\\ln(5/8)}{10}\\approx-0.0470\\).\n\n(b) \\(20=160e^{kt}\\) gives \\(t=\\frac{10\\ln(1/8)}{\\ln(5/8)}\\approx44.24\\) minutes.\n\n(c) \\(T'(0)=k(160)=16\\ln\\frac58\\approx-7.52\\), so it's cooling at about 7.52°C per minute.\n\n(d) \\(e^{kt}\\to0\\) since \\(k\\lt0\\), so \\(T\\to20\\)."
+  rubric:
+  - point: "Writes \\(\\frac{dT}{dt}=k(T-20)\\)"
+  - point: "Solves to get \\(T=20+160e^{kt}\\)"
+  - point: "Finds \\(k=\\frac{\\ln(5/8)}{10}\\)"
+  - point: "Gets about 44.24 minutes"
+  - point: "Gets about \\(-7.52\\) °C/min and the limit 20"
+  terms: [newtons-law-of-cooling]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: ap-calc-bc.u8.qf5
+  topic: 8-6-logistic-models
+  kind: frq
+  prompt: "A lake is stocked with 200 fish. The population follows \\(\\dfrac{dP}{dt}=0.25P\\left(1-\\dfrac{P}{800}\\right)\\), with \\(t\\) in years.\n\n(a) Find \\(\\displaystyle\\lim_{t\\to\\infty}P(t)\\).\n\n(b) At what population is it growing fastest, and how fast is that?\n\n(c) Write \\(P(t)\\).\n\n(d) When will there be 600 fish?"
+  explanation: "(a) 800, the carrying capacity, since \\(0\\lt200\\lt800\\).\n\n(b) At \\(P=400\\): \\(0.25(400)\\left(\\frac12\\right)=50\\) fish per year.\n\n(c) \\(A=\\frac{800-200}{200}=3\\), so \\(P=\\frac{800}{1+3e^{-0.25t}}\\).\n\n(d) \\(1+3e^{-0.25t}=\\frac43\\) gives \\(e^{-0.25t}=\\frac19\\), so \\(t=4\\ln9\\approx8.79\\) years."
+  rubric:
+  - point: "Gets 800 with a reason"
+  - point: "Names \\(P=400\\)"
+  - point: "Gets 50 fish per year"
+  - point: "Writes \\(P=\\frac{800}{1+3e^{-0.25t}}\\)"
+  - point: "Gets \\(t=4\\ln9\\approx8.79\\)"
+  terms: [logistic-equation, carrying-capacity, logistic-solution]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: ap-calc-bc.u8.qf6
+  topic: 8-7-linear-equations
+  kind: frq
+  prompt: "A 100-gallon tank holds pure water. Brine with 0.2 lb of salt per gallon flows in at 5 gal/min. The well-mixed solution flows out at 5 gal/min. Let \\(y(t)\\) be the pounds of salt after \\(t\\) minutes.\n\n(a) Write the differential equation for \\(y\\).\n\n(b) Solve it with an integrating factor.\n\n(c) When is there 10 lb of salt in the tank?\n\n(d) How much salt is there in the long run?"
+  explanation: "(a) In: \\(0.2\\cdot5=1\\) lb/min. Out: \\(\\frac{y}{100}\\cdot5\\). So \\(\\frac{dy}{dt}=1-\\frac{y}{20}\\), with \\(y(0)=0\\).\n\n(b) \\(\\mu=e^{t/20}\\), and \\((e^{t/20}y)'=e^{t/20}\\). So \\(e^{t/20}y=20e^{t/20}+C\\), and \\(y(0)=0\\) gives \\(C=-20\\): \\(y=20\\left(1-e^{-t/20}\\right)\\).\n\n(c) \\(e^{-t/20}=\\frac12\\), so \\(t=20\\ln2\\approx13.86\\) minutes.\n\n(d) \\(y\\to20\\) lb."
+  rubric:
+  - point: "Writes rate in \\(1\\) and rate out \\(\\frac{y}{20}\\)"
+  - point: "Uses the integrating factor \\(e^{t/20}\\)"
+  - point: "Gets \\(y=20\\left(1-e^{-t/20}\\right)\\)"
+  - point: "Gets \\(t=20\\ln2\\approx13.86\\)"
+  - point: "Gets 20 lb"
+  terms: [first-order-linear, integrating-factor]
+  difficulty: 3
+  status: verified
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
