@@ -27,6 +27,9 @@ sources:
   kind: "web"
   url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingDefiniteIntegrals.aspx"
   accessed: "2026-12-20"
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: "textbook"
+  locator: "Section 5.5, pp. 285–294"
 ---
 
 ## The definition
@@ -70,6 +73,13 @@ sources:
 - <Formula tex="f\ge g" /> gives <Formula tex="\int_a^b f\ge\int_a^b g" />.
 - <Formula tex="m\le f\le M" /> gives <Formula tex="m(b-a)\le\int_a^b f\le M(b-a)" />.
 - <Formula tex="\left\lvert\int_a^b f\right\rvert\le\int_a^b\lvert f\rvert" />.<Cite n="1" />
+
+## When the integral exists
+
+- Continuous on <Formula tex="[a,b]" />: always <Term id="integrable">integrable</Term>.<Cite n="3" />
+- Bounded with only a few jumps or holes: still integrable.
+- Unbounded, like a vertical asymptote inside the interval: not integrable.<Cite n="3" />
+- The pieces of a Riemann sum don't have to be equal. The widest one has to shrink to 0.
 
 ## Pieces and absolute values
 

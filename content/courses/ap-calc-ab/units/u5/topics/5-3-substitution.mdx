@@ -31,6 +31,9 @@ sources:
   kind: "web"
   url: "https://tutorial.math.lamar.edu/classes/calcI/ComputingIndefiniteIntegrals.aspx"
   accessed: "2026-12-20"
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: "textbook"
+  locator: "Section 5.3, pp. 268–275"
 ---
 
 ## The idea
@@ -74,6 +77,19 @@ sources:
 - Quadratic on the bottom with no real roots: complete the square to reach <Formula tex="\frac{1}{u^2+1}" />, which integrates to <Formula tex="\tan^{-1}u" />.<Cite n="3" />
 
 <Formula tex="\int\frac{dx}{x^2+4x+5}=\int\frac{dx}{(x+2)^2+1}=\tan^{-1}(x+2)+C" />
+
+## Inverse trig with a constant
+
+- For <Formula tex="a>0" />, a substitution <Formula tex="u=ax" /> scales the basic rules:<Cite n="4" />
+
+<Formula tex="\int\frac{du}{a^2+u^2}=\frac1a\tan^{-1}\frac ua+C\qquad\int\frac{du}{\sqrt{a^2-u^2}}=\sin^{-1}\frac ua+C" />
+
+- So <Formula tex="\int\frac{dx}{16+x^2}=\frac14\tan^{-1}\frac x4+C" />.
+
+## Odd powers of sine or cosine
+
+- Save one factor for <Formula tex="du" />. Turn the rest into the other function with <Formula tex="\sin^2x+\cos^2x=1" />.<Cite n="4" />
+- <Formula tex="\int\sin^3x\,dx=\int(1-\cos^2x)\sin x\,dx" />. With <Formula tex="u=\cos x" />: <Formula tex="-\cos x+\frac13\cos^3x+C" />.
 
 <WorkedExample title="Fixing the constant">
 

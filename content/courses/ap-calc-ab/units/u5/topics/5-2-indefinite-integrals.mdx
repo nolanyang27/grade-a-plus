@@ -31,6 +31,9 @@ sources:
   kind: "web"
   url: "https://apcentral.collegeboard.org/media/pdf/ap24-cr-report-calculus.pdf"
   accessed: "2026-12-20"
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: "textbook"
+  locator: "Section 5.2, pp. 258–267"
 ---
 
 ## Antiderivatives
@@ -62,6 +65,7 @@ Each one is a derivative rule read backward.<Cite n="2" />
 | <Formula tex="\csc x\cot x" /> | <Formula tex="-\csc x" /> |
 | <Formula tex="\frac{1}{1+x^2}" /> | <Formula tex="\tan^{-1}x" /> |
 | <Formula tex="\frac{1}{\sqrt{1-x^2}}" /> | <Formula tex="\sin^{-1}x" /> |
+| <Formula tex="\frac{1}{\lvert x\rvert\sqrt{x^2-1}}" /> | <Formula tex="\sec^{-1}x" /> |
 
 ## Linearity
 
@@ -86,6 +90,13 @@ Each one is a derivative rule read backward.<Cite n="2" />
 3. <Formula tex="f(x)=2x^3-4x+7" />.
 
 </WorkedExample>
+
+## Integral curves and slope fields
+
+- Each value of <Formula tex="C" /> gives one <Term id="integral-curve">integral curve</Term>. They are the same curve shifted up or down.<Cite n="4" />
+- A point on the curve picks out one of them.
+- A <Term id="slope-field">slope field</Term> draws a short segment with slope <Formula tex="f(x)" /> at grid points, so you can see the curves without solving.<Cite n="4" />
+- For <Formula tex="\frac{dy}{dx}=f(x)" />, the slope depends only on <Formula tex="x" />. Every segment in one column is the same.
 
 <Check q="Find \(\int\frac{3}{x}\,dx\)." a="\(3\ln\lvert x\rvert+C\)." />
 <Check q="Why isn't \(\int x\cos x\,dx\) equal to \(\frac{x^2}{2}\sin x+C\)?" a="Differentiate that answer and the product rule gives an extra term. Integrals have no product rule." />

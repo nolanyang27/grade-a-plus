@@ -171,6 +171,9 @@ formulas:
   topic: "5-10-functions-defined-by-integrals"
 status: "verified"
 sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: "textbook"
+  locator: "Chapter 5, pp. 253–340"
 - label: "College Board, AP Calculus AB and BC Course and Exam Description"
   kind: "ced"
   locator: "Units 6 and 8"
