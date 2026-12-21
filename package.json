@@ -28,6 +28,7 @@
     "check:lighthouse": "tsx scripts/lighthouse.ts",
     "measure:answers": "tsx scripts/measure-answers.ts",
     "measure:taps": "tsx scripts/measure-taps.ts",
+    "measure:pages": "tsx scripts/measure-pages.ts",
     "check:secrets": "node scripts/scan-secrets.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
