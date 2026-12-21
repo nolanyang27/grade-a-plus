@@ -22,6 +22,9 @@
   "topic": "7-3-double-and-half-angle"
   "mustKnow": true
   "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.3"
   - "label": "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
     "kind": "web"
     "url": "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"

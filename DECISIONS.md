@@ -233,3 +233,6 @@ One line each: date, decision, why.
   trig. Nolan sent the book from 4.5 to partway into 7.2, so 7.3 to 7.6 come from Paul's Online Notes and OpenStax Precalculus 2e. The
   book teaches the laws of sines and cosines and the product-sum formulas, which aren't in the AP framework; the notes keep them and say so.
   The course has no picture yet.
+- 2026-12-21: Nolan sent textbook sections 7.3 to 7.5, so the AP Precalc analytic trig notes were checked against them. Nothing in the
+  notes contradicted the book. The notes now cite it, and they gained the book's inverse-trig-inside-a-double-angle method, half-angle
+  equations, and when dividing by cos x is safe. The site keeps its own topic order (product-sum formulas are their own topic).
