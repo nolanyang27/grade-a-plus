@@ -1,0 +1,219 @@
+- "id": "radian"
+  "term": "Radian"
+  "definition": "The central angle that cuts off an arc as long as the circle's radius"
+  "whyItMatters": "\\(\\pi\\) of them make \\(180^\\circ\\)"
+  "topic": "6-1-angle-measure"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - &id001
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.1"
+- "id": "standard-position"
+  "term": "Standard position"
+  "definition": "An angle with its vertex at the origin and its initial side on the positive x-axis"
+  "whyItMatters": "Where every trig definition starts"
+  "topic": "6-1-angle-measure"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "coterminal-angles"
+  "term": "Coterminal angles"
+  "definition": "Angles in standard position with the same terminal side, differing by a multiple of \\(360^\\circ\\) or \\(2\\pi\\)"
+  "whyItMatters": "They have the same trig values"
+  "topic": "6-1-angle-measure"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "arc-length"
+  "term": "Arc length"
+  "definition": "The distance \\(s=r\\theta\\) along a circle of radius \\(r\\) cut off by a central angle of \\(\\theta\\) radians"
+  "whyItMatters": "Only works in radians"
+  "topic": "6-1-angle-measure"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id001
+- "id": "sector-area"
+  "term": "Sector area"
+  "definition": "The area \\(A=\\frac12r^2\\theta\\) of the pie slice with central angle \\(\\theta\\) radians"
+  "whyItMatters": "Only works in radians"
+  "topic": "6-1-angle-measure"
+  "mustKnow": false
+  "kind": "formula"
+  "sources":
+  - *id001
+- "id": "angular-speed"
+  "term": "Angular speed"
+  "definition": "\\(\\omega=\\frac{\\theta}{t}\\): radians turned per unit of time"
+  "whyItMatters": "It's the same for every point on a spinning wheel"
+  "topic": "6-1-angle-measure"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "linear-speed"
+  "term": "Linear speed"
+  "definition": "\\(v=\\frac st=r\\omega\\): distance traveled along the circle per unit of time"
+  "whyItMatters": "Points farther out move faster"
+  "topic": "6-1-angle-measure"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "similar-triangles"
+  "term": "Similar triangles"
+  "definition": "Triangles with the same angles, so their sides are in the same ratios"
+  "whyItMatters": "Why trig ratios depend only on the angle"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - &id002
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.2"
+- "id": "sohcahtoa"
+  "term": "Trig ratios"
+  "definition": "\\(\\sin\\theta=\\frac{\\text{opp}}{\\text{hyp}}\\), \\(\\cos\\theta=\\frac{\\text{adj}}{\\text{hyp}}\\), \\(\\tan\\theta=\\frac{\\text{opp}}{\\text{adj}}\\) for an acute angle of a right triangle"
+  "whyItMatters": "Turn one side and an angle into the other sides"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": true
+  "kind": "formula"
+  "aliases":
+  - "SOH CAH TOA"
+  "sources":
+  - *id002
+- "id": "solve-a-triangle"
+  "term": "Solve a triangle"
+  "definition": "Find all three sides and all three angles from the parts you're given"
+  "whyItMatters": "The goal of every problem in this unit"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - *id002
+- "id": "angle-of-elevation"
+  "term": "Angle of elevation"
+  "definition": "The angle from the horizontal up to the line of sight to an object"
+  "whyItMatters": "Gives heights with tangent"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id002
+- "id": "angle-of-depression"
+  "term": "Angle of depression"
+  "definition": "The angle from the horizontal down to the line of sight to an object below"
+  "whyItMatters": "Equals the angle of elevation seen from below"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id002
+- "id": "quadrantal-angle"
+  "term": "Quadrantal angle"
+  "definition": "An angle whose terminal side lies on an axis, like \\(0^\\circ\\), \\(90^\\circ\\), \\(180^\\circ\\), or \\(270^\\circ\\)"
+  "whyItMatters": "Some trig functions are undefined there"
+  "topic": "6-3-trig-functions-of-angles"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - &id003
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.3"
+- "id": "reference-angle"
+  "term": "Reference angle"
+  "definition": "The acute angle between an angle's terminal side and the x-axis"
+  "whyItMatters": "Gives any trig value from an acute one"
+  "topic": "6-3-trig-functions-of-angles"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id003
+- "id": "triangle-area"
+  "term": "Triangle area from SAS"
+  "definition": "\\(\\frac12ab\\sin\\theta\\), where \\(\\theta\\) is the angle between sides \\(a\\) and \\(b\\)"
+  "whyItMatters": "Area without knowing the height"
+  "topic": "6-3-trig-functions-of-angles"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id003
+- "id": "supplement"
+  "term": "Supplement"
+  "definition": "For an angle \\(\\theta\\) between \\(0^\\circ\\) and \\(180^\\circ\\), the angle \\(180^\\circ-\\theta\\)"
+  "whyItMatters": "It has the same sine, so \\(\\sin\\theta=k\\) has two triangle angles"
+  "topic": "6-4-inverse-trig-and-right-triangles"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.4"
+- "id": "law-of-sines"
+  "term": "Law of sines"
+  "definition": "\\(\\frac{\\sin A}{a}=\\frac{\\sin B}{b}=\\frac{\\sin C}{c}\\)"
+  "whyItMatters": "Solves ASA, SAA, and SSA triangles"
+  "topic": "6-5-law-of-sines"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - &id004
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.5"
+- "id": "ambiguous-case"
+  "term": "Ambiguous case"
+  "definition": "SSA: two sides and an angle not between them, which can give zero, one, or two triangles"
+  "whyItMatters": "You have to test both possible angles"
+  "topic": "6-5-law-of-sines"
+  "mustKnow": true
+  "kind": "concept"
+  "aliases":
+  - "SSA"
+  "sources":
+  - *id004
+- "id": "law-of-cosines"
+  "term": "Law of cosines"
+  "definition": "\\(c^2=a^2+b^2-2ab\\cos C\\)"
+  "whyItMatters": "Solves SAS and SSS triangles"
+  "topic": "6-6-law-of-cosines"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - &id005
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.6"
+- "id": "bearing"
+  "term": "Bearing"
+  "definition": "A direction given as an acute angle from due north or south toward east or west, like N 30° E"
+  "whyItMatters": "How navigation problems state directions"
+  "topic": "6-6-law-of-cosines"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id005
+- "id": "semiperimeter"
+  "term": "Semiperimeter"
+  "definition": "Half the perimeter of a triangle, \\(s=\\frac{a+b+c}{2}\\)"
+  "whyItMatters": "Heron's formula needs it"
+  "topic": "6-6-law-of-cosines"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - *id005
+- "id": "herons-formula"
+  "term": "Heron's formula"
+  "definition": "Area \\(=\\sqrt{s(s-a)(s-b)(s-c)}\\) for a triangle with sides \\(a\\), \\(b\\), \\(c\\)"
+  "whyItMatters": "Area from three sides alone"
+  "topic": "6-6-law-of-cosines"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id005

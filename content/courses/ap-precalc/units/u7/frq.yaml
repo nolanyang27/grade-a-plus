@@ -1,0 +1,47 @@
+- "id": "ap-precalc.u7.qf1"
+  "topic": "7-6-more-trig-equations"
+  "kind": "frq"
+  "prompt": "Let \\(f(x)=\\sin2x-\\sin x\\) on \\([0,2\\pi)\\).\n\n(a) Use a double-angle formula to factor \\(f(x)\\).\n\n(b) Find every zero of \\(f\\) in \\([0,2\\pi)\\).\n\n(c) Explain why dividing \\(\\sin2x=\\sin x\\) by \\(\\sin x\\) would give a wrong answer."
+  "explanation": "(a) \\(f(x)=2\\sin x\\cos x-\\sin x=\\sin x(2\\cos x-1)\\).\n\n(b) \\(\\sin x=0\\) gives \\(x=0,\\pi\\). \\(\\cos x=\\frac12\\) gives \\(x=\\frac\\pi3,\\frac{5\\pi}3\\). Zeros: \\(0,\\frac\\pi3,\\pi,\\frac{5\\pi}3\\).\n\n(c) Dividing by \\(\\sin x\\) assumes it isn't 0. That throws away \\(x=0\\) and \\(x=\\pi\\), where both sides really are equal."
+  "rubric":
+  - "point": "Writes \\(\\sin2x=2\\sin x\\cos x\\) and factors out \\(\\sin x\\)"
+  - "point": "Gets \\(0\\) and \\(\\pi\\) from \\(\\sin x=0\\)"
+  - "point": "Gets \\(\\frac\\pi3\\) and \\(\\frac{5\\pi}3\\) from \\(\\cos x=\\frac12\\)"
+  - "point": "Says dividing loses the solutions where \\(\\sin x=0\\)"
+  "terms":
+  - "double-angle-formulas"
+  - "general-solution"
+  "difficulty": 3
+  "status": "verified"
+  "sources":
+  - "label": "Paul's Online Notes, Calculus I: Solving Trig Equations with Calculators, Part I"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations_CalcII.aspx"
+    "accessed": "2026-12-21"
+  - "label": "OpenStax Precalculus 2e, 7.5 Solving Trigonometric Equations"
+    "kind": "web"
+    "url": "https://openstax.org/books/precalculus-2e/pages/7-5-solving-trigonometric-equations"
+    "accessed": "2026-12-21"
+- "id": "ap-precalc.u7.qf2"
+  "topic": "7-2-sum-and-difference"
+  "kind": "frq"
+  "prompt": "Let \\(g(x)=\\sqrt3\\sin x+\\cos x\\).\n\n(a) Write \\(g\\) as \\(k\\sin(x+\\phi)\\) with \\(k\\gt0\\). Show how you find \\(k\\) and \\(\\phi\\).\n\n(b) What are the amplitude and the maximum value of \\(g\\)? At which \\(x\\) in \\([0,2\\pi)\\) is it reached?\n\n(c) Use your form to solve \\(g(x)=1\\) on \\([0,2\\pi)\\)."
+  "explanation": "(a) \\(k=\\sqrt{3+1}=2\\). \\(\\cos\\phi=\\frac{\\sqrt3}2\\) and \\(\\sin\\phi=\\frac12\\), so \\(\\phi=\\frac\\pi6\\). \\(g(x)=2\\sin\\left(x+\\frac\\pi6\\right)\\).\n\n(b) Amplitude 2, max 2, when \\(x+\\frac\\pi6=\\frac\\pi2\\): \\(x=\\frac\\pi3\\).\n\n(c) \\(\\sin\\left(x+\\frac\\pi6\\right)=\\frac12\\). \\(x+\\frac\\pi6\\) runs over \\(\\left[\\frac\\pi6,\\frac{13\\pi}6\\right)\\), so it's \\(\\frac\\pi6\\) or \\(\\frac{5\\pi}6\\). Then \\(x=0\\) or \\(x=\\frac{2\\pi}3\\)."
+  "rubric":
+  - "point": "Gets \\(k=2\\) from \\(\\sqrt{A^2+B^2}\\)"
+  - "point": "Gets \\(\\phi=\\frac\\pi6\\) from \\(\\cos\\phi=\\frac{\\sqrt3}2\\) and \\(\\sin\\phi=\\frac12\\)"
+  - "point": "Says the max is 2, at \\(x=\\frac\\pi3\\)"
+  - "point": "Solves to get \\(x=0\\) and \\(x=\\frac{2\\pi}3\\)"
+  "terms":
+  - "sum-of-sine-cosine"
+  - "addition-formulas"
+  "difficulty": 3
+  "status": "verified"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.2"
+  - "label": "OpenStax Precalculus 2e, 7.2 Sum and Difference Identities"
+    "kind": "web"
+    "url": "https://openstax.org/books/precalculus-2e/pages/7-2-sum-and-difference-identities"
+    "accessed": "2026-12-21"

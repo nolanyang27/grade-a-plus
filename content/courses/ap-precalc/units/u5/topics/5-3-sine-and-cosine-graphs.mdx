@@ -1,0 +1,84 @@
+---
+id: "5-3-sine-and-cosine-graphs"
+number: "5.3"
+title: "Graphs of sine and cosine"
+focus: "How do a, k, b, and a vertical shift change the graph of a sine or cosine curve?"
+points:
+- "sin and cos have period \\(2\\pi\\) and range \\([-1,1]\\)"
+- "\\(y=a\\sin k(x-b)\\) has amplitude \\(|a|\\), period \\(\\frac{2\\pi}{k}\\), and horizontal shift b"
+- "Factor k out before reading the shift: \\(\\cos(2x+\\frac{2\\pi}{3})=\\cos2(x+\\frac\\pi3)\\)"
+- "Split one period into four equal parts to place the maxes, mins, and midline crossings"
+- "Adding d moves the midline to \\(y=d\\)"
+- "In \\(a(x)\\sin kx\\), the graph stays between \\(y=a(x)\\) and \\(y=-a(x)\\)"
+cedRef: "Topics 3.1, 3.4, 3.5, and 3.6"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 5.3"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topics 3.4 to 3.6"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+- label: "Albert, AP Precalculus Unit 3 Cheat Sheet"
+  kind: "web"
+  url: "https://www.albert.io/blog/ap-precalculus-unit-3-cheat-sheet/"
+  accessed: "2026-12-21"
+---
+
+## Periodic functions
+
+- A function is <Term id="periodic-function">periodic</Term> if <Formula tex="f(t+p)=f(t)" /> for every <Formula tex="t" />. The smallest such positive <Formula tex="p" /> is the <Term id="period">period</Term>.<Cite n="1" />
+- sin and cos have period <Formula tex="2\pi" />, since <Formula tex="t" /> and <Formula tex="t+2\pi" /> share a terminal point.
+- Both have domain all real numbers and range <Formula tex="[-1,1]" />.<Cite n="1" />
+
+## The two basic curves
+
+- <Formula tex="y=\sin x" /> starts at 0, peaks at <Formula tex="\frac{\pi}{2}" />, crosses at <Formula tex="\pi" />, bottoms at <Formula tex="\frac{3\pi}{2}" />, and returns at <Formula tex="2\pi" />.<Cite n="1" />
+- <Formula tex="y=\cos x" /> starts at its max of 1 and hits 0 at <Formula tex="\frac{\pi}{2}" />, its min at <Formula tex="\pi" />, and 0 at <Formula tex="\frac{3\pi}{2}" />.
+- Zeros: sin at <Formula tex="x=n\pi" />, cos at <Formula tex="x=\frac{\pi}{2}+n\pi" />.<Cite n="1" />
+- sine is odd, so its graph is symmetric about the origin. cosine is even, so its graph is symmetric about the y-axis.
+
+## Amplitude and period
+
+- <Formula tex="y=a\sin kx" /> and <Formula tex="y=a\cos kx" />, with <Formula tex="k\gt0" />:<Cite n="1" />
+  - <Term id="amplitude">Amplitude</Term> <Formula tex="|a|" />, the largest value. A negative <Formula tex="a" /> also flips the graph over the x-axis.
+  - Period <Formula tex="\frac{2\pi}{k}" />. <Formula tex="k\gt1" /> squeezes the graph and <Formula tex="k\lt1" /> stretches it.
+- Example: <Formula tex="y=4\cos3x" /> has amplitude 4 and period <Formula tex="\frac{2\pi}{3}" />.<Cite n="1" />
+
+## Shifts
+
+- <Formula tex="y=a\sin k(x-b)" /> is the same curve moved <Formula tex="b" /> to the right, or left if <Formula tex="b" /> is negative. One period runs from <Formula tex="b" /> to <Formula tex="b+\frac{2\pi}{k}" />.<Cite n="1" />
+- **Factor out k first.** <Formula tex="\frac34\cos\left(2x+\frac{2\pi}{3}\right)=\frac34\cos2\left(x+\frac{\pi}{3}\right)" />, so the shift is <Formula tex="\frac{\pi}{3}" /> to the left, not <Formula tex="\frac{2\pi}{3}" />.<Cite n="1" />
+- Adding <Formula tex="d" /> moves the curve up. The <Term id="midline">midline</Term> becomes <Formula tex="y=d" />, the max is <Formula tex="d+|a|" />, and the min is <Formula tex="d-|a|" />.<Cite n="1" />
+- To sketch, split one period into four equal parts. The five points alternate between the midline and a max or min.<Cite n="1" />
+
+<TeacherNote>
+The textbook writes the shift inside as <Formula tex="a\sin k(x-b)" />. The College Board writes <Formula tex="f(\theta)=a\sin(b(\theta+c))+d" />, so there the period is <Formula tex="\frac{2\pi}{|b|}" /> and the phase shift is <Formula tex="-c" />. Same curves, different letters.<Cite n="2" /><Cite n="3" />
+</TeacherNote>
+
+## Changing amplitude
+
+- In <Formula tex="y=a(x)\sin kx" /> or <Formula tex="a(x)\cos kx" />, the factor <Formula tex="a(x)" /> sets the amplitude at each <Formula tex="x" />.<Cite n="1" />
+- The graph stays between <Formula tex="y=a(x)" /> and <Formula tex="y=-a(x)" />, touching them where the sine or cosine is <Formula tex="\pm1" />.
+- <Formula tex="y=\frac{\sin x}{x}" /> is a sine curve with amplitude <Formula tex="\left\lvert\frac1x\right\rvert" />. It shrinks as <Formula tex="|x|" /> grows and gets close to 1 near <Formula tex="x=0" />, where it's undefined.<Cite n="1" />
+
+<WorkedExample title="Reading a shifted sine">
+
+<Formula tex="y=2\sin\frac13\left(x-\frac{\pi}{4}\right)" />
+
+1. Amplitude <Formula tex="2" />. Period <Formula tex="\frac{2\pi}{1/3}=6\pi" />. Shift <Formula tex="\frac{\pi}{4}" /> right.
+2. One period: <Formula tex="\frac{\pi}{4}" /> to <Formula tex="\frac{\pi}{4}+6\pi=\frac{25\pi}{4}" />.
+3. Quarter steps of <Formula tex="\frac{3\pi}{2}" />: zero at <Formula tex="\frac{\pi}{4}" />, max 2 at <Formula tex="\frac{7\pi}{4}" />, zero at <Formula tex="\frac{13\pi}{4}" />, min <Formula tex="-2" /> at <Formula tex="\frac{19\pi}{4}" />, zero at <Formula tex="\frac{25\pi}{4}" />.
+
+</WorkedExample>
+
+<Check q="What are the max and min of \(y=3-2\cos x\)?" a="Midline 3, amplitude 2: max 5, min 1." />
+<Check q="What is the period of \(y=\sin 50x\)?" a="\(2\pi/50=\pi/25\approx0.126\)." />

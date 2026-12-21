@@ -1,0 +1,38 @@
+- "id": "pyth-three"
+  "front": "The three Pythagorean identities"
+  "back": "\\(\\sin^2x+\\cos^2x=1\\), \\(\\tan^2x+1=\\sec^2x\\), \\(1+\\cot^2x=\\csc^2x\\)"
+  "topic": "7-1-trig-identities"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.1"
+- "id": "tan-sum"
+  "front": "\\(\\tan(s+t)\\)"
+  "back": "\\(\\frac{\\tan s+\\tan t}{1-\\tan s\\tan t}\\)"
+  "topic": "7-2-sum-and-difference"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.2"
+- "id": "tan-double"
+  "front": "\\(\\tan2x\\)"
+  "back": "\\(\\frac{2\\tan x}{1-\\tan^2x}\\)"
+  "topic": "7-3-double-and-half-angle"
+  "mustKnow": true
+  "sources":
+  - "label": "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+    "accessed": "2026-12-21"
+- "id": "periods-for-equations"
+  "front": "What do you add to get every solution of a sin, cos, or tan equation?"
+  "back": "\\(2\\pi n\\) for sin and cos, \\(\\pi n\\) for tan, with n any integer"
+  "topic": "7-5-basic-trig-equations"
+  "mustKnow": true
+  "sources":
+  - "label": "Paul's Online Notes, Calculus I: Solving Trig Equations"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations.aspx"
+    "accessed": "2026-12-21"

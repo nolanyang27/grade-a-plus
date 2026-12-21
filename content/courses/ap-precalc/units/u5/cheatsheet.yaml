@@ -1,0 +1,103 @@
+"thesis": "Every trig function of a real number comes from walking around the unit circle. The graphs repeat because the walk repeats, and that repeating is what models waves."
+"rows": "Function"
+"columns":
+- "Period"
+- "Where undefined"
+"changes":
+- - "sin, cos"
+  - "\\(2\\pi\\)"
+  - "Never"
+- - "tan"
+  - "\\(\\pi\\)"
+  - "\\(x=\\frac\\pi2+n\\pi\\)"
+- - "cot"
+  - "\\(\\pi\\)"
+  - "\\(x=n\\pi\\)"
+- - "sec"
+  - "\\(2\\pi\\)"
+  - "\\(x=\\frac\\pi2+n\\pi\\)"
+- - "csc"
+  - "\\(2\\pi\\)"
+  - "\\(x=n\\pi\\)"
+"sections":
+- "title": "Unit circle"
+  "points":
+  - "\\(x^2+y^2=1\\)"
+  - "Walk \\(t\\) from \\((1,0)\\), **counterclockwise** if \\(t\\gt0\\)"
+  - "\\(t\\pm2\\pi\\) lands on the same point"
+- "title": "Special points"
+  "points":
+  - "\\(\\frac\\pi6\\): \\(\\left(\\frac{\\sqrt3}2,\\frac12\\right)\\)"
+  - "\\(\\frac\\pi4\\): \\(\\left(\\frac{\\sqrt2}2,\\frac{\\sqrt2}2\\right)\\)"
+  - "\\(\\frac\\pi3\\): \\(\\left(\\frac12,\\frac{\\sqrt3}2\\right)\\)"
+- "title": "Reference number"
+  "points":
+  - "Shortest distance to the **x-axis**"
+  - "II: \\(\\pi-t\\). III: \\(t-\\pi\\). IV: \\(2\\pi-t\\)"
+  - "Value at t = value at reference, with the quadrant's sign"
+- "title": "Definitions"
+  "points":
+  - "\\(\\sin t=y\\), \\(\\cos t=x\\), \\(\\tan t=\\frac yx\\)"
+  - "\\(\\csc=\\frac1y\\), \\(\\sec=\\frac1x\\), \\(\\cot=\\frac xy\\)"
+  - "Calculator in **radian** mode"
+- "title": "Signs"
+  "points":
+  - "I: all"
+  - "II: sin, csc"
+  - "III: tan, cot"
+  - "IV: cos, sec"
+- "title": "Even and odd"
+  "points":
+  - "**Even**: cos, sec. \\(\\cos(-t)=\\cos t\\)"
+  - "**Odd**: sin, csc, tan, cot. \\(\\sin(-t)=-\\sin t\\)"
+  - "Odd times even is odd"
+- "title": "Pythagorean identities"
+  "points":
+  - "\\(\\sin^2t+\\cos^2t=1\\)"
+  - "\\(\\tan^2t+1=\\sec^2t\\)"
+  - "\\(1+\\cot^2t=\\csc^2t\\)"
+  - "Pick the root's sign from the quadrant"
+- "title": "Sine and cosine graphs"
+  "points":
+  - "sin: 0, max, 0, min, 0 over \\([0,2\\pi]\\)"
+  - "cos: max, 0, min, 0, max"
+  - "Split a period into **four** equal steps"
+- "title": "Transformations"
+  "points":
+  - "\\(y=a\\sin k(x-b)+d\\)"
+  - "Amplitude \\(|a|\\), period \\(\\frac{2\\pi}k\\)"
+  - "**Factor out k** before reading b"
+  - "Max \\(d+|a|\\), min \\(d-|a|\\)"
+- "title": "tan, cot, sec, csc"
+  "points":
+  - "\\(a\\tan kx\\): period \\(\\frac\\pi k\\), one period on \\(\\left(-\\frac\\pi{2k},\\frac\\pi{2k}\\right)\\)"
+  - "\\(a\\cot kx\\): one period on \\(\\left(0,\\frac\\pi k\\right)\\)"
+  - "sec, csc range: \\(|y|\\ge1\\)"
+- "title": "Inverses"
+  "points":
+  - "\\(\\sin^{-1}\\): \\([-1,1]\\to[-\\frac\\pi2,\\frac\\pi2]\\)"
+  - "\\(\\cos^{-1}\\): \\([-1,1]\\to[0,\\pi]\\)"
+  - "\\(\\tan^{-1}\\): all reals \\(\\to(-\\frac\\pi2,\\frac\\pi2)\\)"
+- "title": "Cancelling"
+  "points":
+  - "\\(\\sin(\\sin^{-1}x)=x\\) on \\([-1,1]\\)"
+  - "\\(\\sin^{-1}(\\sin x)=x\\) **only** on \\([-\\frac\\pi2,\\frac\\pi2]\\)"
+  - "Otherwise evaluate the inside first"
+- "title": "Harmonic motion"
+  "points":
+  - "\\(y=a\\cos\\omega t\\): starts at max. \\(a\\sin\\omega t\\): starts at 0"
+  - "Period \\(\\frac{2\\pi}\\omega\\), frequency \\(\\frac\\omega{2\\pi}\\)"
+  - "From data: \\(a=\\frac{\\max-\\min}2\\), \\(d=\\frac{\\max+\\min}2\\)"
+- "title": "Damping and phase"
+  "points":
+  - "\\(ke^{-ct}\\sin\\omega t\\): bigger c dies faster"
+  - "\\(A\\sin(kt-b)\\): phase b, shift \\(\\frac bk\\)"
+  - "In phase: phases differ by a multiple of \\(2\\pi\\)"
+"status": "verified"
+"checks":
+  "pass1":
+    "by": "Claude, writing session"
+    "at": "2026-12-21"
+  "pass2":
+    "by": "Claude, separate checking session"
+    "at": "2026-12-21"

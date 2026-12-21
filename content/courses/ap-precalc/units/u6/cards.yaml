@@ -1,0 +1,45 @@
+- "id": "deg-rad"
+  "front": "Degrees to radians, and back"
+  "back": "Times \\(\\frac{\\pi}{180}\\) to get radians. Times \\(\\frac{180}{\\pi}\\) to get degrees"
+  "topic": "6-1-angle-measure"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.1"
+- "id": "special-triangles"
+  "front": "Sides of the 45-45-90 and 30-60-90 triangles"
+  "back": "\\(1,1,\\sqrt2\\) and \\(1,\\sqrt3,2\\), with 1 across from 30°"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.2"
+- "id": "legs-from-hyp"
+  "front": "Legs of a right triangle with hypotenuse \\(r\\) and angle \\(\\theta\\)"
+  "back": "Opposite \\(r\\sin\\theta\\), adjacent \\(r\\cos\\theta\\)"
+  "topic": "6-2-right-triangle-trig"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.2"
+- "id": "any-angle"
+  "front": "Trig functions of \\(\\theta\\) from a point \\((x,y)\\) on its terminal side"
+  "back": "\\(r=\\sqrt{x^2+y^2}\\). \\(\\sin\\theta=\\frac yr\\), \\(\\cos\\theta=\\frac xr\\), \\(\\tan\\theta=\\frac yx\\)"
+  "topic": "6-3-trig-functions-of-angles"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 6.3"
+- "id": "which-law"
+  "front": "Which law for ASA, SAA, SSA, SAS, SSS?"
+  "back": "Sines for ASA, SAA, and SSA. Cosines for SAS and SSS"
+  "topic": "6-6-law-of-cosines"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Sections 6.5 and 6.6"

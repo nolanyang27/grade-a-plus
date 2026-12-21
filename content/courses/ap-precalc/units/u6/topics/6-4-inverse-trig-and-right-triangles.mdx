@@ -1,0 +1,79 @@
+---
+id: "6-4-inverse-trig-and-right-triangles"
+number: "6.4"
+title: "Inverse trig and right triangles"
+focus: "How do you find an angle from a ratio, and how many angles in a triangle can have the same sine?"
+points:
+- "Use \\(\\sin^{-1}\\), \\(\\cos^{-1}\\), or \\(\\tan^{-1}\\) to get an angle back from a side ratio"
+- "Set the calculator to degrees when the answer should be in degrees"
+- "Between 0° and 180°, \\(\\sin\\theta=k\\) has two answers: \\(\\theta\\) and \\(180^\\circ-\\theta\\)"
+- "Between 0° and 180°, \\(\\cos\\theta=k\\) has exactly one answer"
+- "Find \\(\\cos(\\sin^{-1}x)\\) and similar by drawing a right triangle"
+cedRef: "Topic 3.9"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.4"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topic 3.9"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## The inverses as angles
+
+| Function | Domain | Range |
+|---|---|---|
+| sin⁻¹ | <Formula tex="[-1,1]" /> | <Formula tex="[-90^\circ,90^\circ]" /> |
+| cos⁻¹ | <Formula tex="[-1,1]" /> | <Formula tex="[0^\circ,180^\circ]" /> |
+| tan⁻¹ | all reals | <Formula tex="(-90^\circ,90^\circ)" /> |
+
+- Each one gives back the angle in its range with that ratio: <Formula tex="\sin^{-1}\frac{\sqrt3}{2}=60^\circ" />, <Formula tex="\cos^{-1}\left(-\frac12\right)=120^\circ" />, <Formula tex="\tan^{-1}1=45^\circ" />.<Cite n="1" />
+- In radians the ranges are <Formula tex="\left[-\frac{\pi}{2},\frac{\pi}{2}\right]" />, <Formula tex="[0,\pi]" />, and <Formula tex="\left(-\frac{\pi}{2},\frac{\pi}{2}\right)" />.<Cite n="1" />
+- <Formula tex="\cos^{-1}2" /> is undefined: no cosine is 2.<Cite n="1" />
+
+## Solving for an angle
+
+- Write the ratio you know, then apply the inverse.<Cite n="1" />
+- Example: opposite 10 and hypotenuse 50 give <Formula tex="\sin\theta=\frac15" />, so <Formula tex="\theta=\sin^{-1}\frac15\approx11.5^\circ" />.<Cite n="1" />
+- A 40-ft ladder with its base 6 ft from a wall: the angle with the wall has <Formula tex="\sin\theta=\frac{6}{40}" />, so <Formula tex="\theta\approx8.6^\circ" />.<Cite n="1" />
+- An angle can be a function of a distance: a lighthouse 2 mi offshore makes <Formula tex="\theta=\tan^{-1}\frac2d" /> with a point <Formula tex="d" /> mi down the shore.<Cite n="1" />
+
+## Two angles with the same sine
+
+- Angles in a triangle are between <Formula tex="0^\circ" /> and <Formula tex="180^\circ" />.<Cite n="1" />
+- <Formula tex="\sin\theta=k" />, with <Formula tex="0\lt k\lt1" />, has **two** answers there: <Formula tex="\sin^{-1}k" /> and its <Term id="supplement">supplement</Term> <Formula tex="180^\circ-\sin^{-1}k" />.<Cite n="1" />
+- Example: <Formula tex="\sin\theta=0.4" /> gives <Formula tex="23.6^\circ" /> and <Formula tex="156.4^\circ" />.<Cite n="1" />
+- <Formula tex="\cos\theta=k" /> has **one** answer, since cosine is one-to-one on <Formula tex="[0^\circ,180^\circ]" />: <Formula tex="\cos\theta=0.4" /> gives only <Formula tex="66.4^\circ" />.<Cite n="1" />
+- This is why the law of sines can give two triangles and the law of cosines can't.
+
+## Compositions with triangles
+
+- To find <Formula tex="\cos\left(\sin^{-1}\frac35\right)" />, let <Formula tex="u=\sin^{-1}\frac35" />. Draw a right triangle with opposite 3 and hypotenuse 5.<Cite n="1" />
+- The third side is 4, so the answer is <Formula tex="\frac45" />.
+- With a variable: <Formula tex="u=\cos^{-1}x" /> gives adjacent <Formula tex="x" />, hypotenuse 1, and opposite <Formula tex="\sqrt{1-x^2}" />.<Cite n="1" />
+
+<Formula tex="\sin(\cos^{-1}x)=\sqrt{1-x^2}\qquad\tan(\cos^{-1}x)=\frac{\sqrt{1-x^2}}{x}" />
+
+- The ranges were chosen so a triangle sketch always gives the right sign, even when the angle isn't acute.<Cite n="1" />
+
+<WorkedExample title="tan of an inverse sine">
+
+Find <Formula tex="\tan\left(\sin^{-1}\frac{5}{13}\right)" />.
+
+1. Let <Formula tex="u=\sin^{-1}\frac{5}{13}" />: opposite 5, hypotenuse 13.
+2. Adjacent: <Formula tex="\sqrt{169-25}=12" />.
+3. <Formula tex="\tan u=\frac{5}{12}" />.
+
+</WorkedExample>
+
+<Check q="Find all angles between 0° and 180° with \(\sin\theta=1/2\)." a="\(30^\circ\) and \(180^\circ-30^\circ=150^\circ\)." />
+<Check q="A ramp rises 3 ft over a 20-ft run. What angle does it make with the ground?" a="\(\tan^{-1}(3/20)\approx8.5^\circ\)." />

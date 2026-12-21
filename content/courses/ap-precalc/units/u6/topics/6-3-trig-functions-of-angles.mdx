@@ -1,0 +1,83 @@
+---
+id: "6-3-trig-functions-of-angles"
+number: "6.3"
+title: "Trig functions of any angle"
+focus: "How do you find trig values for angles that aren't acute, and how do you find a triangle's area from two sides and an angle?"
+points:
+- "For a point \\((x,y)\\) on the terminal side, \\(r=\\sqrt{x^2+y^2}\\), \\(\\sin\\theta=\\frac yr\\), \\(\\cos\\theta=\\frac xr\\), \\(\\tan\\theta=\\frac yx\\)"
+- "The reference angle is the acute angle between the terminal side and the x-axis"
+- "Value at any angle = value at the reference angle, with the quadrant's sign"
+- "Quadrantal angles make tan, sec undefined at 90° and 270°, and cot, csc undefined at 0° and 180°"
+- "Area of a triangle with sides a, b and included angle \\(\\theta\\): \\(\\frac12ab\\sin\\theta\\)"
+cedRef: "Topics 3.2, 3.3, and 3.11"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.3"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topics 3.2, 3.3, and 3.11"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## Definitions for any angle
+
+- Put <Formula tex="\theta" /> in standard position and pick any point <Formula tex="P(x,y)" /> on its terminal side, at distance <Formula tex="r=\sqrt{x^2+y^2}" /> from the origin.<Cite n="1" />
+
+<Formula tex="\sin\theta=\frac{y}{r}\qquad\cos\theta=\frac{x}{r}\qquad\tan\theta=\frac{y}{x}" />
+
+- csc, sec, and cot are the reciprocals: <Formula tex="\frac ry" />, <Formula tex="\frac rx" />, <Formula tex="\frac xy" />.<Cite n="1" />
+- The point you pick doesn't matter, because the triangles it makes are similar.<Cite n="1" />
+- For acute angles these match the right-triangle ratios. With <Formula tex="r=1" /> and radians, they match the unit-circle functions.<Cite n="1" />
+
+## Quadrantal angles
+
+- <Term id="quadrantal-angle">Quadrantal angles</Term> have their terminal side on an axis: <Formula tex="0^\circ" />, <Formula tex="90^\circ" />, <Formula tex="180^\circ" />, <Formula tex="270^\circ" />, and anything coterminal.<Cite n="1" />
+- tan and sec are undefined where <Formula tex="x=0" />: <Formula tex="90^\circ" /> and <Formula tex="270^\circ" />.
+- cot and csc are undefined where <Formula tex="y=0" />: <Formula tex="0^\circ" /> and <Formula tex="180^\circ" />.<Cite n="1" />
+
+## Reference angles
+
+- The <Term id="reference-angle">reference angle</Term> <Formula tex="\bar\theta" /> is the acute angle between the terminal side of <Formula tex="\theta" /> and the x-axis.<Cite n="1" />
+- Quadrant II: <Formula tex="180^\circ-\theta" />. Quadrant III: <Formula tex="\theta-180^\circ" />. Quadrant IV: <Formula tex="360^\circ-\theta" />.
+- For a big or negative angle, find a coterminal angle first: <Formula tex="870^\circ-720^\circ=150^\circ" />, so the reference angle is <Formula tex="30^\circ" />.<Cite n="1" />
+- Signs follow the quadrant: all in I, sin and csc in II, tan and cot in III, cos and sec in IV.<Cite n="1" />
+- To evaluate: find the reference angle, find the sign, take the reference value with that sign. Example: <Formula tex="\sin240^\circ=-\sin60^\circ=-\frac{\sqrt3}{2}" />.<Cite n="1" />
+
+## Identities
+
+- The reciprocal identities and the Pythagorean identities hold for every angle where both sides are defined.<Cite n="1" />
+
+<Formula tex="\sin^2\theta+\cos^2\theta=1" />
+
+- It comes from <Formula tex="x^2+y^2=r^2" /> divided by <Formula tex="r^2" />.<Cite n="1" />
+- Shortcut for one value from another: sketch a right triangle with the reference angle, find the missing side, then set the sign by quadrant.<Cite n="1" />
+
+## Area of a triangle
+
+- Sides <Formula tex="a" /> and <Formula tex="b" /> with included angle <Formula tex="\theta" /> give height <Formula tex="b\sin\theta" />, so<Cite n="1" />
+
+<Formula tex="\mathcal{A}=\frac12ab\sin\theta" />
+
+- It works for obtuse angles too, since <Formula tex="\sin(180^\circ-\theta)=\sin\theta" />.<Cite n="1" />
+
+<WorkedExample title="One value from another">
+
+<Formula tex="\tan\theta=\frac23" /> and <Formula tex="\theta" /> is in Quadrant III. Find <Formula tex="\cos\theta" />.
+
+1. Sketch a right triangle with legs 2 and 3. Hypotenuse <Formula tex="\sqrt{4+9}=\sqrt{13}" />.
+2. Ignoring sign, <Formula tex="\cos\theta=\frac{3}{\sqrt{13}}" />.
+3. Cosine is negative in Quadrant III: <Formula tex="\cos\theta=-\frac{3}{\sqrt{13}}" />.
+
+</WorkedExample>
+
+<Check q="Find cot 495°." a="\(495^\circ\) is coterminal with \(135^\circ\), Quadrant II, reference \(45^\circ\). Cot is negative there: \(-1\)." />
+<Check q="Find the area of a triangle with sides 10 cm and 3 cm and a 120° angle between them." a="\(\frac12(10)(3)\sin120^\circ=15\cdot\frac{\sqrt3}{2}\approx13\) square cm." />

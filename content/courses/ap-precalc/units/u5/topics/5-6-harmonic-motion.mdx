@@ -1,0 +1,89 @@
+---
+id: "5-6-harmonic-motion"
+number: "5.6"
+title: "Modeling harmonic motion"
+focus: "How do you build a sine or cosine model for something that repeats, and what happens when it dies down?"
+points:
+- "Simple harmonic motion: \\(y=a\\sin\\omega t\\) or \\(y=a\\cos\\omega t\\)"
+- "Period \\(\\frac{2\\pi}{\\omega}\\) is time per cycle; frequency \\(\\frac{\\omega}{2\\pi}\\) is cycles per unit time"
+- "Use cosine when the motion starts at its max, sine when it starts at the middle"
+- "Amplitude is half of max minus min; the midline is their average"
+- "Damped motion: \\(y=ke^{-ct}\\sin\\omega t\\); a bigger c dies out faster"
+- "In \\(y=A\\sin(kt-b)\\), b is the phase; curves are in phase when their phases differ by a multiple of \\(2\\pi\\)"
+cedRef: "Topics 3.1 and 3.7"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 5.6 and Focus on Modeling, Fitting Sinusoidal Curves to Data"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topics 3.1 and 3.7"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+- label: "OpenStax Precalculus 2e, 7.6 Modeling with Trigonometric Functions"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-6-modeling-with-trigonometric-functions"
+  accessed: "2026-12-21"
+---
+
+## Simple harmonic motion
+
+- An object is in <Term id="simple-harmonic-motion">simple harmonic motion</Term> if its displacement is<Cite n="1" />
+
+<Formula tex="y=a\sin\omega t\quad\text{or}\quad y=a\cos\omega t" />
+
+- **Amplitude** <Formula tex="|a|" />: the farthest it gets from rest.
+- **Period** <Formula tex="\frac{2\pi}{\omega}" />: the time for one cycle.
+- <Term id="frequency">Frequency</Term> <Formula tex="\frac{\omega}{2\pi}" />: cycles per unit of time. One cycle per second is 1 hertz.<Cite n="1" />
+- Frequency and period are reciprocals. <Formula tex="y=a\sin2\pi\nu t" /> has frequency <Formula tex="\nu" />.<Cite n="1" />
+
+## Sine or cosine?
+
+- At <Formula tex="t=0" />, <Formula tex="a\sin\omega t" /> is 0 and <Formula tex="a\cos\omega t" /> is <Formula tex="a" />.<Cite n="1" />
+- So use **cosine** when the motion starts at its farthest point, like a spring pulled down and let go. Use **sine** when it starts at rest position and moving.
+- Example: a spring pushed 4 cm and released, back in <Formula tex="\frac13" /> s. Period <Formula tex="\frac13" /> gives <Formula tex="\omega=6\pi" />, so <Formula tex="y=4\cos6\pi t" />.<Cite n="1" />
+- In sound, a bigger amplitude is louder and a higher frequency is a higher note.<Cite n="1" />
+
+## Building a model from data
+
+- With shifts, the model is <Formula tex="y=a\sin(\omega(t-c))+b" /> or the cosine version. The curve swings around the average value <Formula tex="b" />.<Cite n="1" />
+- From a max and a min:<Cite n="1" /><Cite n="3" />
+  1. Amplitude <Formula tex="a=\frac{\max-\min}{2}" />.
+  2. Midline <Formula tex="b=\frac{\max+\min}{2}" />.
+  3. Period: time from one max to the next. Then <Formula tex="\omega=\frac{2\pi}{\text{period}}" />.
+  4. Shift: for cosine, a time when it's at a max.
+- Example: a star averages magnitude 4.0, swings by 0.35, and peaks every 5.4 days. Starting at a peak, <Formula tex="y=0.35\cos\left(\frac{2\pi}{5.4}t\right)+4.0" />.<Cite n="1" />
+
+## Damped harmonic motion
+
+- With friction, the swings shrink. <Term id="damped-harmonic-motion">Damped harmonic motion</Term> is<Cite n="1" />
+
+<Formula tex="y=ke^{-ct}\sin\omega t\quad\text{or}\quad y=ke^{-ct}\cos\omega t,\quad c\gt0" />
+
+- <Formula tex="k" /> is the starting amplitude and <Formula tex="c" /> is the <Term id="damping-constant">damping constant</Term>. A larger <Formula tex="c" /> dies down faster.<Cite n="1" />
+- The amplitude at time <Formula tex="t" /> is <Formula tex="ke^{-ct}" />. Comparing it at two times and taking ln finds <Formula tex="c" />.<Cite n="1" />
+
+## Phase
+
+- For <Formula tex="y=A\sin(kt-b)" />, the <Term id="phase">phase</Term> is <Formula tex="b" />. Factoring gives <Formula tex="A\sin k\left(t-\frac{b}{k}\right)" />, a shift of <Formula tex="\frac{b}{k}" />.<Cite n="1" />
+- For <Formula tex="A\sin(kt-b)" /> and <Formula tex="A\sin(kt-c)" />, the phase difference is <Formula tex="b-c" />. A multiple of <Formula tex="2\pi" /> means **in phase**, and the graphs are the same. Anything else is **out of phase**.<Cite n="1" />
+
+<WorkedExample title="Finding a damping constant">
+
+A wave's amplitude drops to <Formula tex="\frac{1}{10}" /> of its value in 20 s.
+
+1. <Formula tex="ke^{-c(t+20)}=\frac{1}{10}ke^{-ct}" />, so <Formula tex="e^{-20c}=\frac{1}{10}" />.
+2. <Formula tex="-20c=\ln\frac{1}{10}" />, so <Formula tex="c=\frac{\ln10}{20}" />.
+3. <Formula tex="c\approx0.115" />.
+
+</WorkedExample>
+
+<Check q="A mass moves by \(y=10\sin 4\pi t\), with t in seconds. What is its frequency?" a="\(4\pi/(2\pi)=2\) cycles per second, or 2 Hz. The period is 1/2 s." />
+<Check q="A tide's height goes from 2 ft to 10 ft. What are the amplitude and midline?" a="Amplitude \((10-2)/2=4\) ft. Midline \(y=(10+2)/2=6\) ft." />

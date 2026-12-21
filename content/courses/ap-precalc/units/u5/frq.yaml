@@ -1,0 +1,52 @@
+- "id": "ap-precalc.u5.qf1"
+  "topic": "5-6-harmonic-motion"
+  "kind": "frq"
+  "stimulus":
+    "type": "table"
+    "content": "t (hours after midnight) | 0 | 3 | 6 | 9 | 12\nWater depth (ft) | 12 | 8 | 4 | 8 | 12"
+    "source":
+      "label": "Grade A+ practice data, made up for this question"
+      "kind": "reference"
+  "prompt": "The depth of water at a dock goes up and down with the tides. It's 12 ft at its deepest, at midnight and again at noon, and 4 ft at its shallowest, at 6 AM. Some values are in the table.\n\n(a) Find the amplitude, midline, and period of the depth.\n\n(b) Write a sinusoidal function \\(D(t)\\) that models the depth.\n\n(c) Use your model to find the depth at 2 AM.\n\n(d) Between midnight and noon, a boat needs at least 10 ft of water. During which times can it use the dock?"
+  "explanation": "(a) Amplitude \\(\\frac{12-4}{2}=4\\) ft. Midline \\(D=\\frac{12+4}{2}=8\\) ft. Period 12 hours, from one high tide to the next.\n\n(b) It starts at a max, so use cosine: \\(D(t)=4\\cos\\frac{\\pi}{6}t+8\\), since \\(\\omega=\\frac{2\\pi}{12}=\\frac\\pi6\\).\n\n(c) \\(D(2)=4\\cos\\frac\\pi3+8=4\\cdot\\frac12+8=10\\) ft.\n\n(d) \\(D(t)\\ge10\\) means \\(\\cos\\frac{\\pi}{6}t\\ge\\frac12\\). On \\([0,12]\\), that's \\(\\frac\\pi6t\\le\\frac\\pi3\\) or \\(\\frac\\pi6t\\ge\\frac{5\\pi}{3}\\), so \\(0\\le t\\le2\\) or \\(10\\le t\\le12\\): midnight to 2 AM and 10 AM to noon."
+  "rubric":
+  - "point": "Gets amplitude 4, midline 8, and period 12 hours"
+  - "point": "Writes \\(D(t)=4\\cos\\frac\\pi6t+8\\) or an equal sine form"
+  - "point": "Gets 10 ft at 2 AM"
+  - "point": "Gives midnight to 2 AM and 10 AM to noon"
+  "terms":
+  - "amplitude"
+  - "midline"
+  - "period"
+  "difficulty": 3
+  "status": "verified"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.6"
+  - &id001
+    "label": "College Board, AP Precalculus Course and Exam Description"
+    "kind": "ced"
+    "locator": "Unit 3"
+    "url": "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+- "id": "ap-precalc.u5.qf2"
+  "topic": "5-5-inverse-trig-functions"
+  "kind": "frq"
+  "prompt": "Answer each part without a calculator.\n\n(a) Find \\(\\sin^{-1}\\left(-\\frac{\\sqrt3}{2}\\right)\\) and \\(\\cos^{-1}\\left(-\\frac{\\sqrt3}{2}\\right)\\). Explain why they aren't negatives of each other.\n\n(b) Find \\(\\cos^{-1}\\left(\\cos\\frac{7\\pi}{4}\\right)\\).\n\n(c) Write \\(\\tan(\\cos^{-1}x)\\) as an expression in \\(x\\), for \\(0\\lt x\\le1\\)."
+  "explanation": "(a) \\(\\sin^{-1}\\left(-\\frac{\\sqrt3}{2}\\right)=-\\frac\\pi3\\), the number in \\([-\\frac\\pi2,\\frac\\pi2]\\) with that sine. \\(\\cos^{-1}\\left(-\\frac{\\sqrt3}{2}\\right)=\\frac{5\\pi}{6}\\), the number in \\([0,\\pi]\\) with that cosine. The two inverses have different ranges, so a negative input gives a negative angle for \\(\\sin^{-1}\\) but a Quadrant II angle for \\(\\cos^{-1}\\).\n\n(b) \\(\\cos\\frac{7\\pi}{4}=\\frac{\\sqrt2}{2}\\), and \\(\\cos^{-1}\\frac{\\sqrt2}{2}=\\frac\\pi4\\). It isn't \\(\\frac{7\\pi}{4}\\), which is outside \\([0,\\pi]\\).\n\n(c) Let \\(u=\\cos^{-1}x\\), so \\(\\cos u=x\\) and \\(u\\) is in \\([0,\\frac\\pi2)\\). Then \\(\\sin u=\\sqrt{1-x^2}\\) and \\(\\tan u=\\frac{\\sqrt{1-x^2}}{x}\\)."
+  "rubric":
+  - "point": "Gets \\(-\\frac\\pi3\\) and \\(\\frac{5\\pi}{6}\\)"
+  - "point": "Explains that the two inverse functions have different ranges"
+  - "point": "Gets \\(\\frac\\pi4\\) and says why it isn't \\(\\frac{7\\pi}{4}\\)"
+  - "point": "Gets \\(\\frac{\\sqrt{1-x^2}}{x}\\)"
+  "terms":
+  - "inverse-sine"
+  - "inverse-cosine"
+  - "cancellation-properties"
+  "difficulty": 3
+  "status": "verified"
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.5"
+  - *id001

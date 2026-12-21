@@ -1,0 +1,88 @@
+---
+id: "7-3-double-and-half-angle"
+number: "7.3"
+title: "Double-angle and half-angle formulas"
+focus: "How do you rewrite sin 2x, cos 2x, and powers of sine and cosine, and how do you find the trig values of half an angle?"
+points:
+- "\\(\\sin2x=2\\sin x\\cos x\\)"
+- "\\(\\cos2x=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x\\)"
+- "\\(\\tan2x=\\frac{2\\tan x}{1-\\tan^2x}\\)"
+- "Power-reducing: \\(\\sin^2x=\\frac{1-\\cos2x}2\\) and \\(\\cos^2x=\\frac{1+\\cos2x}2\\)"
+- "Half-angle: \\(\\sin\\frac u2=\\pm\\sqrt{\\frac{1-\\cos u}2}\\), with the sign set by where \\(\\frac u2\\) lands"
+cedRef: "Topic 3.12"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Paul's Online Notes, Algebra/Trig Review: Trig Formulas"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/Extras/AlgebraTrigReview/TrigFormulas.aspx"
+  accessed: "2026-12-21"
+- label: "OpenStax Precalculus 2e, 7.3 Double-Angle, Half-Angle, and Reduction Formulas"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-3-double-angle-half-angle-and-reduction-formulas"
+  accessed: "2026-12-21"
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+---
+
+## Double-angle formulas
+
+- Set <Formula tex="s=t=x" /> in the addition formulas to get the <Term id="double-angle-formulas">double-angle formulas</Term>:<Cite n="2" /><Cite n="3" />
+
+<Formula tex="\sin2x=2\sin x\cos x" />
+
+<Formula tex="\cos2x=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x" />
+
+<Formula tex="\tan2x=\frac{2\tan x}{1-\tan^2x}" />
+
+- The three forms of <Formula tex="\cos2x" /> come from swapping <Formula tex="\sin^2x=1-\cos^2x" /> or <Formula tex="\cos^2x=1-\sin^2x" />. Pick the one that matches what you have.<Cite n="1" />
+- <Formula tex="\sin2x" /> is not <Formula tex="2\sin x" />. At <Formula tex="x=\frac{\pi}{2}" />, <Formula tex="\sin\pi=0" /> but <Formula tex="2\sin\frac{\pi}{2}=2" />.
+
+## Using them
+
+- From one value: if <Formula tex="\cos x=-\frac23" /> in Quadrant II, then <Formula tex="\sin x=\frac{\sqrt5}{3}" /> and<Cite n="2" />
+
+<Formula tex="\sin2x=2\cdot\frac{\sqrt5}{3}\cdot\left(-\frac23\right)=-\frac{4\sqrt5}{9}" />
+
+- Triple angles: write <Formula tex="3x=2x+x" /> and use both kinds of formula. That gives <Formula tex="\cos3x=4\cos^3x-3\cos x" />.<Cite n="2" />
+
+## Power-reducing formulas
+
+- Solve the <Formula tex="\cos2x" /> forms for the squares. These are the <Term id="power-reducing-formulas">power-reducing formulas</Term>:<Cite n="1" /><Cite n="2" />
+
+<Formula tex="\sin^2x=\frac{1-\cos2x}{2}\qquad\cos^2x=\frac{1+\cos2x}{2}\qquad\tan^2x=\frac{1-\cos2x}{1+\cos2x}" />
+
+- They turn a square into a first power of a cosine, which calculus can integrate.<Cite n="2" />
+- Use them twice for a fourth power: <Formula tex="\sin^4x=\left(\frac{1-\cos2x}{2}\right)^2" />, then reduce the <Formula tex="\cos^22x" /> that appears.<Cite n="2" />
+
+## Half-angle formulas
+
+- Put <Formula tex="x=\frac u2" /> into the power-reducing formulas and take square roots. These are the <Term id="half-angle-formulas">half-angle formulas</Term>:<Cite n="1" /><Cite n="3" />
+
+<Formula tex="\sin\frac u2=\pm\sqrt{\frac{1-\cos u}{2}}\qquad\cos\frac u2=\pm\sqrt{\frac{1+\cos u}{2}}" />
+
+<Formula tex="\tan\frac u2=\frac{1-\cos u}{\sin u}=\frac{\sin u}{1+\cos u}" />
+
+- The sign depends on the quadrant of <Formula tex="\frac u2" />, not of <Formula tex="u" />.<Cite n="2" />
+- The two tangent forms have no <Formula tex="\pm" />. The sign takes care of itself.<Cite n="2" />
+
+<WorkedExample title="An exact half-angle value">
+
+Find <Formula tex="\sin22.5^\circ" />.
+
+1. <Formula tex="22.5^\circ=\frac{45^\circ}{2}" />, in Quadrant I, so take the positive root.
+2. <Formula tex="\sin22.5^\circ=\sqrt{\frac{1-\cos45^\circ}{2}}=\sqrt{\frac{1-\frac{\sqrt2}{2}}{2}}" />.
+3. Simplify: <Formula tex="\sqrt{\frac{2-\sqrt2}{4}}=\frac{\sqrt{2-\sqrt2}}{2}\approx0.383" />.
+
+</WorkedExample>
+
+<Check q="Write \(1-2\sin^2 3x\) as one cosine." a="It's \(\cos2u\) with \(u=3x\): \(\cos6x\)." />
+<Check q="\(\tan x=3\). Find \(\tan2x\)." a="\(2(3)/(1-9)=6/(-8)=-3/4\)." />

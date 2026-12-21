@@ -1,0 +1,100 @@
+"thesis": "Angles turn trig into measurement. Right triangles give the ratios, reference angles stretch them to any angle, and the laws of sines and cosines solve every triangle."
+"rows": "Given"
+"columns":
+- "Use"
+- "How many triangles"
+"changes":
+- - "Right triangle, side and angle"
+  - "SOH CAH TOA"
+  - "One"
+- - "ASA or SAA"
+  - "Law of sines"
+  - "One"
+- - "SSA"
+  - "Law of sines, test B and 180° − B"
+  - "0, 1, or 2"
+- - "SAS"
+  - "Law of cosines"
+  - "One"
+- - "SSS"
+  - "Law of cosines"
+  - "One, if it closes"
+"sections":
+- "title": "Radians"
+  "points":
+  - "\\(180^\\circ=\\pi\\)"
+  - "Times \\(\\frac\\pi{180}\\) for radians"
+  - "1 rad \\(\\approx57.3^\\circ\\)"
+- "title": "Coterminal"
+  "points":
+  - "Add or subtract \\(360^\\circ\\) or \\(2\\pi\\)"
+  - "Big angle: keep the remainder after dividing by 360"
+  - "Same trig values"
+- "title": "Arcs and sectors"
+  "points":
+  - "\\(s=r\\theta\\)"
+  - "\\(A=\\frac12r^2\\theta\\)"
+  - "**Radians only**"
+- "title": "Spinning"
+  "points":
+  - "\\(\\omega=\\frac\\theta t\\), \\(v=\\frac st\\)"
+  - "\\(v=r\\omega\\)"
+  - "n rpm \\(=2\\pi n\\) rad/min"
+- "title": "Right triangles"
+  "points":
+  - "sin = opp/hyp, cos = adj/hyp, tan = opp/adj"
+  - "Legs: \\(r\\sin\\theta\\), \\(r\\cos\\theta\\)"
+  - "Acute angles add to 90°"
+- "title": "Special triangles"
+  "points":
+  - "45-45-90: \\(1,1,\\sqrt2\\)"
+  - "30-60-90: \\(1,\\sqrt3,2\\)"
+  - "\\(\\tan30^\\circ=\\frac{\\sqrt3}3\\), \\(\\tan60^\\circ=\\sqrt3\\)"
+- "title": "Elevation and depression"
+  "points":
+  - "Both measured from the **horizontal**"
+  - "Height = distance × tan(angle)"
+  - "Depression from above = elevation from below"
+- "title": "Any angle"
+  "points":
+  - "\\(r=\\sqrt{x^2+y^2}\\)"
+  - "\\(\\sin=\\frac yr\\), \\(\\cos=\\frac xr\\), \\(\\tan=\\frac yx\\)"
+  - "Signs: All, Sin, Tan, Cos"
+- "title": "Reference angles"
+  "points":
+  - "II: \\(180^\\circ-\\theta\\)"
+  - "III: \\(\\theta-180^\\circ\\)"
+  - "IV: \\(360^\\circ-\\theta\\)"
+- "title": "Triangle area"
+  "points":
+  - "\\(\\frac12ab\\sin C\\), C between a and b"
+  - "Heron: \\(\\sqrt{s(s-a)(s-b)(s-c)}\\)"
+  - "\\(s=\\frac{a+b+c}2\\)"
+- "title": "Inverse for angles"
+  "points":
+  - "\\(\\sin^{-1}\\): \\([-90^\\circ,90^\\circ]\\)"
+  - "\\(\\cos^{-1}\\): \\([0^\\circ,180^\\circ]\\)"
+  - "\\(\\sin\\theta=k\\) in a triangle: \\(\\theta\\) **or** \\(180^\\circ-\\theta\\)"
+- "title": "Law of sines"
+  "points":
+  - "\\(\\frac{\\sin A}a=\\frac{\\sin B}b=\\frac{\\sin C}c\\)"
+  - "Needs an angle and its opposite side"
+  - "SSA: \\(\\sin B\\gt1\\) means no triangle"
+- "title": "Law of cosines"
+  "points":
+  - "\\(c^2=a^2+b^2-2ab\\cos C\\)"
+  - "\\(\\cos C=\\frac{a^2+b^2-c^2}{2ab}\\)"
+  - "Negative cosine means obtuse"
+- "title": "Bearings"
+  "points":
+  - "N 30° E: 30° east of north"
+  - "Always an acute angle from N or S"
+  - "Draw a north line at every turn"
+"status": "verified"
+"checks":
+  "pass1":
+    "by": "Claude, writing session"
+    "at": "2026-12-21"
+  "pass2":
+    "by": "Claude, separate checking session"
+    "at": "2026-12-21"

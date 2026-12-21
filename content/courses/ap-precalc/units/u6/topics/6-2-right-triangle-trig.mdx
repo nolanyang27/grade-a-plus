@@ -1,0 +1,81 @@
+---
+id: "6-2-right-triangle-trig"
+number: "6.2"
+title: "Trigonometry of right triangles"
+focus: "How do the side ratios of a right triangle find missing sides and heights you can't measure?"
+points:
+- "sin = opposite over hypotenuse, cos = adjacent over hypotenuse, tan = opposite over adjacent"
+- "csc, sec, and cot are the reciprocal ratios"
+- "The ratios depend only on the angle, because similar triangles have equal ratios"
+- "The 45-45-90 triangle has sides 1, 1, \\(\\sqrt2\\); the 30-60-90 triangle has sides 1, \\(\\sqrt3\\), 2"
+- "With hypotenuse r and angle \\(\\theta\\), the legs are \\(r\\sin\\theta\\) and \\(r\\cos\\theta\\)"
+- "Angles of elevation and depression are measured from the horizontal"
+cedRef: "Topic 3.2"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.2"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topic 3.2"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## The six ratios
+
+- For an acute angle <Formula tex="\theta" /> in a right triangle:<Cite n="1" />
+
+<Formula tex="\sin\theta=\frac{\text{opp}}{\text{hyp}}\qquad\cos\theta=\frac{\text{adj}}{\text{hyp}}\qquad\tan\theta=\frac{\text{opp}}{\text{adj}}" />
+
+<Formula tex="\csc\theta=\frac{\text{hyp}}{\text{opp}}\qquad\sec\theta=\frac{\text{hyp}}{\text{adj}}\qquad\cot\theta=\frac{\text{adj}}{\text{opp}}" />
+
+- Any two right triangles with the same angle <Formula tex="\theta" /> are <Term id="similar-triangles">similar</Term>, so the ratios depend only on <Formula tex="\theta" />, not the triangle's size.<Cite n="1" />
+- Given one ratio, sketch a triangle with those two sides and find the third with the Pythagorean theorem. Example: <Formula tex="\cos\alpha=\frac34" /> gives opposite side <Formula tex="\sqrt{16-9}=\sqrt7" />, so <Formula tex="\tan\alpha=\frac{\sqrt7}{3}" />.<Cite n="1" />
+
+## Special triangles
+
+- **45-45-90:** half a unit square. Legs 1 and 1, hypotenuse <Formula tex="\sqrt2" />.<Cite n="1" />
+- **30-60-90:** half an equilateral triangle of side 2. Short leg 1 opposite <Formula tex="30^\circ" />, long leg <Formula tex="\sqrt3" /> opposite <Formula tex="60^\circ" />, hypotenuse 2.<Cite n="1" />
+
+| θ | sin | cos | tan |
+|---|---|---|---|
+| 30° | <Formula tex="\frac12" /> | <Formula tex="\frac{\sqrt3}{2}" /> | <Formula tex="\frac{\sqrt3}{3}" /> |
+| 45° | <Formula tex="\frac{\sqrt2}{2}" /> | <Formula tex="\frac{\sqrt2}{2}" /> | 1 |
+| 60° | <Formula tex="\frac{\sqrt3}{2}" /> | <Formula tex="\frac12" /> | <Formula tex="\sqrt3" /> |
+
+- For other angles use a calculator. **Degree mode** for degrees, **radian mode** for radians: <Formula tex="\sin1\approx0.841" /> in radians but <Formula tex="\approx0.0175" /> in degrees.<Cite n="1" />
+
+## Solving right triangles
+
+- To <Term id="solve-a-triangle">solve a triangle</Term> is to find all three sides and all three angles.<Cite n="1" />
+- The acute angles add to <Formula tex="90^\circ" />.
+- With hypotenuse <Formula tex="r" /> and angle <Formula tex="\theta" />: opposite leg <Formula tex="r\sin\theta" />, adjacent leg <Formula tex="r\cos\theta" />.<Cite n="1" />
+- Example: hypotenuse 12 and a <Formula tex="30^\circ" /> angle give legs <Formula tex="12\sin30^\circ=6" /> and <Formula tex="12\cos30^\circ=6\sqrt3" />.<Cite n="1" />
+
+## Elevation and depression
+
+- The line of sight runs from your eye to the object.<Cite n="1" />
+- <Term id="angle-of-elevation">Angle of elevation</Term>: from the horizontal **up** to the line of sight. <Term id="angle-of-depression">Angle of depression</Term>: from the horizontal **down** to it.<Cite n="1" />
+- Along a slope like a hillside, the angle is called the angle of inclination.<Cite n="1" />
+- Heights usually come from tangent: height <Formula tex="=" /> distance <Formula tex="\times\tan" /> angle.
+
+<WorkedExample title="Building and flagpole">
+
+From 500 ft away, the top of a building is at <Formula tex="24^\circ" /> elevation and the top of its flagpole is at <Formula tex="27^\circ" />.
+
+1. Building: <Formula tex="h=500\tan24^\circ\approx223" /> ft.
+2. Pole top: <Formula tex="k=500\tan27^\circ\approx255" /> ft.
+3. Flagpole: <Formula tex="k-h\approx32" /> ft.
+
+</WorkedExample>
+
+<Check q="A tree's shadow is 532 ft when the sun is at 25.7° elevation. How tall is the tree?" a="\(532\tan 25.7^\circ\approx256\) ft." />
+<Check q="In a 30-60-90 triangle the hypotenuse is 10. How long is the side opposite 60°?" a="\(10\sin60^\circ=5\sqrt3\approx8.66\)." />

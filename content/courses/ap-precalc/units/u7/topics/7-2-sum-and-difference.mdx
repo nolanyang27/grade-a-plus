@@ -1,0 +1,86 @@
+---
+id: "7-2-sum-and-difference"
+number: "7.2"
+title: "Addition and subtraction formulas"
+focus: "How do you find the sine or cosine of a sum, and how do you combine a sine and a cosine into one wave?"
+points:
+- "\\(\\sin(s\\pm t)=\\sin s\\cos t\\pm\\cos s\\sin t\\)"
+- "\\(\\cos(s\\pm t)=\\cos s\\cos t\\mp\\sin s\\sin t\\): the sign flips"
+- "\\(\\tan(s\\pm t)=\\frac{\\tan s\\pm\\tan t}{1\\mp\\tan s\\tan t}\\)"
+- "Get exact values like \\(\\cos75^\\circ\\) by writing the angle as a sum of special angles"
+- "\\(A\\sin x+B\\cos x=k\\sin(x+\\phi)\\), with \\(k=\\sqrt{A^2+B^2}\\)"
+- "\\(\\phi\\) has \\(\\cos\\phi=\\frac Ak\\) and \\(\\sin\\phi=\\frac Bk\\), so its quadrant comes from the signs of A and B"
+cedRef: "Topic 3.12"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 7.2"
+- label: "OpenStax Precalculus 2e, 7.2 Sum and Difference Identities"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-2-sum-and-difference-identities"
+  accessed: "2026-12-21"
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+---
+
+## The formulas
+
+- The <Term id="addition-formulas">addition and subtraction formulas</Term>:<Cite n="1" /><Cite n="3" />
+
+<Formula tex="\sin(s+t)=\sin s\cos t+\cos s\sin t\qquad\sin(s-t)=\sin s\cos t-\cos s\sin t" />
+
+<Formula tex="\cos(s+t)=\cos s\cos t-\sin s\sin t\qquad\cos(s-t)=\cos s\cos t+\sin s\sin t" />
+
+<Formula tex="\tan(s+t)=\frac{\tan s+\tan t}{1-\tan s\tan t}\qquad\tan(s-t)=\frac{\tan s-\tan t}{1+\tan s\tan t}" />
+
+- Sine keeps the sign and mixes sin with cos. Cosine flips the sign and pairs cos with cos.
+- <Formula tex="\sin(s+t)" /> is **not** <Formula tex="\sin s+\sin t" />: <Formula tex="\sin\left(\frac\pi2+\frac\pi2\right)=0" />, but <Formula tex="\sin\frac\pi2+\sin\frac\pi2=2" />.
+- The textbook proves the cosine formula with the distance formula on the unit circle. The others follow from it.<Cite n="1" />
+
+## Exact values
+
+- Write the angle as a sum or difference of <Formula tex="30^\circ" />, <Formula tex="45^\circ" />, <Formula tex="60^\circ" />, and the angles you can build from them.<Cite n="1" />
+
+<Formula tex="\cos75^\circ=\cos45^\circ\cos30^\circ-\sin45^\circ\sin30^\circ=\frac{\sqrt6-\sqrt2}{4}" />
+
+- Run a formula backward too: <Formula tex="\sin20^\circ\cos40^\circ+\cos20^\circ\sin40^\circ=\sin60^\circ=\frac{\sqrt3}{2}" />.<Cite n="1" />
+- The cofunction identities come out of them: <Formula tex="\cos\left(\frac{\pi}{2}-u\right)=0\cdot\cos u+1\cdot\sin u=\sin u" />.<Cite n="1" />
+
+## Sums of angles given by values
+
+- To find <Formula tex="\sin(u+v)" /> from <Formula tex="\sin u" /> and <Formula tex="\tan v" />, sketch each angle in its quadrant, find the missing sides, then plug into the formula.<Cite n="1" />
+- Example: <Formula tex="\sin u=\frac{12}{13}" /> in Quadrant II and <Formula tex="\tan v=\frac34" /> in Quadrant III. Then <Formula tex="\cos u=-\frac{5}{13}" />, <Formula tex="\sin v=-\frac35" />, <Formula tex="\cos v=-\frac45" />, and <Formula tex="\sin(u+v)=-\frac{33}{65}" />.<Cite n="1" />
+- With inverse functions, the triangles do the same job: <Formula tex="\sin(\cos^{-1}x+\tan^{-1}y)=\frac{\sqrt{1-x^2}+xy}{\sqrt{1+y^2}}" />.<Cite n="1" />
+
+## One wave from two
+
+- Any <Formula tex="A\sin x+B\cos x" /> is a single sine wave:<Cite n="1" />
+
+<Formula tex="A\sin x+B\cos x=k\sin(x+\phi),\quad k=\sqrt{A^2+B^2}" />
+
+- <Formula tex="\phi" /> is the angle with <Formula tex="\cos\phi=\frac{A}{k}" /> and <Formula tex="\sin\phi=\frac{B}{k}" />. Its terminal side goes through the point <Formula tex="(A,B)" />.<Cite n="1" />
+- The amplitude of the sum is <Formula tex="k" />, not <Formula tex="A+B" />.
+- Example: <Formula tex="3\sin x+4\cos x=5\sin(x+\phi)" /> with <Formula tex="\phi=\sin^{-1}\frac45\approx53.1^\circ" />.<Cite n="1" />
+
+<WorkedExample title="Combining with a Quadrant II angle">
+
+Write <Formula tex="f(x)=-\sin2x+\sqrt3\cos2x" /> as <Formula tex="k\sin(2x+\phi)" />.
+
+1. <Formula tex="A=-1" />, <Formula tex="B=\sqrt3" />, so <Formula tex="k=\sqrt{1+3}=2" />.
+2. <Formula tex="\cos\phi=-\frac12" /> and <Formula tex="\sin\phi=\frac{\sqrt3}{2}" />: Quadrant II, so <Formula tex="\phi=\frac{2\pi}{3}" />.
+3. <Formula tex="f(x)=2\sin\left(2x+\frac{2\pi}{3}\right)" />: amplitude 2, period <Formula tex="\pi" />.
+
+</WorkedExample>
+
+<Check q="Find \(\sin 15^\circ\) exactly." a="\(\sin(45^\circ-30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6-\sqrt2}{4}\)." />
+<Check q="What is the amplitude of \(5\sin x-12\cos x\)?" a="\(\sqrt{25+144}=13\)." />

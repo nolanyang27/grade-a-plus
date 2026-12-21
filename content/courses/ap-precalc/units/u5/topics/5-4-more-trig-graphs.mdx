@@ -1,0 +1,84 @@
+---
+id: "5-4-more-trig-graphs"
+number: "5.4"
+title: "Graphs of tan, cot, sec, and csc"
+focus: "Where do tangent, cotangent, secant, and cosecant have asymptotes, and how do transformations change them?"
+points:
+- "tan and cot have period \\(\\pi\\); sec and csc have period \\(2\\pi\\)"
+- "tan and sec have asymptotes at \\(x=\\frac\\pi2+n\\pi\\), where cos is 0"
+- "cot and csc have asymptotes at \\(x=n\\pi\\), where sin is 0"
+- "tan and cot have range all reals; sec and csc have range \\((-\\infty,-1]\\cup[1,\\infty)\\)"
+- "\\(y=a\\tan kx\\) has period \\(\\frac\\pi k\\); \\(y=a\\sec kx\\) has period \\(\\frac{2\\pi}k\\)"
+- "Graph sec and csc by taking reciprocals of the cos and sin curves"
+cedRef: "Topics 3.8 and 3.11"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 5.4"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topics 3.8 and 3.11"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## Periods
+
+- tan and cot repeat every <Formula tex="\pi" />. sec and csc repeat every <Formula tex="2\pi" />, like the cos and sin they come from.<Cite n="1" />
+
+<Formula tex="\tan(x+\pi)=\tan x\qquad\sec(x+2\pi)=\sec x" />
+
+## Tangent and cotangent
+
+- <Formula tex="\tan x=\frac{\sin x}{\cos x}" />, so it has a <Term id="vertical-asymptote">vertical asymptote</Term> wherever <Formula tex="\cos x=0" />: <Formula tex="x=\frac{\pi}{2}+n\pi" />.<Cite n="1" />
+- As <Formula tex="x" /> nears <Formula tex="\frac{\pi}{2}" /> from the left, <Formula tex="\tan x\to\infty" />. From the right, <Formula tex="\tan x\to-\infty" />.<Cite n="1" />
+- One period of tan runs from <Formula tex="-\frac{\pi}{2}" /> to <Formula tex="\frac{\pi}{2}" />, rising through <Formula tex="(0,0)" />.
+- <Formula tex="\cot x=\frac{\cos x}{\sin x}" /> has asymptotes at <Formula tex="x=n\pi" />. One period runs from 0 to <Formula tex="\pi" />, falling through <Formula tex="\left(\frac{\pi}{2},0\right)" />.<Cite n="1" />
+- Both have range <Formula tex="(-\infty,\infty)" /> and are odd, so both graphs are symmetric about the origin.<Cite n="1" />
+
+## Secant and cosecant
+
+- Graph <Formula tex="y=\sec x" /> by taking the reciprocal of each height on <Formula tex="y=\cos x" />. Do the same with sin to get csc.<Cite n="1" />
+- sec has asymptotes where <Formula tex="\cos x=0" />: <Formula tex="x=\frac{\pi}{2}+n\pi" />. csc has them where <Formula tex="\sin x=0" />: <Formula tex="x=n\pi" />.<Cite n="1" />
+- Where cos is 1, sec is 1. Where cos is <Formula tex="-1" />, sec is <Formula tex="-1" />. So the U-shaped pieces touch the cos curve at its peaks and valleys.
+- Range of both: <Formula tex="(-\infty,-1]\cup[1,\infty)" />. sec is even, with y-axis symmetry. csc is odd.<Cite n="1" />
+
+## Transformations
+
+- <Formula tex="y=a\tan kx" /> and <Formula tex="y=a\cot kx" />, with <Formula tex="k\gt0" />, have period <Formula tex="\frac{\pi}{k}" />.<Cite n="1" />
+  - One period of <Formula tex="a\tan kx" />: <Formula tex="\left(-\frac{\pi}{2k},\frac{\pi}{2k}\right)" />.
+  - One period of <Formula tex="a\cot kx" />: <Formula tex="\left(0,\frac{\pi}{k}\right)" />.
+  - The asymptotes sit at the ends and the x-intercept at the middle.
+- <Formula tex="y=a\sec kx" /> and <Formula tex="y=a\csc kx" /> have period <Formula tex="\frac{2\pi}{k}" />.<Cite n="1" />
+- As with sine, factor <Formula tex="k" /> out of the inside before reading a shift: <Formula tex="2\cot\left(3x-\frac{\pi}{2}\right)=2\cot3\left(x-\frac{\pi}{6}\right)" />.<Cite n="1" />
+
+<Difference title="Period and asymptotes">
+
+| | Period | Asymptotes | Range |
+|---|---|---|---|
+| tan | <Formula tex="\pi" /> | <Formula tex="\frac{\pi}{2}+n\pi" /> | all reals |
+| cot | <Formula tex="\pi" /> | <Formula tex="n\pi" /> | all reals |
+| sec | <Formula tex="2\pi" /> | <Formula tex="\frac{\pi}{2}+n\pi" /> | <Formula tex="\lvert y\rvert\ge1" /> |
+| csc | <Formula tex="2\pi" /> | <Formula tex="n\pi" /> | <Formula tex="\lvert y\rvert\ge1" /> |
+
+</Difference>
+
+<WorkedExample title="A shifted tangent">
+
+<Formula tex="y=\tan2\left(x-\frac{\pi}{4}\right)" />
+
+1. Period <Formula tex="\frac{\pi}{2}" />. One period of <Formula tex="\tan2x" /> is <Formula tex="\left(-\frac{\pi}{4},\frac{\pi}{4}\right)" />.
+2. Shift right <Formula tex="\frac{\pi}{4}" />: <Formula tex="\left(0,\frac{\pi}{2}\right)" />.
+3. Asymptotes at <Formula tex="x=0" /> and <Formula tex="x=\frac{\pi}{2}" />. The x-intercept is at the middle, <Formula tex="x=\frac{\pi}{4}" />.
+
+</WorkedExample>
+
+<Check q="Where are the asymptotes of \(y=\csc 2x\) on \((0,\pi)\)?" a="Where \(\sin 2x=0\): only \(x=\pi/2\) inside the open interval, with 0 and \(\pi\) at the ends." />
+<Check q="What is the period of \(y=3\sec(x/2)\)?" a="\(2\pi\div(1/2)=4\pi\)." />

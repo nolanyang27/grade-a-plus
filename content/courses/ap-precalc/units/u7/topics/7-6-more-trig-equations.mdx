@@ -1,0 +1,85 @@
+---
+id: "7-6-more-trig-equations"
+number: "7.6"
+title: "More trig equations"
+focus: "How do you solve trig equations that need factoring, a quadratic, or an identity first, and how do you solve a trig inequality?"
+points:
+- "Move everything to one side and factor; set each factor to 0"
+- "Never divide by a trig function or a variable, since that can lose solutions"
+- "Treat an equation like \\(2\\sin^2x-\\sin x-1=0\\) as a quadratic in \\(\\sin x\\)"
+- "Use an identity to get one function of one angle, like \\(\\sin2x=2\\sin x\\cos x\\)"
+- "Squaring both sides can add false solutions, so check every answer"
+- "For an inequality, solve the equation, then test the intervals between solutions"
+cedRef: "Topics 3.10 and 3.12"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Paul's Online Notes, Calculus I: Solving Trig Equations with Calculators, Part I"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations_CalcII.aspx"
+  accessed: "2026-12-21"
+- label: "OpenStax Precalculus 2e, 7.5 Solving Trigonometric Equations"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-5-solving-trigonometric-equations"
+  accessed: "2026-12-21"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topic 3.10"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## Factor, don't divide
+
+- Get 0 on one side and factor. Each factor gives a basic equation.<Cite n="1" />
+- <Formula tex="2\cos6y+11\cos6y\sin3y=0" /> factors as <Formula tex="\cos6y(2+11\sin3y)=0" />.<Cite n="1" />
+- **Don't divide by** <Formula tex="\cos x" /> or by <Formula tex="x" />. In <Formula tex="5x\tan8x=3x" />, dividing by <Formula tex="x" /> loses <Formula tex="x=0" />. Factor instead: <Formula tex="x(5\tan8x-3)=0" />.<Cite n="1" />
+- <Formula tex="\sin x\cos x=\sin x" /> becomes <Formula tex="\sin x(\cos x-1)=0" />, so <Formula tex="\sin x=0" /> or <Formula tex="\cos x=1" />. On <Formula tex="[0,2\pi)" />: <Formula tex="x=0" /> and <Formula tex="\pi" />.<Cite n="2" />
+
+## Quadratic form
+
+- If the equation is quadratic in one trig function, factor it like <Formula tex="2u^2-u-1=0" />.<Cite n="1" /><Cite n="2" />
+
+<Formula tex="2\sin^2x-\sin x-1=(2\sin x+1)(\sin x-1)=0" />
+
+- So <Formula tex="\sin x=-\frac12" /> or <Formula tex="\sin x=1" />. On <Formula tex="[0,2\pi)" />: <Formula tex="\frac{\pi}{2}" />, <Formula tex="\frac{7\pi}{6}" />, <Formula tex="\frac{11\pi}{6}" />.
+- If it won't factor, use the quadratic formula. Throw out any root outside <Formula tex="[-1,1]" /> for sine or cosine.<Cite n="1" />
+
+## Use an identity first
+
+- Rewrite so only one function of one angle is left.<Cite n="2" />
+- Pythagorean: <Formula tex="2\cos^2x+\sin x=1" /> becomes <Formula tex="2(1-\sin^2x)+\sin x=1" />, a quadratic in <Formula tex="\sin x" />.<Cite n="2" />
+- Double angle: <Formula tex="\sin2x=\cos x" /> becomes <Formula tex="2\sin x\cos x-\cos x=0" />, so <Formula tex="\cos x(2\sin x-1)=0" />. On <Formula tex="[0,2\pi)" />: <Formula tex="\frac{\pi}{6}" />, <Formula tex="\frac{\pi}{2}" />, <Formula tex="\frac{5\pi}{6}" />, <Formula tex="\frac{3\pi}{2}" />.<Cite n="2" />
+- Sum-to-product turns a sum into a product you can factor.
+
+## Squaring can add solutions
+
+- Squaring both sides can create <Term id="extraneous-solution">extraneous solutions</Term> that don't solve the original equation.<Cite n="2" />
+- Example: <Formula tex="\cos x+1=\sin x" />. Squaring and using <Formula tex="\sin^2x=1-\cos^2x" /> gives <Formula tex="2\cos x(\cos x+1)=0" />, so <Formula tex="x=\frac{\pi}{2}" />, <Formula tex="\frac{3\pi}{2}" />, or <Formula tex="\pi" />.
+- Check each: <Formula tex="\frac{3\pi}{2}" /> gives <Formula tex="0+1=-1" />, false. Only <Formula tex="\frac{\pi}{2}" /> and <Formula tex="\pi" /> work.
+
+## Inequalities
+
+- To solve <Formula tex="f(x)\gt k" /> on an interval:<Cite n="3" />
+  1. Solve <Formula tex="f(x)=k" /> on that interval.
+  2. Those points split it into pieces.
+  3. Test one point in each piece, or read the graph.
+- Example: <Formula tex="\sin x\gt\frac12" /> on <Formula tex="[0,2\pi)" />. Equal at <Formula tex="\frac{\pi}{6}" /> and <Formula tex="\frac{5\pi}{6}" />, and above between them: <Formula tex="\frac{\pi}{6}\lt x\lt\frac{5\pi}{6}" />.
+
+<WorkedExample title="Quadratic from a Pythagorean identity">
+
+Solve <Formula tex="2\cos^2x+\sin x=1" /> on <Formula tex="[0,2\pi)" />.
+
+1. <Formula tex="2-2\sin^2x+\sin x=1" />, so <Formula tex="2\sin^2x-\sin x-1=0" />.
+2. <Formula tex="(2\sin x+1)(\sin x-1)=0" />: <Formula tex="\sin x=-\frac12" /> or <Formula tex="\sin x=1" />.
+3. <Formula tex="x=\frac{7\pi}{6}" />, <Formula tex="\frac{11\pi}{6}" />, or <Formula tex="\frac{\pi}{2}" />.
+
+</WorkedExample>
+
+<Check q="Solve \(\tan^2 x=3\) on \([0,\pi)\)." a="\(\tan x=\pm\sqrt3\): \(x=\pi/3\) or \(2\pi/3\)." />
+<Check q="Why is dividing \(\sin x\cos x=\sin x\) by \(\sin x\) a mistake?" a="It drops every solution of \(\sin x=0\), like \(x=\pi\)." />

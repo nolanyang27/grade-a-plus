@@ -1,0 +1,13 @@
+id: ap-precalc
+title: AP Precalculus
+shortTitle: AP Precalc
+level: AP
+exam: Precalculus
+type: math
+description: Trig functions, identities and equations
+order: 7
+units:
+- u5
+- u6
+- u7
+status: verified

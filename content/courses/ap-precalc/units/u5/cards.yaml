@@ -1,0 +1,54 @@
+- "id": "special-points"
+  "front": "Terminal points of \\(\\frac\\pi6\\), \\(\\frac\\pi4\\), \\(\\frac\\pi3\\)"
+  "back": "\\(\\left(\\frac{\\sqrt3}2,\\frac12\\right)\\), \\(\\left(\\frac{\\sqrt2}2,\\frac{\\sqrt2}2\\right)\\), \\(\\left(\\frac12,\\frac{\\sqrt3}2\\right)\\)"
+  "topic": "5-1-unit-circle"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.1"
+- "id": "astc"
+  "front": "Which trig functions are positive in each quadrant?"
+  "back": "I: all. II: sin, csc. III: tan, cot. IV: cos, sec"
+  "topic": "5-2-trig-functions-of-real-numbers"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.2"
+- "id": "sinusoid-form"
+  "front": "Amplitude, period, and shift of \\(y=a\\sin k(x-b)+d\\)"
+  "back": "Amplitude \\(|a|\\), period \\(\\frac{2\\pi}{k}\\), shift \\(b\\) right, midline \\(y=d\\)"
+  "topic": "5-3-sine-and-cosine-graphs"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.3"
+- "id": "tan-period"
+  "front": "Period of \\(a\\tan kx\\) and \\(a\\sec kx\\)"
+  "back": "\\(\\frac{\\pi}{k}\\) and \\(\\frac{2\\pi}{k}\\)"
+  "topic": "5-4-more-trig-graphs"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.4"
+- "id": "inverse-ranges"
+  "front": "Ranges of \\(\\sin^{-1}\\), \\(\\cos^{-1}\\), \\(\\tan^{-1}\\)"
+  "back": "\\([-\\frac\\pi2,\\frac\\pi2]\\), \\([0,\\pi]\\), \\((-\\frac\\pi2,\\frac\\pi2)\\)"
+  "topic": "5-5-inverse-trig-functions"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.5"
+- "id": "period-frequency"
+  "front": "Period and frequency of \\(y=a\\sin\\omega t\\)"
+  "back": "Period \\(\\frac{2\\pi}{\\omega}\\), frequency \\(\\frac{\\omega}{2\\pi}\\)"
+  "topic": "5-6-harmonic-motion"
+  "mustKnow": true
+  "sources":
+  - "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 5.6"

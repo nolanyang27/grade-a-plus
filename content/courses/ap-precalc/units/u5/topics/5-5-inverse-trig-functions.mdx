@@ -1,0 +1,78 @@
+---
+id: "5-5-inverse-trig-functions"
+number: "5.5"
+title: "Inverse trig functions"
+focus: "How do you undo sine, cosine, and tangent, and when does the undoing fail?"
+points:
+- "Restrict each function so it's one-to-one, then flip it over y = x"
+- "\\(\\sin^{-1}\\): domain \\([-1,1]\\), range \\([-\\frac\\pi2,\\frac\\pi2]\\)"
+- "\\(\\cos^{-1}\\): domain \\([-1,1]\\), range \\([0,\\pi]\\)"
+- "\\(\\tan^{-1}\\): domain all reals, range \\((-\\frac\\pi2,\\frac\\pi2)\\), horizontal asymptotes \\(y=\\pm\\frac\\pi2\\)"
+- "\\(\\sin^{-1}(\\sin x)=x\\) only when x is in the range of \\(\\sin^{-1}\\); otherwise work from the inside out"
+- "Write \\(\\cos(\\tan^{-1}x)\\) in x with an identity or a triangle"
+cedRef: "Topic 3.9"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 5.5"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topic 3.9"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+---
+
+## Why restrict
+
+- sin, cos, and tan repeat, so they aren't one-to-one and have no inverse as they are.<Cite n="1" />
+- Keep one piece that takes every value exactly once. Its inverse is that piece reflected over <Formula tex="y=x" />.<Cite n="1" />
+- <Formula tex="\sin^{-1}x" /> means the inverse, not <Formula tex="\frac{1}{\sin x}" />. It's also written arcsin.<Cite n="1" />
+
+## The three inverses
+
+| Function | Domain | Range |
+|---|---|---|
+| <Term id="inverse-sine">sin⁻¹</Term> | <Formula tex="[-1,1]" /> | <Formula tex="\left[-\frac{\pi}{2},\frac{\pi}{2}\right]" /> |
+| <Term id="inverse-cosine">cos⁻¹</Term> | <Formula tex="[-1,1]" /> | <Formula tex="[0,\pi]" /> |
+| <Term id="inverse-tangent">tan⁻¹</Term> | all reals | <Formula tex="\left(-\frac{\pi}{2},\frac{\pi}{2}\right)" /> |
+
+- <Formula tex="\sin^{-1}x" /> is the number in <Formula tex="\left[-\frac{\pi}{2},\frac{\pi}{2}\right]" /> whose sine is <Formula tex="x" />. The others work the same way with their own ranges.<Cite n="1" /><Cite n="3" />
+- Examples: <Formula tex="\sin^{-1}\left(-\frac12\right)=-\frac{\pi}{6}" />, <Formula tex="\cos^{-1}\left(-\frac12\right)=\frac{2\pi}{3}" />, <Formula tex="\tan^{-1}1=\frac{\pi}{4}" />.<Cite n="1" />
+- <Formula tex="\sin^{-1}\frac32" /> and <Formula tex="\cos^{-1}2" /> are undefined. No sine or cosine is bigger than 1.<Cite n="1" />
+- A negative input gives a negative output for <Formula tex="\sin^{-1}" /> and <Formula tex="\tan^{-1}" />, but a Quadrant II output between <Formula tex="\frac{\pi}{2}" /> and <Formula tex="\pi" /> for <Formula tex="\cos^{-1}" />.<Cite n="1" />
+- <Formula tex="\tan^{-1}" /> has horizontal asymptotes <Formula tex="y=\pm\frac{\pi}{2}" />.<Cite n="1" />
+
+## Cancellation
+
+- Always true on the domain: <Formula tex="\sin(\sin^{-1}x)=x" /> for <Formula tex="-1\le x\le1" />.<Cite n="1" />
+- Only true on the range: <Formula tex="\sin^{-1}(\sin x)=x" /> just for <Formula tex="-\frac{\pi}{2}\le x\le\frac{\pi}{2}" />. Same idea with <Formula tex="[0,\pi]" /> for cosine and <Formula tex="\left(-\frac{\pi}{2},\frac{\pi}{2}\right)" /> for tangent.<Cite n="1" />
+- Outside that range, evaluate the inside first: <Formula tex="\sin^{-1}\left(\sin\frac{2\pi}{3}\right)=\sin^{-1}\frac{\sqrt3}{2}=\frac{\pi}{3}" />.<Cite n="1" />
+
+## Compositions in x
+
+- Let <Formula tex="u" /> be the inverse, rewrite with an identity, then substitute back.<Cite n="1" />
+- The ranges were picked so the positive square root is always right in expressions like <Formula tex="\cos(\tan^{-1}x)" />.<Cite n="1" />
+
+<WorkedExample title="cos of an inverse tangent">
+
+Write <Formula tex="\cos(\tan^{-1}x)" /> in terms of <Formula tex="x" />.
+
+1. Let <Formula tex="u=\tan^{-1}x" />, so <Formula tex="\tan u=x" /> and <Formula tex="u" /> is in <Formula tex="\left(-\frac{\pi}{2},\frac{\pi}{2}\right)" />.
+2. <Formula tex="\cos u=\frac{1}{\sec u}=\frac{1}{\pm\sqrt{1+\tan^2u}}" />.
+3. Cosine is positive on that interval: <Formula tex="\cos(\tan^{-1}x)=\frac{1}{\sqrt{1+x^2}}" />.
+
+</WorkedExample>
+
+<Check q="Find \(\cos^{-1}(\cos(5\pi/3))\)." a="\(\cos(5\pi/3)=1/2\), and \(\cos^{-1}(1/2)=\pi/3\). Not \(5\pi/3\), which is outside \([0,\pi]\)." />
+<Check q="Find \(\tan^{-1}(-\sqrt3)\)." a="\(-\pi/3\). It's in \((-\pi/2,\pi/2)\) and its tangent is \(-\sqrt3\)." />

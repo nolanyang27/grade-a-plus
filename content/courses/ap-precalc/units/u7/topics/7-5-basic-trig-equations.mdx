@@ -1,0 +1,89 @@
+---
+id: "7-5-basic-trig-equations"
+number: "7.5"
+title: "Basic trig equations"
+focus: "How do you find every solution of an equation like 2 cos t = √3, and only the ones in a given interval?"
+points:
+- "Isolate the trig function, then find the solutions in one period"
+- "Add the period to get all solutions: \\(2\\pi n\\) for sin and cos, \\(\\pi n\\) for tan"
+- "sin and cos usually have two solutions per period; tan has one"
+- "For a multiple angle like sin 5x, solve for 5x first, then divide everything, the \\(2\\pi n\\) too"
+- "Use inverse trig for values that aren't special, and find the second angle from the quadrant"
+- "No solutions if sin or cos would have to be outside \\([-1,1]\\)"
+cedRef: "Topic 3.10"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Paul's Online Notes, Calculus I: Solving Trig Equations"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations.aspx"
+  accessed: "2026-12-21"
+- label: "Paul's Online Notes, Calculus I: Solving Trig Equations with Calculators, Part I"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations_CalcII.aspx"
+  accessed: "2026-12-21"
+- label: "OpenStax Precalculus 2e, 7.5 Solving Trigonometric Equations"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-5-solving-trigonometric-equations"
+  accessed: "2026-12-21"
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.4"
+---
+
+## The method
+
+1. **Isolate** the trig function.<Cite n="1" />
+2. **Find the solutions in one period** from the unit circle, or with an inverse function.
+3. **Add the period** to get every solution. For <Formula tex="\sin" /> and <Formula tex="\cos" /> that's <Formula tex="2\pi n" />. For <Formula tex="\tan" /> it's <Formula tex="\pi n" />, where <Formula tex="n" /> is any integer.<Cite n="1" /><Cite n="3" />
+
+- Unlike an identity, a <Term id="trig-equation">trig equation</Term> is true only for certain values. Since trig functions repeat, there are usually infinitely many.<Cite n="3" />
+
+## Two solutions per period
+
+- <Formula tex="2\cos t=\sqrt3" /> gives <Formula tex="\cos t=\frac{\sqrt3}{2}" />. Cosine is positive in Quadrants I and IV:<Cite n="1" />
+
+<Formula tex="t=\frac{\pi}{6}+2\pi n\quad\text{or}\quad t=\frac{11\pi}{6}+2\pi n" />
+
+- For sine, the second angle is <Formula tex="\pi" /> minus the first. For cosine, it's <Formula tex="2\pi" /> minus the first, or just its negative.<Cite n="1" />
+- Tangent has one solution per period, since its period is <Formula tex="\pi" />.<Cite n="1" />
+
+## On an interval
+
+- Write the <Term id="general-solution">general solution</Term>, then try <Formula tex="n=0,\pm1,\pm2,\dots" /> and keep only the values inside the interval.<Cite n="1" />
+- <Formula tex="2\cos t=\sqrt3" /> on <Formula tex="[-2\pi,2\pi]" /> has four: <Formula tex="\pm\frac{\pi}{6}" /> and <Formula tex="\pm\frac{11\pi}{6}" />.<Cite n="1" />
+
+## Multiple angles
+
+- For <Formula tex="2\sin5x=-\sqrt3" />, solve for the whole argument first:<Cite n="1" />
+
+<Formula tex="5x=\frac{4\pi}{3}+2\pi n\quad\text{or}\quad5x=\frac{5\pi}{3}+2\pi n" />
+
+- Then divide **everything** by 5, including <Formula tex="2\pi n" />: <Formula tex="x=\frac{4\pi}{15}+\frac{2\pi n}{5}" /> or <Formula tex="x=\frac{\pi}{3}+\frac{2\pi n}{5}" />.<Cite n="1" />
+- Dividing only the first part loses solutions. <Formula tex="\sin5x" /> has period <Formula tex="\frac{2\pi}{5}" />, so it hits each value five times as often.<Cite n="1" />
+
+## Values that aren't special
+
+- Use the inverse function for the first angle and the quadrant for the second.<Cite n="2" />
+- <Formula tex="\sin\theta=0.4" />: <Formula tex="\theta\approx0.4115" /> and <Formula tex="\pi-0.4115\approx2.7301" />, each plus <Formula tex="2\pi n" />.<Cite n="2" />
+- <Formula tex="\cos(2x-1)=-\frac35" />: <Formula tex="2x-1\approx2.2143" /> or <Formula tex="2\pi-2.2143\approx4.0689" />, plus <Formula tex="2\pi n" />. Then solve for <Formula tex="x" />: <Formula tex="x\approx1.6071+\pi n" /> or <Formula tex="2.5344+\pi n" />.<Cite n="2" />
+- <Formula tex="\cos3x=2" /> has no solutions. Cosine is never more than 1.<Cite n="1" />
+
+<WorkedExample title="Tangent on an interval">
+
+Solve <Formula tex="\tan x=-\sqrt3" /> on <Formula tex="[0,2\pi)" />.
+
+1. Reference value <Formula tex="\frac{\pi}{3}" />. Tangent is negative in II and IV.
+2. In one period: <Formula tex="x=\frac{2\pi}{3}" />. All solutions: <Formula tex="\frac{2\pi}{3}+\pi n" />.
+3. In <Formula tex="[0,2\pi)" />: <Formula tex="\frac{2\pi}{3}" /> and <Formula tex="\frac{5\pi}{3}" />.
+
+</WorkedExample>
+
+<Check q="Solve \(\sin x=-1\) for all x." a="\(x=3\pi/2+2\pi n\). Only one point on the circle has height \(-1\)." />
+<Check q="How many solutions does \(\cos 2x=1/2\) have on \([0,2\pi)\)?" a="Four. \(2x\) runs over \([0,4\pi)\), two full periods, with two hits in each." />

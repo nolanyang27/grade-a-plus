@@ -1,0 +1,86 @@
+---
+id: "7-4-product-sum-formulas"
+number: "7.4"
+title: "Product-to-sum and sum-to-product"
+focus: "How do you turn a product of sines and cosines into a sum, and a sum into a product?"
+points:
+- "Product-to-sum formulas come from adding or subtracting two addition formulas"
+- "\\(\\sin u\\cos v=\\frac12[\\sin(u+v)+\\sin(u-v)]\\)"
+- "\\(\\cos u\\cos v=\\frac12[\\cos(u-v)+\\cos(u+v)]\\) and \\(\\sin u\\sin v=\\frac12[\\cos(u-v)-\\cos(u+v)]\\)"
+- "Sum-to-product: \\(\\sin x+\\sin y=2\\sin\\frac{x+y}2\\cos\\frac{x-y}2\\)"
+- "\\(\\cos x-\\cos y=-2\\sin\\frac{x+y}2\\sin\\frac{x-y}2\\) carries a minus sign"
+- "A sum written as a product can be set equal to 0 and factored"
+cedRef: "Not in the CED"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+  kind: "web"
+  url: "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+  accessed: "2026-12-21"
+- label: "OpenStax Precalculus 2e, 7.4 Sum-to-Product and Product-to-Sum Formulas"
+  kind: "web"
+  url: "https://openstax.org/books/precalculus-2e/pages/7-4-sum-to-product-and-product-to-sum-formulas"
+  accessed: "2026-12-21"
+---
+
+## Where they come from
+
+- Add <Formula tex="\sin(u+v)=\sin u\cos v+\cos u\sin v" /> and <Formula tex="\sin(u-v)=\sin u\cos v-\cos u\sin v" />. The <Formula tex="\cos u\sin v" /> terms cancel:<Cite n="2" />
+
+<Formula tex="\sin(u+v)+\sin(u-v)=2\sin u\cos v" />
+
+- Divide by 2 and that's a <Term id="product-to-sum">product-to-sum formula</Term>. Doing the same with the cosine formulas gives the rest.<Cite n="2" />
+
+## Product to sum
+
+- The four formulas:<Cite n="1" /><Cite n="2" />
+
+<Formula tex="\sin u\cos v=\frac12\left[\sin(u+v)+\sin(u-v)\right]" />
+
+<Formula tex="\cos u\sin v=\frac12\left[\sin(u+v)-\sin(u-v)\right]" />
+
+<Formula tex="\cos u\cos v=\frac12\left[\cos(u-v)+\cos(u+v)\right]" />
+
+<Formula tex="\sin u\sin v=\frac12\left[\cos(u-v)-\cos(u+v)\right]" />
+
+- Example: <Formula tex="\sin3x\sin5x=\frac12[\cos(-2x)-\cos8x]=\frac12(\cos2x-\cos8x)" />, since cosine is even.<Cite n="2" />
+- Products of different frequencies become sums of single waves, which are easier to graph and integrate.
+
+## Sum to product
+
+- Set <Formula tex="x=u+v" /> and <Formula tex="y=u-v" />, so <Formula tex="u=\frac{x+y}{2}" /> and <Formula tex="v=\frac{x-y}{2}" />. The <Term id="sum-to-product">sum-to-product formulas</Term> are:<Cite n="1" /><Cite n="2" />
+
+<Formula tex="\sin x+\sin y=2\sin\frac{x+y}{2}\cos\frac{x-y}{2}" />
+
+<Formula tex="\sin x-\sin y=2\cos\frac{x+y}{2}\sin\frac{x-y}{2}" />
+
+<Formula tex="\cos x+\cos y=2\cos\frac{x+y}{2}\cos\frac{x-y}{2}" />
+
+<Formula tex="\cos x-\cos y=-2\sin\frac{x+y}{2}\sin\frac{x-y}{2}" />
+
+- Example: <Formula tex="\cos7x+\cos3x=2\cos5x\cos2x" />.<Cite n="2" />
+
+## Why bother
+
+- A product can be set to 0 one factor at a time. A sum can't. So <Formula tex="\sin5x+\sin x=0" /> becomes <Formula tex="2\sin3x\cos2x=0" />, and each factor is a basic equation.<Cite n="2" />
+- Proofs of identities with sums over sums often collapse this way.<Cite n="2" />
+
+<WorkedExample title="Simplify a ratio">
+
+Show <Formula tex="\frac{\sin3x+\sin x}{\cos3x+\cos x}=\tan2x" />.
+
+1. Top: <Formula tex="2\sin2x\cos x" />.
+2. Bottom: <Formula tex="2\cos2x\cos x" />.
+3. Cancel <Formula tex="2\cos x" />: <Formula tex="\frac{\sin2x}{\cos2x}=\tan2x" />, wherever both sides are defined.
+
+</WorkedExample>
+
+<Check q="Write \(2\cos 4x\cos x\) as a sum." a="\(\cos3x+\cos5x\), from \(\cos u\cos v=\frac12[\cos(u-v)+\cos(u+v)]\) times 2." />
+<Check q="Find \(\sin75^\circ+\sin15^\circ\) exactly." a="\(2\sin45^\circ\cos30^\circ=2\cdot\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}=\frac{\sqrt6}{2}\)." />

@@ -1,0 +1,149 @@
+- "id": "identity"
+  "term": "Identity"
+  "definition": "An equation that's true for every value of the variable where both sides are defined"
+  "whyItMatters": "One value that fails proves an equation isn't one"
+  "topic": "7-1-trig-identities"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - &id001
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.1"
+- "id": "fundamental-identities"
+  "term": "Fundamental identities"
+  "definition": "The reciprocal, Pythagorean, even-odd, and cofunction identities"
+  "whyItMatters": "Every other identity is built from them"
+  "topic": "7-1-trig-identities"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id001
+- "id": "cofunction-identities"
+  "term": "Cofunction identities"
+  "definition": "A trig function of \\(\\frac\\pi2-x\\) equals its cofunction of \\(x\\), like \\(\\sin\\left(\\frac\\pi2-x\\right)=\\cos x\\)"
+  "whyItMatters": "Complementary angles swap sine and cosine"
+  "topic": "7-1-trig-identities"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id001
+- "id": "trig-substitution"
+  "term": "Trig substitution"
+  "definition": "Replacing \\(x\\) with a trig function, like \\(x=\\sin\\theta\\), to simplify a radical such as \\(\\sqrt{1-x^2}\\)"
+  "whyItMatters": "A calculus tool for areas of circles and ellipses"
+  "topic": "7-1-trig-identities"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - *id001
+- "id": "addition-formulas"
+  "term": "Addition and subtraction formulas"
+  "definition": "\\(\\sin(s\\pm t)=\\sin s\\cos t\\pm\\cos s\\sin t\\), \\(\\cos(s\\pm t)=\\cos s\\cos t\\mp\\sin s\\sin t\\)"
+  "whyItMatters": "Exact values for angles like 15° and 75°"
+  "topic": "7-2-sum-and-difference"
+  "mustKnow": true
+  "kind": "formula"
+  "aliases":
+  - "Sum and difference identities"
+  "sources":
+  - &id002
+    "label": "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+    "kind": "textbook"
+    "locator": "Section 7.2"
+- "id": "sum-of-sine-cosine"
+  "term": "Combining A sin x + B cos x"
+  "definition": "Writing \\(A\\sin x+B\\cos x\\) as \\(k\\sin(x+\\phi)\\), with \\(k=\\sqrt{A^2+B^2}\\)"
+  "whyItMatters": "Shows the sum is one wave with amplitude k"
+  "topic": "7-2-sum-and-difference"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id002
+- "id": "double-angle-formulas"
+  "term": "Double-angle formulas"
+  "definition": "\\(\\sin2x=2\\sin x\\cos x\\) and \\(\\cos2x=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x\\)"
+  "whyItMatters": "Turn a function of 2x into functions of x"
+  "topic": "7-3-double-and-half-angle"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - &id003
+    "label": "Paul's Online Notes, Algebra/Trig Review: Trig Formulas"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/Extras/AlgebraTrigReview/TrigFormulas.aspx"
+    "accessed": "2026-12-21"
+- "id": "power-reducing-formulas"
+  "term": "Power-reducing formulas"
+  "definition": "\\(\\sin^2x=\\frac{1-\\cos2x}{2}\\) and \\(\\cos^2x=\\frac{1+\\cos2x}{2}\\)"
+  "whyItMatters": "Trade a square for a first power"
+  "topic": "7-3-double-and-half-angle"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id003
+- "id": "half-angle-formulas"
+  "term": "Half-angle formulas"
+  "definition": "\\(\\sin\\frac u2=\\pm\\sqrt{\\frac{1-\\cos u}{2}}\\), \\(\\cos\\frac u2=\\pm\\sqrt{\\frac{1+\\cos u}{2}}\\)"
+  "whyItMatters": "The sign comes from the quadrant of \\(\\frac u2\\)"
+  "topic": "7-3-double-and-half-angle"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id003
+- "id": "product-to-sum"
+  "term": "Product-to-sum formulas"
+  "definition": "Rewrite products like \\(\\sin u\\cos v\\) as half a sum, \\(\\frac12[\\sin(u+v)+\\sin(u-v)]\\)"
+  "whyItMatters": "Turn a product of waves into a sum of waves"
+  "topic": "7-4-product-sum-formulas"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - &id004
+    "label": "Paul Dawkins, Trig Cheat Sheet (Paul's Online Notes, Lamar University)"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/pdf/Trig_Cheat_Sheet.pdf"
+    "accessed": "2026-12-21"
+- "id": "sum-to-product"
+  "term": "Sum-to-product formulas"
+  "definition": "Rewrite sums like \\(\\sin x+\\sin y\\) as \\(2\\sin\\frac{x+y}2\\cos\\frac{x-y}2\\)"
+  "whyItMatters": "A product can be factored and set to 0"
+  "topic": "7-4-product-sum-formulas"
+  "mustKnow": true
+  "kind": "formula"
+  "sources":
+  - *id004
+- "id": "trig-equation"
+  "term": "Trig equation"
+  "definition": "An equation with trig functions that's true only for certain values of the variable"
+  "whyItMatters": "Usually has infinitely many solutions"
+  "topic": "7-5-basic-trig-equations"
+  "mustKnow": false
+  "kind": "concept"
+  "sources":
+  - &id005
+    "label": "Paul's Online Notes, Calculus I: Solving Trig Equations"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations.aspx"
+    "accessed": "2026-12-21"
+- "id": "general-solution"
+  "term": "General solution"
+  "definition": "Every solution of a trig equation, written as the solutions in one period plus a multiple of the period, like \\(\\frac\\pi6+2\\pi n\\)"
+  "whyItMatters": "Pick values of n to answer on an interval"
+  "topic": "7-5-basic-trig-equations"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - *id005
+- "id": "extraneous-solution"
+  "term": "Extraneous solution"
+  "definition": "A value from your work that doesn't satisfy the original equation, often created by squaring both sides"
+  "whyItMatters": "Every answer needs a check after squaring"
+  "topic": "7-6-more-trig-equations"
+  "mustKnow": true
+  "kind": "concept"
+  "sources":
+  - "label": "Paul's Online Notes, Calculus I: Solving Trig Equations with Calculators, Part I"
+    "kind": "web"
+    "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TrigEquations_CalcII.aspx"
+    "accessed": "2026-12-21"

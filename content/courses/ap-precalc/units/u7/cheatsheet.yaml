@@ -1,0 +1,105 @@
+"thesis": "Identities let you rewrite an expression without changing its value. Equations are where you use them, turning a messy equation into simple ones you can solve on the unit circle."
+"rows": "You see"
+"columns":
+- "Try"
+- "To get"
+"changes":
+- - "Fractions of trig functions"
+  - "Common denominator, then sin and cos"
+  - "One simpler expression"
+- - "\\(1\\pm\\sin u\\) on the bottom"
+  - "Multiply by the conjugate"
+  - "\\(\\cos^2u\\) on the bottom"
+- - "\\(\\sin2x\\) or \\(\\cos2x\\) with \\(\\sin x\\)"
+  - "Double-angle formula"
+  - "One angle, then factor"
+- - "\\(\\sin^2x\\) or \\(\\cos^2x\\)"
+  - "Power-reducing formula"
+  - "First powers of \\(\\cos2x\\)"
+- - "\\(A\\sin x+B\\cos x\\)"
+  - "\\(k\\sin(x+\\phi)\\)"
+  - "One wave"
+- - "\\(\\sin x+\\sin y\\)"
+  - "Sum-to-product"
+  - "A product to factor"
+"sections":
+- "title": "Fundamental identities"
+  "points":
+  - "\\(\\tan=\\frac{\\sin}{\\cos}\\), \\(\\csc=\\frac1{\\sin}\\), \\(\\sec=\\frac1{\\cos}\\)"
+  - "\\(\\sin^2+\\cos^2=1\\), \\(\\tan^2+1=\\sec^2\\), \\(1+\\cot^2=\\csc^2\\)"
+  - "\\(\\sin(-x)=-\\sin x\\), \\(\\cos(-x)=\\cos x\\)"
+- "title": "Cofunctions"
+  "points":
+  - "\\(\\sin\\left(\\frac\\pi2-x\\right)=\\cos x\\)"
+  - "\\(\\tan\\left(\\frac\\pi2-x\\right)=\\cot x\\)"
+  - "\\(\\sec\\left(\\frac\\pi2-x\\right)=\\csc x\\)"
+- "title": "Proving"
+  "points":
+  - "Start with the **messier side**"
+  - "Convert to sin and cos if stuck"
+  - "**Never** work both sides like an equation"
+- "title": "Not an identity?"
+  "points":
+  - "One value that fails is enough"
+  - "Try \\(x=0\\), \\(\\frac\\pi4\\), \\(\\frac\\pi2\\)"
+  - "Graphs agreeing is not a proof"
+- "title": "Sum and difference"
+  "points":
+  - "\\(\\sin(s\\pm t)=\\sin s\\cos t\\pm\\cos s\\sin t\\)"
+  - "\\(\\cos(s\\pm t)=\\cos s\\cos t\\mp\\sin s\\sin t\\)"
+  - "\\(\\tan(s\\pm t)=\\frac{\\tan s\\pm\\tan t}{1\\mp\\tan s\\tan t}\\)"
+- "title": "Exact values"
+  "points":
+  - "\\(75^\\circ=45^\\circ+30^\\circ\\), \\(15^\\circ=45^\\circ-30^\\circ\\)"
+  - "\\(\\cos75^\\circ=\\frac{\\sqrt6-\\sqrt2}4\\)"
+  - "Run formulas backward to collapse a sum"
+- "title": "One wave"
+  "points":
+  - "\\(A\\sin x+B\\cos x=k\\sin(x+\\phi)\\)"
+  - "\\(k=\\sqrt{A^2+B^2}\\)"
+  - "\\(\\cos\\phi=\\frac Ak\\), \\(\\sin\\phi=\\frac Bk\\)"
+- "title": "Double angle"
+  "points":
+  - "\\(\\sin2x=2\\sin x\\cos x\\)"
+  - "\\(\\cos2x=\\cos^2x-\\sin^2x=2\\cos^2x-1=1-2\\sin^2x\\)"
+  - "\\(\\tan2x=\\frac{2\\tan x}{1-\\tan^2x}\\)"
+- "title": "Power reducing"
+  "points":
+  - "\\(\\sin^2x=\\frac{1-\\cos2x}2\\)"
+  - "\\(\\cos^2x=\\frac{1+\\cos2x}2\\)"
+  - "Use twice for a fourth power"
+- "title": "Half angle"
+  "points":
+  - "\\(\\sin\\frac u2=\\pm\\sqrt{\\frac{1-\\cos u}2}\\)"
+  - "\\(\\cos\\frac u2=\\pm\\sqrt{\\frac{1+\\cos u}2}\\)"
+  - "Sign from the quadrant of \\(\\frac u2\\)"
+  - "\\(\\tan\\frac u2=\\frac{\\sin u}{1+\\cos u}\\), no sign needed"
+- "title": "Product and sum"
+  "points":
+  - "\\(\\sin u\\cos v=\\frac12[\\sin(u+v)+\\sin(u-v)]\\)"
+  - "\\(\\sin x+\\sin y=2\\sin\\frac{x+y}2\\cos\\frac{x-y}2\\)"
+  - "\\(\\cos x-\\cos y\\) has a **minus** in front"
+- "title": "Basic equations"
+  "points":
+  - "Isolate, solve in one period, add the period"
+  - "sin, cos: \\(+2\\pi n\\). tan: \\(+\\pi n\\)"
+  - "\\(\\sin kx\\): divide **all** of it by k, \\(2\\pi n\\) too"
+- "title": "Harder equations"
+  "points":
+  - "Factor; **never divide** by a trig function"
+  - "Quadratic in sin x: factor or quadratic formula"
+  - "Throw out roots outside \\([-1,1]\\)"
+  - "After squaring, check every answer"
+- "title": "Inequalities"
+  "points":
+  - "Solve the equation first"
+  - "Test a point in each piece"
+  - "Or read it off the graph"
+"status": "verified"
+"checks":
+  "pass1":
+    "by": "Claude, writing session"
+    "at": "2026-12-21"
+  "pass2":
+    "by": "Claude, separate checking session"
+    "at": "2026-12-21"

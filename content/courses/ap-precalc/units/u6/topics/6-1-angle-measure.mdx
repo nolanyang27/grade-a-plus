@@ -1,0 +1,81 @@
+---
+id: "6-1-angle-measure"
+number: "6.1"
+title: "Angle measure"
+focus: "What is a radian, and how do arc length, sector area, and spinning speed use it?"
+points:
+- "\\(180^\\circ=\\pi\\) radians; multiply by \\(\\frac{\\pi}{180}\\) to get radians and by \\(\\frac{180}{\\pi}\\) to get degrees"
+- "An angle in standard position starts on the positive x-axis with its vertex at the origin"
+- "Coterminal angles differ by a multiple of \\(360^\\circ\\) or \\(2\\pi\\)"
+- "Arc length \\(s=r\\theta\\) and sector area \\(A=\\frac12r^2\\theta\\), with \\(\\theta\\) in radians"
+- "Angular speed \\(\\omega=\\frac{\\theta}{t}\\); linear speed \\(v=\\frac st=r\\omega\\)"
+cedRef: "Topic 3.2"
+status: "verified"
+checks:
+  pass1:
+    by: "Claude, writing session"
+    at: "2026-12-21"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-21"
+sources:
+- label: "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus"
+  kind: "textbook"
+  locator: "Section 6.1"
+- label: "College Board, AP Precalculus Course and Exam Description"
+  kind: "ced"
+  locator: "Unit 3, Topic 3.2"
+  url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf"
+---
+
+## Radians and degrees
+
+- One <Term id="radian">radian</Term> is the angle at the center of a circle that cuts off an arc as long as the radius.<Cite n="1" />
+- A full turn is <Formula tex="2\pi" /> radians, so<Cite n="1" />
+
+<Formula tex="180^\circ=\pi\text{ rad}" />
+
+- Degrees to radians: multiply by <Formula tex="\frac{\pi}{180}" />. Radians to degrees: multiply by <Formula tex="\frac{180}{\pi}" />.
+- <Formula tex="1\text{ rad}\approx57.3^\circ" />. An angle with no unit is in radians.<Cite n="1" />
+- Examples: <Formula tex="60^\circ=\frac{\pi}{3}" /> and <Formula tex="\frac{\pi}{6}=30^\circ" />.<Cite n="1" />
+
+## Standard position and coterminal angles
+
+- An angle is in <Term id="standard-position">standard position</Term> when its vertex is at the origin and its initial side is on the positive x-axis.<Cite n="1" />
+- Positive angles turn counterclockwise and negative ones clockwise.
+- <Term id="coterminal-angles">Coterminal angles</Term> share a terminal side. Add or subtract <Formula tex="360^\circ" /> or <Formula tex="2\pi" /> to get one.<Cite n="1" />
+- To bring a big angle into <Formula tex="[0^\circ,360^\circ)" />, divide by 360 and keep the remainder: <Formula tex="1290^\circ" /> is coterminal with <Formula tex="210^\circ" />.<Cite n="1" />
+
+## Arcs and sectors
+
+- In a circle of radius <Formula tex="r" />, a central angle <Formula tex="\theta" /> cuts off an <Term id="arc-length">arc</Term> of length<Cite n="1" />
+
+<Formula tex="s=r\theta" />
+
+- So <Formula tex="\theta=\frac{s}{r}" />: radian measure counts how many radii fit along the arc.<Cite n="1" />
+- The <Term id="sector-area">sector</Term> with that angle has area<Cite n="1" />
+
+<Formula tex="A=\frac12r^2\theta" />
+
+- **Both formulas need radians.** Convert degrees first.<Cite n="1" />
+
+## Circular motion
+
+- A point moves around a circle of radius <Formula tex="r" />, turning <Formula tex="\theta" /> radians in time <Formula tex="t" />.<Cite n="1" />
+- <Term id="angular-speed">Angular speed</Term> <Formula tex="\omega=\frac{\theta}{t}" />, in radians per unit time.
+- <Term id="linear-speed">Linear speed</Term> <Formula tex="v=\frac{s}{t}" />, in distance per unit time.
+- Since <Formula tex="s=r\theta" />, <Formula tex="v=r\omega" />. Angular speed doesn't depend on the radius, but linear speed does.<Cite n="1" />
+- One revolution is <Formula tex="2\pi" /> radians, so <Formula tex="n" /> rpm is <Formula tex="2\pi n" /> radians per minute.<Cite n="1" />
+
+<WorkedExample title="A bike wheel">
+
+Wheels 26 in. across turn at 125 rpm. How fast is the bike going?
+
+1. <Formula tex="\omega=2\pi\cdot125=250\pi" /> rad/min. Radius 13 in.
+2. <Formula tex="v=r\omega=13\cdot250\pi\approx10{,}210" /> in./min.
+3. Times 60 min/h, divided by 63,360 in./mi: about **9.7 mi/h**.
+
+</WorkedExample>
+
+<Check q="Convert 225° to radians." a="\(225\cdot\pi/180=5\pi/4\)." />
+<Check q="An arc of 6 m sits in a circle of radius 4 m. What is the central angle?" a="\(\theta=s/r=6/4=1.5\) radians." />
