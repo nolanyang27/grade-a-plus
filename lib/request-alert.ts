@@ -8,7 +8,7 @@ export type ClassAsk = { name: string; note: string };
 type Mail = { from: string; to: string; subject: string; text: string };
 
 /** Resend's shared sender. It only delivers to the address that owns the Resend account, which is all we need. */
-const SENDER = "Grade A+ <onboarding@resend.dev>";
+const SENDER = "Bellcurve <onboarding@resend.dev>";
 
 /**
  * The email an admin gets for a class request, or null when sending isn't set up. The address and key live only in

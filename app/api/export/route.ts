@@ -95,7 +95,7 @@ export async function GET() {
   return new NextResponse(JSON.stringify(data, null, 2), {
     headers: {
       "content-type": "application/json",
-      "content-disposition": 'attachment; filename="grade-a-plus-data.json"',
+      "content-disposition": 'attachment; filename="bellcurve-data.json"',
       "cache-control": "private, no-store",
     },
   });

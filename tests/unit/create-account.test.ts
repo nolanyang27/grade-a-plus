@@ -145,7 +145,11 @@ it("answers with an error, and goes no further, when what arrives isn't a form",
 describe("with the email code on", () => {
   const mail = vi.fn();
   beforeEach(() => {
-    fake.env = { EMAIL_CODE: "on", RESEND_API_KEY: "test-key", EMAIL_FROM: "Grade A+ <noreply@example.com>" };
+    fake.env = {
+      EMAIL_CODE: "on",
+      RESEND_API_KEY: "test-key",
+      EMAIL_FROM: "Bellcurve <noreply@example.com>",
+    };
     mail.mockReset().mockResolvedValue(new Response("{}", { status: 200 }));
     vi.stubGlobal("fetch", mail);
   });
@@ -203,7 +207,7 @@ describe("with the email code on", () => {
     fake.env = {
       EMAIL_CODE_TEST: "Tester@bcp.org",
       RESEND_API_KEY: "test-key",
-      EMAIL_FROM: "Grade A+ <noreply@example.com>",
+      EMAIL_FROM: "Bellcurve <noreply@example.com>",
     };
     await expect(send()).rejects.toThrow("redirect /courses");
     expect(mail).not.toHaveBeenCalled();

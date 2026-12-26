@@ -17,7 +17,7 @@ function headline(game: GameId, r: Result) {
 
 function limitNote(limit: NonNullable<Result["limit"]>, title: string) {
   if (limit === "round") return "A round can give up to 100 XP, and you got all of it.";
-  const all = limit === "game" ? `${title} gives in a day` : "you can earn on Grade A+ today";
+  const all = limit === "game" ? `${title} gives in a day` : "you can earn on Bellcurve today";
   return `That's all the XP ${all}. You can keep playing, and your best still counts.`;
 }
 

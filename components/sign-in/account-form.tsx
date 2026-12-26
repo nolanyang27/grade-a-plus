@@ -91,7 +91,7 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
             className="field"
           />
           <p id="code-hint" className="text-muted mt-1.5">
-            Ask a Grade A+ admin.
+            Ask a Bellcurve admin.
           </p>
           <FieldError name="code" error={errorOn("code")} />
         </div>

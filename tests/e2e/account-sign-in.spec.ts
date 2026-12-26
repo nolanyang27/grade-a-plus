@@ -43,13 +43,13 @@ test("every way in on the landing page goes to sign-in, and sign-in leads to cre
   );
   await main.getByRole("link", { name: "Sign in or create an account" }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
-  await expect(page).toHaveTitle("Sign in · Grade A+");
+  await expect(page).toHaveTitle("Sign in · Bellcurve");
   await expect(email(page)).toBeFocused();
-  await expect(page.getByText("Forgot your password? Ask a Grade A+ admin")).toBeVisible();
+  await expect(page.getByText("Forgot your password? Ask a Bellcurve admin")).toBeVisible();
   await expectAccessible(page);
   await page.getByRole("link", { name: "Create an account" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create an account");
-  await expect(page).toHaveTitle("Create an account · Grade A+");
+  await expect(page).toHaveTitle("Create an account · Bellcurve");
   // Sign-up is open, so the form is an email, a username, and a password, and nothing on the page mentions a code.
   await expect(main.locator("form").locator("input:not([type=hidden])")).toHaveCount(3);
   expect(await page.content()).not.toMatch(/join.?code|"code"/i);
@@ -312,7 +312,7 @@ test("an email that's taken says so, and its password doesn't change", async ({ 
   await makeAccount(visitor.email);
   await signUp(page, visitor.email, { password: "another-cactus-waffle-7" });
   await expect(alert(page)).toHaveText(
-    "That email already has an account. Sign in instead. If you didn't make it, tell a Grade A+ admin.",
+    "That email already has an account. Sign in instead. If you didn't make it, tell a Bellcurve admin.",
   );
   await expect(email(page)).toBeFocused();
   await page.getByRole("link", { name: "Sign in", exact: true }).click();

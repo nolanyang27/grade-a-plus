@@ -84,7 +84,7 @@ test.describe("home", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       /^Good (morning|afternoon|evening), student\.$/,
     );
-    await expect(page).toHaveTitle("Dashboard · Grade A+");
+    await expect(page).toHaveTitle("Dashboard · Bellcurve");
     await expect(page.getByText("No courses yet.")).toBeVisible();
     await expect(page.getByRole("link", { name: "See courses" })).toHaveAttribute("href", "/courses");
     await expect(page.getByRole("link", { name: "Continue", exact: true })).toHaveCount(0);

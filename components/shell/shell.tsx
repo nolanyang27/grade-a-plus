@@ -10,7 +10,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export const Wordmark = () => (
   <span className="text-20 font-semibold tracking-tight whitespace-nowrap md:text-[1.625rem]">
-    Grade A<span className="text-accent">+</span>
+    Bell<span className="text-accent">curve</span>
   </span>
 );
 
@@ -42,7 +42,7 @@ export function Shell({ user, children }: { user: User; children: ReactNode }) {
       </a>
       <header className="no-print bg-bg sticky top-0 z-20 border-b">
         <div className="wrap flex h-(--header) items-center gap-1 md:gap-2">
-          <Link href="/" aria-label="Grade A+ home" className="mr-2 flex h-11 items-center md:mr-6">
+          <Link href="/" aria-label="Bellcurve home" className="mr-2 flex h-11 items-center md:mr-6">
             <Wordmark />
           </Link>
           <TopLinks />
@@ -67,7 +67,7 @@ export function PlainShell({ children }: { children: ReactNode }) {
     <>
       <header className="border-b">
         <div className="wrap flex h-(--header) items-center">
-          <Link href="/" aria-label="Grade A+ home" className="flex h-11 items-center">
+          <Link href="/" aria-label="Bellcurve home" className="flex h-11 items-center">
             <Wordmark />
           </Link>
         </div>

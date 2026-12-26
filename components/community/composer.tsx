@@ -50,7 +50,7 @@ export function Composer({
           setKind("");
           setTopic("");
           field.current?.focus({ preventScroll: true });
-          toast(mistake ? "Posted, and sent to the Grade A+ team." : "Posted.");
+          toast(mistake ? "Posted, and sent to the Bellcurve team." : "Posted.");
           if (newest) router.push(newest, { scroll: false });
         });
       }}

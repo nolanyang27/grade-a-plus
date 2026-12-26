@@ -521,6 +521,8 @@ describe("nicknames", () => {
     "Admin1",
     "Grade A team",
     "Grade_A-Team",
+    "Bellcurve team",
+    "B3llcurve",
     "Moderator Max",
     "Adm1n",
     "A d m i n",

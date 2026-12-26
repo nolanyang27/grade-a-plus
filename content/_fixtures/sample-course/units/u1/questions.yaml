@@ -47,7 +47,7 @@
     content: /content/sample-course/map.png
     alt: Invented map of Veldra with the Osk River
     caption: The Osk River
-    credit: Grade A+ test data
+    credit: Bellcurve test data
     license: CC0
     source: { label: "The Veldran Almanac (invented)", kind: reference }
   prompt: "What does the map show about where the towns grew?"

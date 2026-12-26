@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Grade A+
+# Bellcurve
 
 A study site for Bellarmine College Preparatory students in honors and AP classes: study guides, practice,
 flashcards, games, and a moderated discussion for each unit. Students create an account with their @bcp.org

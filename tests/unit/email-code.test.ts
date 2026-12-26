@@ -27,8 +27,8 @@ it("takes a code for 10 to 20 minutes, then not", () => {
 });
 
 it("is a plain-text email with the code and no link", () => {
-  const mail = codeMail(email, "012345", "Grade A+ <noreply@example.com>");
-  expect(mail).toMatchObject({ to: email, subject: "Your Grade A+ code is 012345" });
+  const mail = codeMail(email, "012345", "Bellcurve <noreply@example.com>");
+  expect(mail).toMatchObject({ to: email, subject: "Your Bellcurve code is 012345" });
   expect(mail.text).toContain("012345");
   expect(mail.text).not.toMatch(/https?:|www\./);
   expect("html" in mail).toBe(false);

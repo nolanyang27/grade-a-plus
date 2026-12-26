@@ -185,7 +185,7 @@ function Resolve({
       confirm={{
         title: fixed ? "Mark this as fixed?" : "Mark this as not a mistake?",
         text: onComment
-          ? `The comment will show "${fixed ? "Fixed" : "Not a mistake"}", and your note is posted under it as a reply from the Grade A+ team.`
+          ? `The comment will show "${fixed ? "Fixed" : "Not a mistake"}", and your note is posted under it as a reply from the Bellcurve team.`
           : "This closes the report. Your note is kept with it.",
         button: fixed ? "Mark as fixed" : "Mark as not a mistake",
         fields: [

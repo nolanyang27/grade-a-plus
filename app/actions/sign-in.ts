@@ -165,7 +165,7 @@ async function tryCreate(
     return {
       ...typed,
       error:
-        "That email already has an account. Sign in instead. If you didn't make it, tell a Grade A+ admin.",
+        "That email already has an account. Sign in instead. If you didn't make it, tell a Bellcurve admin.",
       field: "email",
     };
   if (error) return { ...typed, error: NOT_CREATED };
@@ -174,7 +174,7 @@ async function tryCreate(
   return orElse(() => enterNewAccount(id, typed, password), { ...typed, error: READY });
 }
 
-const WRONG_CODE = "That code isn't right. Use the one in the newest email from Grade A+.";
+const WRONG_CODE = "That code isn't right. Use the one in the newest email from Bellcurve.";
 
 /** Emails the sign-up code. The form then asks for it, and sends everything again with it. */
 async function sendCode(typed: { email: string; nickname: string }, ip: string): Promise<SignInState> {

@@ -561,7 +561,7 @@ test("a new nickname follows the same rules students have", async ({ page, scene
   await expect(dialog.getByRole("textbox")).toHaveValue("");
   await expect(dialog).toContainText("2 to 24 characters.");
   for (const [bad, why] of [
-    ["Grade A+ team", "Use letters, numbers"],
+    ["Team A+", "Use letters, numbers"],
     ["admin", "That name is reserved"],
     ["shit", "Pick a different nickname"],
   ] as const) {

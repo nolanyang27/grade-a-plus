@@ -7,18 +7,18 @@ export const metadata: Metadata = { title: "Terms", robots: { index: true, follo
 export default function Terms() {
   return (
     <PlainPage title="Terms" draft>
-      <p>These are the rules for using Grade A+. If you use the site, you&apos;re agreeing to them.</p>
+      <p>These are the rules for using Bellcurve. If you use the site, you&apos;re agreeing to them.</p>
 
       <h2>Who can use it</h2>
       <p>
-        Grade A+ is for Bellarmine students. You make an account with your own @bcp.org email. Don&apos;t use
+        Bellcurve is for Bellarmine students. You make an account with your own @bcp.org email. Don&apos;t use
         anyone else&apos;s email, and don&apos;t let anyone else use your account. We don&apos;t check that an
         address belongs to the person who typed it.
       </p>
 
       <h2>It&apos;s for studying</h2>
       <p>
-        Use Grade A+ to learn and to practice. Don&apos;t use it to complete graded work, and don&apos;t use
+        Use Bellcurve to learn and to practice. Don&apos;t use it to complete graded work, and don&apos;t use
         it during a quiz or test. Your teacher&apos;s rules and the school&apos;s rules still apply.
       </p>
       <p>
@@ -56,13 +56,13 @@ export default function Terms() {
 
       <h2>Who owns what</h2>
       <p>
-        The study guides, questions, and code belong to the people who made Grade A+. You can use them to
+        The study guides, questions, and code belong to the people who made Bellcurve. You can use them to
         study. Ask before you copy them anywhere else.
       </p>
 
       <h2>Who we&apos;re not</h2>
       <p>
-        Grade A+ isn&apos;t affiliated with Bellarmine College Preparatory or the College Board, and neither
+        Bellcurve isn&apos;t affiliated with Bellarmine College Preparatory or the College Board, and neither
         one has approved it.
       </p>
 

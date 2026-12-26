@@ -5,7 +5,7 @@ import { admin, expect, expectAccessible, test } from "../support/e2e";
 const PAGES = [
   { path: "/privacy", title: "Privacy", draft: true },
   { path: "/terms", title: "Terms", draft: true },
-  { path: "/about", title: "About Grade A+", draft: false },
+  { path: "/about", title: "About Bellcurve", draft: false },
   { path: "/community-guidelines", title: "Community guidelines", draft: false },
 ];
 

@@ -954,7 +954,7 @@
     type: "table"
     content: "t (minutes) | 0 | 2 | 5 | 9 | 10\nR(t) (liters per minute) | 4 | 7 | 8 | 6 | 3"
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Use the table and a right Riemann sum with the four intervals it shows to estimate \\(\\int_0^{10}R(t)\\,dt\\)."
   numeric:
@@ -984,7 +984,7 @@
     type: "table"
     content: "t (minutes) | 0 | 2 | 5 | 9 | 10\nR(t) (liters per minute) | 4 | 7 | 8 | 6 | 3"
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Use the table and a trapezoidal sum with the four intervals it shows to estimate \\(\\int_0^{10}R(t)\\,dt\\)."
   numeric:
@@ -1013,7 +1013,7 @@
     type: "table"
     content: "t (minutes) | 0 | 2 | 5 | 9 | 10\nR(t) (liters per minute) | 4 | 7 | 8 | 6 | 3"
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Using this table, a student writes the left Riemann sum as \\(2.5(4+7+8+6)\\). What's wrong?"
   choices:
@@ -1795,7 +1795,7 @@
     type: "text"
     content: "The graph of f on [0, 8] is made of pieces. It is above the x-axis on (0, 3), enclosing area 6. It is below the x-axis on (3, 7), enclosing area 10. It is above the x-axis on (7, 8), enclosing area 1. f(0) = 0, f(3) = 0, and f(7) = 0. f increases on (0, 1), decreases on (1, 5), and increases on (5, 8)."
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Let \\(g(x)=\\int_0^xf(t)\\,dt\\). Find \\(g(8)\\)."
   choices:
@@ -1832,7 +1832,7 @@
     type: "text"
     content: "The graph of f on [0, 8] is made of pieces. It is above the x-axis on (0, 3), enclosing area 6. It is below the x-axis on (3, 7), enclosing area 10. It is above the x-axis on (7, 8), enclosing area 1. f(0) = 0, f(3) = 0, and f(7) = 0. f increases on (0, 1), decreases on (1, 5), and increases on (5, 8)."
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Let \\(g(x)=\\int_0^xf(t)\\,dt\\). Where on \\([0,8]\\) does \\(g\\) have its absolute minimum?"
   choices:
@@ -1869,7 +1869,7 @@
     type: "text"
     content: "The graph of f on [0, 8] is made of pieces. It is above the x-axis on (0, 3), enclosing area 6. It is below the x-axis on (3, 7), enclosing area 10. It is above the x-axis on (7, 8), enclosing area 1. f(0) = 0, f(3) = 0, and f(7) = 0. f increases on (0, 1), decreases on (1, 5), and increases on (5, 8)."
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Let \\(g(x)=\\int_0^xf(t)\\,dt\\). On which interval is \\(g\\) concave up?"
   choices:
@@ -1907,7 +1907,7 @@
     type: "text"
     content: "The graph of f on [0, 8] is made of pieces. It is above the x-axis on (0, 3), enclosing area 6. It is below the x-axis on (3, 7), enclosing area 10. It is above the x-axis on (7, 8), enclosing area 1. f(0) = 0, f(3) = 0, and f(7) = 0. f increases on (0, 1), decreases on (1, 5), and increases on (5, 8)."
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Let \\(h(x)=\\int_3^xf(t)\\,dt\\). Find \\(h(0)\\)."
   choices:
@@ -2354,7 +2354,7 @@
     type: "text"
     content: "A particle moves along the x-axis with velocity v(t) = (t − 1)e^(−t/2) for t ≥ 0, in meters per second. At t = 0 it is at x = 3."
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Use a calculator. Find the particle's position at \\(t=4\\). Round to three decimals."
   numeric:
@@ -2381,7 +2381,7 @@
     type: "text"
     content: "A particle moves along the x-axis with velocity v(t) = (t − 1)e^(−t/2) for t ≥ 0, in meters per second. At t = 0 it is at x = 3."
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Use a calculator. Find the total distance the particle travels on \\(0\\le t\\le4\\). Round to three decimals."
   numeric:

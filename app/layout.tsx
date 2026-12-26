@@ -22,12 +22,12 @@ const sourceSerif = Source_Serif_4({
 
 const DESCRIPTION = "A comprehensive study tool built for Bellarmine students";
 export const metadata: Metadata = {
-  title: { default: "Grade A+", template: "%s · Grade A+" },
-  metadataBase: new URL(process.env.SITE_URL ?? "https://gradeaplus.vercel.app"),
+  title: { default: "Bellcurve", template: "%s · Bellcurve" },
+  metadataBase: new URL(process.env.SITE_URL ?? "https://bellcurve-bcp.vercel.app"),
   description: DESCRIPTION,
   // What a link looks like in Messages. The picture is app/opengraph-image.png.
-  openGraph: { type: "website", siteName: "Grade A+", title: "Grade A+", description: DESCRIPTION },
-  twitter: { card: "summary_large_image", title: "Grade A+", description: DESCRIPTION },
+  openGraph: { type: "website", siteName: "Bellcurve", title: "Bellcurve", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Bellcurve", description: DESCRIPTION },
   // Search engines may list only the pages anyone can open: landing, about, and the policies.
   robots: { index: false, follow: false },
 };

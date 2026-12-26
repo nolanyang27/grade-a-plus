@@ -137,7 +137,7 @@ function CommentBody({
       <div className="flex items-start justify-between gap-3">
         <p className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="font-semibold break-words">{author}</span>
-          {comment.team && <span className="rounded-btn text-13 border px-1.5 py-0.5">Grade A+ team</span>}
+          {comment.team && <span className="rounded-btn text-13 border px-1.5 py-0.5">Bellcurve team</span>}
           <span className="text-13 text-muted flex flex-wrap gap-x-3">
             {!isReply && label && <span>{label}</span>}
             {comment.topic && (
@@ -182,7 +182,7 @@ function CommentBody({
               )}
             </>
           ) : (
-            comment.reported && "Sent to the Grade A+ team for review"
+            comment.reported && "Sent to the Bellcurve team for review"
           )}
         </p>
       )}

@@ -211,7 +211,7 @@ test("deleting erases everything, stops other tabs, and the same email starts fr
     await expect(page).toHaveURL(/:\d+\/$/);
     await expect(page.getByRole("link", { name: "Sign in or create an account" })).toBeVisible();
     expect(await readSession(page.context())).toBeNull();
-    await expect(page).toHaveTitle("Grade A+");
+    await expect(page).toHaveTitle("Bellcurve");
     await expect(page.locator("html")).not.toHaveAttribute("data-saw-error");
     await expectAccessible(page);
 
