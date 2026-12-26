@@ -1,0 +1,425 @@
+- id: differential-equation
+  term: "Differential equation"
+  definition: "An equation that relates an unknown function to one or more of its derivatives"
+  whyItMatters: "Most laws about change are written this way, and solving one gives the function itself"
+  topic: 8-1-writing-differential-equations
+  mustKnow: true
+  kind: concept
+  aliases: [DE]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: order
+  term: "Order"
+  definition: "The highest derivative that appears in a differential equation"
+  whyItMatters: "It tells you how many constants the general solution needs"
+  topic: 8-1-writing-differential-equations
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: general-solution
+  term: "General solution"
+  definition: "The family of all solutions, written with an arbitrary constant \\(C\\)"
+  whyItMatters: "It shows there are infinitely many solutions before a starting value is chosen"
+  topic: 8-1-writing-differential-equations
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: integral-curve
+  term: "Integral curve"
+  definition: "The graph of one solution of a differential equation"
+  whyItMatters: "Each value of \\(C\\) gives a different curve in the family"
+  topic: 8-1-writing-differential-equations
+  mustKnow: false
+  kind: concept
+  aliases: [Solution curve]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: initial-condition
+  term: "Initial condition"
+  definition: "A known value \\(y(x_0)=y_0\\) that the solution must match"
+  whyItMatters: "It fixes the constant of integration"
+  topic: 8-1-writing-differential-equations
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: initial-value-problem
+  term: "Initial-value problem"
+  definition: "A differential equation together with an initial condition"
+  whyItMatters: "It has one answer instead of a whole family"
+  topic: 8-1-writing-differential-equations
+  mustKnow: true
+  kind: concept
+  aliases: [IVP]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: particular-solution
+  term: "Particular solution"
+  definition: "The one solution that passes through a given point"
+  whyItMatters: "It's the answer to an initial-value problem"
+  topic: 8-1-writing-differential-equations
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 481–487"
+  - label: "Paul's Online Notes, Differential Equations: Definitions"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Definitions.aspx
+    accessed: "2026-12-20"
+- id: slope-field
+  term: "Slope field"
+  definition: "A grid of short segments, each with the slope \\(\\frac{dy}{dx}\\) gives at that point"
+  whyItMatters: "It shows how solutions behave without solving anything"
+  topic: 8-2-slope-fields
+  mustKnow: true
+  kind: concept
+  aliases: [Direction field]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: autonomous-equation
+  term: "Autonomous equation"
+  definition: "A differential equation \\(\\frac{dy}{dt}=f(y)\\) whose rate depends only on the output"
+  whyItMatters: "Its slope field repeats along every horizontal row"
+  topic: 8-2-slope-fields
+  mustKnow: false
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: equilibrium-solution
+  term: "Equilibrium solution"
+  definition: "A constant solution \\(y=c\\), found where \\(\\frac{dy}{dt}=0\\) for every \\(t\\)"
+  whyItMatters: "Other solutions are drawn toward it or pushed away from it"
+  topic: 8-2-slope-fields
+  mustKnow: true
+  kind: concept
+  aliases: [Constant solution]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: stable-equilibrium
+  term: "Stable equilibrium"
+  definition: "A constant solution that nearby solutions on both sides move toward"
+  whyItMatters: "It's where the long-run value settles"
+  topic: 8-2-slope-fields
+  mustKnow: true
+  kind: concept
+  aliases: [Asymptotically stable]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 498–503"
+  - label: "Paul's Online Notes, Differential Equations: Direction Fields"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+    accessed: "2026-12-20"
+- id: tangent-line-approximation
+  term: "Tangent line approximation"
+  definition: "\\(y\\approx y_0+f(x_0,y_0)(x-x_0)\\), using the slope the equation gives at a known point"
+  whyItMatters: "Each step of Euler's method is one of these"
+  topic: 8-3-eulers-method
+  mustKnow: true
+  kind: formula
+  aliases: [Linear approximation]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: eulers-method
+  term: "Euler's method"
+  definition: "Repeating \\(y_{n+1}=y_n+f(x_n,y_n)\\,\\Delta x\\) to estimate a solution step by step"
+  whyItMatters: "It estimates solutions that can't be found exactly"
+  topic: 8-3-eulers-method
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: step-size
+  term: "Step size"
+  definition: "The fixed change \\(\\Delta x\\) between one estimate and the next"
+  whyItMatters: "Smaller steps cost more work and give less error"
+  topic: 8-3-eulers-method
+  mustKnow: false
+  kind: concept
+  aliases: [Increment]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: absolute-error
+  term: "Absolute error"
+  definition: "\\(\\lvert\\text{exact value}-\\text{approximation}\\rvert\\)"
+  whyItMatters: "It measures how far an estimate is off"
+  topic: 8-3-eulers-method
+  mustKnow: false
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.3, pp. 499–503"
+  - label: "Paul's Online Notes, Differential Equations: Euler's Method"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+    accessed: "2026-12-20"
+- id: separable-equation
+  term: "Separable equation"
+  definition: "A differential equation that can be written \\(\\frac{dy}{dx}=g(x)\\,h(y)\\)"
+  whyItMatters: "It's the kind you can solve exactly in this unit"
+  topic: 8-4-separation-of-variables
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: separation-of-variables
+  term: "Separation of variables"
+  definition: "Moving every \\(y\\) to one side with \\(dy\\) and every \\(x\\) to the other with \\(dx\\), then integrating both sides"
+  whyItMatters: "It turns a differential equation into two ordinary integrals"
+  topic: 8-4-separation-of-variables
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.2, pp. 487–490"
+  - label: "Paul's Online Notes, Differential Equations: Separable Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Separable.aspx
+    accessed: "2026-12-20"
+- id: exponential-model
+  term: "Exponential model"
+  definition: "\\(\\frac{dy}{dt}=ky\\), with solution \\(y=y_0e^{kt}\\)"
+  whyItMatters: "It describes growth or decay at a rate proportional to the amount"
+  topic: 8-5-exponential-models
+  mustKnow: true
+  kind: formula
+  aliases: [Exponential growth, Exponential decay]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: relative-growth-rate
+  term: "Relative growth rate"
+  definition: "The constant \\(k=\\frac{dy/dt}{y}\\), the rate as a fraction of the amount"
+  whyItMatters: "3% a year means \\(k=0.03\\)"
+  topic: 8-5-exponential-models
+  mustKnow: false
+  kind: concept
+  aliases: [Growth constant]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: doubling-time
+  term: "Doubling time"
+  definition: "\\(T=\\frac{\\ln2}{k}\\), the time for a growing quantity to double"
+  whyItMatters: "It doesn't depend on the starting amount"
+  topic: 8-5-exponential-models
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: half-life
+  term: "Half-life"
+  definition: "\\(T=\\frac{\\ln2}{k}\\), the time for a decaying quantity to fall by half"
+  whyItMatters: "Radioactive dating is built on it"
+  topic: 8-5-exponential-models
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: newtons-law-of-cooling
+  term: "Newton's law of cooling"
+  definition: "\\(\\frac{dT}{dt}=k(T-T_e)\\): temperature changes at a rate proportional to its gap from the room"
+  whyItMatters: "The gap shrinks exponentially, so the object heads to room temperature"
+  topic: 8-5-exponential-models
+  mustKnow: true
+  kind: law
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Sections 8.1–8.2, pp. 483–495"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.8"
+- id: carrying-capacity
+  term: "Carrying capacity"
+  definition: "The largest population \\(L\\) an environment can support"
+  whyItMatters: "Logistic solutions head toward it"
+  topic: 8-6-logistic-models
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: logistic-equation
+  term: "Logistic equation"
+  definition: "\\(\\frac{dy}{dt}=ky\\left(1-\\frac{y}{L}\\right)\\)"
+  whyItMatters: "It models growth that slows as it nears a limit"
+  topic: 8-6-logistic-models
+  mustKnow: true
+  kind: formula
+  aliases: [Logistic differential equation, Logistic model]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: logistic-solution
+  term: "Logistic solution"
+  definition: "\\(y=\\frac{L}{1+Ae^{-kt}}\\), with \\(A=\\frac{L-y_0}{y_0}\\)"
+  whyItMatters: "Its S-shaped graph rises fastest at \\(\\frac L2\\)"
+  topic: 8-6-logistic-models
+  mustKnow: false
+  kind: formula
+  aliases: [Logistic curve]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.1, pp. 483–487, 496"
+  - label: "College Board, AP Calculus AB and BC Course and Exam Description"
+    kind: ced
+    locator: "Topic 7.9"
+- id: first-order-linear
+  term: "First-order linear equation"
+  definition: "A differential equation of the form \\(\\frac{dy}{dx}+p(x)y=q(x)\\)"
+  whyItMatters: "It can be solved even when it doesn't separate"
+  topic: 8-7-linear-equations
+  mustKnow: true
+  kind: concept
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: integrating-factor
+  term: "Integrating factor"
+  definition: "\\(\\mu=e^{\\int p(x)\\,dx}\\), which turns the left side into \\(\\frac{d}{dx}(\\mu y)\\)"
+  whyItMatters: "It's the key step in solving a linear equation"
+  topic: 8-7-linear-equations
+  mustKnow: true
+  kind: formula
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"
+- id: terminal-velocity
+  term: "Terminal velocity"
+  definition: "The limiting velocity \\(-\\frac{mg}{c}\\) of a falling object when drag is proportional to speed"
+  whyItMatters: "It's found by setting \\(\\frac{dv}{dt}=0\\)"
+  topic: 8-7-linear-equations
+  mustKnow: false
+  kind: concept
+  aliases: [Terminal speed]
+  sources:
+  - label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+    kind: textbook
+    locator: "Section 8.4, pp. 504–511"
+  - label: "Paul's Online Notes, Differential Equations: Linear Equations"
+    kind: web
+    url: https://tutorial.math.lamar.edu/Classes/DE/Linear.aspx
+    accessed: "2026-12-20"

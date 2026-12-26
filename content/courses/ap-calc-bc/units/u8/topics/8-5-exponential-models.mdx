@@ -1,0 +1,86 @@
+---
+id: 8-5-exponential-models
+number: "8.5"
+title: "Exponential models"
+focus: "What happens when something changes at a rate proportional to how much of it there is?"
+points:
+- "A rate proportional to the amount gives \\(\\frac{dy}{dt}=ky\\), with solution \\(y=y_0e^{kt}\\)"
+- "Growth has \\(k>0\\). Decay has a negative rate"
+- "Doubling time and half-life are both \\(\\frac{\\ln 2}{k}\\), whatever the starting amount"
+- "Carbon-14 has a half-life of about 5730 years, which lets us date things that were once alive"
+- "Newton's law of cooling: the gap between an object and the room shrinks exponentially"
+cedRef: "Topic 7.8"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Sections 8.1–8.2, pp. 483–495"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Topic 7.8"
+- label: "Paul's Online Notes, Differential Equations: Modeling with First Order Differential Equations"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/Modeling.aspx
+  accessed: "2026-12-20"
+- label: "Albert, AP Calculus BC Unit 7 Cheat Sheet"
+  kind: web
+  url: https://www.albert.io/blog/ap-calculus-bc-unit-7-cheat-sheet/
+  accessed: "2026-12-20"
+---
+
+## The model
+
+- An <Term id="exponential-model">exponential model</Term> changes at a rate proportional to the amount present.<Cite n="1" /><Cite n="2" />
+- Growth: <Formula tex="\frac{dy}{dt}=ky" /> with <Formula tex="k>0" />. Decay: <Formula tex="\frac{dy}{dt}=-ky" /> with <Formula tex="k>0" />.
+- Separate and solve: <Formula tex="\int\frac{dy}{y}=\int k\,dt" />, so <Formula tex="\ln y=kt+C" /> and <Formula tex="C=\ln y_0" />.
+
+<Formula tex="y=y_0e^{kt}" />
+
+- Decay gives <Formula tex="y=y_0e^{-kt}" />.<Cite n="1" />
+- <Term id="relative-growth-rate">Relative growth rate</Term>: <Formula tex="k=\frac{dy/dt}{y}" />, the rate as a fraction of the amount. 3% a year means <Formula tex="k=0.03" />.<Cite n="1" />
+
+## Finding k
+
+- From a second value <Formula tex="y(t_1)=y_1" />: <Formula tex="\;e^{kt_1}=\frac{y_1}{y_0}" />, so <Formula tex="k=\frac{1}{t_1}\ln\frac{y_1}{y_0}" />.
+- A population tripling in 14 days has <Formula tex="k=\frac{\ln3}{14}" /> per day.<Cite n="3" />
+- In 2014, 7.1 billion people growing 1.08% a year projects to <Formula tex="7.1e^{0.0108(16)}\approx8.4" /> billion in 2030.<Cite n="1" />
+
+## Doubling and halving
+
+- <Term id="doubling-time">Doubling time</Term>: <Formula tex="e^{kT}=2" />, so <Formula tex="T=\frac{\ln2}{k}" />.
+- <Term id="half-life">Half-life</Term> is the same formula, with the decay constant.<Cite n="1" />
+- Neither depends on <Formula tex="y_0" />. Every <Formula tex="T" /> units, the amount doubles or halves again.
+- So <Formula tex="y=y_0\left(\frac12\right)^{t/T}" /> for decay, and after 3 half-lives <Formula tex="\frac18" /> is left.
+- At 1.08% a year, <Formula tex="T=\frac{\ln2}{0.0108}\approx64" /> years.<Cite n="1" />
+
+## Carbon dating
+
+- Living things carry the same share of **carbon-14** as the air. After death it decays.<Cite n="1" />
+- Half-life about 5730 years, so <Formula tex="k=\frac{\ln2}{5730}\approx0.000121" />.
+- Solve <Formula tex="\frac{y}{y_0}=e^{-0.000121t}" /> for <Formula tex="t" />: <Formula tex="\;t=-\frac{1}{0.000121}\ln\frac{y}{y_0}" />.
+- The Shroud of Turin, tested in 1988, kept 92% to 93% of its carbon-14. That makes it about 600 to 689 years old.<Cite n="1" />
+
+## Newton's law of cooling
+
+- <Term id="newtons-law-of-cooling">Newton's law of cooling</Term>: <Formula tex="\frac{dT}{dt}=k(T-T_e)" />, where <Formula tex="T_e" /> is the room temperature and <Formula tex="k\lt0" />.<Cite n="1" />
+- Hot objects cool, cold objects warm, and both head toward <Formula tex="T_e" />.
+- The gap <Formula tex="T-T_e" /> is exponential: <Formula tex="T=T_e+(T_0-T_e)e^{kt}" />.
+- <Formula tex="T=T_e" /> is the only equilibrium.<Cite n="1" />
+
+<WorkedExample title="Cooling coffee">
+
+Coffee at 90°C sits in a 20°C room. After 5 minutes it's 70°C. When does it reach 40°C?
+
+1. The gap starts at 70 and is 50 after 5 minutes: <Formula tex="e^{5k}=\frac{5}{7}" />
+2. So <Formula tex="k=\frac15\ln\frac57\approx-0.0673" />
+3. 40°C means a gap of 20: <Formula tex="e^{kt}=\frac{2}{7}" />
+4. <Formula tex="t=\frac{\ln(2/7)}{k}\approx18.6" /> minutes
+
+</WorkedExample>

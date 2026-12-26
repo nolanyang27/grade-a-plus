@@ -19,7 +19,7 @@ export default function Privacy() {
       <h2>Signing in</h2>
       <p>
         You make an account with your @bcp.org email and a password. We don&apos;t check that the address is
-        yours, because we don&apos;t send email. So anyone who types an @bcp.org address can get in, and
+        yours, because we don&apos;t send you email. So anyone who types an @bcp.org address can get in, and
         someone could sign up with yours. If that happens, tell a Grade A+ admin. They can give the account to
         you.
       </p>
@@ -105,8 +105,9 @@ export default function Privacy() {
       </p>
       <p>
         <strong>Supabase</strong> stores our data and handles sign-in. <strong>Vercel</strong> runs the
-        website. Your data passes through both, and they keep short-term logs of requests. We don&apos;t give
-        your data to anyone else.
+        website. Your data passes through both, and they keep short-term logs of requests.{" "}
+        <strong>Resend</strong> emails an admin the name of each class you ask for and your note about it,
+        without your email or nickname. We don&apos;t give your data to anyone else.
       </p>
 
       <h2>How long we keep it</h2>

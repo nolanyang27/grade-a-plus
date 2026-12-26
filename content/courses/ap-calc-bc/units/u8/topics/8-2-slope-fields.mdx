@@ -1,0 +1,83 @@
+---
+id: 8-2-slope-fields
+number: "8.2"
+title: "Slope fields"
+focus: "What can a picture of slopes tell you about solutions you haven't found?"
+points:
+- "A slope field draws a short segment with slope \\(f(x,y)\\) at each grid point"
+- "If \\(\\frac{dy}{dx}\\) depends only on \\(x\\), every column of segments matches. If only on \\(y\\), every row matches"
+- "A solution curve follows the segments from its starting point"
+- "An equilibrium solution is a constant \\(y=c\\) where \\(\\frac{dy}{dt}=0\\), drawn as a row of flat segments"
+- "Differentiate the equation to get \\(\\frac{d^2y}{dx^2}\\) and the concavity of a solution"
+cedRef: "Topics 7.3–7.4"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 8.3, pp. 498–503"
+- label: "Paul's Online Notes, Differential Equations: Direction Fields"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/DirectionFields.aspx
+  accessed: "2026-12-20"
+- label: "Paul's Online Notes, Differential Equations: Equilibrium Solutions"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/EquilibriumSolutions.aspx
+  accessed: "2026-12-20"
+- label: "Albert, AP Calculus BC Unit 7 Cheat Sheet"
+  kind: web
+  url: https://www.albert.io/blog/ap-calculus-bc-unit-7-cheat-sheet/
+  accessed: "2026-12-20"
+---
+
+## Drawing one
+
+- A <Term id="slope-field">slope field</Term> puts a short segment at each grid point <Formula tex="(x,y)" /> with the slope <Formula tex="f(x,y)" /> from <Formula tex="\frac{dy}{dx}=f(x,y)" />.<Cite n="1" />
+- It needs no solving, so it works even when the equation can't be solved exactly.
+- Slope 0 is flat. Positive tilts up to the right. Bigger numbers are steeper.
+- For <Formula tex="\frac{dy}{dx}=y-x" />, the slope is 0 along <Formula tex="y=x" /> and 1 along <Formula tex="y=x+1" />.
+- A slope that divides by zero is undefined, so leave that point blank. For <Formula tex="\frac{dy}{dx}=-\frac{x}{y}" />, that's the <Formula tex="x" />-axis.
+
+## Matching an equation
+
+- **Only <Formula tex="x" />**, <Formula tex="\frac{dy}{dx}=f(x)" />: every column is the same. Shift a solution up or down and it's still a solution.
+- **Only <Formula tex="y" />**, <Formula tex="\frac{dy}{dx}=f(y)" />: every row is the same. This is an <Term id="autonomous-equation">autonomous</Term> equation, and sliding a solution left or right keeps it a solution.<Cite n="1" />
+- Find where the slope is 0, then the sign in each region.
+- Test easy points. For <Formula tex="\frac{dy}{dx}=2xy" />, slopes are 0 on both axes and positive in quadrants I and III.<Cite n="1" />
+
+## Sketching a solution
+
+- Start at the given point and follow the segments both ways.
+- The curve should run parallel to nearby segments, never across them.
+- For <Formula tex="\frac{dy}{dx}=-\frac{x}{y}" /> the curves are half circles about the origin, above or below the <Formula tex="x" />-axis.
+
+## Equilibrium solutions
+
+- If <Formula tex="f(c)=0" /> in <Formula tex="\frac{dy}{dt}=f(y)" />, then <Formula tex="y=c" /> is an <Term id="equilibrium-solution">equilibrium solution</Term>: a row of flat segments.<Cite n="3" />
+- Check the sign of <Formula tex="f" /> just above and just below each one.<Cite n="2" />
+- <Term id="stable-equilibrium">Stable</Term>: solutions on both sides move toward it. **Unstable**: they move away. **Semi-stable**: toward on one side, away on the other.<Cite n="3" />
+- <Formula tex="\frac{dy}{dt}=(y-1)(y-4)" /> is negative between 1 and 4 and positive outside. So <Formula tex="y=1" /> is stable and <Formula tex="y=4" /> is unstable.
+- Where a solution ends up depends on where it starts.
+
+## Concavity
+
+- Differentiate <Formula tex="\frac{dy}{dx}" /> with respect to <Formula tex="x" />, treating <Formula tex="y" /> as a function of <Formula tex="x" />. Then replace <Formula tex="\frac{dy}{dx}" /> by the equation.<Cite n="4" />
+- <Formula tex="\frac{dy}{dx}=x+y" /> gives <Formula tex="\frac{d^2y}{dx^2}=1+\frac{dy}{dx}=1+x+y" />.
+- Slope 0 with <Formula tex="\frac{d^2y}{dx^2}>0" /> at a point: the solution has a relative minimum there.
+
+<WorkedExample title="Concavity at a point">
+
+A solution of <Formula tex="\dfrac{dy}{dx}=xy-2" /> passes through <Formula tex="(1,2)" />. Is it concave up or down there?
+
+1. Slope: <Formula tex="1\cdot2-2=0" />
+2. Differentiate: <Formula tex="\frac{d^2y}{dx^2}=y+x\frac{dy}{dx}" />
+3. At <Formula tex="(1,2)" />: <Formula tex="2+1\cdot0=2>0" />
+4. Concave up with slope 0, so the solution has a relative minimum at <Formula tex="x=1" />.
+
+</WorkedExample>

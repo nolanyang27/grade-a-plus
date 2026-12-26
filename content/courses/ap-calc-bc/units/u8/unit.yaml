@@ -1,0 +1,158 @@
+id: u8
+number: 8
+title: "Differential equations"
+subtitle: "Equations about rates, and the functions that solve them"
+bigPicture:
+- title: "Change comes first"
+  body: "Many laws only say how fast something changes: in proportion to its size, its gap from the room, or its room to grow. Writing that sentence as \\(\\frac{dy}{dt}=\\dots\\) is the first step, and the function is what you're after."
+- title: "Pictures before formulas"
+  body: "The equation gives a slope at every point, so a slope field shows how solutions behave before any solving. Flat rows mark equilibrium solutions, and the signs around them say where solutions settle."
+- title: "Estimate when you can't solve"
+  body: "Euler's method walks along tangent lines from a known point. Smaller steps give better estimates, and the concavity of the solution says whether the estimate runs high or low."
+- title: "Separate and integrate"
+  body: "When the \\(x\\)'s and \\(y\\)'s pull apart, integrate both sides and add one constant. The starting point fixes that constant and the interval where the answer is defined."
+- title: "Two models of growth"
+  body: "A rate proportional to the amount gives exponential growth or decay, with a fixed doubling time or half-life. A cap at \\(L\\) turns it into logistic growth, fastest at \\(\\frac L2\\) and leveling off at \\(L\\)."
+topics:
+- 8-1-writing-differential-equations
+- 8-2-slope-fields
+- 8-3-eulers-method
+- 8-4-separation-of-variables
+- 8-5-exponential-models
+- 8-6-logistic-models
+- 8-7-linear-equations
+processes:
+- id: separate
+  title: "Solving a separable equation"
+  topic: 8-4-separation-of-variables
+  steps:
+  - "Check that the equation factors as g(x) times h(y)"
+  - "Move every y to one side with dy and every x to the other with dx"
+  - "Integrate both sides"
+  - "Add one constant of integration"
+  - "Use the initial condition to find the constant"
+  - "Solve for y and state the domain"
+- id: euler-steps
+  title: "Running one step of Euler's method"
+  topic: 8-3-eulers-method
+  steps:
+  - "Start at the known point"
+  - "Put that point into the equation to get the slope"
+  - "Multiply the slope by the step size"
+  - "Add that change to the current y"
+  - "Add the step size to the current x"
+  - "Use the new point as the start of the next step"
+categories:
+- id: separable
+  title: "Can you separate the variables?"
+  buckets: [Separable, Not separable]
+  items:
+  - text: "dy/dx = x²y³"
+    bucket: Separable
+  - text: "dy/dx = x + y"
+    bucket: Not separable
+  - text: "dy/dx = xy + x"
+    bucket: Separable
+  - text: "dy/dx = sin(xy)"
+    bucket: Not separable
+  - text: "dy/dx = eˣ⁺ʸ"
+    bucket: Separable
+  - text: "dy/dx = x² + y²"
+    bucket: Not separable
+  - text: "dy/dx = y − y/x"
+    bucket: Separable
+  - text: "dy/dx = ln(x + y)"
+    bucket: Not separable
+  - text: "dy/dx = (y + 1)/x"
+    bucket: Separable
+  - text: "dy/dx = 3y"
+    bucket: Separable
+  - text: "dy/dx = 2x − y"
+    bucket: Not separable
+  - text: "dy/dx = cos x · sec y"
+    bucket: Separable
+- id: model
+  title: "Which model fits?"
+  buckets: [Exponential, Logistic, Cooling]
+  items:
+  - text: "Grows in proportion to its size"
+    bucket: Exponential
+  - text: "Radioactive decay"
+    bucket: Exponential
+  - text: "Money with continuous interest"
+    bucket: Exponential
+  - text: "Carbon dating"
+    bucket: Exponential
+  - text: "Fish in a pond with limited food"
+    bucket: Logistic
+  - text: "A rumor spreading through a school"
+    bucket: Logistic
+  - text: "Rate depends on y and L − y"
+    bucket: Logistic
+  - text: "Levels off at a carrying capacity"
+    bucket: Logistic
+  - text: "Soup left on the counter"
+    bucket: Cooling
+  - text: "Iced tea warming in a hot room"
+    bucket: Cooling
+  - text: "Rate proportional to the gap from 20°C"
+    bucket: Cooling
+  - text: "A pie cooling after baking"
+    bucket: Cooling
+formulas:
+- id: euler
+  name: "Euler's method"
+  tex: "y_{n+1}=y_n+f(x_n,y_n)\\,\\Delta x"
+  note: "Slope from the start of each step"
+  topic: 8-3-eulers-method
+- id: tangent
+  name: "Tangent line approximation"
+  tex: "y\\approx y_0+f(x_0,y_0)(x-x_0)"
+  topic: 8-3-eulers-method
+- id: exponential
+  name: "Exponential model"
+  tex: "\\frac{dy}{dt}=ky\\implies y=y_0e^{kt}"
+  note: "Decay has a negative rate"
+  topic: 8-5-exponential-models
+- id: doubling
+  name: "Doubling time and half-life"
+  tex: "T=\\frac{\\ln2}{k}"
+  note: "Use the growth or decay constant, with \\(k>0\\)"
+  topic: 8-5-exponential-models
+- id: cooling
+  name: "Newton's law of cooling"
+  tex: "\\frac{dT}{dt}=k(T-T_e)"
+  note: "\\(T=T_e+(T_0-T_e)e^{kt}\\), with \\(k\\lt0\\)"
+  topic: 8-5-exponential-models
+- id: logistic
+  name: "Logistic equation"
+  tex: "\\frac{dy}{dt}=ky\\left(1-\\frac{y}{L}\\right)"
+  note: "Fastest growth at \\(y=\\frac L2\\)"
+  topic: 8-6-logistic-models
+- id: logistic-sol
+  name: "Logistic solution"
+  tex: "y=\\frac{L}{1+Ae^{-kt}}"
+  note: "\\(A=\\frac{L-y_0}{y_0}\\)"
+  topic: 8-6-logistic-models
+- id: particular
+  name: "Particular solution from an integral"
+  tex: "y=y_0+\\int_a^x f(t)\\,dt"
+  note: "Solves \\(\\frac{dy}{dx}=f(x)\\) with \\(y(a)=y_0\\)"
+  topic: 8-4-separation-of-variables
+- id: integrating
+  name: "Integrating factor"
+  tex: "\\mu=e^{\\int p(x)\\,dx}"
+  note: "For \\(\\frac{dy}{dx}+p(x)y=q(x)\\)"
+  topic: 8-7-linear-equations
+status: verified
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Chapter 8, pp. 481–513"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Unit 7"
+- label: "Khan Academy, AP Calculus BC: Differential equations"
+  kind: web
+  url: https://www.khanacademy.org/math/ap-calculus-bc/bc-differential-equations-new
+  accessed: "2026-12-20"

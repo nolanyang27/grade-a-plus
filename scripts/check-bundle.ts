@@ -18,13 +18,20 @@ const forbidden: [string, RegExp][] = [
   ["a Supabase secret key", /sb_secret_[A-Za-z0-9_-]{10,}/],
   ["a JWT", /eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\./],
   ["a private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
-  ["the name of a server-only setting", /SUPABASE_(SECRET|PUBLISHABLE)_KEY|JOIN_CODE/],
+  [
+    "the name of a server-only setting",
+    /SUPABASE_(SECRET|PUBLISHABLE)_KEY|JOIN_CODE|RESEND_API_KEY|REQUEST_EMAIL_TO/,
+  ],
   ["an answer explanation", /ZQX-ANSWER-CANARY/],
   ["admin code", /admin_mute|admin_reset_xp|admin_resolve_report/],
 ];
-const secrets = ["SUPABASE_SECRET_KEY", "SUPABASE_PUBLISHABLE_KEY", "JOIN_CODE"].flatMap((k) =>
-  process.env[k] ? [[k, process.env[k]] as const] : [],
-);
+const secrets = [
+  "SUPABASE_SECRET_KEY",
+  "SUPABASE_PUBLISHABLE_KEY",
+  "JOIN_CODE",
+  "RESEND_API_KEY",
+  "REQUEST_EMAIL_TO",
+].flatMap((k) => (process.env[k] ? [[k, process.env[k]] as const] : []));
 for (const file of files) {
   const text = readFileSync(file, "latin1");
   for (const [what, pattern] of forbidden) if (pattern.test(text)) problems.push(`${file} contains ${what}.`);

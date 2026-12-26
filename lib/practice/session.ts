@@ -112,6 +112,26 @@ export async function onlyTry(
   return data;
 }
 
+/**
+ * The weekly challenges this student started in the week that begins on `monday`, oldest first. Students pick one
+ * course a week, so this is one row at most, unless they started more before that rule.
+ */
+export async function weeklyPicks(
+  user: Pick<User, "id">,
+  monday: string,
+): Promise<{ id: string; ref: string }[]> {
+  const { data, error } = await adminClient()
+    .from("activity_sessions")
+    .select("id, ref")
+    .eq("user_id", user.id)
+    .eq("kind", "weekly")
+    .like("ref", `%:${monday}`)
+    .order("started_at")
+    .order("id");
+  if (error) fail("weekly", error);
+  return data!;
+}
+
 /** True once this student has finished a test on the unit. One that closed partway doesn't count. */
 export async function finishedTest(unit: string): Promise<boolean> {
   const { data, error } = await (

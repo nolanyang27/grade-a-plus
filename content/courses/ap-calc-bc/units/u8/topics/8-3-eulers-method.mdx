@@ -1,0 +1,92 @@
+---
+id: 8-3-eulers-method
+number: "8.3"
+title: "Euler's method"
+focus: "How do you estimate a solution you can't find, one small step at a time?"
+points:
+- "Euler's method follows tangent lines in steps of size \\(\\Delta x\\)"
+- "Each step uses \\(y_{n+1}=y_n+f(x_n,y_n)\\,\\Delta x\\), with the slope from the start of the step"
+- "The error usually grows the farther you go from the starting point"
+- "Halving the step size roughly halves the error"
+- "Concave up solutions give underestimates, and concave down ones give overestimates"
+cedRef: "Topic 7.5"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
+sources:
+- label: "Anton, Bivens, and Davis, Calculus: AP Edition"
+  kind: textbook
+  locator: "Section 8.3, pp. 499–503"
+- label: "Paul's Online Notes, Differential Equations: Euler's Method"
+  kind: web
+  url: https://tutorial.math.lamar.edu/Classes/DE/EulersMethod.aspx
+  accessed: "2026-12-20"
+- label: "College Board, AP Calculus AB and BC Course and Exam Description"
+  kind: ced
+  locator: "Topic 7.5"
+- label: "Albert, AP Calculus BC Unit 7 Cheat Sheet"
+  kind: web
+  url: https://www.albert.io/blog/ap-calculus-bc-unit-7-cheat-sheet/
+  accessed: "2026-12-20"
+---
+
+## Start with a tangent line
+
+- At a known point <Formula tex="(x_0,y_0)" />, the equation gives the slope <Formula tex="f(x_0,y_0)" />.
+- The <Term id="tangent-line-approximation">tangent line approximation</Term> uses it for nearby <Formula tex="x" />:
+
+<Formula tex="y\approx y_0+f(x_0,y_0)(x-x_0)" />
+
+- It's good close to <Formula tex="x_0" /> and worse far away. Euler's method takes many short tangent steps instead of one long one.<Cite n="4" />
+
+## The step
+
+- <Term id="eulers-method">Euler's method</Term>: choose a <Term id="step-size">step size</Term> <Formula tex="\Delta x" /> and let <Formula tex="x_{n+1}=x_n+\Delta x" />.<Cite n="1" />
+
+<Formula tex="y_{n+1}=y_n+f(x_n,y_n)\,\Delta x" />
+
+- The slope comes from the start of each step, not the end.
+- The path is a broken line that follows the slope field.<Cite n="1" />
+- Each new <Formula tex="y" /> feeds the next slope, so any error carries forward.
+- To go left, use a negative <Formula tex="\Delta x" />.
+
+## Keeping a table
+
+| <Formula tex="x_n" /> | <Formula tex="y_n" /> | Slope <Formula tex="f(x_n,y_n)" /> | Change <Formula tex="f\Delta x" /> |
+|---|---|---|---|
+| 0 | 2 | 2 | 0.2 |
+| 0.1 | 2.2 | 2.1 | 0.21 |
+| 0.2 | 2.41 | 2.21 | 0.221 |
+| 0.3 | 2.631 | | |
+
+- This is <Formula tex="\frac{dy}{dx}=y-x" />, <Formula tex="y(0)=2" />, <Formula tex="\Delta x=0.1" />.<Cite n="1" />
+- Ten steps give <Formula tex="y(1)\approx4.594" />. The exact solution <Formula tex="y=x+1+e^x" /> gives <Formula tex="y(1)=2+e\approx4.718" />.
+
+## How far off
+
+- <Term id="absolute-error">Absolute error</Term>: <Formula tex="\lvert\text{exact}-\text{estimate}\rvert" />. Percentage error divides that by <Formula tex="\lvert\text{exact}\rvert" /> and multiplies by 100.<Cite n="1" />
+- The error grows as you move away from <Formula tex="x_0" />: 0.005 after one step above, 0.125 after ten.
+- Halving <Formula tex="\Delta x" /> roughly halves the error, but it doubles the work.<Cite n="1" />
+- Euler's method does badly when solutions change fast.<Cite n="2" />
+
+## Too big or too small
+
+- **Concave up**: tangent lines sit below the curve, so the estimate is too small.
+- **Concave down**: tangent lines sit above, so the estimate is too big.<Cite n="4" />
+- Find the concavity from <Formula tex="\frac{d^2y}{dx^2}" />, worked out from the equation.
+
+<WorkedExample title="Two steps, then judge the estimate">
+
+<Formula tex="\dfrac{dy}{dx}=x-y" />, <Formula tex="\;y(0)=1" />, <Formula tex="\;\Delta x=0.5" />. Estimate <Formula tex="y(1)" />.
+
+1. At <Formula tex="(0,1)" /> the slope is <Formula tex="-1" />: <Formula tex="y_1=1+(-1)(0.5)=0.5" />
+2. At <Formula tex="(0.5,0.5)" /> the slope is <Formula tex="0" />: <Formula tex="y_2=0.5+0(0.5)=0.5" />
+3. <Formula tex="\frac{d^2y}{dx^2}=1-\frac{dy}{dx}=1-x+y" />, which is 2 at <Formula tex="(0,1)" />. Concave up, so 0.5 is too small.
+4. Exact: <Formula tex="y=x-1+2e^{-x}" />, so <Formula tex="y(1)=\frac2e\approx0.736" />.
+
+</WorkedExample>

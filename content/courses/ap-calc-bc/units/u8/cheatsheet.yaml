@@ -1,0 +1,94 @@
+thesis: "A differential equation says how fast something changes. Solve it by separating, picture it with a slope field, or estimate it with Euler's method, then read the long run from the model."
+rows: Model
+columns: [Equation, What it does]
+changes:
+- - "Exponential"
+  - "\\(\\frac{dy}{dt}=ky\\)"
+  - "\\(y=y_0e^{kt}\\), doubling or halving every \\(\\frac{\\ln2}{k}\\)"
+- - "Cooling"
+  - "\\(\\frac{dT}{dt}=k(T-T_e)\\)"
+  - "Heads to room temperature \\(T_e\\)"
+- - "Logistic"
+  - "\\(\\frac{dy}{dt}=ky\\left(1-\\frac yL\\right)\\)"
+  - "Heads to \\(L\\), fastest at \\(\\frac L2\\)"
+- - "Mixing"
+  - "\\(\\frac{dy}{dt}=\\text{in}-\\text{out}\\)"
+  - "With equal flow in and out, heads to volume × incoming concentration"
+sections:
+- title: "Words to equations"
+  points:
+  - "**Proportional to** \\(y\\): \\(\\frac{dy}{dt}=ky\\)"
+  - "**Jointly proportional** to \\(y\\) and \\(L-y\\): \\(ky(L-y)\\)"
+  - "**Decreasing**: the rate is negative"
+- title: "Checking a solution"
+  points:
+  - "Differentiate, substitute, compare both sides"
+  - "**General**: has \\(C\\). **Particular**: through one point"
+  - "First order needs one constant"
+- title: "Slope fields"
+  points:
+  - "Segment with slope \\(f(x,y)\\) at each point"
+  - "Only \\(x\\): **columns** match. Only \\(y\\): **rows** match"
+  - "Follow the segments from the starting point"
+- title: "Equilibria"
+  points:
+  - "Constant solutions where \\(\\frac{dy}{dt}=0\\)"
+  - "Test the sign just above and below"
+  - "**Stable**: both sides move toward it"
+- title: "Second derivative"
+  points:
+  - "Differentiate \\(\\frac{dy}{dx}\\), treating \\(y\\) as a function of \\(x\\)"
+  - "Substitute \\(\\frac{dy}{dx}\\) back in"
+  - "Slope 0 and \\(y''>0\\): relative minimum"
+- title: "Euler's method"
+  points:
+  - "\\(y_{n+1}=y_n+f(x_n,y_n)\\,\\Delta x\\)"
+  - "Slope from the **start** of each step"
+  - "Half the step size, about half the error"
+- title: "Over or under"
+  points:
+  - "**Concave up**: tangent lines and Euler run low"
+  - "**Concave down**: they run high"
+- title: "Separation of variables"
+  points:
+  - "Separate, integrate, add \\(+C\\)"
+  - "Use the initial condition right away"
+  - "Solve for \\(y\\), or leave it implicit"
+- title: "Careful steps"
+  points:
+  - "\\(\\ln\\lvert y\\rvert=x^2+C\\) gives \\(y=Ae^{x^2}\\)"
+  - "The initial value picks the sign of a root"
+  - "Dividing by \\(h(y)\\) can lose \\(y=c\\) solutions"
+- title: "Domain"
+  points:
+  - "Largest open interval around the starting \\(x\\)"
+  - "No zero denominators, no logs of \\(\\le0\\), no even roots of negatives"
+- title: "Exponential facts"
+  points:
+  - "\\(k=\\frac{1}{t}\\ln\\frac{y}{y_0}\\) from two values"
+  - "\\(T=\\frac{\\ln2}{k}\\) for doubling time and half-life"
+  - "Carbon-14 half-life: about **5730 years**"
+- title: "Logistic facts"
+  points:
+  - "\\(y=0\\) unstable, \\(y=L\\) stable"
+  - "\\(y_0>0\\): \\(y\\to L\\)"
+  - "Fastest at \\(\\frac L2\\), rate \\(\\frac{kL}{4}\\)"
+  - "\\(y=\\frac{L}{1+Ae^{-kt}}\\), \\(A=\\frac{L-y_0}{y_0}\\)"
+- title: "Linear equations"
+  points:
+  - "\\(\\frac{dy}{dx}+p(x)y=q(x)\\)"
+  - "\\(\\mu=e^{\\int p\\,dx}\\), then \\((\\mu y)'=\\mu q\\)"
+  - "Add \\(C\\) before dividing by \\(\\mu\\)"
+- title: "Tanks and falling"
+  points:
+  - "Rate out \\(=\\frac{y}{V}\\cdot\\) outflow"
+  - "\\(V=V_0+(\\text{in}-\\text{out})\\,t\\)"
+  - "Terminal velocity: set \\(\\frac{dv}{dt}=0\\)"
+status: verified
+checks:
+  pass1:
+    by: "Claude, writing session, with a computer check of the answers"
+    at: "2026-12-20"
+  pass2:
+    by: "Claude, separate checking session"
+    at: "2026-12-20"
