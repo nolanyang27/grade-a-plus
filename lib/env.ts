@@ -15,8 +15,8 @@ const schema = z.object({
   // "on" means new accounts need a code sent to their email. EMAIL_CODE_TEST lists addresses to try it on first.
   EMAIL_CODE: z.string().optional(),
   EMAIL_CODE_TEST: z.string().optional(),
-  // Must be on a domain verified in Resend.
-  EMAIL_FROM: z.string().default("Grade A+ <noreply@gradeaplus.app>"),
+  // Must be on a domain verified in Resend. Missing means no sign-up code can be sent.
+  EMAIL_FROM: z.string().optional(),
 });
 
 let cached: z.infer<typeof schema> | undefined;

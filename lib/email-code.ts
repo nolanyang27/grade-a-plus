@@ -58,8 +58,8 @@ export function codeMail(email: string, code: string, from: string): Mail {
 /** True once Resend has the email. Only the status is logged, never the address or the code. */
 export async function sendEmailCode(email: string, now = Date.now()): Promise<boolean> {
   const { RESEND_API_KEY: key, SUPABASE_SECRET_KEY: secret, EMAIL_FROM } = env();
-  if (!key) {
-    console.error("Sign-up code email failed: no RESEND_API_KEY");
+  if (!key || !EMAIL_FROM) {
+    console.error(`Sign-up code email failed: no ${key ? "EMAIL_FROM" : "RESEND_API_KEY"}`);
     return false;
   }
   const mail = codeMail(email, codeFor(email, secret, windowAt(now)), EMAIL_FROM);
