@@ -120,7 +120,8 @@ export async function proxy(request: NextRequest) {
       return withCookies(
         NextResponse.rewrite(new URL("/move/start", request.url), { request: { headers: headers() } }),
       );
-    return withCookies(NextResponse.redirect(new URL(pathname + search, site), 308));
+    // Temporary, so browsers don't remember it and the site can move again without a redirect loop.
+    return withCookies(NextResponse.redirect(new URL(pathname + search, site), 307));
   }
   // Clearing the ended session's cookies here would make Next redraw the page, which leaves for sign-in and loses
   // what the student typed. The action doesn't get them, and the next page they open clears them.
