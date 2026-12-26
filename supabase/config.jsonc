@@ -60,9 +60,9 @@
     "production": {
       "project_id": "swqwbdvmimmervkqagyd",
       "auth": {
-        "site_url": "https://gradeaplus.vercel.app",
+        "site_url": "https://bellcurve.app",
         // Exact addresses only. A wildcard for preview links could send a sign-in to someone else's site.
-        "additional_redirect_urls": ["https://gradeaplus.vercel.app/auth/callback"],
+        "additional_redirect_urls": ["https://bellcurve.app/auth/callback"],
         // Only our own server creates accounts, after its checks. Turning this on would let anyone skip them.
         "enable_signup": false,
         "email": { "enabled": true, "max_frequency": "1m0s" }
