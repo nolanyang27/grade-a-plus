@@ -4,8 +4,9 @@
 
 A study site for Bellarmine College Preparatory students in honors and AP classes: study guides, practice,
 flashcards, games, and a moderated discussion for each unit. Students create an account with their @bcp.org
-email and a password. The site never emails students, so it can't prove who owns an address. Anyone who types
-an @bcp.org address can sign up, so never say or assume that someone here is a confirmed student. Nearly all students are minors, so privacy and safety come first. This repo is **public**.
+email and a password. The only email a student ever gets is a sign-up code, and only when `EMAIL_CODE=on`
+(`lib/email-code.ts`). Accounts made without it were never checked, so never say or assume that someone here is a
+confirmed student. Nearly all students are minors, so privacy and safety come first. This repo is **public**.
 
 ## Never
 - Commit secrets, `.env` files, student data, or anything from `resources/`.
@@ -20,7 +21,7 @@ an @bcp.org address can sign up, so never say or assume that someone here is a c
 - `proxy.ts` refreshes the session, sends signed-out visitors to sign-in, and sets the CSP nonce.
 - `lib/auth.ts` has `requireUser()` and `requireAdmin()`. Every page and every Server Action calls one of them.
   The proxy alone is not enough.
-- `app/actions/sign-in.ts` is the only place accounts are made. `SIGN_UP` and `JOIN_CODE` decide who can make one.
+- `app/actions/sign-in.ts` is the only place accounts are made. `SIGN_UP`, `JOIN_CODE`, and `EMAIL_CODE` decide who can make one.
 - Reads use the student's own session (RLS applies). Grading, XP, time, and community writes go through
   `lib/supabase/admin.ts` and database functions only the secret key can call.
 - `lib/learning/` holds pure, tested rules: mastery, XP, scheduling, the Today plan.

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getSession } from "@/lib/auth";
 import { nicknameProblem, normalize } from "@/lib/community/text";
+import { isRightCode, needsEmailCode, sendEmailCode } from "@/lib/email-code";
 import { env, signUpMode } from "@/lib/env";
 import {
   BAD_INPUT,
@@ -25,14 +26,16 @@ import { adminClient } from "@/lib/supabase/admin";
 import { userClient } from "@/lib/supabase/server";
 
 // Passwords are never logged, returned, or put in an address or an error. Supabase keeps only a bcrypt hash.
-// The site sends no email, so it can't tell whether an address belongs to the person typing it.
+// Unless the email code is on, the site can't tell whether an address belongs to the person typing it.
 
 /** Goes back to the form. The email and the username are there for browsers without JavaScript, where the page loads again. */
 export type SignInState = {
   email: string;
   nickname?: string;
   error?: string;
-  field?: "email" | "nickname" | "password" | "code";
+  field?: "email" | "nickname" | "password" | "code" | "emailCode";
+  /** A sign-up code went to the email, so the form asks for it. */
+  sent?: boolean;
 };
 
 const WRONG = "That email or password isn't right.";
@@ -146,9 +149,17 @@ async function tryCreate(
     if (!isJoinCode(form.get("code")))
       return { ...typed, error: "That join code isn't right.", field: "code" };
   }
+  if (needsEmailCode(email)) {
+    const code = String(form.get("emailCode") ?? "").trim();
+    if (form.get("resend") || !code) return sendCode(typed, ip);
+    if (!(await allow("codeTry", email)) || !(await allow("codeTryDay", email)))
+      return { ...typed, sent: true, error: TOO_MANY_TRIES };
+    if (!isRightCode(email, code, env().SUPABASE_SECRET_KEY))
+      return { ...typed, sent: true, error: WRONG_CODE, field: "emailCode" };
+  }
   if (!(await allow("createIp", ip))) return { ...typed, error: TOO_MANY_ACCOUNTS };
 
-  // Confirmed only so Supabase lets them sign in. Nobody checked the address.
+  // With the email code off, confirmed only so Supabase lets them sign in, and nobody checked the address.
   const { data, error } = await adminClient().auth.admin.createUser({ email, password, email_confirm: true });
   if (error?.code === "email_exists")
     return {
@@ -161,6 +172,21 @@ async function tryCreate(
   // From here on the account exists, so a failure can't say that it wasn't created.
   const { id } = data.user!;
   return orElse(() => enterNewAccount(id, typed, password), { ...typed, error: READY });
+}
+
+const WRONG_CODE = "That code isn't right. Use the one in the newest email from Grade A+.";
+
+/** Emails the sign-up code. The form then asks for it, and sends everything again with it. */
+async function sendCode(typed: { email: string; nickname: string }, ip: string): Promise<SignInState> {
+  if (!(await allow("codeSendIp", ip)) || !(await allow("codeSend", typed.email)))
+    return {
+      ...typed,
+      sent: true,
+      error: "We've sent a lot of codes to that email. Wait an hour and try again.",
+    };
+  if (!(await sendEmailCode(typed.email)))
+    return { ...typed, error: "We couldn't send the email. Try again in a minute." };
+  return { ...typed, sent: true, field: "emailCode" };
 }
 
 async function enterNewAccount(id: string, typed: { email: string; nickname: string }, password: string) {

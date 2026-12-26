@@ -96,6 +96,29 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
           <FieldError name="code" error={errorOn("code")} />
         </div>
       )}
+      {create && state.sent && (
+        <div className="mt-5 border-t pt-5">
+          <label htmlFor="emailCode" className="mb-1.5 block font-semibold">
+            Code from your email
+          </label>
+          <input
+            id="emailCode"
+            name="emailCode"
+            required
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={9}
+            spellCheck={false}
+            aria-invalid={state.field === "emailCode"}
+            aria-describedby="emailCode-hint emailCode-error"
+            className="field font-mono"
+          />
+          <p id="emailCode-hint" className="text-muted mt-1.5">
+            We sent it to {state.email}. It can take a minute. Check spam too.
+          </p>
+          <FieldError name="emailCode" error={errorOn("emailCode")} />
+        </div>
+      )}
       <p role="alert" className="text-danger mt-4 empty:hidden">
         {!state.field && state.error}
       </p>
@@ -103,6 +126,12 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
       <button aria-disabled={pending} className="btn btn-primary mt-6 w-full">
         {pending ? "One moment" : create ? "Create account" : "Sign in"}
       </button>
+      {/* After the main button, so Enter in the code field creates the account instead of sending another code. */}
+      {create && state.sent && (
+        <button name="resend" value="1" formNoValidate aria-disabled={pending} className="btn mt-3 w-full">
+          Send a new code
+        </button>
+      )}
     </form>
   );
 }
