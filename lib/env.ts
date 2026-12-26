@@ -12,6 +12,11 @@ const schema = z.object({
   // Both set means each class request is emailed to that address. Either missing means no email.
   RESEND_API_KEY: z.string().optional(),
   REQUEST_EMAIL_TO: z.string().optional(),
+  // "on" means new accounts need a code sent to their email. EMAIL_CODE_TEST lists addresses to try it on first.
+  EMAIL_CODE: z.string().optional(),
+  EMAIL_CODE_TEST: z.string().optional(),
+  // Must be on a domain verified in Resend.
+  EMAIL_FROM: z.string().default("Grade A+ <noreply@gradeaplus.app>"),
 });
 
 let cached: z.infer<typeof schema> | undefined;

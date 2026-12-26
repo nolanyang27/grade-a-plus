@@ -1,4 +1,4 @@
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { changePassword, createAccount, signIn } from "@/app/actions/sign-in";
 
 // What happens when Supabase fails partway through, which the browser tests can't cause.
@@ -9,6 +9,7 @@ const fake = vi.hoisted(() => ({
   allow: vi.fn(),
   after: vi.fn(),
   mode: "open",
+  env: {} as Record<string, string>,
 }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/navigation", () => ({
@@ -18,7 +19,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => ({ id: "someone", email: "new.person@bcp.org" }) }));
 vi.mock("@/lib/env", () => ({
-  env: () => ({ ALLOWED_EMAIL_DOMAIN: "bcp.org" }),
+  env: () => ({ ALLOWED_EMAIL_DOMAIN: "bcp.org", SUPABASE_SECRET_KEY: "s".repeat(20), ...fake.env }),
   signUpMode: () => fake.mode,
 }));
 vi.mock("@/lib/known-device", () => ({ isKnownDevice: async () => false, rememberDevice: fake.after }));
@@ -49,6 +50,7 @@ const send = (fields: Record<string, string> = {}) => {
 beforeEach(() => {
   vi.clearAllMocks();
   fake.mode = "open";
+  fake.env = {};
   fake.allow.mockResolvedValue(true);
   fake.after.mockResolvedValue(undefined);
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -138,4 +140,69 @@ it("answers with an error, and goes no further, when what arrives isn't a form",
   expect(fake.allow).not.toHaveBeenCalled();
   expect(fake.createUser).not.toHaveBeenCalled();
   expect(fake.signIn).not.toHaveBeenCalled();
+});
+
+describe("with the email code on", () => {
+  const mail = vi.fn();
+  beforeEach(() => {
+    fake.env = { EMAIL_CODE: "on", RESEND_API_KEY: "test-key", EMAIL_FROM: "Grade A+ <noreply@example.com>" };
+    mail.mockReset().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", mail);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  const sentCode = () => JSON.parse(mail.mock.calls[0][1].body).text.match(/\d{6}/)[0] as string;
+
+  it("emails a code first, and makes the account only once it's typed", async () => {
+    const first = await send();
+    expect(first).toEqual({
+      email: "new.person@bcp.org",
+      nickname: "Night Owl",
+      sent: true,
+      field: "emailCode",
+    });
+    expect(fake.createUser).not.toHaveBeenCalled();
+    const body = JSON.parse(mail.mock.calls[0][1].body);
+    expect(body.to).toBe("new.person@bcp.org");
+    expect(JSON.stringify(first)).not.toContain(sentCode());
+    await expect(send({ emailCode: ` ${sentCode()} ` })).rejects.toThrow("redirect /courses");
+    expect(fake.createUser).toHaveBeenCalledOnce();
+  });
+
+  it("refuses a wrong code, and a right code for another address", async () => {
+    await send();
+    const code = sentCode();
+    const wrong = String((Number(code) + 1) % 1e6).padStart(6, "0");
+    expect((await send({ emailCode: wrong })).field).toBe("emailCode");
+    expect((await send({ email: "other.person@bcp.org", emailCode: code })).field).toBe("emailCode");
+    expect(fake.createUser).not.toHaveBeenCalled();
+  });
+
+  it("sends another code when asked, even with one typed", async () => {
+    await send();
+    expect((await send({ emailCode: sentCode(), resend: "1" })).sent).toBe(true);
+    expect(mail).toHaveBeenCalledTimes(2);
+    expect(fake.createUser).not.toHaveBeenCalled();
+  });
+
+  it("says so when the email can't be sent, and makes nothing", async () => {
+    mail.mockResolvedValue(new Response("{}", { status: 403 }));
+    expect((await send()).error).toBe("We couldn't send the email. Try again in a minute.");
+    expect(fake.createUser).not.toHaveBeenCalled();
+  });
+
+  it("stops guessing once the tries run out", async () => {
+    await send();
+    fake.allow.mockResolvedValue(false);
+    expect((await send({ emailCode: sentCode() })).error).toBe(
+      "Too many tries. Wait 10 minutes and try again.",
+    );
+    expect(fake.createUser).not.toHaveBeenCalled();
+  });
+
+  it("leaves other addresses alone while it's only being tried", async () => {
+    fake.env = { EMAIL_CODE_TEST: "Tester@bcp.org", RESEND_API_KEY: "test-key" };
+    await expect(send()).rejects.toThrow("redirect /courses");
+    expect(mail).not.toHaveBeenCalled();
+    expect((await send({ email: "tester@bcp.org" })).sent).toBe(true);
+  });
 });

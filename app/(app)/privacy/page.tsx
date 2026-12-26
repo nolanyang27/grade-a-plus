@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { env } from "@/lib/env";
 import { PlainPage } from "../about/plain-page";
 
 export const metadata: Metadata = { title: "Privacy", robots: { index: true, follow: true } };
 
 export default function Privacy() {
+  const emailCode = env().EMAIL_CODE === "on";
   return (
     <PlainPage title="Privacy" draft>
       <p>
@@ -17,12 +19,21 @@ export default function Privacy() {
       </p>
 
       <h2>Signing in</h2>
-      <p>
-        You make an account with your @bcp.org email and a password. We don&apos;t check that the address is
-        yours, because we don&apos;t send you email. So anyone who types an @bcp.org address can get in, and
-        someone could sign up with yours. If that happens, tell a Grade A+ admin. They can give the account to
-        you.
-      </p>
+      {emailCode ? (
+        <p>
+          You make an account with your @bcp.org email and a password. To check that the address is yours, we
+          email you a code to type in. That&apos;s the only email we send you. Accounts made before we did
+          this weren&apos;t checked, so if someone made one with your address, tell a Grade A+ admin. They can
+          give the account to you.
+        </p>
+      ) : (
+        <p>
+          You make an account with your @bcp.org email and a password. We don&apos;t check that the address is
+          yours, because we don&apos;t send you email. So anyone who types an @bcp.org address can get in, and
+          someone could sign up with yours. If that happens, tell a Grade A+ admin. They can give the account
+          to you.
+        </p>
+      )}
       <p>
         We never store your password itself. Supabase keeps a scrambled version that can check a password but
         can&apos;t be turned back into one. If you forget it, an admin can set a temporary one. They see that
@@ -107,7 +118,8 @@ export default function Privacy() {
         <strong>Supabase</strong> stores our data and handles sign-in. <strong>Vercel</strong> runs the
         website. Your data passes through both, and they keep short-term logs of requests.{" "}
         <strong>Resend</strong> emails an admin the name of each class you ask for and your note about it,
-        without your email or nickname. We don&apos;t give your data to anyone else.
+        without your email or nickname.{emailCode && " It also sends your sign-up code to your email."} We
+        don&apos;t give your data to anyone else.
       </p>
 
       <h2>How long we keep it</h2>
