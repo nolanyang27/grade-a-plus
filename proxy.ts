@@ -1,10 +1,19 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { movingTo } from "@/lib/move";
 import { isAllowedEmail } from "@/lib/safe-next";
 import { cookieOptions } from "@/lib/supabase/cookies";
 import { isTemporary } from "@/lib/supabase/session";
 
-const PUBLIC = new Set(["/", "/sign-in", "/privacy", "/terms", "/about", "/community-guidelines"]);
+const PUBLIC = new Set([
+  "/",
+  "/sign-in",
+  "/move/in",
+  "/privacy",
+  "/terms",
+  "/about",
+  "/community-guidelines",
+]);
 
 function contentSecurityPolicy(nonce: string) {
   const dev = process.env.NODE_ENV === "development";
@@ -100,6 +109,18 @@ export async function proxy(request: NextRequest) {
     // The address in the browser stays the same, so refreshing tries again.
     const url = new URL("/unavailable", request.url);
     return withCookies(NextResponse.rewrite(url, { status: 503, request: { headers: headers() } }));
+  }
+  // At an old address, opening a page goes to the new one. Saves, API calls, and in-page navigation still work here, so
+  // nobody loses what they were doing, and the next page they open moves them. A signed-in student goes by /move/out,
+  // which signs them in there.
+  const site = movingTo(request.headers.get("host") ?? request.nextUrl.host);
+  const opensPage = (request.method === "GET" || request.method === "HEAD") && !request.headers.has("rsc");
+  if (site && opensPage && !isAction && !pathname.startsWith("/api/")) {
+    if (signedIn)
+      return withCookies(
+        NextResponse.rewrite(new URL("/move/out", request.url), { request: { headers: headers() } }),
+      );
+    return withCookies(NextResponse.redirect(new URL(pathname + search, site), 308));
   }
   // Clearing the ended session's cookies here would make Next redraw the page, which leaves for sign-in and loses
   // what the student typed. The action doesn't get them, and the next page they open clears them.
