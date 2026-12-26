@@ -331,7 +331,7 @@ test("a possible mistake needs a topic, reaches the team, and shows what they de
   await topic.selectOption(TOPIC);
   await page.getByRole("button", { name: "Post", exact: true }).click();
   const mine = comment(page, text);
-  await expect(mine.getByText("Sent to the Grade A+ team for review")).toBeVisible();
+  await expect(mine.getByText("Sent to the Bellcurve team for review")).toBeVisible();
   await expect(mine.getByRole("link", { name: /River/i })).toHaveAttribute(
     "href",
     /learn\/1-2-river-compact$/,
@@ -365,8 +365,8 @@ test("a possible mistake needs a topic, reaches the team, and shows what they de
   await page.reload();
   await expect(mine.getByText("Fixed: Changed to 1731.")).toBeVisible();
   await expect(page.getByText("Changed to 1731.")).toHaveCount(1);
-  await expect(comment(page, reply).getByText("Grade A+ team")).toBeVisible();
-  await expect(mine.getByText("Sent to the Grade A+ team for review")).toHaveCount(0);
+  await expect(comment(page, reply).getByText("Bellcurve team")).toBeVisible();
+  await expect(mine.getByText("Sent to the Bellcurve team for review")).toHaveCount(0);
 });
 
 test("replies, helpful votes, filters, and sorting", async ({ page, student, make }) => {

@@ -1,4 +1,4 @@
-# Grade A+
+# Bellcurve
 
 **This repo is public on purpose.** Vercel's free plan only deploys a private repo when the Vercel account owner wrote the
 commit, so a second person's work wouldn't ship. A public repo works for everyone. That means:
@@ -6,7 +6,7 @@ commit, so a second person's work wouldn't ship. A public repo works for everyon
 - Anyone can read the code and the answers to the practice questions. We accept that. Grading happens on the server and
   XP has daily limits, so reading the answers doesn't break the leaderboard.
 - Never commit keys, `.env` files, student data, or teacher materials. `resources/` is git-ignored. Share those files in
-  the private "Grade A+ resources" Google Drive folder.
+  the private "Bellcurve resources" Google Drive folder.
 - A scan blocks secrets and `resources/` files before each commit and again in CI. Don't skip it.
 - All rights reserved. People can read this, not reuse it. See `LICENSE`.
 - Found a security problem? See `SECURITY.md`. Don't open a public issue.
@@ -17,7 +17,7 @@ Admin, backup, and recovery steps aren't in this repo. The founders keep them pr
 
 ## What this is
 
-Grade A+ is a study site for Bellarmine College Preparatory students in honors and AP classes. Students create an
+Bellcurve is a study site for Bellarmine College Preparatory students in honors and AP classes. Students create an
 account with their @bcp.org email and a password, and get a study guide, practice, flashcards, games, and a moderated
 discussion for each unit.
 

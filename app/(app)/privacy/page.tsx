@@ -23,14 +23,14 @@ export default function Privacy() {
         <p>
           You make an account with your @bcp.org email and a password. To check that the address is yours, we
           email you a code to type in. That&apos;s the only email we send you. Accounts made before we did
-          this weren&apos;t checked, so if someone made one with your address, tell a Grade A+ admin. They can
-          give the account to you.
+          this weren&apos;t checked, so if someone made one with your address, tell a Bellcurve admin. They
+          can give the account to you.
         </p>
       ) : (
         <p>
           You make an account with your @bcp.org email and a password. We don&apos;t check that the address is
           yours, because we don&apos;t send you email. So anyone who types an @bcp.org address can get in, and
-          someone could sign up with yours. If that happens, tell a Grade A+ admin. They can give the account
+          someone could sign up with yours. If that happens, tell a Bellcurve admin. They can give the account
           to you.
         </p>
       )}

@@ -5,7 +5,7 @@
     type: "table"
     content: "t (hours) | 0 | 2 | 5 | 9 | 12\nR(t) (gallons per hour) | 30 | 26 | 20 | 14 | 10"
     source:
-      label: "Grade A+ practice data, made up for this question"
+      label: "Bellcurve practice data, made up for this question"
       kind: "reference"
   prompt: "Water flows into a pond at a rate of \\(R(t)\\) gallons per hour, with \\(t\\) in hours. \\(R\\) is differentiable and decreasing, and some values are in the table. At \\(t=0\\) the pond holds 500 gallons.\n\n(a) Use a trapezoidal sum with the four intervals in the table to estimate \\(\\int_0^{12}R(t)\\,dt\\). Show the setup.\n\n(b) Explain what \\(\\frac{1}{12}\\int_0^{12}R(t)\\,dt\\) means in this context, with units.\n\n(c) Estimate the amount of water in the pond at \\(t=12\\).\n\n(d) A left Riemann sum with the same intervals is used to estimate \\(\\int_0^{12}R(t)\\,dt\\). Is that estimate too big or too small? Explain."
   explanation: "(a) \\(\\frac{30+26}{2}(2)+\\frac{26+20}{2}(3)+\\frac{20+14}{2}(4)+\\frac{14+10}{2}(3)=56+69+68+36=229\\) gallons.\n\n(b) It's the average rate at which water flows into the pond over the first 12 hours, in gallons per hour.\n\n(c) \\(500+\\int_0^{12}R(t)\\,dt\\approx500+229=729\\) gallons.\n\n(d) Too big. \\(R\\) is decreasing, so the left end of each interval is the highest value on it."

@@ -53,7 +53,7 @@ test("two students share a group until one is removed", async ({ page, student, 
     await name.press("Enter");
     await expect(page.getByRole("heading", { level: 1, name: "Period 3 APUSH" })).toBeVisible();
     await expect(page).toHaveURL(/\/groups\/[0-9a-f-]{36}$/);
-    await expect(page).toHaveTitle("Period 3 APUSH · Grade A+");
+    await expect(page).toHaveTitle("Period 3 APUSH · Bellcurve");
     const url = page.url();
     const id = url.split("/").at(-1)!;
     const code = (await page.getByText(/^[A-Z0-9]{8}$/).textContent())!;

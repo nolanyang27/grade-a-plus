@@ -31,7 +31,7 @@ export default async function SignIn(props: Props) {
         {!creating ? (
           <>
             <AccountForm key="sign-in" next={target} />
-            <p className="text-muted mt-4">Forgot your password? Ask a Grade A+ admin.</p>
+            <p className="text-muted mt-4">Forgot your password? Ask a Bellcurve admin.</p>
           </>
         ) : mode === "closed" ? (
           <p className="mt-4">Sign-up isn&apos;t open yet.</p>
@@ -39,7 +39,7 @@ export default async function SignIn(props: Props) {
           <AccountForm key="create" next={target} create={mode} />
         )}
         <div className="mt-8 border-t pt-6">
-          <p className="font-semibold">{creating ? "Already have an account?" : "New to Grade A+?"}</p>
+          <p className="font-semibold">{creating ? "Already have an account?" : "New to Bellcurve?"}</p>
           <Link href={other} className="btn mt-3 w-full">
             {creating ? "Sign in" : "Create an account"}
           </Link>

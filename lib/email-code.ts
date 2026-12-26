@@ -44,9 +44,9 @@ export function codeMail(email: string, code: string, from: string): Mail {
   return {
     from,
     to: email,
-    subject: `Your Grade A+ code is ${code}`,
+    subject: `Your Bellcurve code is ${code}`,
     text: [
-      `Your Grade A+ code is ${code}.`,
+      `Your Bellcurve code is ${code}.`,
       "",
       `Type it on the sign-up page to finish making your account. It works for ${CODE_MINUTES} minutes.`,
       "",

@@ -19,7 +19,7 @@ import readDark from "./shots/read-dark.webp";
 import readLight from "./shots/read-light.webp";
 
 const ALT =
-  "The Grade A+ page for APUSH Unit 6, The Gilded Age. It shows 4 of 12 topics Proficient, tabs for Learn, Practice, Play, and Community, and the start of the notes for topic 6.2, Big business.";
+  "The Bellcurve page for APUSH Unit 6, The Gilded Age. It shows 4 of 12 topics Proficient, tabs for Learn, Practice, Play, and Community, and the start of the notes for topic 6.2, Big business.";
 
 /** The browser picks the smallest copy that's sharp at its width, so a phone doesn't download the laptop one. */
 const picture = (sizes: StaticImageData[]) => ({

@@ -66,21 +66,21 @@ export async function startedQuiz(student: TestUser, finished = false): Promise<
   return `${course}/${unit.slug}/practice?session=${data.id}`;
 }
 
-const inUnit = (n: number) => `Unit ${n} · ${sample.shortTitle} · Grade A+`;
+const inUnit = (n: number) => `Unit ${n} · ${sample.shortTitle} · Bellcurve`;
 const topicTitle = (t: { number: string; title: string }) =>
-  `${t.number} ${t.title} · ${sample.shortTitle} · Grade A+`;
+  `${t.number} ${t.title} · ${sample.shortTitle} · Bellcurve`;
 
 export const PAGES: Visit[] = [
-  { name: "sign in", path: "/sign-in", title: "Sign in · Grade A+", signedOut: true },
+  { name: "sign in", path: "/sign-in", title: "Sign in · Bellcurve", signedOut: true },
   {
     name: "create an account",
     path: "/sign-in?view=create",
-    title: "Create an account · Grade A+",
+    title: "Create an account · Bellcurve",
     signedOut: true,
   },
-  { name: "home", path: "/", title: "Dashboard · Grade A+" },
-  { name: "courses", path: "/courses", title: "Courses · Grade A+" },
-  { name: "course", path: course, title: `${sample.title} · Grade A+` },
+  { name: "home", path: "/", title: "Dashboard · Bellcurve" },
+  { name: "courses", path: "/courses", title: "Courses · Bellcurve" },
+  { name: "course", path: course, title: `${sample.title} · Bellcurve` },
   { name: "unit overview", path: `${course}/${unit.slug}/learn`, title: `Learn · ${inUnit(unit.number)}` },
   {
     name: "unit overview with formulas",
@@ -125,7 +125,7 @@ export const PAGES: Visit[] = [
   {
     name: "practice test",
     path: `${course}/challenge`,
-    title: `Practice test · ${sample.shortTitle} · Grade A+`,
+    title: `Practice test · ${sample.shortTitle} · Bellcurve`,
   },
   {
     name: "review",
@@ -133,18 +133,18 @@ export const PAGES: Visit[] = [
       await startedQuiz(s);
       return "/review";
     },
-    title: "Review · Grade A+",
+    title: "Review · Bellcurve",
   },
-  { name: "groups", path: "/groups", title: "Groups · Grade A+" },
-  { name: "leaderboard", path: "/leaderboard", title: "Leaderboard · Grade A+" },
-  { name: "settings", path: "/settings", title: "Settings · Grade A+" },
-  { name: "privacy", path: "/privacy", title: "Privacy · Grade A+" },
-  { name: "terms", path: "/terms", title: "Terms · Grade A+" },
-  { name: "about", path: "/about", title: "About · Grade A+" },
+  { name: "groups", path: "/groups", title: "Groups · Bellcurve" },
+  { name: "leaderboard", path: "/leaderboard", title: "Leaderboard · Bellcurve" },
+  { name: "settings", path: "/settings", title: "Settings · Bellcurve" },
+  { name: "privacy", path: "/privacy", title: "Privacy · Bellcurve" },
+  { name: "terms", path: "/terms", title: "Terms · Bellcurve" },
+  { name: "about", path: "/about", title: "About · Bellcurve" },
   {
     name: "community guidelines",
     path: "/community-guidelines",
-    title: "Community guidelines · Grade A+",
+    title: "Community guidelines · Bellcurve",
   },
 ];
 

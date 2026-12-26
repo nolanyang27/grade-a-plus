@@ -136,11 +136,13 @@ export function hasContactInfo(text: string): boolean {
   );
 }
 
-/** "Adm1n", "A d m i n", and "Gr4de A Team" all read as the real thing. */
+/** "Adm1n", "A d m i n", "Gr4de A Team", and "B3llcurve" all read as the real thing. */
 const looksOfficial = (name: string) =>
   readings(name).some((t) => {
     const letters = t.replace(/[^a-z]/g, "");
-    return /(?<!b)adm[il]n|moderator/.test(t) || /^(?:the)?adm[il]n|gradeateam|moderator/.test(letters);
+    return (
+      /(?<!b)adm[il]n|moderator/.test(t) || /^(?:the)?adm[il]n|gradeateam|bellcurve|moderator/.test(letters)
+    );
   });
 
 export const NICKNAME = /^[A-Za-z0-9](?:[A-Za-z0-9 ._-]{0,22})[A-Za-z0-9.]$/;

@@ -436,7 +436,7 @@ test.describe("cheating", () => {
     await page.waitForTimeout(1800);
     await page.getByRole("button", { name: "Check my order" }).click();
     await expect(score(page, "XP")).toHaveText("+10");
-    await expect(page.getByText(/all the XP you can earn on Grade A\+ today/)).toBeVisible();
+    await expect(page.getByText(/all the XP you can earn on Bellcurve today/)).toBeVisible();
   });
 
   test("adding to review only moves the due date, and only on your own cards", async ({ page, student }) => {

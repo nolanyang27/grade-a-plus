@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "About", robots: { index: true, follo
 
 export default function About() {
   return (
-    <PlainPage title="About Grade A+">
+    <PlainPage title="About Bellcurve">
       <p>
         A comprehensive study tool built for Bellarmine students: study guides, practice questions, flashcards
         and games for honors and AP classes.
@@ -16,7 +16,7 @@ export default function About() {
         &quot;Report a mistake&quot; on that page.
       </p>
       <p>
-        Grade A+ is an independent project. It isn&apos;t affiliated with Bellarmine College Preparatory or
+        Bellcurve is an independent project. It isn&apos;t affiliated with Bellarmine College Preparatory or
         the College Board.
       </p>
       <p>

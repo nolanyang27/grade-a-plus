@@ -1,5 +1,5 @@
 ---
-description: Set up this computer to work on Grade A+
+description: Set up this computer to work on Bellcurve
 ---
 Set up this machine. Do each step yourself where you can; only ask the person to approve browser logins.
 

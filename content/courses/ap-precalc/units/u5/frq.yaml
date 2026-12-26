@@ -5,7 +5,7 @@
     "type": "table"
     "content": "t (hours after midnight) | 0 | 3 | 6 | 9 | 12\nWater depth (ft) | 12 | 8 | 4 | 8 | 12"
     "source":
-      "label": "Grade A+ practice data, made up for this question"
+      "label": "Bellcurve practice data, made up for this question"
       "kind": "reference"
   "prompt": "The depth of water at a dock goes up and down with the tides. It's 12 ft at its deepest, at midnight and again at noon, and 4 ft at its shallowest, at 6 AM. Some values are in the table.\n\n(a) Find the amplitude, midline, and period of the depth.\n\n(b) Write a sinusoidal function \\(D(t)\\) that models the depth.\n\n(c) Use your model to find the depth at 2 AM.\n\n(d) Between midnight and noon, a boat needs at least 10 ft of water. During which times can it use the dock?"
   "explanation": "(a) Amplitude \\(\\frac{12-4}{2}=4\\) ft. Midline \\(D=\\frac{12+4}{2}=8\\) ft. Period 12 hours, from one high tide to the next.\n\n(b) It starts at a max, so use cosine: \\(D(t)=4\\cos\\frac{\\pi}{6}t+8\\), since \\(\\omega=\\frac{2\\pi}{12}=\\frac\\pi6\\).\n\n(c) \\(D(2)=4\\cos\\frac\\pi3+8=4\\cdot\\frac12+8=10\\) ft.\n\n(d) \\(D(t)\\ge10\\) means \\(\\cos\\frac{\\pi}{6}t\\ge\\frac12\\). On \\([0,12]\\), that's \\(\\frac\\pi6t\\le\\frac\\pi3\\) or \\(\\frac\\pi6t\\ge\\frac{5\\pi}{3}\\), so \\(0\\le t\\le2\\) or \\(10\\le t\\le12\\): midnight to 2 AM and 10 AM to noon."

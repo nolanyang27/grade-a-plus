@@ -5,7 +5,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
     <html lang="en">
       <body>
         <main>
-          <h1>Grade A+ didn&apos;t load</h1>
+          <h1>Bellcurve didn&apos;t load</h1>
           <button type="button" onClick={reset}>
             Try again
           </button>
