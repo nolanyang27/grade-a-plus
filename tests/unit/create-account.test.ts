@@ -200,7 +200,11 @@ describe("with the email code on", () => {
   });
 
   it("leaves other addresses alone while it's only being tried", async () => {
-    fake.env = { EMAIL_CODE_TEST: "Tester@bcp.org", RESEND_API_KEY: "test-key" };
+    fake.env = {
+      EMAIL_CODE_TEST: "Tester@bcp.org",
+      RESEND_API_KEY: "test-key",
+      EMAIL_FROM: "Grade A+ <noreply@example.com>",
+    };
     await expect(send()).rejects.toThrow("redirect /courses");
     expect(mail).not.toHaveBeenCalled();
     expect((await send({ email: "tester@bcp.org" })).sent).toBe(true);
