@@ -6,9 +6,9 @@ import { Prose, RichText } from "@/components/learn/prose";
 import { TopicActions } from "@/components/learn/topic-actions";
 import { ReportMistake } from "@/components/report-mistake";
 import { requireUser } from "@/lib/auth";
-import { getUnit } from "@/lib/content";
+import { getUnit, unitIdOf } from "@/lib/content";
 import { richText, topicMinutes, topicSections } from "@/lib/content/guide";
-import { unitState } from "@/lib/state";
+import { early, unitState } from "@/lib/state";
 import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/learn/[topic]">;
@@ -23,7 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const BREAK = "mt-10 border-t pt-8 print:mt-5 print:pt-4";
 
 export default async function TopicPage({ params }: Props) {
-  const [user, { course, unit: unitSlug, topic: slug }] = await Promise.all([requireUser(), params]);
+  const { course, unit: unitSlug, topic: slug } = await params;
+  await early(() => unitState(unitIdOf(course, unitSlug)));
+  const user = await requireUser();
   const found = await getUnit(course, unitSlug, user.isAdmin);
   const index = found?.unit.topics.findIndex((t) => t.slug === slug) ?? -1;
   if (!found || index < 0) notFound();

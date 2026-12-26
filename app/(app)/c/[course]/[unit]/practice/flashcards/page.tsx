@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Flashcards } from "@/components/practice/flashcards";
 import { requireUser } from "@/lib/auth";
-import { getUnit } from "@/lib/content";
+import { getUnit, unitIdOf } from "@/lib/content";
 import { SECONDS_PER_CARD, SITTING } from "@/lib/learning/cards";
-import { unitDeck } from "@/lib/practice/deck";
+import { unitCards, unitDeck } from "@/lib/practice/deck";
+import { early } from "@/lib/state";
 import { topicName } from "@/lib/format";
 
 type Props = PageProps<"/c/[course]/[unit]/practice/flashcards">;
@@ -18,7 +19,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function FlashcardsPage({ params }: Props) {
-  const [user, { course, unit: slug }] = await Promise.all([requireUser(), params]);
+  const { course, unit: slug } = await params;
+  await early(() => unitCards(unitIdOf(course, slug)));
+  const user = await requireUser();
   const found = await getUnit(course, slug, user.isAdmin);
   if (!found) notFound();
   const { unit } = found;

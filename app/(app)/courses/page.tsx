@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import Link from "next/link";
 import { ClassRequest } from "@/components/settings/class-request";
 import { CourseToggle } from "@/components/settings/course-toggle";
@@ -11,7 +12,7 @@ import type { Course } from "@/lib/content/types";
 import { plural } from "@/lib/format";
 import { progressOf } from "@/lib/learning/mastery";
 import { CLASS_STATUS, type ClassStatus } from "@/lib/requests";
-import { homeState, type HomeState } from "@/lib/state";
+import { early, homeState, type HomeState } from "@/lib/state";
 import { userClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Courses" };
@@ -61,7 +62,7 @@ function Tiles({
 }
 
 /** This student's own requests, newest first. */
-async function askedFor(): Promise<{ name: string; status: ClassStatus }[]> {
+const askedFor = cache(async (): Promise<{ name: string; status: ClassStatus }[]> => {
   const { data, error } = await (
     await userClient()
   )
@@ -72,9 +73,10 @@ async function askedFor(): Promise<{ name: string; status: ClassStatus }[]> {
   if (error) throw new Error(`class requests: ${error.message}`);
   const rows = data as unknown as { name: string; class_requests: { status: ClassStatus } }[];
   return rows.map((r) => ({ name: r.name, status: r.class_requests.status }));
-}
+});
 
 export default async function Courses() {
+  await early(homeState, askedFor);
   const user = await requireUser();
   const [courses, state, asked] = await Promise.all([getCourses(user.isAdmin), homeState(), askedFor()]);
   const added = new Set(state.enrollments.map((e) => e.course));

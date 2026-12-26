@@ -16,7 +16,7 @@ import { progressOf } from "@/lib/learning/mastery";
 import { outlineOf, testPlan } from "@/lib/learning/today";
 import { pickChallenge } from "@/lib/practice/choose";
 import { practiceTestText } from "@/lib/practice/summary";
-import { courseState, homeState } from "@/lib/state";
+import { courseState, early, homeState } from "@/lib/state";
 
 type Props = PageProps<"/c/[course]">;
 
@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CoursePage({ params }: Props) {
-  const [user, { course: id }] = await Promise.all([requireUser(), params]);
+  const { course: id } = await params;
+  await early(() => courseState(id), homeState);
+  const user = await requireUser();
   const course = await getCourse(id, user.isAdmin);
   if (!course) notFound();
   const [state, home] = await Promise.all([courseState(course.id), homeState()]);
@@ -43,7 +45,7 @@ export default async function CoursePage({ params }: Props) {
     <div className="page">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-5">
-          <CourseArt course={course} className="w-24 shrink-0 sm:w-32" />
+          <CourseArt course={course} className="w-24 shrink-0 sm:w-32" sizes="128px" />
           <div className="min-w-0">
             <h1 className="text-28">{course.title}</h1>
             <p className="text-muted mt-1">{course.description}</p>

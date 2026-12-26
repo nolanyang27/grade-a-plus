@@ -28,6 +28,7 @@
     "check:lighthouse": "tsx scripts/lighthouse.ts",
     "measure:answers": "tsx scripts/measure-answers.ts",
     "measure:taps": "tsx scripts/measure-taps.ts",
+    "measure:pages": "tsx scripts/measure-pages.ts",
     "check:secrets": "node scripts/scan-secrets.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
@@ -66,6 +67,7 @@
     "lighthouse": "^13.9.0",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "0.35.6",
     "supabase": "^3.7.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",

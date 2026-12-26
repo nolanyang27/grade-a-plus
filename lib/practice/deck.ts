@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { topicName } from "@/lib/format";
 import type { User } from "@/lib/auth";
 import { findUnit } from "@/lib/content";
@@ -40,14 +41,20 @@ async function study(
   };
 }
 
-/** Every card in a unit that can be studied now: due ones first, then new ones, then starred ones not due yet. */
-export async function unitDeck(unit: Unit) {
+/** What the student has saved about a unit's cards. Cached for the length of a request. */
+export const unitCards = cache(async (unitId: string) => {
   const supabase = await userClient();
   const [{ data, error }, starredIds] = await Promise.all([
-    supabase.from("card_state").select(`card_id, ${CARD_COLUMNS}`).eq("unit_id", unit.id).returns<Saved[]>(),
-    allStars("card", unit.id),
+    supabase.from("card_state").select(`card_id, ${CARD_COLUMNS}`).eq("unit_id", unitId).returns<Saved[]>(),
+    allStars("card", unitId),
   ]);
   if (error) throw new Error(`cards: ${error.code}`);
+  return { data, starredIds };
+});
+
+/** Every card in a unit that can be studied now: due ones first, then new ones, then starred ones not due yet. */
+export async function unitDeck(unit: Unit) {
+  const { data, starredIds } = await unitCards(unit.id);
   const now = new Date();
   const rows = new Map(data.map((r) => [r.card_id, r]));
   const deck = sortDeck(unit.cards, Object.fromEntries(data.map((r) => [r.card_id, r.due])), now.getTime());

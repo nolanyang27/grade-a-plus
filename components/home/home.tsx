@@ -108,7 +108,7 @@ function StudyNext({ items, courses }: { items: NextTopic[]; courses: Course[] }
           return (
             <li key={item.id}>
               <Link href={item.href} className="row hover:bg-surface flex min-h-14 items-center gap-4 py-3">
-                {course && <CourseArt course={course} className="w-11 shrink-0" />}
+                {course && <CourseArt course={course} className="w-11 shrink-0" sizes="44px" />}
                 <span className="min-w-0 flex-1 font-semibold">{item.label}</span>
                 <span className="text-muted shrink-0">{item.detail}</span>
                 <ChevronRight size={18} strokeWidth={1.5} aria-hidden className="text-muted shrink-0" />
@@ -175,7 +175,7 @@ function MyCourses({ courses, state, lastUnit }: { courses: Course[]; state: Hom
             const exam = upcoming(c.exam?.date, today);
             return (
               <li key={c.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4">
-                <CourseArt course={c} className="w-20 shrink-0 sm:w-24" />
+                <CourseArt course={c} className="w-20 shrink-0 sm:w-24" sizes="96px" />
                 <div className="min-w-0 flex-1 basis-[calc(100%-100px)] sm:basis-0">
                   <Link
                     href={`/c/${c.id}`}

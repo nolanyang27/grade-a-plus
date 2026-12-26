@@ -25,6 +25,8 @@ export const getCourses = cache(async (admin = false): Promise<Course[]> =>
   (await Promise.all(Object.keys(loaders).map((id) => load(id, admin)))).filter((c) => c !== null)
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title)));
 export const getCourse = (id: string, admin = false) => load(id, admin);
+/** A unit's id from the address, like "apush.u5". The same as compile.ts makes. */
+export const unitIdOf = (course: string, slug: string) => `${course}.${slug}`;
 
 export async function getUnit(courseId: string, unitSlug: string, admin = false): Promise<{ course: Course; unit: Unit } | null> {
   const course = await load(courseId, admin);

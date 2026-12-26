@@ -15,15 +15,17 @@ import { dueDeck, starredDeck } from "@/lib/practice/deck";
 import { param } from "@/lib/practice/params";
 import { mistakesIn, questions } from "@/lib/practice/session";
 import { allStars } from "@/lib/stars";
-import { homeState } from "@/lib/state";
+import { early, homeState } from "@/lib/state";
 
 export const metadata: Metadata = { title: "Review" };
 const SHOWN = 20;
 const back = { href: "/review", label: "Back to review" };
 
 export default async function Review({ searchParams }: PageProps<"/review">) {
-  const [user, search] = await Promise.all([requireUser(), searchParams]);
+  const search = await searchParams;
   const session = param(search, "session");
+  if (!session) await early(homeState);
+  const user = await requireUser();
   if (session)
     return (
       <div className="page">
@@ -52,6 +54,9 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
     );
   }
 
+  // Started together, so the page waits for one database trip. Only the main page uses the mistakes.
+  const missed = mistakesIn(user, {});
+  missed.catch(() => {});
   const [cards, starred] = await Promise.all([
     starredDeck(user),
     allStars("question").then((ids) => questions(user, ids)),
@@ -82,11 +87,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
       </div>
     );
 
-  const [all, home, courses] = await Promise.all([
-    mistakesIn(user, {}),
-    homeState(),
-    getCourses(user.isAdmin),
-  ]);
+  const [all, home, courses] = await Promise.all([missed, homeState(), getCourses(user.isAdmin)]);
   const unit = param(search, "unit");
   const course = param(search, "course");
   const mistakes = all.filter((m) => (unit ? m.unit.id === unit : course ? m.course.id === course : true));

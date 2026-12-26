@@ -3,11 +3,12 @@ import { SettingsForms } from "@/components/settings/settings-forms";
 import { requireUser } from "@/lib/auth";
 import { getCourses } from "@/lib/content";
 import { pacificToday } from "@/lib/format";
-import { homeState } from "@/lib/state";
+import { early, homeState } from "@/lib/state";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default async function Settings() {
+  await early(homeState);
   const user = await requireUser();
   const [courses, state] = await Promise.all([getCourses(user.isAdmin), homeState()]);
   const mine = state.enrollments.flatMap((e) => {

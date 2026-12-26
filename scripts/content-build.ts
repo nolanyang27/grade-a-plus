@@ -1,5 +1,6 @@
 // Writes generated/: one module per course, the school questions, plus an index. Only server code may import it.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import sharp from "sharp";
 import { compile, filterCourse } from "../lib/content/compile";
 import { compileSchool } from "../lib/content/school";
 import type { Status } from "../lib/content/types";
@@ -28,6 +29,25 @@ if (errors.length) {
 const kept = courses.flatMap((c) => filterCourse(c, allowed) ?? []);
 rmSync("public/content/sample-course", { recursive: true, force: true });
 if (fixtures) cpSync("content/_fixtures/_public", "public", { recursive: true });
+
+// Course pictures are often shown under 100px wide, so smaller copies let phones skip most of the download. The browser
+// picks the copy that fits; the original stays for big screens.
+const SIZED = "public/content/_sized";
+const WIDTHS = [256, 480, 720];
+rmSync(SIZED, { recursive: true, force: true });
+mkdirSync(SIZED, { recursive: true });
+for (const c of kept) {
+  if (!c.image) continue;
+  const file = `public/content/${c.image}`;
+  const { width = 0 } = await sharp(file).metadata();
+  const copies = await Promise.all(
+    WIDTHS.filter((w) => w < width).map(async (w) => {
+      await sharp(file).resize(w).webp({ quality: 85 }).toFile(`${SIZED}/${c.id}-${w}.webp`);
+      return `/content/_sized/${c.id}-${w}.webp ${w}w`;
+    }),
+  );
+  c.imageSet = [...copies, `/content/${c.image} ${width}w`].join(", ");
+}
 rmSync("generated", { recursive: true, force: true });
 mkdirSync("generated");
 for (const c of kept)
