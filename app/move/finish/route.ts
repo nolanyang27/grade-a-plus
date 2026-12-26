@@ -5,7 +5,7 @@ import { restorePreferences } from "@/lib/preferences";
 import { safeNext } from "@/lib/safe-next";
 import { userClient } from "@/lib/supabase/server";
 
-// The other half of /move/out: trades the one-time key for a session at this address.
+// The other half of /move/start: trades the one-time key for a session at this address.
 
 const go = (to: URL) => {
   const answer = NextResponse.redirect(to, 303);

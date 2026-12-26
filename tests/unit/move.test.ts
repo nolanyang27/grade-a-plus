@@ -78,7 +78,7 @@ describe("a visit to an old address", () => {
   it("hands a signed-in student over instead of signing them out", async () => {
     expect(shown(await visit("https://old.test/settings", { signedIn: true }))).toEqual({
       status: 200,
-      to: "https://old.test/move/out",
+      to: "https://old.test/move/start",
     });
   });
   it("still answers saves, API calls, and in-page navigation there", async () => {
@@ -98,6 +98,6 @@ describe("a visit to an old address", () => {
     expect(shown(await visit("https://preview-123.test/")).to).toBeNull();
   });
   it("lets a signed-out visitor open the hand-over at the new address", async () => {
-    expect(shown(await visit("https://new.test/move/in?key=abc&next=%2F")).to).toBeNull();
+    expect(shown(await visit("https://new.test/move/finish?key=abc&next=%2F")).to).toBeNull();
   });
 });

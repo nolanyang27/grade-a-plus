@@ -8,7 +8,7 @@ import { isTemporary } from "@/lib/supabase/session";
 const PUBLIC = new Set([
   "/",
   "/sign-in",
-  "/move/in",
+  "/move/finish",
   "/privacy",
   "/terms",
   "/about",
@@ -111,14 +111,14 @@ export async function proxy(request: NextRequest) {
     return withCookies(NextResponse.rewrite(url, { status: 503, request: { headers: headers() } }));
   }
   // At an old address, opening a page goes to the new one. Saves, API calls, and in-page navigation still work here, so
-  // nobody loses what they were doing, and the next page they open moves them. A signed-in student goes by /move/out,
+  // nobody loses what they were doing, and the next page they open moves them. A signed-in student goes by /move/start,
   // which signs them in there.
   const site = movingTo(request.headers.get("host") ?? request.nextUrl.host);
   const opensPage = (request.method === "GET" || request.method === "HEAD") && !request.headers.has("rsc");
   if (site && opensPage && !isAction && !pathname.startsWith("/api/")) {
     if (signedIn)
       return withCookies(
-        NextResponse.rewrite(new URL("/move/out", request.url), { request: { headers: headers() } }),
+        NextResponse.rewrite(new URL("/move/start", request.url), { request: { headers: headers() } }),
       );
     return withCookies(NextResponse.redirect(new URL(pathname + search, site), 308));
   }

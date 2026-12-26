@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { beforeEach, expect, it, vi } from "vitest";
-import { GET as moveIn } from "@/app/move/in/route";
-import { GET as moveOut } from "@/app/move/out/route";
+import { GET as moveIn } from "@/app/move/finish/route";
+import { GET as moveOut } from "@/app/move/start/route";
 
 // Both halves of moving a signed-in student to the new address, with Supabase faked.
 const fake = vi.hoisted(() => ({
@@ -45,14 +45,14 @@ beforeEach(() => {
   fake.verifyOtp.mockResolvedValue({ data: { user: student }, error: null });
 });
 
-const out = () => moveOut(new NextRequest("https://old.test/move/out"));
-const into = (query: string) => moveIn(new NextRequest(`https://new.test/move/in?${query}`));
+const out = () => moveOut(new NextRequest("https://old.test/move/start"));
+const into = (query: string) => moveIn(new NextRequest(`https://new.test/move/finish?${query}`));
 
 it("sends a signed-in student to the new address with a one-time key", async () => {
   const answer = await out();
   expect(answer.status).toBe(303);
   const to = new URL(answer.headers.get("location")!);
-  expect(to.origin + to.pathname).toBe("https://new.test/move/in");
+  expect(to.origin + to.pathname).toBe("https://new.test/move/finish");
   expect(to.searchParams.get("key")).toBe(KEY);
   expect(to.searchParams.get("next")).toBe("/courses/apush?tab=learn");
   expect(answer.headers.get("cache-control")).toContain("no-store");
