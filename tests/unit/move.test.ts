@@ -71,7 +71,7 @@ describe("movingTo", () => {
 describe("a visit to an old address", () => {
   it("sends a signed-out visitor to the same page at the new address", async () => {
     expect(shown(await visit("https://old.test/courses/apush?tab=learn"))).toEqual({
-      status: 308,
+      status: 307,
       to: "https://new.test/courses/apush?tab=learn",
     });
   });
@@ -92,6 +92,19 @@ describe("a visit to an old address", () => {
     expect(
       shown(await visit("https://old.test/settings", { signedIn: true, headers: { rsc: "1" } })).to,
     ).toBeNull();
+  });
+  it("can move again, from every old address, without sending anyone in a circle", async () => {
+    vi.stubEnv("SITE_URL", "https://old.test");
+    vi.stubEnv("MOVED_FROM", "new.test");
+    expect(shown(await visit("https://new.test/settings"))).toEqual({
+      status: 307,
+      to: "https://old.test/settings",
+    });
+    expect(shown(await visit("https://old.test/settings", { signedIn: true })).to).toBeNull();
+    vi.stubEnv("SITE_URL", "https://third.test");
+    vi.stubEnv("MOVED_FROM", "old.test,new.test");
+    expect(shown(await visit("https://new.test/")).to).toBe("https://third.test/");
+    expect(shown(await visit("https://old.test/")).to).toBe("https://third.test/");
   });
   it("changes nothing at the new address or a preview", async () => {
     expect(shown(await visit("https://new.test/settings", { signedIn: true })).to).toBeNull();
