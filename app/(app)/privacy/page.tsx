@@ -35,6 +35,10 @@ export default function Privacy() {
         </p>
       )}
       <p>
+        Use a password you don&apos;t use anywhere else, and never the one for your school account. If another
+        site leaks a password you reused, someone could use it to get into your account here too.
+      </p>
+      <p>
         We never store your password itself. Supabase keeps a scrambled version that can check a password but
         can&apos;t be turned back into one. If you forget it, an admin can set a temporary one. They see that
         one, so you have to pick your own the next time you sign in.

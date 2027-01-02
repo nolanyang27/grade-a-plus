@@ -71,7 +71,7 @@ export function AccountForm({ next, create }: { next: string; create?: "code" | 
         label="Password"
         autoComplete={create ? "new-password" : "current-password"}
         isNew={!!create}
-        hint={create ? "At least 8 characters." : undefined}
+        hint={create ? "At least 8 characters. Not your school password." : undefined}
         error={errorOn("password")}
       />
       {create === "code" && (

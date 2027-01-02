@@ -75,7 +75,9 @@ test("a new student makes an account with only the keyboard and lands on the pag
   await page.keyboard.type("Night Owl");
   await page.keyboard.press("Tab");
   await expect(passwordField(page)).toBeFocused();
-  await expect(passwordField(page)).toHaveAccessibleDescription("At least 8 characters.");
+  await expect(passwordField(page)).toHaveAccessibleDescription(
+    "At least 8 characters. Not your school password.",
+  );
   await page.keyboard.type(PASSWORD);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Show password" })).toBeFocused();
